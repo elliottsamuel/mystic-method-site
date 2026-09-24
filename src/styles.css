@@ -172,7 +172,7 @@
   .prairie-intro p { max-width: 38rem; margin: 1rem auto 0; font-size: clamp(.92rem, 1.5vw, 1.15rem); font-weight: 600; line-height: 1.35; }
   .prairie-question { position: absolute; z-index: 8; top: 34%; left: 50%; transform: translateX(-50%); color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.05rem, 1.7vw, 1.45rem); font-weight: 600; white-space: nowrap; text-shadow: 0 1px 12px var(--paper); }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; height: 3.75rem; width: clamp(10.5rem, 18vw, 16rem); padding: 0 2rem; border: 0; border-radius: 100% 0 100% 0 / 72% 0 72% 0; background: var(--primary); color: var(--primary-foreground) !important; box-shadow: inset 0 1px color-mix(in oklab, var(--paper) 24%, transparent), 0 9px 20px color-mix(in oklab, var(--background) 35%, transparent); font-family: var(--font-sans); font-size: clamp(.72rem, 1vw, .9rem); line-height: 1.1; white-space: normal; transform-origin: 0 100%; animation: leaf-sway 6s ease-in-out infinite; }
+  .choice-leaf { position: absolute; height: 3.75rem; width: clamp(10.5rem, 18vw, 16rem); padding: 0 2rem; border: 0; border-radius: 100% 0 100% 0 / 72% 0 72% 0; background: var(--primary); color: var(--primary-foreground) !important; box-shadow: inset 0 1px color-mix(in oklab, var(--paper) 24%, transparent), 0 9px 20px color-mix(in oklab, var(--background) 35%, transparent); font-family: var(--font-sans); font-size: clamp(.72rem, 1vw, .9rem); line-height: 1.1; white-space: normal; transform-origin: 0 100%; }
   .choice-leaf::before { content: ""; position: absolute; left: 9%; right: 8%; top: 51%; height: 1px; background: color-mix(in oklab, var(--paper) 24%, transparent); transform: rotate(-4deg); }
   .choice-leaf span { position: relative; z-index: 1; }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.13); transform: rotate(var(--leaf-angle)) scale(1.04); }
@@ -193,7 +193,7 @@
   .leaf-zoom-product { background: oklch(0.27 0.045 116); }
   .leaf-zoom-content { position: relative; z-index: 2; width: min(90%, 45rem); text-align: center; animation: content-arrive .4s .35s ease-out both; }
   .leaf-zoom-content h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 3.6rem); font-weight: 500; line-height: 1.18; }
-  .leaf-close { position: fixed; z-index: 4; top: 1.25rem; right: 1.25rem; width: 3rem; height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 42%, transparent); border-radius: 50%; color: var(--primary-foreground) !important; }
+  .leaf-close { position: absolute; z-index: 4; top: 1.25rem; right: 1.25rem; width: 3rem; height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 42%, transparent); border-radius: 50%; color: var(--primary-foreground) !important; }
   .leaf-close:hover { background: color-mix(in oklab, var(--paper) 14%, transparent); }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
@@ -201,12 +201,11 @@
   .leaf-form button { min-height: 3.25rem; background: var(--paper); color: var(--card-foreground); }
 }
 
-@keyframes leaf-sway { 0%, 100% { transform: rotate(var(--leaf-angle)); } 50% { transform: rotate(calc(var(--leaf-angle) + 2.5deg)) translateY(-4px); } }
 @keyframes grass-sway { from { transform: rotate(-12deg); } to { transform: rotate(10deg); } }
 @keyframes leaf-expand { 0% { clip-path: ellipse(3% 2% at 50% 62%); } 100% { clip-path: ellipse(110% 100% at 50% 55%); } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (prefers-reduced-motion: reduce) { .choice-leaf, .foreground-grass i, .leaf-zoom, .leaf-zoom-content { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .foreground-grass i, .leaf-zoom, .leaf-zoom-content { animation: none; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 5%; width: calc(100% - 2rem); }

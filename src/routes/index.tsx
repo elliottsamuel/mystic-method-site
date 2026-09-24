@@ -122,8 +122,8 @@ function Index() {
 
       {selected && (
         <div className={`leaf-zoom leaf-zoom-${selected.slug}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+          {selected.slug !== "social-media" && <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="leaf-close"><X size={26} strokeWidth={1.8} /></Button>}
           {selected.slug !== "social-media" && <div className="leaf-zoom-content">
-            <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="leaf-close"><X size={26} strokeWidth={1.8} /></Button>
             {savedEmail ? (
               <h2 id="soon-title"><Check className="mr-2 inline" />We’ll email you as soon as the {selected.experience} is ready.</h2>
             ) : (
