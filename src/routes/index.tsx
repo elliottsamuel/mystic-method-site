@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import prairieTall from "@/assets/prairie-tall.jpg";
@@ -25,8 +25,6 @@ const options = [
   { label: "A marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
   { label: "A product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
-
-const grassBlades = Array.from({ length: 14 }, (_, index) => index);
 
 function Index() {
   const navigate = useNavigate();
@@ -79,13 +77,13 @@ function Index() {
       <section className="prairie-stage" aria-labelledby="welcome-title">
         <picture className="absolute inset-0">
           <source media="(max-width: 640px)" srcSet={prairieTall} />
-          <img src={prairieWide} alt="Long prairie grass moving beneath a pale afternoon sky" width={1920} height={1200} className="h-full w-full object-cover" />
+          <img src={prairieWide} alt="A ground-level view looking upward through towering real grass" width={1920} height={1200} className="prairie-photo h-full w-full object-cover" />
         </picture>
         <div className="prairie-light" />
 
         <div className="prairie-intro">
           <h1 id="welcome-title">The Mystic Method</h1>
-          <p>A simple five-step process designed to help you make better things.</p>
+          <p>A product development methodology that teaches you how to channel your most inspired ideas.</p>
         </div>
 
         <p className="prairie-question">What are you creating?</p>
@@ -98,9 +96,6 @@ function Index() {
           ))}
         </div>
 
-        <div className="foreground-grass" aria-hidden="true">
-          {grassBlades.map((blade) => <i key={blade} style={{ "--blade": blade } as CSSProperties} />)}
-        </div>
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
       </section>
 
