@@ -1,7 +1,8 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
-import { ArrowRight, Check, Sparkles, X } from "lucide-react";
-import mysticMachine from "@/assets/mystic-machine.jpg";
+import { Check, X } from "lucide-react";
+import workshopWide from "@/assets/mystic-workshop-wide.jpg";
+import workshopTall from "@/assets/mystic-workshop-tall.jpg";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -18,11 +19,11 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { label: "Social media content", slug: "social-media", color: "bg-coral" },
-  { label: "A mobile app", slug: "mobile-app", color: "bg-primary" },
-  { label: "A website", slug: "website", color: "bg-mint" },
-  { label: "A marketing campaign", slug: "marketing-campaign", color: "bg-berry" },
-  { label: "A product", slug: "product", color: "bg-sun text-secondary-foreground" },
+  { label: "Social media content", slug: "social-media", station: "station-social" },
+  { label: "A mobile app", slug: "mobile-app", station: "station-app" },
+  { label: "A website", slug: "website", station: "station-web" },
+  { label: "A marketing campaign", slug: "marketing-campaign", station: "station-campaign" },
+  { label: "A product", slug: "product", station: "station-product" },
 ] as const;
 
 function Index() {
@@ -63,68 +64,72 @@ function Index() {
   }
 
   return (
-    <main className="min-h-screen overflow-hidden">
-      <header className="mx-auto flex max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
-        <a href="#top" className="font-display text-xl font-extrabold text-foreground">The Mystic Method<span className="text-coral">✦</span></a>
-        <span className="rounded-full border border-border bg-paper px-3 py-1 text-xs font-extrabold uppercase text-muted-foreground">Five curious steps</span>
-      </header>
+    <main className="bg-background text-foreground">
+      <section className="workshop-stage" aria-labelledby="welcome-title">
+        <picture className="absolute inset-0">
+          <source media="(max-width: 640px)" srcSet={workshopTall} />
+          <img src={workshopWide} alt="A hand-painted midnight workshop filled with curious creative machines" width={1920} height={1200} className="h-full w-full object-cover" />
+        </picture>
+        <div className="workshop-shade" />
 
-      <section id="top" className="mx-auto max-w-6xl px-5 pb-12 pt-9 text-center sm:px-8 sm:pt-16">
-        <div className="mx-auto mb-5 flex w-fit items-center gap-2 text-sm font-extrabold uppercase text-primary"><Sparkles size={17} /> Hello, maker</div>
-        <h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[0.98] text-foreground sm:text-7xl lg:text-8xl">Welcome to<br/><span className="text-primary">The Mystic Method.</span></h1>
-        <div className="scribble-line mx-auto mt-5 w-64 sm:w-96" />
-        <p className="mx-auto mt-7 max-w-2xl text-xl font-semibold leading-relaxed text-foreground sm:text-2xl">A simple five-step process designed to help you make better things.</p>
-        <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground sm:text-base">Created by a world-class user experience designer and creative leader, shaped by building breakthrough products at the world’s biggest companies.</p>
-        <img src={mysticMachine} alt="A whimsical creative machine turning ideas into colorful creations" width={1600} height={900} className="float-gently mx-auto mt-10 w-full max-w-5xl mix-blend-multiply" />
-      </section>
+        <header className="absolute inset-x-0 top-0 z-20 flex items-center justify-between px-5 py-4 sm:px-8 sm:py-6">
+          <span className="font-display text-base font-bold text-foreground sm:text-xl">The Mystic Method <span className="text-secondary">✦</span></span>
+          <a href="#updates" className="text-xs font-bold text-foreground/75 underline decoration-secondary decoration-2 underline-offset-4">Keep me posted</a>
+        </header>
 
-      <section className="relative bg-primary px-5 py-20 sm:px-8 sm:py-24">
-        <div className="mx-auto max-w-5xl text-center">
-          <p className="text-sm font-extrabold uppercase text-primary-foreground/70">Choose a path into the method</p>
-          <h2 className="mt-3 text-4xl font-extrabold text-primary-foreground sm:text-6xl">What are you creating?</h2>
-          <div className="mx-auto mt-12 grid max-w-4xl grid-cols-2 gap-4 sm:grid-cols-6 sm:gap-6">
-            {options.map((option, index) => (
-              <Button key={option.slug} variant="choice" onClick={() => choose(option)} className={`${option.color} ${index < 3 ? "sm:col-span-2" : "sm:col-span-3 sm:max-w-sm sm:justify-self-center"}`}>
-                {option.label}<ArrowRight className="ml-2 shrink-0" size={19} />
-              </Button>
-            ))}
-          </div>
+        <div className="intro-copy">
+          <p className="mb-2 text-xs font-bold uppercase text-secondary sm:text-sm">Welcome, maker</p>
+          <h1 id="welcome-title" className="font-display text-[2.45rem] font-extrabold leading-[0.92] sm:text-6xl lg:text-7xl">Welcome to<br />The Mystic Method.</h1>
+          <p className="mt-3 max-w-lg text-sm font-semibold leading-snug sm:text-lg">A simple five-step process designed to help you make better things.</p>
+          <p className="mt-2 max-w-xl text-[10px] leading-snug text-foreground/70 sm:text-xs">Created by a world-class user experience designer and creative leader, from building breakthrough products at the world’s biggest companies.</p>
         </div>
+
+        <div className="choice-prompt">
+          <p className="font-display text-lg font-extrabold sm:text-2xl">What are you creating?</p>
+        </div>
+
+        <div className="station-field">
+          {options.map((option) => (
+            <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`workshop-station ${option.station}`}>
+              <span>{option.label}</span><span aria-hidden="true">↗</span>
+            </Button>
+          ))}
+        </div>
+
+        <a href="#updates" aria-label="Scroll to email updates" className="stage-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
       </section>
 
-      <section className="px-5 py-20 sm:px-8 sm:py-24">
-        <div className="paper-panel mx-auto max-w-3xl px-6 py-12 text-center sm:px-14">
-          <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-sun text-secondary-foreground"><Sparkles /></span>
-          <h2 className="mt-5 text-3xl font-extrabold sm:text-4xl">New creations are brewing.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Leave your email and we’ll let you know as soon as more paths through The Mystic Method are ready.</p>
-          {status === "done" && !selected ? <p className="mt-6 font-bold text-primary"><Check className="mr-2 inline" />You’re on the list. We’ll be in touch.</p> : (
+      <section id="updates" className="signup-strip px-5 py-14 sm:px-8 sm:py-20">
+        <div className="mx-auto max-w-2xl text-center">
+          <p className="text-xs font-bold uppercase text-accent">From the workshop</p>
+          <h2 className="mt-2 font-display text-3xl font-extrabold sm:text-4xl">New creations are brewing.</h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground sm:text-base">Leave your email and we’ll let you know as soon as more paths through The Mystic Method are ready.</p>
+          {status === "done" && !selected ? <p className="mt-6 font-bold text-accent"><Check className="mr-2 inline" />You’re on the list. We’ll be in touch.</p> : (
             <form onSubmit={(event) => submit(event)} className="mx-auto mt-7 flex max-w-lg flex-col gap-3 sm:flex-row">
               <label className="sr-only" htmlFor="footer-email">Email address</label>
-              <input id="footer-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 flex-1 rounded-full border-2 border-input bg-background px-5 text-base outline-none focus:border-primary" />
-              <Button type="submit" disabled={status === "sending"} className="rounded-full">{status === "sending" ? "Joining…" : "Keep me posted"}</Button>
+              <input id="footer-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 flex-1 rounded-full border-2 border-input bg-card px-5 text-base outline-none focus:border-secondary" />
+              <Button type="submit" disabled={status === "sending"} className="rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90">{status === "sending" ? "Joining…" : "Keep me posted"}</Button>
             </form>
           )}
           {status === "error" && <p className="mt-3 text-sm font-bold text-destructive">That didn’t work. Please try again.</p>}
         </div>
       </section>
 
-      <footer className="px-5 pb-8 text-center text-xs font-bold text-muted-foreground">THE MYSTIC METHOD · MAKE SOMETHING WONDERFUL</footer>
-
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/40 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="soon-title">
-          <div className="paper-panel relative w-full max-w-lg px-6 py-10 text-center sm:px-10">
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-background/75 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="soon-title">
+          <div className="modal-paper relative w-full max-w-lg px-6 py-9 text-center sm:px-10">
             <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="absolute right-3 top-3 h-10 w-10 rounded-full p-0"><X /></Button>
-            <span className="text-4xl">✦</span>
-            <h2 id="soon-title" className="mt-3 text-3xl font-extrabold">{selected.label} is brewing.</h2>
+            <span className="text-3xl text-secondary">✦</span>
+            <h2 id="soon-title" className="mt-2 font-display text-3xl font-extrabold">{selected.label} is brewing.</h2>
             {savedEmail ? (
-              <p className="mt-4 text-muted-foreground"><Check className="mr-2 inline text-mint" />We’ll email you at <strong className="text-foreground">{savedEmail}</strong> as soon as this option is available.</p>
+              <p className="mt-4 text-muted-foreground"><Check className="mr-2 inline text-accent" />We’ll email you at <strong className="text-foreground">{savedEmail}</strong> as soon as this option is available.</p>
             ) : (
               <>
                 <p className="mt-3 text-muted-foreground">Enter your email and we’ll let you know as soon as this one’s ready.</p>
                 <form onSubmit={(event) => submit(event)} className="mt-6 space-y-3">
                   <label className="sr-only" htmlFor="modal-email">Email address</label>
-                  <input id="modal-email" autoFocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 w-full rounded-full border-2 border-input bg-background px-5 outline-none focus:border-primary" />
-                  <Button type="submit" disabled={status === "sending"} className="w-full rounded-full">{status === "sending" ? "Joining…" : "Let me know"}</Button>
+                  <input id="modal-email" autoFocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 w-full rounded-full border-2 border-input bg-card px-5 outline-none focus:border-secondary" />
+                  <Button type="submit" disabled={status === "sending"} className="w-full rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90">{status === "sending" ? "Joining…" : "Let me know"}</Button>
                   {status === "error" && <p className="text-sm font-bold text-destructive">That didn’t work. Please try again.</p>}
                 </form>
               </>
