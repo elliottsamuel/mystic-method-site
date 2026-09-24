@@ -83,7 +83,7 @@ function Index() {
 
         <div className="prairie-intro">
           <h1 id="welcome-title">The Mystic Method</h1>
-          <p>A product development methodology that teaches you how to channel your most inspired ideas.</p>
+          <p>A five-step product development methodology that teaches you how to channel your best ideas.</p>
         </div>
 
         <p className="prairie-question">What are you creating?</p>
