@@ -19,6 +19,8 @@
  */
 
 @theme inline {
+  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -62,26 +64,31 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
+  --radius: 1rem;
+  --background: oklch(0.975 0.018 86);
+  --foreground: oklch(0.25 0.04 251);
+  --card: oklch(0.995 0.008 86);
+  --card-foreground: oklch(0.25 0.04 251);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --primary: oklch(0.47 0.16 252);
+  --primary-foreground: oklch(0.99 0.01 90);
+  --secondary: oklch(0.83 0.16 82);
+  --secondary-foreground: oklch(0.24 0.05 251);
+  --muted: oklch(0.94 0.035 86);
+  --muted-foreground: oklch(0.47 0.035 250);
+  --accent: oklch(0.66 0.19 32);
+  --accent-foreground: oklch(0.99 0.01 90);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.81 0.04 82);
+  --input: oklch(0.87 0.03 82);
+  --ring: oklch(0.78 0.17 82 / 45%);
+  --coral: oklch(0.66 0.19 32);
+  --mint: oklch(0.69 0.11 166);
+  --sun: oklch(0.84 0.17 83);
+  --berry: oklch(0.54 0.18 357);
+  --paper: oklch(0.99 0.01 88);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -140,5 +147,32 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.6px, transparent 0.6px);
+    background-size: 8px 8px;
   }
+
+  h1, h2, h3 { font-family: var(--font-display); }
+
+  button, input { letter-spacing: 0; }
 }
+
+@theme inline {
+  --color-coral: var(--coral);
+  --color-mint: var(--mint);
+  --color-sun: var(--sun);
+  --color-berry: var(--berry);
+  --color-paper: var(--paper);
+}
+
+@layer components {
+  .choice-shape { border-radius: 38% 62% 45% 55% / 55% 43% 57% 45%; box-shadow: 5px 6px 0 color-mix(in oklab, var(--foreground) 18%, transparent); }
+  .choice-shape:nth-child(2n) { border-radius: 55% 45% 61% 39% / 44% 58% 42% 56%; }
+  .paper-panel { border: 2px solid var(--border); border-radius: 48% 52% 5% 4% / 6% 5% 5% 5%; background: var(--paper); box-shadow: 7px 8px 0 color-mix(in oklab, var(--foreground) 10%, transparent); }
+  .scribble-line { height: 7px; border-radius: 50%; background: var(--sun); transform: rotate(-1deg); }
+  .float-gently { animation: float-gently 5s ease-in-out infinite; }
+}
+
+@keyframes float-gently { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+
+@media (prefers-reduced-motion: reduce) { .float-gently { animation: none; } }
