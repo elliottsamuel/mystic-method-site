@@ -173,15 +173,14 @@
   .prairie-intro p { max-width: 47rem; margin: 1rem auto 0; font-size: clamp(1.05rem, 1.7vw, 1.3rem); font-weight: 700; line-height: 1.3; }
   .prairie-question { position: absolute; z-index: 8; top: 29%; left: 50%; transform: translateX(-50%); color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.2rem, 1.9vw, 1.65rem); font-weight: 800; white-space: nowrap; text-shadow: 0 1px 12px var(--paper); }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; left: 50%; height: clamp(4.35rem, 8vh, 5.6rem); width: min(80vw, 32rem); padding: 0 3.5rem; border: 0; border-radius: 50% 5% 50% 5% / 50% 8% 50% 8%; background: var(--primary); color: var(--primary-foreground) !important; box-shadow: inset 0 1px color-mix(in oklab, var(--paper) 20%, transparent), inset 0 -10px 28px color-mix(in oklab, var(--background) 18%, transparent), 0 11px 24px color-mix(in oklab, var(--background) 42%, transparent); font-family: var(--font-sans); font-size: clamp(.92rem, 1.35vw, 1.15rem); font-weight: 700; line-height: 1.1; white-space: normal; transform: translateX(-50%); transform-origin: center; }
-  .choice-leaf::before { content: ""; position: absolute; left: 7%; right: 7%; top: 50%; height: 1px; background: color-mix(in oklab, var(--paper) 18%, transparent); }
+  .choice-leaf { position: absolute; left: 50%; height: clamp(4.35rem, 8vh, 5.6rem); width: min(80vw, 32rem); padding: 0 3.5rem; border: 0; border-radius: 0; background-color: transparent; background-image: url("./assets/choice-leaf.png"); background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--primary-foreground) !important; filter: drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); font-family: var(--font-sans); font-size: clamp(.92rem, 1.35vw, 1.15rem); font-weight: 700; line-height: 1.1; white-space: normal; transform: translateX(-50%); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.13); transform: translateX(-50%) scale(1.025); }
-  .leaf-social { top: 35%; background: oklch(0.25 0.06 140); }
-  .leaf-app { top: 46%; background: oklch(0.28 0.052 126); }
-  .leaf-web { top: 57%; background: oklch(0.24 0.052 136); }
-  .leaf-campaign { top: 68%; background: oklch(0.27 0.044 99); }
-  .leaf-product { top: 79%; background: oklch(0.25 0.044 116); }
+  .leaf-social { top: 35%; filter: hue-rotate(-5deg) brightness(.8) drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); }
+  .leaf-app { top: 46%; filter: hue-rotate(5deg) brightness(.72) drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); }
+  .leaf-web { top: 57%; filter: hue-rotate(-9deg) brightness(.76) drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); }
+  .leaf-campaign { top: 68%; filter: sepia(.22) hue-rotate(-18deg) brightness(.63) drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); }
+  .leaf-product { top: 79%; filter: sepia(.08) brightness(.69) drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); }
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
   .leaf-zoom { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1.25rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); animation: leaf-expand .62s cubic-bezier(.22,.8,.2,1) both; }
