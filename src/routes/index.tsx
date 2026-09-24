@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
-import prairieTall from "@/assets/prairie-tall.jpg";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -76,14 +75,13 @@ function Index() {
     <main className="bg-background text-foreground">
       <section className="prairie-stage" aria-labelledby="welcome-title">
         <picture className="absolute inset-0">
-          <source media="(max-width: 640px)" srcSet={prairieTall} />
           <img src={prairieWide} alt="A ground-level view looking upward through towering real grass" width={1920} height={1200} className="prairie-photo h-full w-full object-cover" />
         </picture>
         <div className="prairie-light" />
 
         <div className="prairie-intro">
           <h1 id="welcome-title">The Mystic Method</h1>
-          <p>A product development methodology that teaches you how to channel your most inspired ideas.</p>
+          <p>A five-step product development methodology that teaches you how to channel your best ideas.</p>
         </div>
 
         <p className="prairie-question">What are you creating?</p>
