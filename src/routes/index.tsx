@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
+import grassForegroundNear from "@/assets/grass-foreground-near.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -78,6 +79,9 @@ function Index() {
           <img src={prairieWide} alt="A ground-level view looking upward through towering real grass" width={1920} height={1200} className="prairie-photo h-full w-full object-cover" />
         </picture>
         <div className="prairie-light" />
+        <div className="grass-depth grass-depth-back" aria-hidden="true">
+          <img src={grassForegroundNear} alt="" width={1536} height={1024} />
+        </div>
 
         <div className="prairie-intro">
           <h1 id="welcome-title">The Mystic Method</h1>
@@ -92,6 +96,10 @@ function Index() {
               <span>{option.label}</span>
             </Button>
           ))}
+        </div>
+
+        <div className="grass-depth grass-depth-front" aria-hidden="true">
+          <img src={grassForegroundNear} alt="" width={1536} height={1024} />
         </div>
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
