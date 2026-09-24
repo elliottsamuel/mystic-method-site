@@ -11,3 +11,6 @@
 - [x] Recompose all five choices as large, front-and-center, straight-on leaf signs.
 - [x] Increase the title and supporting-copy scale and use the revised five-step methodology line.
 - [x] Verify the full first screen on mobile and desktop.
+- [ ] Remove all visible gaps so the frame is filled with thick grass blades.
+- [ ] Make every choice the same large width and align them precisely in one centered column.
+- [ ] Enlarge the supporting line and change it to white for legibility.
