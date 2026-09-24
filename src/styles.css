@@ -19,8 +19,8 @@
  */
 
 @theme inline {
-  --font-sans: "Nunito", ui-rounded, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Figtree", ui-rounded, system-ui, sans-serif;
+  --font-display: "Outfit", ui-rounded, system-ui, sans-serif;
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -65,30 +65,30 @@
 
 :root {
   --radius: 1rem;
-  --background: oklch(0.975 0.018 86);
-  --foreground: oklch(0.25 0.04 251);
-  --card: oklch(0.995 0.008 86);
-  --card-foreground: oklch(0.25 0.04 251);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.47 0.16 252);
-  --primary-foreground: oklch(0.99 0.01 90);
-  --secondary: oklch(0.83 0.16 82);
-  --secondary-foreground: oklch(0.24 0.05 251);
-  --muted: oklch(0.94 0.035 86);
-  --muted-foreground: oklch(0.47 0.035 250);
-  --accent: oklch(0.66 0.19 32);
-  --accent-foreground: oklch(0.99 0.01 90);
+  --background: oklch(0.205 0.026 283);
+  --foreground: oklch(0.963 0.022 86);
+  --card: oklch(0.963 0.022 86);
+  --card-foreground: oklch(0.205 0.026 283);
+  --popover: oklch(0.963 0.022 86);
+  --popover-foreground: oklch(0.205 0.026 283);
+  --primary: oklch(0.205 0.026 283);
+  --primary-foreground: oklch(0.963 0.022 86);
+  --secondary: oklch(0.86 0.125 85);
+  --secondary-foreground: oklch(0.205 0.026 283);
+  --muted: oklch(0.9 0.025 84);
+  --muted-foreground: oklch(0.43 0.035 274);
+  --accent: oklch(0.74 0.11 177);
+  --accent-foreground: oklch(0.205 0.026 283);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.81 0.04 82);
-  --input: oklch(0.87 0.03 82);
-  --ring: oklch(0.78 0.17 82 / 45%);
-  --coral: oklch(0.66 0.19 32);
-  --mint: oklch(0.69 0.11 166);
-  --sun: oklch(0.84 0.17 83);
-  --berry: oklch(0.54 0.18 357);
-  --paper: oklch(0.99 0.01 88);
+  --border: oklch(0.47 0.04 80);
+  --input: oklch(0.7 0.035 82);
+  --ring: oklch(0.86 0.125 85 / 45%);
+  --coral: oklch(0.72 0.15 14);
+  --mint: oklch(0.74 0.11 177);
+  --sun: oklch(0.86 0.125 85);
+  --berry: oklch(0.72 0.15 14);
+  --paper: oklch(0.963 0.022 86);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -148,11 +148,10 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
     font-family: var(--font-sans);
-    background-image: radial-gradient(color-mix(in oklab, var(--foreground) 10%, transparent) 0.6px, transparent 0.6px);
-    background-size: 8px 8px;
+    margin: 0;
   }
 
-  h1, h2, h3 { font-family: var(--font-display); }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: 0; }
 
   button, input { letter-spacing: 0; }
 }
@@ -171,8 +170,34 @@
   .paper-panel { border: 2px solid var(--border); border-radius: 48% 52% 5% 4% / 6% 5% 5% 5%; background: var(--paper); box-shadow: 7px 8px 0 color-mix(in oklab, var(--foreground) 10%, transparent); }
   .scribble-line { height: 7px; border-radius: 50%; background: var(--sun); transform: rotate(-1deg); }
   .float-gently { animation: float-gently 5s ease-in-out infinite; }
+  .workshop-stage { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; }
+  .workshop-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 92%, transparent) 0%, color-mix(in oklab, var(--background) 42%, transparent) 42%, color-mix(in oklab, var(--background) 14%, transparent) 72%, color-mix(in oklab, var(--background) 72%, transparent) 100%); }
+  .intro-copy { position: absolute; z-index: 10; top: 14%; left: 7%; width: min(48rem, 62vw); color: var(--foreground); text-shadow: 0 2px 18px var(--background); }
+  .choice-prompt { position: absolute; z-index: 10; left: 50%; top: 51%; transform: translateX(-50%) rotate(-1deg); color: var(--foreground); text-shadow: 0 2px 12px var(--background); white-space: nowrap; }
+  .station-field { position: absolute; inset: 0; z-index: 12; }
+  .workshop-station { position: absolute; min-height: 2.9rem; max-width: 15rem; padding: .55rem 1rem; gap: .55rem; border: 1px solid color-mix(in oklab, var(--secondary) 70%, transparent); border-radius: 48% 52% 44% 56% / 57% 43% 56% 44%; background: color-mix(in oklab, var(--background) 78%, transparent); color: var(--foreground); box-shadow: 0 5px 18px color-mix(in oklab, var(--background) 65%, transparent), inset 0 0 0 1px color-mix(in oklab, var(--foreground) 10%, transparent); backdrop-filter: blur(5px); font-size: .82rem; line-height: 1.1; white-space: normal; }
+  .workshop-station:hover, .workshop-station:focus-visible { transform: translateY(-4px) rotate(-1deg); background: var(--secondary); color: var(--secondary-foreground); }
+  .station-social { left: 5%; bottom: 17%; }
+  .station-app { left: 27%; bottom: 10%; }
+  .station-web { left: 49%; bottom: 17%; }
+  .station-campaign { right: 16%; bottom: 9%; }
+  .station-product { right: 3%; bottom: 23%; }
+  .stage-scroll { position: absolute; z-index: 15; bottom: 1rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--foreground); font-size: .65rem; font-weight: 700; text-transform: uppercase; }
+  .signup-strip { background: var(--paper); color: var(--card-foreground); }
+  .modal-paper { border: 2px solid var(--secondary); border-radius: 46% 54% 5% 4% / 7% 6% 4% 5%; background: var(--paper); color: var(--card-foreground); box-shadow: 9px 10px 0 color-mix(in oklab, var(--secondary) 28%, transparent); }
 }
 
 @keyframes float-gently { 0%, 100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
 
 @media (prefers-reduced-motion: reduce) { .float-gently { animation: none; } }
+
+@media (max-width: 640px) {
+  .workshop-stage { min-height: 100svh; }
+  .workshop-shade { background: linear-gradient(180deg, color-mix(in oklab, var(--background) 96%, transparent) 0%, color-mix(in oklab, var(--background) 72%, transparent) 34%, color-mix(in oklab, var(--background) 8%, transparent) 67%, color-mix(in oklab, var(--background) 86%, transparent) 100%); }
+  .intro-copy { top: 11%; left: 1.25rem; width: calc(100% - 2.5rem); }
+  .choice-prompt { top: 43%; }
+  .station-field { inset: auto .75rem 2.8rem; height: 36%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: .45rem .6rem; align-items: center; }
+  .workshop-station { position: relative; inset: auto; width: 100%; max-width: none; min-height: 2.7rem; padding: .45rem .6rem; font-size: .7rem; background: color-mix(in oklab, var(--background) 76%, transparent); }
+  .workshop-station:nth-child(5) { grid-column: 1 / -1; width: 50%; justify-self: center; }
+  .stage-scroll { bottom: .45rem; }
+}
