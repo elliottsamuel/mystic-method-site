@@ -1,6 +1,6 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
-import { Check, X } from "lucide-react";
+import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassForegroundNear from "@/assets/grass-foreground-near.png";
 import { Button } from "@/components/ui/button";
@@ -29,18 +29,22 @@ const options = [
 function Index() {
   const navigate = useNavigate();
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
+  const [showInfo, setShowInfo] = useState(false);
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
   useEffect(() => {
-    if (!selected) return;
+    if (!selected && !showInfo) return;
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setSelected(null);
+      if (event.key === "Escape") {
+        setSelected(null);
+        setShowInfo(false);
+      }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [selected]);
+  }, [selected, showInfo]);
 
   const choose = async (option: (typeof options)[number]) => {
     setSelected(option);
@@ -80,15 +84,17 @@ function Index() {
         </picture>
         <div className="prairie-light" />
         <div className="grass-depth grass-depth-back" aria-hidden="true">
-          <img src={grassForegroundNear} alt="" width={1536} height={1024} />
+          {["a", "b", "c", "d"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
         </div>
 
         <div className="prairie-intro">
           <h1 id="welcome-title">The Mystic Method</h1>
-          <p>A five-step product development methodology that teaches you how to channel your best ideas.</p>
         </div>
 
-        <p className="prairie-question">What are you creating?</p>
+        <div className="prairie-question">
+          <span>What are you creating?</span>
+          <Button variant="quiet" aria-label="About The Mystic Method" onClick={() => setShowInfo(true)} className="info-trigger"><Info aria-hidden="true" /></Button>
+        </div>
 
         <div className="leaf-field">
           {options.map((option) => (
@@ -99,7 +105,7 @@ function Index() {
         </div>
 
         <div className="grass-depth grass-depth-front" aria-hidden="true">
-          <img src={grassForegroundNear} alt="" width={1536} height={1024} />
+          {["a", "b", "c", "d"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
         </div>
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
@@ -120,6 +126,15 @@ function Index() {
           {status === "error" && <p className="mt-3 text-sm font-bold text-destructive">That didn’t work. Please try again.</p>}
         </div>
       </section>
+
+      {showInfo && (
+        <div className="info-modal" role="dialog" aria-modal="true" aria-labelledby="method-info-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowInfo(false); }}>
+          <div className="info-modal-panel">
+            <Button variant="quiet" aria-label="Close" onClick={() => setShowInfo(false)} className="info-close"><X size={25} strokeWidth={1.8} /></Button>
+            <p id="method-info-title">A five-step product development methodology that teaches you how to channel your best ideas.</p>
+          </div>
+        </div>
+      )}
 
       {selected && (
         <div className={`leaf-zoom leaf-zoom-${selected.slug}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
