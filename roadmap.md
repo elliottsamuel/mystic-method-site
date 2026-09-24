@@ -22,6 +22,6 @@
 - [x] Make the grass motion clearly visible and add long foreground blades for depth.
 - [x] Reshape the choices toward rounded rectangles and enlarge their condensed labels.
 - [x] Increase the space between the title and supporting copy.
-- [ ] Keep all new grass and reclaimed-wood treatments photorealistic, never vector-styled.
-- [ ] Give foreground blades varied individual motion while preserving a cohesive gentle wind.
-- [ ] Replace the subhead with an info-triggered modal and refine the title and choice typography.
+- [x] Keep all new grass and reclaimed-wood treatments photorealistic, never vector-styled.
+- [x] Give foreground blades varied individual motion while preserving a cohesive gentle wind.
+- [x] Replace the subhead with an info-triggered modal and refine the title and choice typography.
