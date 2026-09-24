@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import prairieTall from "@/assets/prairie-tall.jpg";
@@ -99,7 +99,7 @@ function Index() {
         </div>
 
         <div className="foreground-grass" aria-hidden="true">
-          {grassBlades.map((blade) => <i key={blade} style={{ "--blade": blade } as React.CSSProperties} />)}
+          {grassBlades.map((blade) => <i key={blade} style={{ "--blade": blade } as CSSProperties} />)}
         </div>
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
       </section>
@@ -122,7 +122,7 @@ function Index() {
 
       {selected && (
         <div className={`leaf-zoom leaf-zoom-${selected.slug}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-          <div className="leaf-zoom-content">
+          {selected.slug !== "social-media" && <div className="leaf-zoom-content">
             <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="leaf-close"><X size={26} strokeWidth={1.8} /></Button>
             {savedEmail ? (
               <h2 id="soon-title"><Check className="mr-2 inline" />We’ll email you as soon as the {selected.experience} is ready.</h2>
@@ -137,7 +137,7 @@ function Index() {
                 </form>
               </>
             )}
-          </div>
+          </div>}
         </div>
       )}
     </main>
