@@ -2,7 +2,6 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
-import prairieTall from "@/assets/prairie-tall.jpg";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
