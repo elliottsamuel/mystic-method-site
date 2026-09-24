@@ -19,3 +19,6 @@
 - [x] Enlarge choice labels, set them in all caps, and remove bold from the supporting line.
 - [x] Animate the photographic grass with gentle layered wind movement.
 - [x] Replace thin choice leaves with broader, darker photorealistic or painterly leaves.
+- [x] Make the grass motion clearly visible and add long foreground blades for depth.
+- [x] Reshape the choices toward rounded rectangles and enlarge their condensed labels.
+- [x] Increase the space between the title and supporting copy.
