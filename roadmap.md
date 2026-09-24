@@ -17,3 +17,5 @@
 - [x] Rework grass to match the clean, luminous broad-blade references.
 - [x] Give each choice a distinct leaf shape and subtly different natural color.
 - [x] Enlarge choice labels, set them in all caps, and remove bold from the supporting line.
+- [ ] Animate the photographic grass with gentle layered wind movement.
+- [ ] Replace thin choice leaves with broader, darker photorealistic or painterly leaves.
