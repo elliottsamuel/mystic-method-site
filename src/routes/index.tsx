@@ -1,5 +1,5 @@
 import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { Check, X } from "lucide-react";
 import workshopWide from "@/assets/mystic-workshop-wide.jpg";
 import workshopTall from "@/assets/mystic-workshop-tall.jpg";
@@ -19,11 +19,11 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { label: "Social media content", slug: "social-media", station: "station-social" },
-  { label: "A mobile app", slug: "mobile-app", station: "station-app" },
-  { label: "A website", slug: "website", station: "station-web" },
-  { label: "A marketing campaign", slug: "marketing-campaign", station: "station-campaign" },
-  { label: "A product", slug: "product", station: "station-product" },
+  { label: "Social media content", experience: "social media content experience", slug: "social-media", station: "station-social" },
+  { label: "A mobile app", experience: "mobile app experience", slug: "mobile-app", station: "station-app" },
+  { label: "A website", experience: "website experience", slug: "website", station: "station-web" },
+  { label: "A marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "station-campaign" },
+  { label: "A product", experience: "product experience", slug: "product", station: "station-product" },
 ] as const;
 
 function Index() {
@@ -32,6 +32,15 @@ function Index() {
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+
+  useEffect(() => {
+    if (!selected) return;
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelected(null);
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => window.removeEventListener("keydown", closeOnEscape);
+  }, [selected]);
 
   const choose = async (option: (typeof options)[number]) => {
     if (option.slug === "social-media") {
@@ -116,20 +125,18 @@ function Index() {
       </section>
 
       {selected && (
-        <div className="fixed inset-0 z-50 flex items-end justify-center bg-background/75 p-4 backdrop-blur-sm sm:items-center" role="dialog" aria-modal="true" aria-labelledby="soon-title">
-          <div className="modal-paper relative w-full max-w-lg px-6 py-9 text-center sm:px-10">
-            <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="absolute right-3 top-3 h-10 w-10 rounded-full p-0"><X /></Button>
-            <span className="text-3xl text-secondary">✦</span>
-            <h2 id="soon-title" className="mt-2 font-display text-3xl font-extrabold">{selected.label} is brewing.</h2>
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-background/75 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+          <div className="modal-paper relative w-full max-w-lg px-7 py-12 text-center sm:px-12">
+            <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="modal-close absolute right-3 top-3 h-11 w-11 p-0"><X size={24} strokeWidth={2.5} /></Button>
             {savedEmail ? (
-              <p className="mt-4 text-muted-foreground"><Check className="mr-2 inline text-accent" />We’ll email you at <strong className="text-foreground">{savedEmail}</strong> as soon as this option is available.</p>
+              <h2 id="soon-title" className="font-display text-2xl font-extrabold leading-tight sm:text-3xl"><Check className="mr-2 inline text-accent" />We’ll email you as soon as the {selected.experience} is ready.</h2>
             ) : (
               <>
-                <p className="mt-3 text-muted-foreground">Enter your email and we’ll let you know as soon as this one’s ready.</p>
+                <h2 id="soon-title" className="font-display text-2xl font-extrabold leading-tight sm:text-3xl">Enter your email, and we’ll let you know as soon as the {selected.experience} is ready.</h2>
                 <form onSubmit={(event) => submit(event)} className="mt-6 space-y-3">
                   <label className="sr-only" htmlFor="modal-email">Email address</label>
-                  <input id="modal-email" autoFocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 w-full rounded-full border-2 border-input bg-card px-5 outline-none focus:border-secondary" />
-                  <Button type="submit" disabled={status === "sending"} className="w-full rounded-full bg-secondary text-secondary-foreground hover:bg-secondary/90">{status === "sending" ? "Joining…" : "Let me know"}</Button>
+                  <input id="modal-email" autoFocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" className="min-h-12 w-full rounded-sm border-2 border-input bg-card px-5 outline-none focus:border-secondary" />
+                  <Button type="submit" disabled={status === "sending"} className="paper-submit w-full bg-secondary text-secondary-foreground hover:bg-secondary/90">{status === "sending" ? "Joining…" : "Let me know"}</Button>
                   {status === "error" && <p className="text-sm font-bold text-destructive">That didn’t work. Please try again.</p>}
                 </form>
               </>
