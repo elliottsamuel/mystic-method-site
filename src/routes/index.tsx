@@ -76,7 +76,6 @@ function Index() {
     <main className="bg-background text-foreground">
       <section className="prairie-stage" aria-labelledby="welcome-title">
         <picture className="absolute inset-0">
-          <source media="(max-width: 640px)" srcSet={prairieTall} />
           <img src={prairieWide} alt="A ground-level view looking upward through towering real grass" width={1920} height={1200} className="prairie-photo h-full w-full object-cover" />
         </picture>
         <div className="prairie-light" />

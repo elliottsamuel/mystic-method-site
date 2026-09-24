@@ -10,4 +10,4 @@
 - [x] Replace wispy grass with dense, thick, monumental blades while keeping a photographic look.
 - [x] Recompose all five choices as large, front-and-center, straight-on leaf signs.
 - [x] Increase the title and supporting-copy scale and use the revised five-step methodology line.
-- [ ] Verify the full first screen on mobile and desktop.
+- [x] Verify the full first screen on mobile and desktop.
