@@ -32,13 +32,21 @@ function Index() {
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
-  const choose = (option: (typeof options)[number]) => {
+  const choose = async (option: (typeof options)[number]) => {
     if (option.slug === "social-media") {
       navigate({ to: "/social-media" });
       return;
     }
     setSelected(option);
-    setStatus(savedEmail ? "done" : "idle");
+    if (savedEmail) {
+      await supabase.from("waitlist_signups").upsert(
+        { email: savedEmail, interest: option.slug },
+        { onConflict: "email,interest", ignoreDuplicates: true },
+      );
+      setStatus("done");
+    } else {
+      setStatus("idle");
+    }
   };
 
   async function submit(event: FormEvent<HTMLFormElement>, interest = selected?.slug ?? "general") {
