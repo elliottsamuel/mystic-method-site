@@ -167,21 +167,20 @@
 @layer components {
   .prairie-stage { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--background); }
   .prairie-photo { transform: scale(1.035); animation: photographic-breeze 14s ease-in-out infinite alternate; }
-  .prairie-light { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 32%, transparent), color-mix(in oklab, var(--background) 16%, transparent) 36%, color-mix(in oklab, var(--background) 40%, transparent)); }
+  .prairie-light { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 28%, transparent), color-mix(in oklab, var(--background) 12%, transparent) 40%, color-mix(in oklab, var(--background) 34%, transparent)); }
   .prairie-intro { position: absolute; z-index: 8; top: 4%; left: 50%; width: min(94%, 68rem); transform: translateX(-50%); text-align: center; color: var(--paper); text-shadow: 0 2px 18px var(--background); }
   .prairie-intro h1 { font-size: clamp(3.8rem, 7.5vw, 7.25rem); font-weight: 800; line-height: .9; }
-  .prairie-intro p { max-width: 50rem; margin: 1rem auto 0; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 700; line-height: 1.25; }
+  .prairie-intro p { max-width: 50rem; margin: 1rem auto 0; font-size: clamp(1.3rem, 2vw, 1.65rem); font-weight: 400; line-height: 1.25; }
   .prairie-question { position: absolute; z-index: 8; top: 30%; left: 50%; transform: translateX(-50%); color: var(--paper); font-family: var(--font-display); font-size: clamp(1.2rem, 1.9vw, 1.65rem); font-weight: 800; white-space: nowrap; text-shadow: 0 2px 12px var(--background); }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; left: 50%; height: clamp(4.6rem, 8.5vh, 5.9rem); width: min(84vw, 34rem); padding: 0 3.5rem; border: 0; border-radius: 0; background-color: transparent; background-image: url("./assets/choice-leaf.png"); background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--primary-foreground) !important; filter: drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); font-family: var(--font-sans); font-size: clamp(.92rem, 1.35vw, 1.15rem); font-weight: 700; line-height: 1.1; white-space: normal; transform: translateX(-50%); transform-origin: center; }
-  .choice-leaf::after { content: ""; position: absolute; inset: 8% 3%; z-index: 0; background: var(--leaf-tone, transparent); opacity: .14; mix-blend-mode: color; pointer-events: none; }
+  .choice-leaf { position: absolute; left: 50%; height: clamp(4.6rem, 8.5vh, 5.9rem); width: min(84vw, 34rem); padding: 0 3.5rem; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--primary-foreground) !important; filter: drop-shadow(0 11px 12px color-mix(in oklab, var(--background) 42%, transparent)); font-family: var(--font-sans); font-size: clamp(1.1rem, 1.55vw, 1.32rem); font-weight: 800; line-height: 1.1; text-transform: uppercase; white-space: normal; transform: translateX(-50%); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; color: var(--paper); text-shadow: 0 1px 4px var(--background); }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.13); transform: translateX(-50%) scale(1.025); }
-  .leaf-social { --leaf-tone: oklch(0.26 0.07 140); top: 36%; }
-  .leaf-app { --leaf-tone: oklch(0.3 0.06 126); top: 47%; }
-  .leaf-web { --leaf-tone: oklch(0.25 0.06 136); top: 58%; }
-  .leaf-campaign { --leaf-tone: oklch(0.3 0.05 96); top: 69%; }
-  .leaf-product { --leaf-tone: oklch(0.27 0.05 116); top: 80%; }
+  .leaf-social { top: 36%; background-image: url("./assets/choice-leaf-social.png"); }
+  .leaf-app { top: 47%; background-image: url("./assets/choice-leaf-app.png"); }
+  .leaf-web { top: 58%; background-image: url("./assets/choice-leaf-web.png"); }
+  .leaf-campaign { top: 69%; background-image: url("./assets/choice-leaf-campaign.png"); }
+  .leaf-product { top: 80%; background-image: url("./assets/choice-leaf-product.png"); }
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
   .leaf-zoom { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1.25rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); animation: leaf-expand .62s cubic-bezier(.22,.8,.2,1) both; }
@@ -211,7 +210,7 @@
   .prairie-intro h1 { font-size: 3.35rem; }
   .prairie-intro p { max-width: 23rem; margin-top: .7rem; font-size: 1.12rem; line-height: 1.22; }
   .prairie-question { top: 29%; font-size: 1.08rem; }
-  .choice-leaf { width: min(90vw, 23rem); height: 4rem; padding: 0 2.4rem; font-size: .9rem; }
+  .choice-leaf { width: min(90vw, 23rem); height: 4rem; padding: 0 2.4rem; font-size: 1rem; }
   .leaf-social { top: 36%; }
   .leaf-app { top: 46%; }
   .leaf-web { top: 56%; }

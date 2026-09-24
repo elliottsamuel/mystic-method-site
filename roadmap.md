@@ -14,6 +14,6 @@
 - [x] Remove all visible gaps so the frame is filled with thick grass blades.
 - [x] Make every choice the same large width and align them precisely in one centered column.
 - [x] Enlarge the supporting line and change it to white for legibility.
-- [ ] Rework grass to match the clean, luminous broad-blade references.
-- [ ] Give each choice a distinct leaf shape and subtly different natural color.
-- [ ] Enlarge choice labels, set them in all caps, and remove bold from the supporting line.
+- [x] Rework grass to match the clean, luminous broad-blade references.
+- [x] Give each choice a distinct leaf shape and subtly different natural color.
+- [x] Enlarge choice labels, set them in all caps, and remove bold from the supporting line.
