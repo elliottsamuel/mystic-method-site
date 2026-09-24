@@ -7,3 +7,7 @@
 
 - [x] Replace the current prairie scene with photorealistic, ant-height macro grass and remove synthetic grass artwork.
 - [x] Update the supporting sentence with the user-provided product development description.
+- [ ] Replace wispy grass with dense, thick, monumental blades while keeping a photographic look.
+- [ ] Recompose all five choices as large, front-and-center, straight-on leaf signs.
+- [ ] Increase the title and supporting-copy scale and use the revised five-step methodology line.
+- [ ] Verify the full first screen on mobile and desktop.
