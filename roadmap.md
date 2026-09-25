@@ -25,6 +25,6 @@
 - [x] Keep all new grass and reclaimed-wood treatments photorealistic, never vector-styled.
 - [x] Give foreground blades varied individual motion while preserving a cohesive gentle wind.
 - [x] Replace the subhead with an info-triggered modal and refine the title and choice typography.
-- [ ] Strengthen the reclaimed-wood choice lettering while preserving its condensed character.
-- [ ] Add more varied moving grass behind the choices and reduce the front-right grass.
-- [ ] Make the information icon circular and enlarge the information wood panel with its close control below.
+- [x] Strengthen the reclaimed-wood choice lettering while preserving its condensed character.
+- [x] Add more varied moving grass behind the choices and reduce the front-right grass.
+- [x] Make the information icon circular and enlarge the information wood panel with its close control below.
