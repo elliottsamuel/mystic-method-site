@@ -187,7 +187,6 @@ function Index() {
 
       {selected?.slug === "social-media" && (
         <div className={`water-fill-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
-          <div className="water-refraction" aria-hidden="true" />
           <div className="water-render" aria-hidden="true">
             <ClientOnly fallback={<div className="water-fallback" />}>
               <Suspense fallback={<div className="water-fallback" />}>
