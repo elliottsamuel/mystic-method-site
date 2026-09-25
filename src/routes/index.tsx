@@ -1,5 +1,5 @@
-import { createFileRoute, useNavigate } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
@@ -30,29 +30,60 @@ const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 
 function Index() {
-  const navigate = useNavigate();
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
+  const [closing, setClosing] = useState<"info" | "choice" | null>(null);
+  const [socialBoard, setSocialBoard] = useState<CSSProperties | null>(null);
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const closeTimer = useRef<number | null>(null);
+
+  const closeInfo = () => {
+    if (closing) return;
+    setClosing("info");
+    closeTimer.current = window.setTimeout(() => {
+      setShowInfo(false);
+      setClosing(null);
+    }, 300);
+  };
+
+  const closeChoice = () => {
+    if (closing) return;
+    setClosing("choice");
+    closeTimer.current = window.setTimeout(() => {
+      setSelected(null);
+      setClosing(null);
+    }, 300);
+  };
 
   useEffect(() => {
     if (!selected && !showInfo) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setSelected(null);
-        setShowInfo(false);
+        if (showInfo) closeInfo();
+        else if (selected?.slug !== "social-media") closeChoice();
       }
     };
     window.addEventListener("keydown", closeOnEscape);
     return () => window.removeEventListener("keydown", closeOnEscape);
-  }, [selected, showInfo]);
+  }, [selected, showInfo, closing]);
 
-  const choose = async (option: (typeof options)[number]) => {
+  useEffect(() => () => {
+    if (closeTimer.current) window.clearTimeout(closeTimer.current);
+  }, []);
+
+  const choose = async (option: (typeof options)[number], event: MouseEvent<HTMLButtonElement>) => {
+    if (selected || showInfo) return;
     setSelected(option);
     if (option.slug === "social-media") {
-      window.setTimeout(() => navigate({ to: "/social-media" }), 620);
+      const rect = event.currentTarget.getBoundingClientRect();
+      setSocialBoard({
+        "--board-left": `${rect.left}px`,
+        "--board-top": `${rect.top}px`,
+        "--board-width": `${rect.width}px`,
+        "--board-height": `${rect.height}px`,
+      } as CSSProperties);
       return;
     }
     if (savedEmail) {
@@ -101,7 +132,7 @@ function Index() {
 
         <div className="leaf-field">
           {options.map((option) => (
-            <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
+            <Button key={option.slug} variant="quiet" onClick={(event) => choose(option, event)} className={`choice-leaf ${option.station}`}>
               <span>{option.label}</span>
             </Button>
           ))}
@@ -133,20 +164,30 @@ function Index() {
       </section>
 
       {showInfo && (
-        <div className="info-modal" role="dialog" aria-modal="true" aria-labelledby="method-info-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowInfo(false); }}>
+        <div className={`info-modal ${closing === "info" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="method-info-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeInfo(); }}>
           <div className="info-modal-stage">
             <div className="info-modal-panel">
-              <p id="method-info-title">The Mystic Method is a five-step product development methodology that teaches you how to channel your best ideas.</p>
+              <div id="method-info-title" className="info-modal-copy">
+                <p>Your best ideas are channeled from beyond.</p>
+                <p>The Mystic Method is a five-step product development methodology that teaches you how to access them.</p>
+              </div>
             </div>
-            <Button variant="quiet" aria-label="Close" onClick={() => setShowInfo(false)} className="info-close"><X size={25} strokeWidth={1.8} /></Button>
+            <Button variant="quiet" aria-label="Close" onClick={closeInfo} className="info-close"><X size={25} strokeWidth={1.8} /></Button>
           </div>
         </div>
       )}
 
-      {selected && (
-        <div className={`leaf-zoom leaf-zoom-${selected.slug}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
-          {selected.slug !== "social-media" && <Button variant="quiet" aria-label="Close" onClick={() => setSelected(null)} className="leaf-close"><X size={26} strokeWidth={1.8} /></Button>}
-          {selected.slug !== "social-media" && <div className="leaf-zoom-content">
+      {selected?.slug === "social-media" && socialBoard && (
+        <div className="social-board-transition" style={socialBoard} role="dialog" aria-modal="true" aria-label="Social media content">
+          <div className="social-board-surface"><span>Social media content</span></div>
+        </div>
+      )}
+
+      {selected && selected.slug !== "social-media" && (
+        <div className={`choice-modal ${closing === "choice" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeChoice(); }}>
+          <div className={`choice-modal-stage choice-modal-${selected.slug}`}>
+            <div className="choice-modal-panel">
+              <div className="choice-modal-content">
             {savedEmail ? (
               <h2 id="soon-title"><Check className="mr-2 inline" />We’ll email you as soon as the {selected.experience} is ready.</h2>
             ) : (
@@ -160,7 +201,10 @@ function Index() {
                 </form>
               </>
             )}
-          </div>}
+              </div>
+            </div>
+            <Button variant="quiet" aria-label="Close" onClick={closeChoice} className="info-close"><X size={25} strokeWidth={1.8} /></Button>
+          </div>
         </div>
       )}
     </main>
