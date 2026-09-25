@@ -2,8 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
-import grassForegroundNear from "@/assets/grass-foreground-near.png";
-import grassBackgroundBroad from "@/assets/grass-background-broad.png";
+import grassBladesSheet from "@/assets/grass-blades-sheet.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -26,6 +25,8 @@ const options = [
   { label: "A marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
   { label: "A product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
+
+const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 
 function Index() {
   const navigate = useNavigate();
@@ -85,7 +86,7 @@ function Index() {
         </picture>
         <div className="prairie-light" />
         <div className="grass-depth grass-depth-back" aria-hidden="true">
-          <img className="grass-sheet grass-sheet-broad" src={grassBackgroundBroad} alt="" width={1536} height={1024} />
+          {grassBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
         </div>
 
         <div className="prairie-intro">
@@ -106,7 +107,7 @@ function Index() {
         </div>
 
         <div className="grass-depth grass-depth-front" aria-hidden="true">
-          {["a", "b", "c"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+          {grassBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
         </div>
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
