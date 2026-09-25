@@ -2,6 +2,7 @@ import { Canvas, useFrame, useLoader, useThree } from "@react-three/fiber";
 import { useMemo, useRef } from "react";
 import * as THREE from "three";
 import prairieWide from "@/assets/prairie-wide.jpg";
+import underwaterOptics from "@/assets/underwater-optics.jpg";
 
 const vertexShader = /* glsl */ `
   varying vec2 vUv;
@@ -18,7 +19,9 @@ const fragmentShader = /* glsl */ `
   uniform float uProgress;
   uniform vec2 uResolution;
   uniform sampler2D uScene;
+  uniform sampler2D uOptics;
   uniform vec2 uImageResolution;
+  uniform vec2 uOpticsResolution;
 
   float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -93,6 +96,11 @@ const fragmentShader = /* glsl */ `
     refracted.r = displacedR.r;
     refracted.b = displacedB.b;
 
+    vec2 opticsUv = coverUv(uv + flow * 0.018, uResolution, uOpticsResolution);
+    opticsUv.x += sin(opticsUv.y * 18.0 + uTime * 0.36) * 0.006;
+    opticsUv.y += sin(opticsUv.x * 15.0 - uTime * 0.28) * 0.004;
+    vec3 photographicWater = texture2D(uOptics, opticsUv).rgb;
+
     float causticA = sin((p.x + currentA * 0.19) * 27.0 + uTime * 1.18);
     float causticB = sin((p.y + currentB * 0.18) * 34.0 - uTime * 0.92);
     float causticC = sin((p.x + p.y) * 19.0 - uTime * 0.72);
@@ -102,7 +110,8 @@ const fragmentShader = /* glsl */ `
     vec3 shallow = vec3(0.32, 0.73, 0.73);
     vec3 deep = vec3(0.018, 0.17, 0.21);
     float absorption = smoothstep(0.03, 0.95, depth);
-    vec3 color = mix(refracted, mix(shallow, deep, absorption), mix(0.18, 0.68, absorption));
+    vec3 opticalVolume = mix(photographicWater, mix(shallow, deep, absorption), absorption * 0.42);
+    vec3 color = mix(refracted, opticalVolume, mix(0.48, 0.72, absorption));
     color += vec3(0.62, 0.96, 0.91) * caustics * 0.5;
 
     float surfaceBand = exp(-pow((uv.y - surface) * 125.0, 2.0));
@@ -138,17 +147,22 @@ const fragmentShader = /* glsl */ `
 function WaterPlane({ closing }: { closing: boolean }) {
   const progressRef = useRef(0);
   const { size } = useThree();
-  const sceneTexture = useLoader(THREE.TextureLoader, prairieWide);
+  const [sceneTexture, opticsTexture] = useLoader(THREE.TextureLoader, [prairieWide, underwaterOptics]);
   sceneTexture.colorSpace = THREE.SRGBColorSpace;
   sceneTexture.wrapS = THREE.ClampToEdgeWrapping;
   sceneTexture.wrapT = THREE.ClampToEdgeWrapping;
+  opticsTexture.colorSpace = THREE.SRGBColorSpace;
+  opticsTexture.wrapS = THREE.MirroredRepeatWrapping;
+  opticsTexture.wrapT = THREE.MirroredRepeatWrapping;
   const uniforms = useMemo(() => ({
     uTime: { value: 0 },
     uProgress: { value: 0 },
     uResolution: { value: new THREE.Vector2(1, 1) },
     uScene: { value: sceneTexture },
+    uOptics: { value: opticsTexture },
     uImageResolution: { value: new THREE.Vector2(1920, 1200) },
-  }), [sceneTexture]);
+    uOpticsResolution: { value: new THREE.Vector2(1024, 1536) },
+  }), [opticsTexture, sceneTexture]);
 
   useFrame((_, rawDelta) => {
     const delta = Math.min(rawDelta, 0.05);
