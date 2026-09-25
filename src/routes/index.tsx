@@ -112,6 +112,8 @@ function Index() {
           {frontBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-f${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
         </div>
 
+        <div className="grass-foreground" aria-hidden="true" />
+
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
       </section>
 
