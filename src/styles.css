@@ -175,27 +175,37 @@
   .grass-depth { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
   .grass-slice { position: absolute; inset: 0; overflow: hidden; }
   .grass-slice img { position: absolute; left: -5%; bottom: -10%; width: 110%; height: 112%; object-fit: fill; transform-origin: 50% 100%; will-change: transform; }
-  .grass-slice-a { clip-path: polygon(0 0, 29% 0, 34% 100%, 0 100%); }
-  .grass-slice-b { clip-path: polygon(25% 0, 55% 0, 59% 100%, 30% 100%); }
-  .grass-slice-c { clip-path: polygon(51% 0, 79% 0, 83% 100%, 55% 100%); }
-  .grass-slice-d { clip-path: polygon(75% 0, 100% 0, 100% 100%, 79% 100%); }
-  .grass-depth-back { z-index: 3; opacity: .32; filter: blur(1.2px) saturate(.9); }
+  .grass-slice-a { clip-path: polygon(0 0, 26% 0, 31% 100%, 0 100%); }
+  .grass-slice-b { clip-path: polygon(22% 0, 52% 0, 56% 100%, 27% 100%); }
+  .grass-slice-c { clip-path: polygon(48% 0, 76% 0, 80% 100%, 52% 100%); }
+  .grass-slice-d { clip-path: polygon(72% 0, 100% 0, 100% 100%, 76% 100%); }
+  .grass-slice-e { clip-path: polygon(4% 0, 20% 0, 24% 100%, 8% 100%); }
+  .grass-slice-f { clip-path: polygon(31% 0, 45% 0, 49% 100%, 34% 100%); }
+  .grass-slice-g { clip-path: polygon(58% 0, 72% 0, 76% 100%, 61% 100%); }
+  .grass-slice-h { clip-path: polygon(82% 0, 97% 0, 94% 100%, 79% 100%); }
+  .grass-depth-back { z-index: 3; opacity: .5; filter: blur(.8px) saturate(.92); }
   .grass-depth-back .grass-slice-a img { animation: blades-sway-a 8.8s ease-in-out -2s infinite alternate; }
   .grass-depth-back .grass-slice-b img { animation: blades-sway-b 7.6s ease-in-out -4.2s infinite alternate; }
   .grass-depth-back .grass-slice-c img { animation: blades-sway-c 9.4s ease-in-out -1.1s infinite alternate; }
   .grass-depth-back .grass-slice-d img { animation: blades-sway-d 8.1s ease-in-out -5s infinite alternate; }
-  .grass-depth-front { z-index: 10; opacity: .48; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 28%, transparent)); mask-image: linear-gradient(to top, black 0 68%, transparent 96%); }
+  .grass-depth-back .grass-slice-e img { bottom: -19%; height: 96%; animation: blades-sway-c 10.8s ease-in-out -6.4s infinite alternate; }
+  .grass-depth-back .grass-slice-f img { left: -10%; bottom: -5%; width: 119%; height: 124%; animation: blades-sway-a 9.7s ease-in-out -3.3s infinite alternate; }
+  .grass-depth-back .grass-slice-g img { bottom: -24%; height: 88%; animation: blades-sway-d 11.5s ease-in-out -7.2s infinite alternate; }
+  .grass-depth-back .grass-slice-h img { left: -1%; bottom: -9%; width: 104%; height: 108%; animation: blades-sway-b 10.1s ease-in-out -2.6s infinite alternate; }
+  .grass-depth-front { z-index: 10; opacity: .34; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 24%, transparent)); mask-image: linear-gradient(to top, black 0 53%, transparent 88%); }
   .grass-depth-front .grass-slice-a img { animation: blades-sway-a 6.6s ease-in-out -.8s infinite alternate; }
   .grass-depth-front .grass-slice-b img { animation: blades-sway-b 5.8s ease-in-out -3.1s infinite alternate; }
   .grass-depth-front .grass-slice-c img { animation: blades-sway-c 7.2s ease-in-out -1.9s infinite alternate; }
   .grass-depth-front .grass-slice-d img { animation: blades-sway-d 6.1s ease-in-out -4.4s infinite alternate; }
+  .grass-depth-front .grass-slice-c { opacity: .82; }
+  .grass-depth-front .grass-slice-d { opacity: .35; }
   .prairie-intro { position: absolute; z-index: 8; top: 4%; left: 50%; width: min(94%, 68rem); transform: translateX(-50%); text-align: center; color: var(--paper); text-shadow: 0 2px 18px var(--background); }
   .prairie-intro h1 { font-size: clamp(4.1rem, 7.8vw, 7.6rem); font-weight: 700; line-height: .88; }
   .prairie-question { position: absolute; z-index: 11; top: 24%; left: 50%; display: flex; align-items: center; gap: .5rem; transform: translateX(-50%); color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 600; white-space: nowrap; text-shadow: 0 2px 12px var(--background); }
-  .info-trigger { width: 2rem; height: 2rem; min-height: 0; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 50%; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 18%, transparent); }
+  .info-trigger { width: 2rem; min-width: 2rem; height: 2rem; min-height: 2rem; aspect-ratio: 1; flex: 0 0 2rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 18%, transparent); }
   .info-trigger svg { width: 1.05rem; height: 1.05rem; }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: 0 3.3rem; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); font-family: var(--font-condensed); font-size: clamp(1.58rem, 2.35vw, 2rem); font-weight: 300; line-height: .95; text-transform: uppercase; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
+  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: 0 3.3rem; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); font-family: var(--font-condensed); font-size: clamp(1.58rem, 2.35vw, 2rem); font-weight: 600; line-height: .95; text-transform: uppercase; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; color: var(--foreground); text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
   .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 30%; background-image: url("./assets/choice-wood-social.png"); }
@@ -206,9 +216,10 @@
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
   .info-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
-  .info-modal-panel { position: relative; width: min(90%, 38rem); min-height: 14rem; display: flex; align-items: center; justify-content: center; padding: 4rem 3.2rem; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
-  .info-modal-panel p { max-width: 28rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.08; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
-  .info-close { position: absolute; top: 1.7rem; right: 2.4rem; width: 2.6rem; height: 2.6rem; padding: 0; border: 1px solid color-mix(in oklab, var(--foreground) 34%, transparent); border-radius: 50%; color: var(--foreground) !important; background: color-mix(in oklab, var(--paper) 28%, transparent); }
+  .info-modal-stage { width: min(94%, 46rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vh, 2.5rem); }
+  .info-modal-panel { position: relative; width: 100%; min-height: clamp(19rem, 43vh, 25rem); display: flex; align-items: center; justify-content: center; padding: 5rem clamp(3rem, 8vw, 6rem); background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
+  .info-modal-panel p { max-width: 32rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
+  .info-close { position: relative; flex: 0 0 auto; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 35%, transparent); }
   .leaf-zoom { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1.25rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); animation: leaf-expand .62s cubic-bezier(.22,.8,.2,1) both; }
   .leaf-zoom::after { content: ""; position: absolute; inset: -20%; background: radial-gradient(ellipse at center, transparent 0 35%, color-mix(in oklab, var(--background) 16%, transparent) 100%); pointer-events: none; }
   .leaf-zoom-mobile-app { background: oklch(0.31 0.055 123); }
@@ -248,8 +259,8 @@
   .leaf-web { top: 50%; }
   .leaf-campaign { top: 61%; }
   .leaf-product { top: 72%; }
-  .info-modal-panel { min-height: 13rem; padding: 3.5rem 2.5rem; }
-  .info-close { top: 1.5rem; right: 2rem; }
+  .info-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
+  .info-modal-panel { min-height: 20rem; padding: 4rem 2.9rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
 }
