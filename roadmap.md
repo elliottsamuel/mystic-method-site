@@ -40,3 +40,4 @@
 - [x] Enlarge the social-media board beyond the viewport, add side-tap dismissal, and sequence its new message after the original label fades.
 - [x] Remove the desktop hover box from the timber choices and add a visible close control to the expanded board.
 - [x] Replace the rotating social-media timber expansion with a full-screen rising smoke reveal and shorten its choice label.
+- [ ] Replace the janky smoke reveal with programmatically shaped, photographic billowing cloud banks.
