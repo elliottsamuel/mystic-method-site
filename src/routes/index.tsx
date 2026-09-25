@@ -3,6 +3,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
+import grassForeground from "@/assets/grass-foreground-v3.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -110,6 +111,8 @@ function Index() {
         <div className="grass-depth grass-depth-front" aria-hidden="true">
           {frontBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-f${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
         </div>
+
+        <div className="grass-foreground" aria-hidden="true" />
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
       </section>
