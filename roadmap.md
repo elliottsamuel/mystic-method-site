@@ -43,3 +43,5 @@
 - [x] Replace the social smoke reveal with a colorful ground-up social-media world that becomes a corporate tower.
 - [x] Stage the smiling social icons first, then trigger a sharp black-and-white takeover with the supplied copy.
 - [x] Keep motion restrained and preserve obvious closing behavior on every device.
+- [ ] Replace the rejected social-world takeover with a realistic clear-water WebGL fill and reverse close.
+- [ ] Verify the waterline, submerged treatment, copy reveal, and dismissal on mobile and desktop.

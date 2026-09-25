@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
-- Render the social-media reveal as a lightweight CSS-staged world-to-corporate-tower takeover, using transform/opacity motion for mobile performance.
+- Render the social-media reveal as a clear-water WebGL fill using one lightweight procedural shader, capped pixel density, and no physics simulation.
