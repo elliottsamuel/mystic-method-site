@@ -179,7 +179,6 @@
   .grass-slice-d { clip-path: polygon(72% 0, 100% 0, 100% 100%, 76% 100%); }
   .grass-depth-back { z-index: 3; opacity: .3; filter: blur(.35px) saturate(.9); mask-image: linear-gradient(to top, black 0 58%, transparent 92%); }
   .grass-sheet-broad { left: -8%; bottom: -13%; width: 116%; height: 108%; animation: broad-field-sway 12.8s ease-in-out -4.7s infinite alternate; }
-  .grass-depth-back .grass-slice-a img { animation: blades-sway-a 8.8s ease-in-out -2s infinite alternate; }
   .grass-depth-front { z-index: 10; inset: 0 0 -16%; opacity: .2; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 20%, transparent)); mask-image: linear-gradient(to top, black 0 44%, transparent 88%); }
   .grass-depth-front .grass-slice-a img { left: -9%; bottom: -15%; width: 116%; height: 104%; animation: blades-sway-a 10.8s ease-in-out -2.2s infinite alternate; }
   .grass-depth-front .grass-slice-b img { bottom: -21%; height: 94%; animation: blades-sway-b 13.6s ease-in-out -8.1s infinite alternate; }
