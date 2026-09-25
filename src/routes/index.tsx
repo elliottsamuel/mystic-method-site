@@ -189,8 +189,8 @@ function Index() {
             </ClientOnly>
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
-          <div className="water-content" onMouseDown={(event) => event.stopPropagation()}>
-            <div className="water-message">
+          <div className="water-content">
+            <div className="water-message" onMouseDown={(event) => event.stopPropagation()}>
               <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
               <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
             </div>
