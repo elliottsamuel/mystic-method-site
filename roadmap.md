@@ -34,3 +34,4 @@
 - [x] Replace duplicated grass layers with distinct photographic broad- and fine-blade arrangements.
 - [x] Give the base field and every grass depth layer subtle independent movement.
 - [x] Add four very thin, twice-as-fast blades in the front and vary front/back blade variety.
+- [x] Add a static cut-out foreground grass strip along the bottom to thicken the base.
