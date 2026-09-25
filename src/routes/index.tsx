@@ -27,6 +27,7 @@ const options = [
 ] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
+const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 
 function Index() {
   const navigate = useNavigate();
@@ -107,7 +108,7 @@ function Index() {
         </div>
 
         <div className="grass-depth grass-depth-front" aria-hidden="true">
-          {grassBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
+          {frontBlades.map((blade) => <span key={blade} className={`grass-blade grass-blade-f${blade}`} style={{ backgroundImage: `url(${grassBladesSheet})` }} />)}
         </div>
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
