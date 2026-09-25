@@ -10,3 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
+- Render the social-media reveal with one reusable photographic smoke texture in layered CSS motion, rather than particle effects, to keep it performant.

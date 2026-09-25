@@ -1,8 +1,9 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
+import socialSmoke from "@/assets/social-smoke.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { label: "Social media content", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
+  { label: "Social media", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
   { label: "A mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
   { label: "A website", experience: "website experience", slug: "website", station: "leaf-web" },
   { label: "A marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
@@ -33,7 +34,6 @@ function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
   const [closing, setClosing] = useState<"info" | "choice" | "social" | null>(null);
-  const [socialBoard, setSocialBoard] = useState<CSSProperties | null>(null);
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
@@ -62,9 +62,8 @@ function Index() {
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
-      setSocialBoard(null);
       setClosing(null);
-    }, 1100);
+    }, 900);
   };
 
   useEffect(() => {
@@ -84,19 +83,10 @@ function Index() {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
   }, []);
 
-  const choose = async (option: (typeof options)[number], event: MouseEvent<HTMLButtonElement>) => {
+  const choose = async (option: (typeof options)[number]) => {
     if (selected || showInfo) return;
     setSelected(option);
-    if (option.slug === "social-media") {
-      const rect = event.currentTarget.getBoundingClientRect();
-      setSocialBoard({
-        "--board-left": `${rect.left}px`,
-        "--board-top": `${rect.top}px`,
-        "--board-width": `${rect.width}px`,
-        "--board-height": `${rect.height}px`,
-      } as CSSProperties);
-      return;
-    }
+    if (option.slug === "social-media") return;
     if (savedEmail) {
       await supabase.from("waitlist_signups").upsert(
         { email: savedEmail, interest: option.slug },
@@ -143,7 +133,7 @@ function Index() {
 
         <div className="leaf-field">
           {options.map((option) => (
-            <Button key={option.slug} variant="quiet" onClick={(event) => choose(option, event)} className={`choice-leaf ${option.station}`}>
+            <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
               <span>{option.label}</span>
             </Button>
           ))}
@@ -188,16 +178,17 @@ function Index() {
         </div>
       )}
 
-      {selected?.slug === "social-media" && socialBoard && (
-        <div className={`social-board-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media content" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+      {selected?.slug === "social-media" && (
+        <div className={`social-smoke-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+          <div className="social-smoke-layers" aria-hidden="true">
+            <img src={socialSmoke} alt="" width={1536} height={1536} className="social-smoke social-smoke-back" />
+            <img src={socialSmoke} alt="" width={1536} height={1536} className="social-smoke social-smoke-front" />
+          </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
-          <div className="social-board-transition" style={socialBoard} onMouseDown={(event) => event.stopPropagation()}>
-            <div className="social-board-surface">
-              <span className="social-board-label">Social media content</span>
-              <div className="social-board-message">
-                <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
-                <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
-              </div>
+          <div className="social-smoke-content" onMouseDown={(event) => event.stopPropagation()}>
+            <div className="social-board-message">
+              <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
+              <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
             </div>
           </div>
         </div>
