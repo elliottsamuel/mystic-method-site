@@ -1,9 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { Check, Info, X } from "lucide-react";
+import { Check, Heart, Info, Instagram, MessageCircle, Music2, Share2, ThumbsUp, X, Youtube } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
-import socialSmoke from "@/assets/social-smoke.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -63,7 +62,7 @@ function Index() {
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
       setClosing(null);
-    }, 900);
+    }, 750);
   };
 
   useEffect(() => {
@@ -179,14 +178,27 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`social-smoke-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
-          <div className="social-smoke-layers" aria-hidden="true">
-            <img src={socialSmoke} alt="" width={1536} height={1536} className="social-smoke social-smoke-back" />
-            <img src={socialSmoke} alt="" width={1536} height={1536} className="social-smoke social-smoke-front" />
+        <div className={`social-world-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+          <div className="social-world-scene" aria-hidden="true">
+            <div className="social-sky" />
+            <div className="social-sun" />
+            <div className="social-ground" />
+            <div className="social-icon social-icon-instagram"><Instagram /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-video"><Youtube /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-chat"><MessageCircle /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-music"><Music2 /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-heart"><Heart /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-like"><ThumbsUp /><span className="social-face">⌣</span></div>
+            <div className="social-icon social-icon-share"><Share2 /><span className="social-face">⌣</span></div>
+            <div className="corporate-shadow" />
+            <div className="corporate-tower">
+              <div className="tower-crown">CORP</div>
+              <div className="tower-windows">{Array.from({ length: 30 }, (_, index) => <span key={index} />)}</div>
+            </div>
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
-          <div className="social-smoke-content" onMouseDown={(event) => event.stopPropagation()}>
-            <div className="social-board-message">
+          <div className="social-world-content" onMouseDown={(event) => event.stopPropagation()}>
+            <div className="social-world-message">
               <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
               <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
             </div>
