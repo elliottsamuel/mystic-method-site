@@ -84,7 +84,7 @@ function Index() {
         </picture>
         <div className="prairie-light" />
         <div className="grass-depth grass-depth-back" aria-hidden="true">
-          {["a", "b", "c", "d"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+          {["a", "b", "c", "d", "e", "f", "g", "h"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
         </div>
 
         <div className="prairie-intro">
@@ -129,9 +129,11 @@ function Index() {
 
       {showInfo && (
         <div className="info-modal" role="dialog" aria-modal="true" aria-labelledby="method-info-title" onMouseDown={(event) => { if (event.target === event.currentTarget) setShowInfo(false); }}>
-          <div className="info-modal-panel">
+          <div className="info-modal-stage">
+            <div className="info-modal-panel">
+              <p id="method-info-title">The Mystic Method is a five-step product development methodology that teaches you how to channel your best ideas.</p>
+            </div>
             <Button variant="quiet" aria-label="Close" onClick={() => setShowInfo(false)} className="info-close"><X size={25} strokeWidth={1.8} /></Button>
-            <p id="method-info-title">A five-step product development methodology that teaches you how to channel your best ideas.</p>
           </div>
         </div>
       )}
