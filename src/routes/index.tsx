@@ -190,6 +190,7 @@ function Index() {
 
       {selected?.slug === "social-media" && socialBoard && (
         <div className={`social-board-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media content" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
           <div className="social-board-transition" style={socialBoard} onMouseDown={(event) => event.stopPropagation()}>
             <div className="social-board-surface">
               <span className="social-board-label">Social media content</span>
