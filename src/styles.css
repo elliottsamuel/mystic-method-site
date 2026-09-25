@@ -168,11 +168,12 @@
 @layer components {
   .prairie-stage { position: relative; min-height: 100svh; overflow: hidden; isolation: isolate; background: var(--background); }
   .prairie-stage::before, .prairie-stage::after { content: ""; position: absolute; inset: -7% -8% -6%; pointer-events: none; background-image: url("./assets/prairie-wide.jpg"); background-position: center; background-size: cover; transform-origin: 50% 100%; will-change: transform; }
-  .prairie-stage::before { z-index: 2; opacity: .44; mask-image: linear-gradient(to top, black 0 46%, transparent 76%); animation: grass-drift-far 8s ease-in-out infinite alternate; }
-  .prairie-stage::after { z-index: 6; opacity: .4; mask-image: linear-gradient(to top, black 0 23%, transparent 58%); filter: blur(.5px); animation: grass-drift-near 5.5s ease-in-out -1.5s infinite alternate; }
+  .prairie-stage::before { z-index: 2; opacity: .2; mask-image: linear-gradient(to top, black 0 42%, transparent 72%); animation: grass-drift-far 10.5s ease-in-out infinite alternate; }
+  .prairie-stage::after { z-index: 4; opacity: .15; mask-image: linear-gradient(to top, black 0 18%, transparent 52%); filter: blur(.8px); animation: grass-drift-near 7.5s ease-in-out -1.5s infinite alternate; }
   .prairie-photo { transform-origin: 50% 100%; transform: scale(1.07); will-change: transform; animation: photographic-breeze 9s ease-in-out infinite alternate; }
   .prairie-light { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 28%, transparent), color-mix(in oklab, var(--background) 12%, transparent) 40%, color-mix(in oklab, var(--background) 34%, transparent)); }
   .grass-depth { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+  .grass-sheet { position: absolute; left: -5%; bottom: -5%; width: 110%; height: 110%; object-fit: fill; transform-origin: 50% 100%; will-change: transform; }
   .grass-slice { position: absolute; inset: 0; overflow: hidden; }
   .grass-slice img { position: absolute; left: -5%; bottom: -10%; width: 110%; height: 112%; object-fit: fill; transform-origin: 50% 100%; will-change: transform; }
   .grass-slice-a { clip-path: polygon(0 0, 26% 0, 31% 100%, 0 100%); }
@@ -183,7 +184,8 @@
   .grass-slice-f { clip-path: polygon(31% 0, 45% 0, 49% 100%, 34% 100%); }
   .grass-slice-g { clip-path: polygon(58% 0, 72% 0, 76% 100%, 61% 100%); }
   .grass-slice-h { clip-path: polygon(82% 0, 97% 0, 94% 100%, 79% 100%); }
-  .grass-depth-back { z-index: 3; opacity: .5; filter: blur(.8px) saturate(.92); }
+  .grass-depth-back { z-index: 3; opacity: .5; filter: blur(.45px) saturate(.92); }
+  .grass-sheet-broad { left: -8%; bottom: -8%; width: 116%; height: 116%; animation: broad-field-sway 8.7s ease-in-out -2.2s infinite alternate; }
   .grass-depth-back .grass-slice-a img { animation: blades-sway-a 8.8s ease-in-out -2s infinite alternate; }
   .grass-depth-back .grass-slice-b img { animation: blades-sway-b 7.6s ease-in-out -4.2s infinite alternate; }
   .grass-depth-back .grass-slice-c img { animation: blades-sway-c 9.4s ease-in-out -1.1s infinite alternate; }
@@ -192,7 +194,8 @@
   .grass-depth-back .grass-slice-f img { left: -10%; bottom: -5%; width: 119%; height: 124%; animation: blades-sway-a 9.7s ease-in-out -3.3s infinite alternate; }
   .grass-depth-back .grass-slice-g img { bottom: -24%; height: 88%; animation: blades-sway-d 11.5s ease-in-out -7.2s infinite alternate; }
   .grass-depth-back .grass-slice-h img { left: -1%; bottom: -9%; width: 104%; height: 108%; animation: blades-sway-b 10.1s ease-in-out -2.6s infinite alternate; }
-  .grass-depth-mid { z-index: 6; opacity: .62; mask-image: linear-gradient(to top, black 0 72%, transparent 98%); filter: saturate(.96) drop-shadow(0 3px 7px color-mix(in oklab, var(--background) 18%, transparent)); }
+  .grass-depth-mid { z-index: 6; opacity: .55; mask-image: linear-gradient(to top, black 0 70%, transparent 97%); filter: saturate(.96) drop-shadow(0 3px 7px color-mix(in oklab, var(--background) 18%, transparent)); }
+  .grass-sheet-fine { left: -3%; bottom: -15%; width: 106%; height: 102%; animation: fine-field-sway 6.9s ease-in-out -4.1s infinite alternate; }
   .grass-depth-mid .grass-slice-a img { left: -11%; bottom: -12%; width: 122%; height: 122%; animation: blades-sway-wide-a 6.8s ease-in-out -2.4s infinite alternate; }
   .grass-depth-mid .grass-slice-b img { bottom: -24%; height: 94%; animation: blades-sway-wide-b 8.1s ease-in-out -5.6s infinite alternate; }
   .grass-depth-mid .grass-slice-c img { left: -8%; bottom: -7%; width: 116%; height: 127%; animation: blades-sway-wide-c 7.4s ease-in-out -1.3s infinite alternate; }
@@ -246,6 +249,8 @@
 @keyframes photographic-breeze { from { transform: scale(1.07) translate3d(-1%, 0, 0) skewX(-.7deg); } to { transform: scale(1.1) translate3d(1%, -.35%, 0) skewX(.8deg); } }
 @keyframes grass-drift-far { from { transform: scale(1.06) rotate(-.8deg) translateX(-1%); } to { transform: scale(1.08) rotate(1deg) translateX(1.2%); } }
 @keyframes grass-drift-near { from { transform: scale(1.08) rotate(1.1deg) translateX(1.2%); } to { transform: scale(1.1) rotate(-1.3deg) translateX(-1.5%); } }
+@keyframes broad-field-sway { from { transform: rotate(-1.2deg) translate3d(-1%, .3%, 0) scale(1.025); } to { transform: rotate(1.45deg) translate3d(1.15%, -.25%, 0) scale(1.045); } }
+@keyframes fine-field-sway { from { transform: rotate(1.5deg) translate3d(1.1%, 0, 0) scale(1.035); } to { transform: rotate(-1.7deg) translate3d(-1.25%, -.3%, 0) scale(1.05); } }
 @keyframes blades-sway-a { from { transform: rotate(-.8deg) translate3d(-.7%, 0, 0) scale(1.035); } to { transform: rotate(1.05deg) translate3d(.8%, -.25%, 0) scale(1.05); } }
 @keyframes blades-sway-b { from { transform: rotate(-1.15deg) translate3d(-.9%, 0, 0) scale(1.04); } to { transform: rotate(.75deg) translate3d(.65%, -.35%, 0) scale(1.055); } }
 @keyframes blades-sway-c { from { transform: rotate(-.6deg) translate3d(-.5%, 0, 0) scale(1.03); } to { transform: rotate(1.2deg) translate3d(1%, -.2%, 0) scale(1.05); } }
@@ -258,7 +263,7 @@
 @keyframes leaf-expand { 0% { clip-path: ellipse(3% 2% at 50% 62%); } 100% { clip-path: ellipse(110% 100% at 50% 55%); } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (prefers-reduced-motion: reduce) { .prairie-photo, .prairie-stage::before, .prairie-stage::after, .grass-slice img, .leaf-zoom, .leaf-zoom-content, .info-modal, .info-modal-panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .prairie-photo, .prairie-stage::before, .prairie-stage::after, .grass-sheet, .grass-slice img, .leaf-zoom, .leaf-zoom-content, .info-modal, .info-modal-panel { animation: none; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
