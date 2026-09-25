@@ -64,7 +64,7 @@ function Index() {
       setSelected(null);
       setSocialBoard(null);
       setClosing(null);
-    }, 300);
+    }, 1100);
   };
 
   useEffect(() => {
