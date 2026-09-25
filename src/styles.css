@@ -238,6 +238,9 @@
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .water-fill-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: water-modal-open .18s ease-out both; }
+  .water-photo-volume { position: absolute; inset: -4%; z-index: 1; pointer-events: none; background: center / cover no-repeat url("./assets/underwater-optics.jpg"); clip-path: inset(100% 0 0); filter: saturate(.78) contrast(1.04); transform: scale(1.08); transform-origin: center bottom; animation: water-photo-rise 2.6s cubic-bezier(.25,.64,.23,1) forwards, water-photo-drift 8s ease-in-out 2.6s infinite alternate; }
+  .water-photo-volume::before { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in oklab, var(--water-deep) 42%, transparent), transparent 58%, color-mix(in oklab, var(--water-clear) 18%, transparent)); mix-blend-mode: multiply; }
+  .water-photo-volume::after { content: ""; position: absolute; top: 0; left: -8%; width: 116%; height: clamp(1.2rem, 3vh, 2.5rem); background: linear-gradient(to bottom, color-mix(in oklab, var(--paper) 72%, transparent), color-mix(in oklab, var(--water-clear) 34%, transparent) 32%, color-mix(in oklab, var(--water-deep) 36%, transparent) 62%, transparent); filter: blur(1.2px); transform: translateY(-18%) skewY(-.7deg); box-shadow: 0 .7rem 1.4rem color-mix(in oklab, var(--water-clear) 30%, transparent); }
   .water-render { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
   .water-canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
   .water-fallback { position: absolute; inset: 0; background: linear-gradient(to top, color-mix(in oklab, var(--water-deep) 88%, transparent), color-mix(in oklab, var(--water-clear) 48%, transparent)); clip-path: inset(100% 0 0); animation: water-refraction-rise 2.6s cubic-bezier(.25,.64,.23,1) forwards; }
@@ -248,6 +251,7 @@
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .water-fill-modal.modal-closing { animation: water-modal-close 1.2s ease-in both; }
+  .water-fill-modal.modal-closing .water-photo-volume { animation: water-photo-fall 1.15s cubic-bezier(.55,0,.8,.35) both; }
   .water-fill-modal.modal-closing .water-fallback { animation: water-refraction-fall 1.15s cubic-bezier(.55,0,.8,.35) both; }
   .water-fill-modal.modal-closing .water-message { animation: water-message-leave .22s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
@@ -263,6 +267,9 @@
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes water-modal-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes water-photo-rise { from { clip-path: inset(100% 0 0); transform: translateY(3%) scale(1.1); } to { clip-path: inset(0); transform: translateY(0) scale(1.08); } }
+@keyframes water-photo-fall { from { clip-path: inset(0); transform: translateY(0) scale(1.08); } to { clip-path: inset(100% 0 0); transform: translateY(3%) scale(1.1); } }
+@keyframes water-photo-drift { from { background-position: 48% 50%; } to { background-position: 53% 47%; } }
 @keyframes water-refraction-rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
 @keyframes water-refraction-fall { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0); } }
 @keyframes water-message-arrive { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: translateY(0); } }
