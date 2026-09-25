@@ -170,7 +170,8 @@
   .prairie-photo { transform-origin: 50% 100%; transform: scale(1.07); }
   .prairie-light { position: absolute; inset: 0; z-index: 1; background: linear-gradient(180deg, color-mix(in oklab, var(--background) 28%, transparent), color-mix(in oklab, var(--background) 12%, transparent) 40%, color-mix(in oklab, var(--background) 34%, transparent)); }
   .grass-depth { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
-  .grass-foreground { position: absolute; left: -3%; right: -3%; bottom: 0; z-index: 9; height: clamp(2.5rem, 7vh, 5rem); background: center 92% / 112% auto no-repeat url("./assets/prairie-wide.jpg"); opacity: .52; filter: blur(1.5px) saturate(.94); mask-image: linear-gradient(to bottom, transparent, black 64%); pointer-events: none; }
+  .grass-foreground { position: absolute; left: -4%; right: -4%; bottom: -1px; z-index: 9; height: clamp(6.5rem, 16vh, 11rem); overflow: hidden; background: center 94% / 112% auto no-repeat url("./assets/prairie-wide.jpg"); opacity: .9; filter: saturate(.96); mask-image: linear-gradient(to bottom, transparent 0, black 46%); pointer-events: none; }
+  .grass-foreground::after { content: ""; position: absolute; inset: 4% -3% -8%; background: center bottom / 128% 100% no-repeat url("./assets/grass-blades-sheet.png"); opacity: .68; filter: blur(.35px) saturate(.9) brightness(.88); }
   .grass-depth-back { z-index: 3; opacity: .42; filter: blur(.25px) saturate(.88); }
   .grass-depth-front { z-index: 10; inset: 0 0 -9%; opacity: .34; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 18%, transparent)); }
   .grass-blade { position: absolute; bottom: -5%; width: clamp(3rem, 7vw, 7rem); height: 72%; background-repeat: no-repeat; background-size: 1000% 100%; transform-origin: 50% 100%; will-change: transform; animation: blade-breeze-a 8.8s ease-in-out infinite alternate; }
@@ -212,7 +213,8 @@
   .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 43%; background-image: url("./assets/choice-wood-app.png"); }
   .leaf-web { --plank-angle: -.55deg; --plank-shift: -.35rem; top: 54%; background-image: url("./assets/choice-wood-web.png"); }
   .leaf-campaign { --plank-angle: 1.15deg; --plank-shift: 1.1rem; top: 65%; background-image: url("./assets/choice-wood-campaign.png"); }
-  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 76%; background-image: url("./assets/choice-wood-product.png"); }
+  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 76%; background-image: url("./assets/choice-wood-product.png"); filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--background) 38%, transparent)); }
+  .leaf-product:hover, .leaf-product:focus-visible { filter: brightness(1.04) drop-shadow(0 11px 16px color-mix(in oklab, var(--background) 44%, transparent)); }
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
   .info-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
