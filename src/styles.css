@@ -299,7 +299,7 @@
 @keyframes takeover-message { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
 @keyframes world-close { from { opacity: 1; } to { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-world-modal, .social-world-modal *, .social-board-close { animation-duration: .01ms; animation-delay: 0s; }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-world-modal, .social-world-modal *, .social-board-close { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
