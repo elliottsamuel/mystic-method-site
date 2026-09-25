@@ -45,3 +45,5 @@
 - [x] Keep motion restrained and preserve obvious closing behavior on every device.
 - [x] Replace the rejected social-world takeover with a realistic clear-water WebGL fill and reverse close.
 - [x] Verify the waterline, submerged treatment, copy reveal, and dismissal on mobile and desktop.
+- [x] Replace the flat water tint with optically refracted grass, a dimensional meniscus, caustics, currents, and bubbles.
+- [x] Verify the rebuilt water fill and reverse drain visually on mobile and desktop.

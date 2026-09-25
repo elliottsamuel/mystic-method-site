@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
-- Render the social-media reveal as a clear-water WebGL fill using one lightweight procedural shader, capped pixel density, and no physics simulation.
+- Render the social-media reveal with a photographic underwater volume plus one lightweight WebGL refraction shader; cap pixel density and avoid physics simulation so realism remains reliable and performant.
