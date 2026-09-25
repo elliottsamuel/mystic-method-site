@@ -209,11 +209,11 @@
   .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: 0 3.3rem; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); font-family: var(--font-condensed); font-size: clamp(1.58rem, 2.35vw, 2rem); font-weight: 600; line-height: .95; text-transform: uppercase; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; color: var(--foreground); text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
-  .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 32%; background-image: url("./assets/choice-wood-social.png"); }
-  .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 43%; background-image: url("./assets/choice-wood-app.png"); }
-  .leaf-web { --plank-angle: -.55deg; --plank-shift: -.35rem; top: 54%; background-image: url("./assets/choice-wood-web.png"); }
-  .leaf-campaign { --plank-angle: 1.15deg; --plank-shift: 1.1rem; top: 65%; background-image: url("./assets/choice-wood-campaign.png"); }
-  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 76%; background-image: url("./assets/choice-wood-product.png"); filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--background) 38%, transparent)); }
+  .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 33.5%; background-image: url("./assets/choice-wood-social.png"); }
+  .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 44.5%; background-image: url("./assets/choice-wood-app.png"); }
+  .leaf-web { --plank-angle: -.55deg; --plank-shift: -.35rem; top: 55.5%; background-image: url("./assets/choice-wood-web.png"); }
+  .leaf-campaign { --plank-angle: 1.15deg; --plank-shift: 1.1rem; top: 66.5%; background-image: url("./assets/choice-wood-campaign.png"); }
+  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 77.5%; background-image: url("./assets/choice-wood-product.png"); filter: drop-shadow(0 8px 14px color-mix(in oklab, var(--background) 38%, transparent)); }
   .leaf-product:hover, .leaf-product:focus-visible { filter: brightness(1.04) drop-shadow(0 11px 16px color-mix(in oklab, var(--background) 44%, transparent)); }
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
@@ -231,6 +231,8 @@
   .choice-modal-product .choice-modal-panel { background-image: url("./assets/choice-wood-product.png"); }
   .choice-modal-content { width: min(100%, 34rem); text-align: center; }
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
+  .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
+  .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .social-board-transition { position: fixed; z-index: 70; left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); animation: social-board-expand .9s cubic-bezier(.2,.78,.18,1) both; }
   .social-board-surface { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 58%, transparent)); }
   .social-board-surface span { color: var(--foreground); font-family: var(--font-condensed); font-size: clamp(1.58rem, 3vw, 2.4rem); font-weight: 600; line-height: .95; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
