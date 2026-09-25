@@ -3,6 +3,8 @@ import { useEffect, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassForegroundNear from "@/assets/grass-foreground-near.png";
+import grassBackgroundBroad from "@/assets/grass-background-broad.png";
+import grassBackgroundFine from "@/assets/grass-background-fine.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -84,7 +86,7 @@ function Index() {
         </picture>
         <div className="prairie-light" />
         <div className="grass-depth grass-depth-back" aria-hidden="true">
-          {["a", "b", "c", "d", "e", "f", "g", "h"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+          <img className="grass-sheet grass-sheet-broad" src={grassBackgroundBroad} alt="" width={1536} height={1024} />
         </div>
 
         <div className="prairie-intro">
@@ -97,7 +99,7 @@ function Index() {
         </div>
 
         <div className="grass-depth grass-depth-mid" aria-hidden="true">
-          {["a", "b", "c", "d", "e", "f"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+          <img className="grass-sheet grass-sheet-fine" src={grassBackgroundFine} alt="" width={1536} height={1024} />
         </div>
 
         <div className="leaf-field">
