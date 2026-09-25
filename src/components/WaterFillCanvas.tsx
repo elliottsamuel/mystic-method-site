@@ -8,7 +8,7 @@ const vertexShader = /* glsl */ `
   varying vec2 vUv;
   void main() {
     vUv = uv;
-    gl_Position = vec4(position.xy, 0.0, 1.0);
+    gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
   }
 `;
 
@@ -175,8 +175,8 @@ function WaterPlane({ closing }: { closing: boolean }) {
   });
 
   return (
-    <mesh>
-      <planeGeometry args={[2, 2]} />
+    <mesh frustumCulled={false}>
+      <planeGeometry args={[2, 2, 1, 1]} />
       <shaderMaterial
         transparent
         depthTest={false}
@@ -191,7 +191,7 @@ function WaterPlane({ closing }: { closing: boolean }) {
 
 export default function WaterFillCanvas({ closing }: { closing: boolean }) {
   return (
-    <Canvas className="water-canvas" dpr={[1, 1.75]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} orthographic camera={{ position: [0, 0, 1], zoom: 1 }}>
+    <Canvas className="water-canvas" dpr={[1, 1.75]} gl={{ alpha: true, antialias: true, powerPreference: "high-performance" }} orthographic camera={{ position: [0, 0, 1], zoom: 1, near: 0.1, far: 10 }}>
       <WaterPlane closing={closing} />
     </Canvas>
   );
