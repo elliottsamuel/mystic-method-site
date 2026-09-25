@@ -179,7 +179,7 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`water-fill-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+        <div className={`water-fill-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial}>
           <div className="water-refraction" aria-hidden="true" />
           <div className="water-render" aria-hidden="true">
             <ClientOnly fallback={<div className="water-fallback" />}>
@@ -188,7 +188,7 @@ function Index() {
               </Suspense>
             </ClientOnly>
           </div>
-          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
+          <Button variant="quiet" aria-label="Close expanded view" onMouseDown={(event) => event.stopPropagation()} onClick={closeSocial} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
           <div className="water-content">
             <div className="water-message" onMouseDown={(event) => event.stopPropagation()}>
               <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>

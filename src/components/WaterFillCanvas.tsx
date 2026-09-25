@@ -57,9 +57,9 @@ const fragmentShader = /* glsl */ `
     float aspect = uResolution.x / max(uResolution.y, 1.0);
     vec2 p = vec2(uv.x * aspect, uv.y);
 
-    float swell = sin(uv.x * 8.0 + uTime * 1.15) * 0.009
-      + sin(uv.x * 17.0 - uTime * 0.72) * 0.004
-      + (fbm(vec2(uv.x * 4.0, uTime * 0.2)) - 0.5) * 0.012;
+    float swell = sin(uv.x * 7.0 + uTime * 1.15) * 0.012
+      + sin(uv.x * 15.0 - uTime * 0.72) * 0.006
+      + (fbm(vec2(uv.x * 3.2, uTime * 0.2)) - 0.5) * 0.018;
     float waterLevel = mix(-0.12, 1.12, smoothstep(0.0, 1.0, uProgress));
     float surface = waterLevel + swell;
     float submerged = 1.0 - smoothstep(surface - 0.006, surface + 0.006, uv.y);
@@ -67,34 +67,38 @@ const fragmentShader = /* glsl */ `
     float depth = clamp(surface - uv.y, 0.0, 1.2);
     float currentA = fbm(p * 3.2 + vec2(uTime * 0.11, -uTime * 0.07));
     float currentB = fbm(p * 6.4 + vec2(-uTime * 0.08, uTime * 0.13));
-    float causticA = abs(sin((p.x + currentA * 0.22) * 23.0 + uTime * 1.35));
-    float causticB = abs(sin((p.y + currentB * 0.18) * 28.0 - uTime * 1.08));
-    float caustics = pow(max(0.0, 1.0 - abs(causticA - causticB)), 7.0);
-    caustics *= smoothstep(0.8, 0.05, depth) * 0.32;
+    float causticA = abs(sin((p.x + currentA * 0.25) * 24.0 + uTime * 1.35));
+    float causticB = abs(sin((p.y + currentB * 0.2) * 31.0 - uTime * 1.08));
+    float caustics = pow(max(0.0, 1.0 - abs(causticA - causticB)), 8.0);
+    caustics *= smoothstep(1.0, 0.08, depth) * 0.52;
 
     vec3 shallow = vec3(0.45, 0.76, 0.76);
     vec3 deep = vec3(0.035, 0.22, 0.26);
     vec3 color = mix(shallow, deep, smoothstep(0.02, 1.0, depth));
-    color += vec3(0.7, 1.0, 0.93) * caustics;
-    color += (currentA - 0.5) * 0.055;
+    color += vec3(0.74, 1.0, 0.94) * caustics;
+    color += (currentA - 0.5) * 0.075;
 
-    float surfaceBand = exp(-pow((uv.y - surface) * 110.0, 2.0));
-    color += vec3(0.78, 0.98, 0.93) * surfaceBand * 0.72;
+    float surfaceBand = exp(-pow((uv.y - surface) * 90.0, 2.0));
+    float surfaceGlint = pow(max(0.0, sin(uv.x * 38.0 + currentA * 8.0 + uTime * 1.8)), 7.0);
+    color += vec3(0.82, 1.0, 0.96) * surfaceBand * (0.72 + surfaceGlint * 0.5);
 
     float bubbles = 0.0;
-    for (int i = 0; i < 14; i++) {
+    for (int i = 0; i < 22; i++) {
       float fi = float(i);
       float x = hash(vec2(fi, 2.3));
       float speed = mix(0.035, 0.095, hash(vec2(fi, 7.1)));
       float y = fract(hash(vec2(fi, 5.6)) + uTime * speed);
-      float radius = mix(0.003, 0.011, hash(vec2(fi, 9.4)));
+      float radius = mix(0.003, 0.014, hash(vec2(fi, 9.4)));
       bubbles += bubble(uv, vec2(x, y), radius) * step(y, surface - 0.018);
     }
     color += vec3(0.82, 1.0, 0.96) * min(bubbles, 1.0);
 
-    float waterAlpha = mix(0.39, 0.79, smoothstep(0.0, 1.0, depth));
-    waterAlpha += caustics * 0.18 + surfaceBand * 0.15;
-    gl_FragColor = vec4(color, clamp(waterAlpha, 0.0, 0.88) * submerged);
+    float particulate = smoothstep(0.975, 1.0, noise(p * 54.0 + uTime * 0.035));
+    color += vec3(0.72, 0.94, 0.86) * particulate * 0.2;
+
+    float waterAlpha = mix(0.48, 0.84, smoothstep(0.0, 1.0, depth));
+    waterAlpha += caustics * 0.2 + surfaceBand * 0.2;
+    gl_FragColor = vec4(color, clamp(waterAlpha, 0.0, 0.92) * submerged);
   }
 `;
 
