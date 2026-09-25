@@ -99,7 +99,6 @@ const fragmentShader = /* glsl */ `
 `;
 
 function WaterPlane({ closing }: { closing: boolean }) {
-  const materialRef = useRef<THREE.ShaderMaterial>(null);
   const progressRef = useRef(0);
   const { size } = useThree();
   const uniforms = useMemo(() => ({
@@ -112,17 +111,15 @@ function WaterPlane({ closing }: { closing: boolean }) {
     const delta = Math.min(rawDelta, 0.05);
     const target = closing ? 0 : 1;
     progressRef.current = THREE.MathUtils.damp(progressRef.current, target, closing ? 3.2 : 2.35, delta);
-    if (!materialRef.current) return;
-    materialRef.current.uniforms.uTime.value += delta;
-    materialRef.current.uniforms.uProgress.value = progressRef.current;
-    materialRef.current.uniforms.uResolution.value.set(size.width, size.height);
+    uniforms.uTime.value += delta;
+    uniforms.uProgress.value = progressRef.current;
+    uniforms.uResolution.value.set(size.width, size.height);
   });
 
   return (
     <mesh>
       <planeGeometry args={[2, 2]} />
       <shaderMaterial
-        ref={materialRef}
         transparent
         depthTest={false}
         depthWrite={false}
