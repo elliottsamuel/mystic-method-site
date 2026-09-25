@@ -233,19 +233,21 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .social-board-modal { position: fixed; inset: 0; z-index: 70; background: color-mix(in oklab, var(--background) 36%, transparent); backdrop-filter: blur(3px); animation: info-fade .2s ease-out both; }
+  .social-smoke-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: color-mix(in oklab, var(--background) 20%, transparent); animation: info-fade .2s ease-out both; }
+  .social-smoke-layers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .social-smoke { position: absolute; left: 50%; bottom: -18%; width: max(116vw, 104svh); height: max(116vw, 104svh); max-width: none; object-fit: contain; transform: translate3d(-50%, 110%, 0) scale(1.12); transform-origin: 50% 100%; will-change: transform, opacity; }
+  .social-smoke-back { opacity: .88; filter: blur(5px) brightness(.82) saturate(.65); animation: smoke-rise-back 1.25s cubic-bezier(.18,.72,.24,1) both, smoke-breathe-back 8s ease-in-out 1.25s infinite alternate; }
+  .social-smoke-front { left: 46%; bottom: -25%; opacity: .96; filter: blur(1px) brightness(.96) saturate(.6); animation: smoke-rise-front 1.05s cubic-bezier(.16,.78,.2,1) .12s both, smoke-breathe-front 6.5s ease-in-out 1.17s infinite alternate; }
+  .social-smoke-content { position: absolute; inset: 0; z-index: 71; display: grid; place-items: center; padding: clamp(4.5rem, 10vw, 8rem) clamp(1.5rem, 8vw, 7rem); }
   .social-board-close { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 72; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 70%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 58%, transparent); box-shadow: 0 5px 18px color-mix(in oklab, var(--background) 45%, transparent); backdrop-filter: blur(5px); animation: social-message-arrive .3s ease-out .7s both; }
   .social-board-close:hover, .social-board-close:focus-visible { background: color-mix(in oklab, var(--background) 78%, transparent); }
-  .social-board-transition { position: fixed; left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); animation: social-board-expand 1.2s cubic-bezier(.22,.7,.18,1) both; }
-  .social-board-surface { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 58%, transparent)); }
-  .social-board-label { color: var(--foreground); font-family: var(--font-condensed); font-size: clamp(1.58rem, 3vw, 2.4rem); font-weight: 600; line-height: .95; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); animation: social-label-exit .48s ease-in .28s both; }
-  .social-board-message { position: absolute; left: 50%; top: 50%; width: min(78vw, 44rem); display: grid; gap: 1.15rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.28rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); transform: translate(-50%, -50%) rotate(-90deg); animation: social-message-arrive .44s ease-out 1s both; }
+  .social-board-message { width: min(86vw, 44rem); display: grid; gap: 1.3rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.45rem, 3vw, 2.25rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 8px color-mix(in oklab, var(--paper) 70%, transparent); animation: smoke-copy-arrive .55s ease-out .78s both; }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
-  .social-board-modal.modal-closing { animation: modal-fade-out 1.05s ease-in both; }
-  .social-board-modal.modal-closing .social-board-transition { animation: social-board-expand 1.05s cubic-bezier(.55,0,.78,.3) reverse both; }
-  .social-board-modal.modal-closing .social-board-label { animation: social-label-exit .38s ease-out .62s reverse both; }
-  .social-board-modal.modal-closing .social-board-message { animation: social-message-arrive .28s ease-in both reverse; }
+  .social-smoke-modal.modal-closing { animation: modal-fade-out .9s ease-in both; }
+  .social-smoke-modal.modal-closing .social-smoke-back { animation: smoke-rise-back .9s cubic-bezier(.55,0,.82,.3) reverse both; }
+  .social-smoke-modal.modal-closing .social-smoke-front { animation: smoke-rise-front .82s cubic-bezier(.55,0,.82,.3) reverse both; }
+  .social-smoke-modal.modal-closing .social-board-message { animation: social-message-arrive .2s ease-in reverse both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -258,14 +260,14 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
-@keyframes social-label-exit { from { opacity: 1; } to { opacity: 0; } }
 @keyframes social-message-arrive { from { opacity: 0; } to { opacity: 1; } }
-@keyframes social-board-expand {
-  0% { left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); transform: rotate(-1.2deg); }
-  100% { left: 50%; top: 50%; width: 126svh; height: 98vw; transform: translate(-50%, -50%) rotate(90deg); }
-}
+@keyframes smoke-rise-back { from { opacity: 0; transform: translate3d(-50%, 110%, 0) scale(1.12); } to { opacity: .88; transform: translate3d(-50%, -10%, 0) scale(1.2); } }
+@keyframes smoke-rise-front { from { opacity: 0; transform: translate3d(-50%, 112%, 0) scale(1.08); } to { opacity: .96; transform: translate3d(-50%, -3%, 0) scale(1.24); } }
+@keyframes smoke-breathe-back { from { transform: translate3d(-51%, -10%, 0) scale(1.2); } to { transform: translate3d(-48%, -13%, 0) scale(1.25); } }
+@keyframes smoke-breathe-front { from { transform: translate3d(-50%, -3%, 0) scale(1.24); } to { transform: translate3d(-47%, -7%, 0) scale(1.29); } }
+@keyframes smoke-copy-arrive { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-board-modal, .social-board-transition, .social-board-label, .social-board-message, .social-board-close { animation-duration: .01ms; animation-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-smoke-modal, .social-smoke, .social-board-message, .social-board-close { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
@@ -283,5 +285,5 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .social-board-message { width: 76vw; font-size: clamp(1.2rem, 5.4vw, 1.55rem); }
+  .social-board-message { width: min(88vw, 32rem); font-size: clamp(1.3rem, 5.5vw, 1.7rem); }
 }
