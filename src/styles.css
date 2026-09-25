@@ -233,9 +233,11 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .social-board-transition { position: fixed; z-index: 70; left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); animation: social-board-expand .9s cubic-bezier(.2,.78,.18,1) both; }
-  .social-board-surface { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 58%, transparent)); }
-  .social-board-surface span { color: var(--foreground); font-family: var(--font-condensed); font-size: clamp(1.58rem, 3vw, 2.4rem); font-weight: 600; line-height: .95; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
+  .social-board-modal { position: fixed; inset: 0; z-index: 70; background: color-mix(in oklab, var(--background) 36%, transparent); backdrop-filter: blur(3px); animation: info-fade .2s ease-out both; }
+  .social-board-transition { position: fixed; left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); animation: social-board-expand 1s cubic-bezier(.2,.78,.18,1) both; }
+  .social-board-surface { position: relative; width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 58%, transparent)); }
+  .social-board-label { color: var(--foreground); font-family: var(--font-condensed); font-size: clamp(1.58rem, 3vw, 2.4rem); font-weight: 600; line-height: .95; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); animation: social-label-exit .5s ease-in .16s both; }
+  .social-board-message { position: absolute; left: 50%; top: 50%; width: min(78vw, 44rem); display: grid; gap: 1.15rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.28rem, 2.5vw, 2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); transform: translate(-50%, -50%) rotate(-90deg); animation: social-message-arrive .42s ease-out .82s both; }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
@@ -250,12 +252,14 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes social-label-exit { from { opacity: 1; } to { opacity: 0; } }
+@keyframes social-message-arrive { from { opacity: 0; } to { opacity: 1; } }
 @keyframes social-board-expand {
   0% { left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); transform: rotate(-1.2deg); }
-  100% { left: 50%; top: 50%; width: 94svh; height: 88vw; transform: translate(-50%, -50%) rotate(90deg); }
+  100% { left: 50%; top: 50%; width: 108svh; height: 90vw; transform: translate(-50%, -50%) rotate(90deg); }
 }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-board-transition { animation-duration: .01ms; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-board-modal, .social-board-transition, .social-board-label, .social-board-message { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
@@ -273,4 +277,5 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
+  .social-board-message { width: 76vw; font-size: clamp(1.2rem, 5.4vw, 1.55rem); }
 }

@@ -32,7 +32,7 @@ const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
-  const [closing, setClosing] = useState<"info" | "choice" | null>(null);
+  const [closing, setClosing] = useState<"info" | "choice" | "social" | null>(null);
   const [socialBoard, setSocialBoard] = useState<CSSProperties | null>(null);
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
@@ -57,12 +57,23 @@ function Index() {
     }, 300);
   };
 
+  const closeSocial = () => {
+    if (closing) return;
+    setClosing("social");
+    closeTimer.current = window.setTimeout(() => {
+      setSelected(null);
+      setSocialBoard(null);
+      setClosing(null);
+    }, 300);
+  };
+
   useEffect(() => {
     if (!selected && !showInfo) return;
     const closeOnEscape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         if (showInfo) closeInfo();
-        else if (selected?.slug !== "social-media") closeChoice();
+        else if (selected?.slug === "social-media") closeSocial();
+        else closeChoice();
       }
     };
     window.addEventListener("keydown", closeOnEscape);
@@ -178,8 +189,16 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && socialBoard && (
-        <div className="social-board-transition" style={socialBoard} role="dialog" aria-modal="true" aria-label="Social media content">
-          <div className="social-board-surface"><span>Social media content</span></div>
+        <div className={`social-board-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media content" onMouseDown={(event) => { if (event.target === event.currentTarget) closeSocial(); }}>
+          <div className="social-board-transition" style={socialBoard} onMouseDown={(event) => event.stopPropagation()}>
+            <div className="social-board-surface">
+              <span className="social-board-label">Social media content</span>
+              <div className="social-board-message">
+                <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
+                <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
+              </div>
+            </div>
+          </div>
         </div>
       )}
 
