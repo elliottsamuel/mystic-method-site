@@ -220,18 +220,22 @@
   .info-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
   .info-modal-stage { width: min(94%, 46rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vh, 2.5rem); }
   .info-modal-panel { position: relative; width: 100%; min-height: clamp(19rem, 43vh, 25rem); display: flex; align-items: center; justify-content: center; padding: 5rem clamp(3rem, 8vw, 6rem); background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
-  .info-modal-panel p { max-width: 32rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
+  .info-modal-copy { display: grid; gap: 1.15rem; max-width: 32rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.42rem, 2.7vw, 2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .info-close { position: relative; flex: 0 0 auto; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 35%, transparent); }
-  .leaf-zoom { position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center; padding: 1.25rem; overflow: hidden; background: var(--primary); color: var(--primary-foreground); animation: leaf-expand .62s cubic-bezier(.22,.8,.2,1) both; }
-  .leaf-zoom::after { content: ""; position: absolute; inset: -20%; background: radial-gradient(ellipse at center, transparent 0 35%, color-mix(in oklab, var(--background) 16%, transparent) 100%); pointer-events: none; }
-  .leaf-zoom-mobile-app { background: oklch(0.31 0.055 123); }
-  .leaf-zoom-website { background: oklch(0.25 0.058 137); }
-  .leaf-zoom-marketing-campaign { background: oklch(0.3 0.045 94); }
-  .leaf-zoom-product { background: oklch(0.27 0.045 116); }
-  .leaf-zoom-content { position: relative; z-index: 2; width: min(90%, 45rem); text-align: center; animation: content-arrive .4s .35s ease-out both; }
-  .leaf-zoom-content h2 { font-family: var(--font-display); font-size: clamp(1.75rem, 4vw, 3.6rem); font-weight: 500; line-height: 1.18; }
-  .leaf-close { position: absolute; z-index: 4; top: 1.25rem; right: 1.25rem; width: 3rem; height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 42%, transparent); border-radius: 50%; color: var(--primary-foreground) !important; }
-  .leaf-close:hover { background: color-mix(in oklab, var(--paper) 14%, transparent); }
+  .choice-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
+  .choice-modal-stage { width: min(94%, 46rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vh, 2.5rem); }
+  .choice-modal-panel { width: 100%; min-height: clamp(20rem, 47vh, 27rem); display: flex; align-items: center; justify-content: center; padding: 5rem clamp(3rem, 8vw, 6rem); background-position: center; background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
+  .choice-modal-mobile-app .choice-modal-panel { background-image: url("./assets/choice-wood-app.png"); }
+  .choice-modal-website .choice-modal-panel { background-image: url("./assets/choice-wood-web.png"); }
+  .choice-modal-marketing-campaign .choice-modal-panel { background-image: url("./assets/choice-wood-campaign.png"); }
+  .choice-modal-product .choice-modal-panel { background-image: url("./assets/choice-wood-product.png"); }
+  .choice-modal-content { width: min(100%, 34rem); text-align: center; }
+  .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
+  .social-board-transition { position: fixed; z-index: 70; left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); animation: social-board-expand .9s cubic-bezier(.2,.78,.18,1) both; }
+  .social-board-surface { width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 58%, transparent)); }
+  .social-board-surface span { color: var(--foreground); font-family: var(--font-condensed); font-size: clamp(1.58rem, 3vw, 2.4rem); font-weight: 600; line-height: .95; text-transform: uppercase; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
+  .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
+  .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -241,23 +245,30 @@
 @keyframes blade-breeze-a { from { transform: rotate(-2.2deg) translate3d(-5%, 0, 0); } to { transform: rotate(2.6deg) translate3d(5%, -.2%, 0); } }
 @keyframes blade-breeze-b { from { transform: rotate(-1.5deg) translate3d(-3%, 0, 0); } to { transform: rotate(3.1deg) translate3d(5.5%, -.25%, 0); } }
 @keyframes info-fade { from { opacity: 0; } to { opacity: 1; } }
-@keyframes leaf-expand { 0% { clip-path: ellipse(3% 2% at 50% 62%); } 100% { clip-path: ellipse(110% 100% at 50% 55%); } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
+@keyframes social-board-expand {
+  0% { left: var(--board-left); top: var(--board-top); width: var(--board-width); height: var(--board-height); transform: rotate(-1.2deg); }
+  100% { left: 50%; top: 50%; width: 94svh; height: 88vw; transform: translate(-50%, -50%) rotate(90deg); }
+}
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .leaf-zoom, .leaf-zoom-content, .info-modal, .info-modal-panel { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-board-transition { animation-duration: .01ms; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
   .prairie-intro h1 { font-size: 3.75rem; }
   .prairie-question { top: 23%; font-size: 1.05rem; }
   .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: 0 2.4rem; font-size: 1.52rem; }
-  .leaf-social { top: 30%; }
-  .leaf-app { top: 41%; }
-  .leaf-web { top: 52%; }
-  .leaf-campaign { top: 63%; }
-  .leaf-product { top: 74%; }
+  .leaf-social { top: 31.5%; }
+  .leaf-app { top: 42.5%; }
+  .leaf-web { top: 53.5%; }
+  .leaf-campaign { top: 64.5%; }
+  .leaf-product { top: 75.5%; }
   .info-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
   .info-modal-panel { min-height: 20rem; padding: 4rem 2.9rem; }
+  .choice-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
+  .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
 }
