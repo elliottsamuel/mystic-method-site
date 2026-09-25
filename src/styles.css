@@ -192,27 +192,34 @@
   .grass-depth-back .grass-slice-f img { left: -10%; bottom: -5%; width: 119%; height: 124%; animation: blades-sway-a 9.7s ease-in-out -3.3s infinite alternate; }
   .grass-depth-back .grass-slice-g img { bottom: -24%; height: 88%; animation: blades-sway-d 11.5s ease-in-out -7.2s infinite alternate; }
   .grass-depth-back .grass-slice-h img { left: -1%; bottom: -9%; width: 104%; height: 108%; animation: blades-sway-b 10.1s ease-in-out -2.6s infinite alternate; }
-  .grass-depth-front { z-index: 10; opacity: .34; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 24%, transparent)); mask-image: linear-gradient(to top, black 0 53%, transparent 88%); }
+  .grass-depth-mid { z-index: 6; opacity: .62; mask-image: linear-gradient(to top, black 0 72%, transparent 98%); filter: saturate(.96) drop-shadow(0 3px 7px color-mix(in oklab, var(--background) 18%, transparent)); }
+  .grass-depth-mid .grass-slice-a img { left: -11%; bottom: -12%; width: 122%; height: 122%; animation: blades-sway-wide-a 6.8s ease-in-out -2.4s infinite alternate; }
+  .grass-depth-mid .grass-slice-b img { bottom: -24%; height: 94%; animation: blades-sway-wide-b 8.1s ease-in-out -5.6s infinite alternate; }
+  .grass-depth-mid .grass-slice-c img { left: -8%; bottom: -7%; width: 116%; height: 127%; animation: blades-sway-wide-c 7.4s ease-in-out -1.3s infinite alternate; }
+  .grass-depth-mid .grass-slice-d img { bottom: -20%; height: 101%; animation: blades-sway-wide-d 9s ease-in-out -6.7s infinite alternate; }
+  .grass-depth-mid .grass-slice-e img { left: -9%; bottom: -29%; width: 118%; height: 88%; animation: blades-sway-wide-b 7.7s ease-in-out -3.8s infinite alternate; }
+  .grass-depth-mid .grass-slice-f img { left: -2%; bottom: -13%; width: 105%; height: 114%; animation: blades-sway-wide-a 8.6s ease-in-out -.9s infinite alternate; }
+  .grass-depth-front { z-index: 10; inset: 0 0 -8%; opacity: .3; filter: drop-shadow(0 4px 8px color-mix(in oklab, var(--background) 24%, transparent)); mask-image: linear-gradient(to top, black 0 48%, transparent 86%); }
   .grass-depth-front .grass-slice-a img { animation: blades-sway-a 6.6s ease-in-out -.8s infinite alternate; }
   .grass-depth-front .grass-slice-b img { animation: blades-sway-b 5.8s ease-in-out -3.1s infinite alternate; }
   .grass-depth-front .grass-slice-c img { animation: blades-sway-c 7.2s ease-in-out -1.9s infinite alternate; }
   .grass-depth-front .grass-slice-d img { animation: blades-sway-d 6.1s ease-in-out -4.4s infinite alternate; }
   .grass-depth-front .grass-slice-c { opacity: .82; }
   .grass-depth-front .grass-slice-d { opacity: .35; }
-  .prairie-intro { position: absolute; z-index: 8; top: 4%; left: 50%; width: min(94%, 68rem); transform: translateX(-50%); text-align: center; color: var(--paper); text-shadow: 0 2px 18px var(--background); }
+  .prairie-intro { position: absolute; z-index: 8; top: 5.5%; left: 50%; width: min(94%, 68rem); transform: translateX(-50%); text-align: center; color: var(--paper); text-shadow: 0 2px 18px var(--background); }
   .prairie-intro h1 { font-size: clamp(4.1rem, 7.8vw, 7.6rem); font-weight: 700; line-height: .88; }
-  .prairie-question { position: absolute; z-index: 11; top: 24%; left: 50%; display: flex; align-items: center; gap: .5rem; transform: translateX(-50%); color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 600; white-space: nowrap; text-shadow: 0 2px 12px var(--background); }
+  .prairie-question { position: absolute; z-index: 11; top: 26%; left: 50%; display: flex; align-items: center; gap: .5rem; transform: translateX(-50%); color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 600; white-space: nowrap; text-shadow: 0 2px 12px var(--background); }
   .info-trigger { width: 2rem !important; min-width: 2rem !important; height: 2rem !important; min-height: 2rem !important; aspect-ratio: 1; flex: 0 0 2rem; padding: 0 !important; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 18%, transparent); }
   .info-trigger svg { width: 1.05rem; height: 1.05rem; }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
   .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: 0 3.3rem; border: 0; border-radius: 0; background-color: transparent; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); font-family: var(--font-condensed); font-size: clamp(1.58rem, 2.35vw, 2rem); font-weight: 600; line-height: .95; text-transform: uppercase; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; color: var(--foreground); text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
   .choice-leaf:hover, .choice-leaf:focus-visible { filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
-  .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 30%; background-image: url("./assets/choice-wood-social.png"); }
-  .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 41%; background-image: url("./assets/choice-wood-app.png"); }
-  .leaf-web { --plank-angle: -.55deg; --plank-shift: -.35rem; top: 52%; background-image: url("./assets/choice-wood-web.png"); }
-  .leaf-campaign { --plank-angle: 1.15deg; --plank-shift: 1.1rem; top: 63%; background-image: url("./assets/choice-wood-campaign.png"); }
-  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 74%; background-image: url("./assets/choice-wood-product.png"); }
+  .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 32%; background-image: url("./assets/choice-wood-social.png"); }
+  .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 43%; background-image: url("./assets/choice-wood-app.png"); }
+  .leaf-web { --plank-angle: -.55deg; --plank-shift: -.35rem; top: 54%; background-image: url("./assets/choice-wood-web.png"); }
+  .leaf-campaign { --plank-angle: 1.15deg; --plank-shift: 1.1rem; top: 65%; background-image: url("./assets/choice-wood-campaign.png"); }
+  .leaf-product { --plank-angle: -.75deg; --plank-shift: -.75rem; top: 76%; background-image: url("./assets/choice-wood-product.png"); }
   .prairie-scroll { position: absolute; z-index: 12; bottom: .7rem; left: 50%; display: flex; transform: translateX(-50%); flex-direction: column; align-items: center; color: var(--paper); font-size: .62rem; font-weight: 700; text-transform: uppercase; text-shadow: 0 1px 5px var(--background); }
   .signup-strip { background: var(--paper); color: var(--card-foreground); }
   .info-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
@@ -243,6 +250,10 @@
 @keyframes blades-sway-b { from { transform: rotate(-1.15deg) translate3d(-.9%, 0, 0) scale(1.04); } to { transform: rotate(.75deg) translate3d(.65%, -.35%, 0) scale(1.055); } }
 @keyframes blades-sway-c { from { transform: rotate(-.6deg) translate3d(-.5%, 0, 0) scale(1.03); } to { transform: rotate(1.2deg) translate3d(1%, -.2%, 0) scale(1.05); } }
 @keyframes blades-sway-d { from { transform: rotate(-1deg) translate3d(-.8%, 0, 0) scale(1.04); } to { transform: rotate(.9deg) translate3d(.7%, -.3%, 0) scale(1.055); } }
+@keyframes blades-sway-wide-a { from { transform: rotate(-1.8deg) translate3d(-1.4%, 0, 0) scale(1.04); } to { transform: rotate(2.1deg) translate3d(1.5%, -.3%, 0) scale(1.055); } }
+@keyframes blades-sway-wide-b { from { transform: rotate(1.6deg) translate3d(1.1%, -.2%, 0) scale(1.035); } to { transform: rotate(-2deg) translate3d(-1.4%, 0, 0) scale(1.05); } }
+@keyframes blades-sway-wide-c { from { transform: rotate(-2.2deg) translate3d(-1.3%, 0, 0) scale(1.04); } to { transform: rotate(1.5deg) translate3d(1.2%, -.35%, 0) scale(1.06); } }
+@keyframes blades-sway-wide-d { from { transform: rotate(1.9deg) translate3d(1.3%, 0, 0) scale(1.045); } to { transform: rotate(-1.7deg) translate3d(-1.2%, -.25%, 0) scale(1.055); } }
 @keyframes info-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes leaf-expand { 0% { clip-path: ellipse(3% 2% at 50% 62%); } 100% { clip-path: ellipse(110% 100% at 50% 55%); } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
@@ -250,15 +261,15 @@
 @media (prefers-reduced-motion: reduce) { .prairie-photo, .prairie-stage::before, .prairie-stage::after, .grass-slice img, .leaf-zoom, .leaf-zoom-content, .info-modal, .info-modal-panel { animation: none; } }
 
 @media (max-width: 640px) {
-  .prairie-intro { top: 3.5%; width: calc(100% - 1.5rem); }
+  .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
   .prairie-intro h1 { font-size: 3.75rem; }
-  .prairie-question { top: 21%; font-size: 1.05rem; }
+  .prairie-question { top: 23%; font-size: 1.05rem; }
   .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: 0 2.4rem; font-size: 1.52rem; }
-  .leaf-social { top: 28%; }
-  .leaf-app { top: 39%; }
-  .leaf-web { top: 50%; }
-  .leaf-campaign { top: 61%; }
-  .leaf-product { top: 72%; }
+  .leaf-social { top: 30%; }
+  .leaf-app { top: 41%; }
+  .leaf-web { top: 52%; }
+  .leaf-campaign { top: 63%; }
+  .leaf-product { top: 74%; }
   .info-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
   .info-modal-panel { min-height: 20rem; padding: 4rem 2.9rem; }
   .leaf-form { grid-template-columns: 1fr; }
