@@ -4,7 +4,6 @@ import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassForegroundNear from "@/assets/grass-foreground-near.png";
 import grassBackgroundBroad from "@/assets/grass-background-broad.png";
-import grassBackgroundFine from "@/assets/grass-background-fine.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -98,10 +97,6 @@ function Index() {
           <Button variant="quiet" aria-label="About The Mystic Method" onClick={() => setShowInfo(true)} className="info-trigger"><Info aria-hidden="true" /></Button>
         </div>
 
-        <div className="grass-depth grass-depth-mid" aria-hidden="true">
-          <img className="grass-sheet grass-sheet-fine" src={grassBackgroundFine} alt="" width={1536} height={1024} />
-        </div>
-
         <div className="leaf-field">
           {options.map((option) => (
             <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
@@ -111,7 +106,7 @@ function Index() {
         </div>
 
         <div className="grass-depth grass-depth-front" aria-hidden="true">
-          {["a", "b", "c", "d"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+          {["a", "b", "c"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
         </div>
 
         <a href="#updates" aria-label="Scroll to email updates" className="prairie-scroll"><span>Updates</span><span aria-hidden="true">↓</span></a>
