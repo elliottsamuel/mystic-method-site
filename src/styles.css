@@ -88,19 +88,10 @@
   --coral: oklch(0.36 0.05 78);
   --mint: oklch(0.38 0.07 140);
   --sun: oklch(0.83 0.08 102);
-  --social-sky: oklch(0.79 0.13 221);
-  --social-sky-light: oklch(0.94 0.055 203);
-  --social-ground: oklch(0.69 0.19 137);
-  --social-ground-dark: oklch(0.45 0.15 139);
-  --social-yellow: oklch(0.9 0.16 90);
-  --social-pink: oklch(0.67 0.23 355);
-  --social-red: oklch(0.59 0.23 27);
-  --social-cyan: oklch(0.79 0.14 201);
-  --social-blue: oklch(0.58 0.19 253);
-  --social-violet: oklch(0.59 0.2 304);
-  --tower: oklch(0.17 0 0);
-  --tower-face: oklch(0.29 0 0);
-  --tower-window: oklch(0.9 0 0);
+  --water-clear: oklch(0.9 0.055 176);
+  --water-mid: oklch(0.72 0.09 190);
+  --water-deep: oklch(0.35 0.075 194);
+  --water-ink: oklch(0.2 0.055 198);
   --berry: oklch(0.31 0.048 94);
   --paper: oklch(0.96 0.024 102);
   --chart-1: oklch(0.646 0.222 41.116);
@@ -246,35 +237,20 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .social-world-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--social-sky); animation: world-open .3s ease-out both; }
-  .social-world-scene { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-  .social-sky { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--social-sky-light), var(--social-sky) 72%); }
-  .social-sun { position: absolute; top: 10%; left: 12%; width: clamp(4rem, 10vw, 8rem); aspect-ratio: 1; border-radius: 50%; background: var(--social-yellow); opacity: .9; animation: world-soft-arrive .5s ease-out both; }
-  .social-ground { position: absolute; left: -5%; right: -5%; bottom: -3%; height: 37%; border-radius: 50% 50% 0 0 / 18% 18% 0 0; background: linear-gradient(to bottom, var(--social-ground), var(--social-ground-dark)); transform-origin: 50% 100%; animation: ground-rise .55s cubic-bezier(.2,.72,.26,1) both; }
-  .social-icon { position: absolute; z-index: 2; display: grid; place-items: center; width: clamp(2.7rem, 6vw, 4.4rem); aspect-ratio: 1; border: 2px solid color-mix(in oklab, var(--paper) 82%, transparent); border-radius: 50%; color: var(--paper); box-shadow: 0 .45rem 0 color-mix(in oklab, var(--foreground) 22%, transparent); opacity: 0; transform: translate3d(0, 2rem, 0) scale(.65); animation: icon-pop .36s cubic-bezier(.2,1.25,.45,1) forwards, icon-float 2.8s ease-in-out infinite alternate; }
-  .social-icon svg { width: 52%; height: 52%; stroke-width: 2.3; }
-  .social-face { position: absolute; right: -.12rem; bottom: -.22rem; display: grid; place-items: center; width: 1.2rem; aspect-ratio: 1; border-radius: 50%; background: var(--social-yellow); color: var(--foreground); font: 700 .9rem/1 var(--font-sans); }
-  .social-icon-instagram { left: 9%; bottom: 24%; background: var(--social-pink); animation-delay: .18s, .54s; }
-  .social-icon-video { left: 25%; bottom: 14%; background: var(--social-red); animation-delay: .35s, .71s; }
-  .social-icon-chat { left: 42%; bottom: 29%; background: var(--social-cyan); animation-delay: .52s, .88s; }
-  .social-icon-music { right: 32%; bottom: 16%; background: var(--tower); animation-delay: .69s, 1.05s; }
-  .social-icon-heart { right: 15%; bottom: 31%; background: var(--social-pink); animation-delay: .86s, 1.22s; }
-  .social-icon-like { left: 18%; bottom: 43%; background: var(--social-blue); animation-delay: 1.03s, 1.39s; }
-  .social-icon-share { right: 21%; bottom: 48%; background: var(--social-violet); animation-delay: 1.2s, 1.56s; }
-  .corporate-shadow { position: absolute; z-index: 3; left: 50%; bottom: 0; width: min(88vw, 54rem); height: 76%; background: color-mix(in oklab, var(--tower) 60%, transparent); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); opacity: 0; transform: translateX(-50%); animation: shadow-strike .18s linear 1.55s forwards; }
-  .corporate-tower { position: absolute; z-index: 4; left: 50%; bottom: -2%; width: min(61vw, 34rem); height: 92%; padding: clamp(2.5rem, 7vh, 5.5rem) clamp(1rem, 4vw, 2.5rem) 2rem; background: linear-gradient(90deg, var(--tower) 0 72%, var(--tower-face) 72%); box-shadow: 0 0 0 2px var(--tower); transform: translate3d(-50%, 104%, 0); transform-origin: 50% 100%; animation: tower-takeover .5s cubic-bezier(.72,0,.88,.45) 1.62s forwards; }
-  .tower-crown { color: var(--tower-window); font-family: var(--font-condensed); font-size: clamp(2rem, 6vw, 4.5rem); font-weight: 600; line-height: 1; text-align: center; }
-  .tower-windows { margin-top: clamp(2rem, 7vh, 5rem); display: grid; grid-template-columns: repeat(5, 1fr); gap: clamp(.55rem, 1.7vw, 1.2rem); }
-  .tower-windows span { aspect-ratio: 1.25; background: var(--tower-window); opacity: .86; }
-  .social-world-content { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 8vw, 7rem); }
+  .water-fill-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: water-modal-open .18s ease-out both; }
+  .water-refraction { position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(to top, color-mix(in oklab, var(--water-deep) 38%, transparent), color-mix(in oklab, var(--water-clear) 15%, transparent)); backdrop-filter: blur(1.8px) saturate(.8) hue-rotate(7deg); clip-path: inset(100% 0 0); animation: water-refraction-rise 2.6s cubic-bezier(.25,.64,.23,1) forwards; }
+  .water-render { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+  .water-canvas { position: absolute !important; inset: 0; width: 100% !important; height: 100% !important; }
+  .water-fallback { position: absolute; inset: 0; background: linear-gradient(to top, var(--water-deep), color-mix(in oklab, var(--water-mid) 82%, transparent)); clip-path: inset(100% 0 0); animation: water-refraction-rise 2.6s cubic-bezier(.25,.64,.23,1) forwards; }
+  .water-content { position: absolute; inset: 0; z-index: 5; display: grid; place-items: center; padding: clamp(5rem, 10vw, 8rem) clamp(1.5rem, 8vw, 7rem); }
   .social-board-close { position: fixed; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 72; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 70%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 58%, transparent); box-shadow: 0 5px 18px color-mix(in oklab, var(--background) 45%, transparent); backdrop-filter: blur(5px); animation: social-message-arrive .3s ease-out .7s both; }
   .social-board-close:hover, .social-board-close:focus-visible { background: color-mix(in oklab, var(--background) 78%, transparent); }
-  .social-world-message { width: min(74vw, 31rem); display: grid; gap: 1.2rem; padding: clamp(1.3rem, 4vw, 2.2rem); color: var(--tower-window); background: color-mix(in oklab, var(--tower) 88%, transparent); font-family: var(--font-display); font-size: clamp(1.28rem, 2.5vw, 1.85rem); font-weight: 700; line-height: 1.12; text-align: center; opacity: 0; transform: translateY(1rem); animation: takeover-message .45s ease-out 2.15s forwards; }
+  .water-message { width: min(82vw, 38rem); display: grid; gap: 1.35rem; padding: clamp(1.5rem, 4vw, 2.5rem); color: var(--paper); background: color-mix(in oklab, var(--water-ink) 48%, transparent); border: 1px solid color-mix(in oklab, var(--water-clear) 38%, transparent); box-shadow: 0 1.5rem 4rem color-mix(in oklab, var(--water-ink) 35%, transparent), inset 0 1px color-mix(in oklab, var(--paper) 25%, transparent); backdrop-filter: blur(9px); font-family: var(--font-display); font-size: clamp(1.3rem, 2.7vw, 2rem); font-weight: 700; line-height: 1.14; text-align: center; text-shadow: 0 2px 10px var(--water-ink); opacity: 0; transform: translateY(1.2rem); animation: water-message-arrive .8s ease-out 2.2s forwards; }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
-  .social-world-modal.modal-closing { animation: world-close .75s ease-in both; }
-  .social-world-modal.modal-closing .corporate-tower { animation: tower-exit .6s cubic-bezier(.55,0,.9,.36) both; }
-  .social-world-modal.modal-closing .social-world-message { animation: social-message-arrive .18s ease-in reverse both; }
+  .water-fill-modal.modal-closing { animation: water-modal-close 1.2s ease-in both; }
+  .water-fill-modal.modal-closing .water-refraction, .water-fill-modal.modal-closing .water-fallback { animation: water-refraction-fall 1.15s cubic-bezier(.55,0,.8,.35) both; }
+  .water-fill-modal.modal-closing .water-message { animation: water-message-leave .22s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -287,19 +263,14 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
-@keyframes social-message-arrive { from { opacity: 0; } to { opacity: 1; } }
-@keyframes world-open { from { opacity: 0; } to { opacity: 1; } }
-@keyframes world-soft-arrive { from { opacity: 0; transform: scale(.8); } to { opacity: .9; transform: scale(1); } }
-@keyframes ground-rise { from { transform: translateY(100%); } to { transform: translateY(0); } }
-@keyframes icon-pop { from { opacity: 0; transform: translate3d(0, 2rem, 0) scale(.65); } to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); } }
-@keyframes icon-float { from { margin-bottom: -.2rem; } to { margin-bottom: .35rem; } }
-@keyframes shadow-strike { from { opacity: 0; } to { opacity: .58; } }
-@keyframes tower-takeover { from { transform: translate3d(-50%, 104%, 0); } to { transform: translate3d(-50%, 0, 0); } }
-@keyframes tower-exit { from { transform: translate3d(-50%, 0, 0); } to { transform: translate3d(-50%, 104%, 0); } }
-@keyframes takeover-message { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
-@keyframes world-close { from { opacity: 1; } to { opacity: 0; } }
+@keyframes water-modal-open { from { opacity: 0; } to { opacity: 1; } }
+@keyframes water-refraction-rise { from { clip-path: inset(100% 0 0); } to { clip-path: inset(0); } }
+@keyframes water-refraction-fall { from { clip-path: inset(0); } to { clip-path: inset(100% 0 0); } }
+@keyframes water-message-arrive { from { opacity: 0; transform: translateY(1.2rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes water-message-leave { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(.7rem); } }
+@keyframes water-modal-close { 0%, 84% { opacity: 1; } 100% { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .social-world-modal, .social-world-modal *, .social-board-close { animation-duration: .01ms; animation-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .water-fill-modal, .water-fill-modal *, .social-board-close { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
@@ -317,6 +288,5 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .corporate-tower { width: min(76vw, 25rem); height: 90%; }
-  .social-world-message { width: min(68vw, 19rem); padding: 1.15rem; font-size: clamp(1.08rem, 4.5vw, 1.4rem); }
+  .water-message { width: min(84vw, 23rem); padding: 1.25rem; font-size: clamp(1.12rem, 4.6vw, 1.48rem); }
 }
