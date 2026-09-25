@@ -28,3 +28,6 @@
 - [x] Strengthen the reclaimed-wood choice lettering while preserving its condensed character.
 - [x] Add more varied moving grass behind the choices and reduce the front-right grass.
 - [x] Make the information icon circular and enlarge the information wood panel with its close control below.
+- [x] Make background grass movement visibly richer with an additional varied depth layer.
+- [x] Shift the title, prompt, and timber choices slightly lower.
+- [x] Remove the hard edge beneath the final timber choice by extending the grass treatment.

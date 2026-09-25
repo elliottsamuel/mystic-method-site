@@ -96,6 +96,10 @@ function Index() {
           <Button variant="quiet" aria-label="About The Mystic Method" onClick={() => setShowInfo(true)} className="info-trigger"><Info aria-hidden="true" /></Button>
         </div>
 
+        <div className="grass-depth grass-depth-mid" aria-hidden="true">
+          {["a", "b", "c", "d", "e", "f"].map((group) => <span key={group} className={`grass-slice grass-slice-${group}`}><img src={grassForegroundNear} alt="" width={1536} height={1024} /></span>)}
+        </div>
+
         <div className="leaf-field">
           {options.map((option) => (
             <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
