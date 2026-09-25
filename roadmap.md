@@ -38,3 +38,4 @@
 - [x] Restyle the information and unavailable-choice panels as matching reclaimed-wood modals with smooth exits.
 - [x] Shift the choice boards lower and add the rotating full-screen social-media board transition.
 - [x] Enlarge the social-media board beyond the viewport, add side-tap dismissal, and sequence its new message after the original label fades.
+- [x] Remove the desktop hover box from the timber choices and add a visible close control to the expanded board.
