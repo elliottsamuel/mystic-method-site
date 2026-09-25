@@ -147,7 +147,8 @@ const fragmentShader = /* glsl */ `
 function WaterPlane({ closing }: { closing: boolean }) {
   const progressRef = useRef(0);
   const { size } = useThree();
-  const [sceneTexture, opticsTexture] = useLoader(THREE.TextureLoader, [prairieWide, underwaterOptics] as const);
+  const sceneTexture = useLoader(THREE.TextureLoader, prairieWide);
+  const opticsTexture = useLoader(THREE.TextureLoader, underwaterOptics);
   sceneTexture.colorSpace = THREE.SRGBColorSpace;
   sceneTexture.wrapS = THREE.ClampToEdgeWrapping;
   sceneTexture.wrapT = THREE.ClampToEdgeWrapping;
