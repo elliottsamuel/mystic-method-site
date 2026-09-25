@@ -31,3 +31,5 @@
 - [x] Make background grass movement visibly richer with an additional varied depth layer.
 - [x] Shift the title, prompt, and timber choices slightly lower.
 - [x] Remove the hard edge beneath the final timber choice by extending the grass treatment.
+- [ ] Replace duplicated grass layers with distinct photographic broad- and fine-blade arrangements.
+- [ ] Give the base field and every grass depth layer subtle independent movement.
