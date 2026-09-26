@@ -3,12 +3,12 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
-import handprintBlue from "@/assets/handprint-blue-solid.png";
-import handprintCoral from "@/assets/handprint-coral-solid.png";
-import handprintGreen from "@/assets/handprint-green-solid.png";
-import handprintPinkOne from "@/assets/handprint-pink-1-solid.png";
-import handprintPinkTwo from "@/assets/handprint-pink-2-solid.png";
-import handprintYellow from "@/assets/handprint-yellow-solid.png";
+import handprintBlue from "@/assets/handprint-blue-solid.webp";
+import handprintCoral from "@/assets/handprint-coral-solid.webp";
+import handprintGreen from "@/assets/handprint-green-solid.webp";
+import handprintPinkOne from "@/assets/handprint-pink-1-solid.webp";
+import handprintPinkTwo from "@/assets/handprint-pink-2-solid.webp";
+import handprintYellow from "@/assets/handprint-yellow-solid.webp";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -44,13 +44,13 @@ const scatter = (seed: number) => {
   const value = Math.sin(seed * 12.9898) * 43758.5453;
   return value - Math.floor(value);
 };
-const handprints = Array.from({ length: 144 }, (_, index) => {
+const handprints = Array.from({ length: 84 }, (_, index) => {
   const opening = openingHandprints[index];
   const x = opening?.x ?? -6 + scatter(index + 1) * 112;
   const y = opening?.y ?? -6 + scatter(index + 401) * 112;
   const rotation = opening?.rotation ?? -44 + scatter(index + 809) * 88;
-  const size = opening?.size ?? 42 + scatter(index + 1201) * 18;
-  const delay = 0.007 * index + 2.4 * (1 - Math.exp(-index / 15));
+  const size = opening?.size ?? 48 + scatter(index + 1201) * 18;
+  const delay = 0.006 * index + 1.7 * (1 - Math.exp(-index / 13));
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
@@ -229,8 +229,8 @@ function Index() {
                 } as CSSProperties}
                 src={src}
                 alt=""
-                width={816}
-                height={816}
+                width={480}
+                height={480}
               />
             ))}
           </div>
