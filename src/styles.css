@@ -264,10 +264,10 @@
   .journey-line span { position: absolute; left: 43%; top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
-  .focus-scene { isolation: isolate; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: var(--paint-pink); }
-  .focus-scene::before { content: ""; position: absolute; inset: -12%; z-index: -2; background: center / cover no-repeat url("./assets/handprint-pink-2-solid.webp"); opacity: .2; transform: rotate(-14deg) scale(1.25); filter: saturate(.8) contrast(1.08); }
-  .focus-scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: repeating-linear-gradient(97deg, color-mix(in oklab, var(--paper) 9%, transparent) 0 1px, transparent 1px 7px); opacity: .48; mix-blend-mode: soft-light; }
-  .focus-copy { width: min(91vw, 49rem); text-align: center; }
+  .focus-scene { isolation: isolate; overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
+  .focus-handprint-field { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; }
+  .focus-painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(15rem, var(--hand-size), 38rem); max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; backface-visibility: hidden; }
+  .focus-copy { position: relative; z-index: 1; width: min(91vw, 49rem); text-align: center; }
   .focus-step { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 2vw, 1.35rem); transform: rotate(-2deg); }
   .focus-copy h2 { margin: 0 auto clamp(2rem, 6vh, 4.5rem); max-width: 42rem; color: var(--paper); font-size: clamp(3rem, 6.5vw, 6.2rem); font-weight: 600; line-height: .9; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); }
   .focus-options { display: grid; width: min(100%, 38rem); margin: 0 auto; gap: clamp(.85rem, 2vh, 1.25rem); }

@@ -54,6 +54,22 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
+const focusHandprints = [
+  { src: handprintPinkOne, x: -8, y: 12, rotation: 31, size: 72 },
+  { src: handprintPinkTwo, x: 18, y: -8, rotation: -22, size: 66 },
+  { src: handprintCoral, x: 52, y: 4, rotation: 18, size: 58 },
+  { src: handprintPinkOne, x: 86, y: 9, rotation: -35, size: 70 },
+  { src: handprintPinkTwo, x: 108, y: 30, rotation: 26, size: 68 },
+  { src: handprintPinkOne, x: 3, y: 46, rotation: -14, size: 69 },
+  { src: handprintBlue, x: 35, y: 38, rotation: 38, size: 57 },
+  { src: handprintPinkTwo, x: 70, y: 43, rotation: -27, size: 72 },
+  { src: handprintPinkOne, x: 98, y: 62, rotation: 12, size: 67 },
+  { src: handprintPinkTwo, x: -5, y: 82, rotation: 29, size: 71 },
+  { src: handprintPinkOne, x: 28, y: 73, rotation: -39, size: 66 },
+  { src: handprintGreen, x: 57, y: 91, rotation: 20, size: 55 },
+  { src: handprintPinkTwo, x: 82, y: 78, rotation: -18, size: 70 },
+  { src: handprintPinkOne, x: 108, y: 98, rotation: 34, size: 73 },
+] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -257,6 +273,24 @@ function Index() {
               </div>
             </section>
             <section className="social-journey-scene focus-scene">
+              <div className="focus-handprint-field" aria-hidden="true">
+                {focusHandprints.map(({ src, x, y, rotation, size }, index) => (
+                  <img
+                    key={`focus-hand-${index}`}
+                    className="focus-painted-handprint"
+                    style={{
+                      "--hand-x": `${x}%`,
+                      "--hand-y": `${y}%`,
+                      "--hand-rotation": `${rotation}deg`,
+                      "--hand-size": `${size}vmax`,
+                    } as CSSProperties}
+                    src={src}
+                    alt=""
+                    width={480}
+                    height={480}
+                  />
+                ))}
+              </div>
               <Button variant="quiet" type="button" className="focus-back" onClick={() => setSocialStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
               <div className="focus-copy">
                 <p className="focus-step">Choose your path</p>
