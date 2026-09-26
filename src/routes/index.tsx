@@ -54,38 +54,6 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
-const focusHandprints = [
-  { src: handprintPinkOne, x: -8, y: 12, rotation: 31, size: 72 },
-  { src: handprintPinkTwo, x: 18, y: -8, rotation: -22, size: 66 },
-  { src: handprintCoral, x: 52, y: 4, rotation: 18, size: 58 },
-  { src: handprintPinkOne, x: 86, y: 9, rotation: -35, size: 70 },
-  { src: handprintPinkTwo, x: 108, y: 30, rotation: 26, size: 68 },
-  { src: handprintPinkTwo, x: 6, y: 24, rotation: -31, size: 70 },
-  { src: handprintPinkOne, x: 38, y: 20, rotation: 14, size: 74 },
-  { src: handprintPinkTwo, x: 70, y: 25, rotation: 37, size: 69 },
-  { src: handprintPinkOne, x: 3, y: 46, rotation: -14, size: 69 },
-  { src: handprintBlue, x: 35, y: 38, rotation: 38, size: 57 },
-  { src: handprintPinkTwo, x: 70, y: 43, rotation: -27, size: 72 },
-  { src: handprintPinkOne, x: 98, y: 62, rotation: 12, size: 67 },
-  { src: handprintPinkOne, x: 18, y: 55, rotation: 24, size: 76 },
-  { src: handprintPinkTwo, x: 52, y: 57, rotation: -42, size: 73 },
-  { src: handprintPinkOne, x: 83, y: 59, rotation: 17, size: 71 },
-  { src: handprintPinkTwo, x: -5, y: 82, rotation: 29, size: 71 },
-  { src: handprintPinkOne, x: 28, y: 73, rotation: -39, size: 66 },
-  { src: handprintGreen, x: 57, y: 91, rotation: 20, size: 55 },
-  { src: handprintPinkTwo, x: 82, y: 78, rotation: -18, size: 70 },
-  { src: handprintPinkOne, x: 108, y: 98, rotation: 34, size: 73 },
-  { src: handprintPinkOne, x: 8, y: 99, rotation: -17, size: 72 },
-  { src: handprintPinkTwo, x: 40, y: 89, rotation: 35, size: 75 },
-  { src: handprintPinkOne, x: 73, y: 101, rotation: -29, size: 69 },
-  { src: handprintPinkTwo, x: 34, y: 3, rotation: 42, size: 88 },
-  { src: handprintPinkOne, x: 67, y: 1, rotation: -38, size: 90 },
-  { src: handprintPinkTwo, x: 95, y: 18, rotation: 16, size: 84 },
-  { src: handprintPinkOne, x: 8, y: 66, rotation: -33, size: 88 },
-  { src: handprintPinkTwo, x: 48, y: 70, rotation: 28, size: 91 },
-  { src: handprintPinkOne, x: 88, y: 83, rotation: -24, size: 87 },
-  { src: handprintPinkTwo, x: 51, y: 106, rotation: 37, size: 90 },
-] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -290,7 +258,7 @@ function Index() {
             </section>
             <section className="social-journey-scene focus-scene">
               <div className="focus-handprint-field" aria-hidden="true">
-                {focusHandprints.map(({ src, x, y, rotation, size }, index) => (
+                {handprints.map(({ src, x, y, rotation, size }, index) => (
                   <img
                     key={`focus-hand-${index}`}
                     className="focus-painted-handprint"
