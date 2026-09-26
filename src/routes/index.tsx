@@ -44,6 +44,18 @@ const scatter = (seed: number) => {
   const value = Math.sin(seed * 12.9898) * 43758.5453;
   return value - Math.floor(value);
 };
+const gustFor = (x: number, y: number, seed: number) => {
+  const centeredX = x - 50;
+  const centeredY = y - 50;
+  const angle = Math.atan2(centeredY, centeredX) + (scatter(seed + 1901) - 0.5) * 0.7;
+  const distance = 96 + scatter(seed + 2203) * 54;
+  return {
+    x: Math.cos(angle) * distance,
+    y: Math.sin(angle) * distance,
+    rotation: (scatter(seed + 2503) - 0.5) * 150,
+    delay: scatter(seed + 2801) * 0.075,
+  };
+};
 const handprints = Array.from({ length: 84 }, (_, index) => {
   const opening = openingHandprints[index];
   const x = opening?.x ?? -6 + scatter(index + 1) * 112;
@@ -52,14 +64,14 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
   const size = opening?.size ?? 48 + scatter(index + 1201) * 18;
   const delay = 0.006 * index + 1.7 * (1 - Math.exp(-index / 13));
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
-  return { src, x, y, rotation, size, delay };
+  return { src, x, y, rotation, size, delay, gust: gustFor(x, y, index) };
 });
 const rightEdgeHandprints = [
   { src: handprintPinkOne, x: 104, y: 12, rotation: -24, size: 58, delay: 2.02 },
   { src: handprintPinkTwo, x: 116, y: 38, rotation: 31, size: 62, delay: 2.08 },
   { src: handprintPinkOne, x: 108, y: 66, rotation: -9, size: 64, delay: 2.14 },
   { src: handprintPinkTwo, x: 121, y: 91, rotation: 22, size: 60, delay: 2.2 },
-] as const;
+].map((handprint, index) => ({ ...handprint, gust: gustFor(handprint.x, handprint.y, index + 500) }));
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -233,7 +245,7 @@ function Index() {
           <div className="social-journey-track">
             <section className="social-journey-scene handprint-scene">
               <div className="handprint-field" aria-hidden="true">
-                {handprints.map(({ src, x, y, rotation, size, delay }, index) => (
+                {handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`hand-${index}`}
                     className="painted-handprint"
@@ -243,6 +255,10 @@ function Index() {
                       "--hand-rotation": `${rotation}deg`,
                       "--hand-size": `${size}vmax`,
                       "--hand-delay": `${delay}s`,
+                      "--gust-x": `${gust.x}vw`,
+                      "--gust-y": `${gust.y}vh`,
+                      "--gust-rotation": `${gust.rotation}deg`,
+                      "--gust-delay": `${gust.delay}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""
@@ -250,7 +266,7 @@ function Index() {
                     height={480}
                   />
                 ))}
-                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay }, index) => (
+                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`right-edge-hand-${index}`}
                     className="painted-handprint right-edge-handprint"
@@ -260,6 +276,10 @@ function Index() {
                       "--hand-rotation": `${rotation}deg`,
                       "--hand-size": `${size}vmax`,
                       "--hand-delay": `${delay}s`,
+                      "--gust-x": `${gust.x}vw`,
+                      "--gust-y": `${gust.y}vh`,
+                      "--gust-rotation": `${gust.rotation}deg`,
+                      "--gust-delay": `${gust.delay}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""
@@ -281,7 +301,7 @@ function Index() {
             </section>
             <section className="social-journey-scene focus-scene">
               <div className="focus-handprint-field" aria-hidden="true">
-                {handprints.map(({ src, x, y, rotation, size }, index) => (
+                {handprints.map(({ src, x, y, rotation, size, gust }, index) => (
                   <img
                     key={`focus-hand-${index}`}
                     className="focus-painted-handprint"
@@ -290,6 +310,10 @@ function Index() {
                       "--hand-y": `${y}%`,
                       "--hand-rotation": `${rotation}deg`,
                       "--hand-size": `${size}vmax`,
+                      "--gust-x": `${gust.x}vw`,
+                      "--gust-y": `${gust.y}vh`,
+                      "--gust-rotation": `${gust.rotation}deg`,
+                      "--gust-delay": `${gust.delay}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""

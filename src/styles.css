@@ -250,14 +250,11 @@
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: handprint-backdrop-in .12s ease-out both; }
-  .handprint-modal::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--paint-pink); opacity: 0; transition: opacity .55s ease-in-out; }
-  .handprint-modal.show-focus::before { opacity: 1; }
   .social-journey-track { position: absolute; inset: 0 auto 0 0; z-index: 1; width: 200%; display: flex; transform: translate3d(0, 0, 0) rotate(0); transition: transform 1.35s cubic-bezier(.45, 0, .25, 1); will-change: transform; }
   .handprint-modal.show-focus .social-journey-track { transform: translate3d(-50%, .15%, 0) rotate(.08deg); }
   .social-journey-scene { position: relative; width: 50%; height: 100%; flex: 0 0 50%; overflow: hidden; }
   .handprint-scene { z-index: 1; overflow: visible; }
-  .handprint-field { position: absolute; inset: 0; pointer-events: none; transition: opacity .7s ease-in-out .5s; }
-  .handprint-modal.show-focus .handprint-field, .handprint-modal.show-focus .focus-handprint-field { opacity: 0; }
+  .handprint-field { position: absolute; inset: 0; pointer-events: none; }
   .painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; opacity: 0; will-change: transform, opacity; backface-visibility: hidden; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.72); transform-origin: center; animation: handprint-stamp .24s cubic-bezier(.2,.74,.28,1) var(--hand-delay) both; }
   .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .7s both; }
   .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
@@ -269,7 +266,8 @@
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
   .focus-scene { isolation: isolate; overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
-  .focus-handprint-field { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; transition: opacity .7s ease-in-out .5s; }
+  .focus-scene::before { content: ""; position: absolute; inset: 0; z-index: -2; background: var(--paint-pink); }
+  .focus-handprint-field { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; }
   .focus-painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; backface-visibility: hidden; }
   .focus-copy { position: relative; z-index: 1; width: min(91vw, 49rem); text-align: center; }
   .focus-step { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 2vw, 1.35rem); transform: rotate(-2deg); }
@@ -287,7 +285,15 @@
   .focus-path span { position: absolute; right: 12%; top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
-  .handprint-modal.modal-closing { animation: handprint-close .48s ease-in both; }
+  .handprint-modal.modal-closing { animation: none; }
+  .handprint-modal.modal-closing .painted-handprint,
+  .handprint-modal.modal-closing .focus-painted-handprint { animation: handprint-gust .4s cubic-bezier(.4, 0, .8, .3) var(--gust-delay) both; }
+  .handprint-modal.modal-closing .handprint-content,
+  .handprint-modal.modal-closing .focus-copy,
+  .handprint-modal.modal-closing .focus-back,
+  .handprint-modal.modal-closing .focus-path,
+  .handprint-modal.modal-closing .handprint-close { animation: gust-copy-clear .14s ease-in both; }
+  .handprint-modal.modal-closing .focus-scene::before { animation: painted-canvas-clear .16s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -304,9 +310,11 @@
 @keyframes handprint-stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.72); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(1); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 @keyframes copy-centered-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 1rem)) rotate(-1deg) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); } }
-@keyframes handprint-close { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
+@keyframes handprint-gust { to { opacity: 0; transform: translate(calc(-50% + var(--gust-x)), calc(-50% + var(--gust-y))) rotate(calc(var(--hand-rotation) + var(--gust-rotation))) scale(.62); } }
+@keyframes gust-copy-clear { to { opacity: 0; transform: scale(.97); } }
+@keyframes painted-canvas-clear { to { opacity: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } .social-journey-track, .handprint-modal::before, .handprint-field, .focus-handprint-field { transition-duration: .01ms; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } .social-journey-track { transition-duration: .01ms; transition-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
