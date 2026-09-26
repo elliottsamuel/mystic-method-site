@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
+import stainlessSteelPanel from "@/assets/stainless-steel-panel.jpg";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -186,6 +187,7 @@ function Index() {
       {selected?.slug === "social-media" && (
         <div className={`steel-panel-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
           <section className="steel-panel" onMouseDown={(event) => event.stopPropagation()}>
+            <img className="steel-panel-photo" src={stainlessSteelPanel} alt="" width={1280} height={1536} aria-hidden="true" />
             <div className="steel-panel-sheen" aria-hidden="true" />
             <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="steel-panel-close"><X size={26} strokeWidth={1.8} /></Button>
             <div className="steel-panel-content">
