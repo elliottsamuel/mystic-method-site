@@ -11,4 +11,4 @@
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
 - Render the social-media reveal as individually scattered raster handprints stamped over the live prairie, accelerating from varied colors toward dense pink coverage before revealing the message; never use a grid, added backdrop color, or vector-style artwork because organic tactile realism is essential.
-- Continue the social experience as one horizontally traveling environment: accumulated overlapping raster handprints cross scene joins without a separate backdrop, while the persistent close control remains outside the moving track.
+- Continue the social experience as one horizontally traveling environment: late raster handprints extend beyond the right join before the scene eases into a shared solid-pink field, while the persistent close control remains outside the moving track.
