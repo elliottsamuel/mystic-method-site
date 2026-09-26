@@ -265,7 +265,7 @@
   .journey-continuous-line span { position: absolute; left: min(43vw, 34rem); top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
-  .focus-scene { isolation: isolate; overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
+  .focus-scene { isolation: isolate; z-index: 2; overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
   .focus-scene::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--paint-pink); }
   .focus-handprint-field { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
   .focus-painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; backface-visibility: hidden; }
@@ -286,6 +286,8 @@
   .handprint-modal.modal-closing { animation: none; }
   .handprint-modal.modal-closing:not(.show-focus) .handprint-scene .painted-handprint,
   .handprint-modal.modal-closing.show-focus .focus-scene .focus-painted-handprint { animation: handprint-gust .54s cubic-bezier(.4, 0, .8, .3) var(--gust-delay) both; }
+  .handprint-modal.modal-closing:not(.show-focus) .focus-painted-handprint,
+  .handprint-modal.modal-closing.show-focus .handprint-scene .painted-handprint { visibility: hidden; }
   .handprint-modal.modal-closing .handprint-content,
   .handprint-modal.modal-closing .focus-copy,
   .handprint-modal.modal-closing .focus-back,
