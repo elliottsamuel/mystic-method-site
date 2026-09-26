@@ -40,13 +40,13 @@ const openingHandprints = [
   { x: 18, y: 68, rotation: 38, size: 36 },
   { x: 52, y: 47, rotation: -5, size: 33 },
 ];
-const handprints = Array.from({ length: 88 }, (_, index) => {
+const handprints = Array.from({ length: 112 }, (_, index) => {
   const opening = openingHandprints[index];
   const x = opening?.x ?? -4 + ((index * 47 + index * index * 7) % 109);
   const y = opening?.y ?? -5 + ((index * 71 + index * index * 11) % 111);
   const rotation = opening?.rotation ?? -42 + ((index * 53) % 85);
-  const size = opening?.size ?? 29 + ((index * 17) % 15);
-  const delay = 0.014 * index + 0.56 * (1 - Math.exp(-index / 8));
+  const size = opening?.size ?? 36 + ((index * 17) % 18);
+  const delay = 0.013 * index + 0.58 * (1 - Math.exp(-index / 8));
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
