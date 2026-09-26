@@ -67,3 +67,4 @@
 - [x] Attach a continuing directional line and arrow to Next, then slide into the new focus question with three choices.
 - [x] Verify the scene transition and focus choices on mobile and desktop.
 - [x] Continue the accumulated handprint surface seamlessly into the focus scene, without extending the hidden prairie.
+- [ ] Extend handprint coverage beyond only the right edge, center the reveal copy, and soften the horizontal pan.
