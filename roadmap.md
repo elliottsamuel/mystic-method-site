@@ -65,4 +65,4 @@
 - [x] Smooth the handprint pacing, simplify the prints into cleaner solid shapes, and improve descriptor readability.
 
 - [x] Attach a continuing directional line and arrow to Next, then slide into the new focus question with three choices.
-- [ ] Verify the scene transition and focus choices on mobile and desktop.
+- [x] Verify the scene transition and focus choices on mobile and desktop.
