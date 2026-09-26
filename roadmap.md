@@ -54,8 +54,8 @@
 - [x] Restyle all five creation choices as expressive descriptor/object phrases and update the question copy.
 - [x] Replace the steel reveal with a handmade handprint sequence that resolves mostly pink with message and Next control.
 - [x] Verify handprint coverage, timing, typography, dismissal, and mobile/desktop layouts.
-- [ ] Stack each timber label with a white article/descriptor above an offset black object label, using hard shadows only.
-- [ ] Rebalance the creation prompt into two deliberate lines on mobile.
-- [ ] Rebuild the reveal on neutral paper with many smaller handprints, mostly pink only through accumulated paint.
-- [ ] Use an elegant light serif, remove the headline panel and Next inset line, and restyle the close control as torn white paper.
-- [ ] Verify the refined landing labels and reveal sequence on mobile and desktop.
+- [x] Stack each timber label with a white article/descriptor above an offset black object label, using hard shadows only.
+- [x] Rebalance the creation prompt into two deliberate lines on mobile.
+- [x] Rebuild the reveal on neutral paper with many smaller handprints, mostly pink only through accumulated paint.
+- [x] Use an elegant light serif, remove the headline panel and Next inset line, and restyle the close control as torn white paper.
+- [x] Verify the refined landing labels and reveal sequence on mobile and desktop.
