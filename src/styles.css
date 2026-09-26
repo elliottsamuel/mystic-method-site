@@ -250,17 +250,18 @@
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--paper); animation: handprint-backdrop-in .18s ease-out both; }
-  .handprint-field { position: absolute; inset: -8vmax; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); place-items: center; pointer-events: none; }
+  .handprint-field { position: absolute; inset: -8vmax; pointer-events: none; }
+  .handprint-layer { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); place-items: center; }
   .painted-handprint { width: clamp(9rem, 20vmax, 22rem); max-width: none; height: auto; opacity: 0; filter: saturate(1.05) contrast(1.03); transform: rotate(-9deg); animation: handprint-stamp .22s cubic-bezier(.15,.84,.3,1.14) var(--hand-delay) both; }
   .painted-handprint:nth-child(3n+1) { transform: rotate(-20deg); }
   .painted-handprint:nth-child(3n+2) { transform: rotate(14deg); }
   .painted-handprint:nth-child(4n) { transform: rotate(29deg); }
-  .painted-handprint:nth-child(n+13) { width: clamp(10rem, 22vmax, 24rem); }
-  .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out 1.75s both; }
+  .handprint-pink-layer .painted-handprint { width: clamp(10rem, 22vmax, 24rem); }
+  .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out 1.38s both; }
   .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .handprint-content { position: relative; z-index: 4; width: min(88vw, 52rem); height: 100svh; margin: auto; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 0 max(2.1rem, env(safe-area-inset-bottom)); pointer-events: none; }
-  .handprint-content h2 { align-self: center; max-width: 46rem; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.55rem, 6vw, 5.4rem); font-weight: 400; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-ink); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .42s ease-out 1.72s both; }
-  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 1.92s both; }
+  .handprint-content h2 { align-self: center; max-width: 46rem; color: var(--paint-ink); font-family: var(--font-display); font-size: clamp(2.55rem, 6vw, 5.4rem); font-weight: 400; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paper); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .42s ease-out 1.38s both; }
+  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 1.58s both; }
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
@@ -303,9 +304,10 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .handprint-field { inset: -7vmax; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(12, 1fr); }
+  .handprint-field { inset: -7vmax; }
+  .handprint-layer { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(9, 1fr); }
   .painted-handprint { width: clamp(8.5rem, 29vmax, 14rem); }
-  .painted-handprint:nth-child(n+13) { width: clamp(9rem, 31vmax, 15rem); }
+  .handprint-pink-layer .painted-handprint { width: clamp(9rem, 31vmax, 15rem); }
   .handprint-content { width: min(86vw, 28rem); padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); }
   .handprint-content h2 { font-size: clamp(2.4rem, 10.8vw, 3.7rem); line-height: .94; }
   .next-paper { min-width: 9.5rem; min-height: 4.25rem; font-size: 2rem; }

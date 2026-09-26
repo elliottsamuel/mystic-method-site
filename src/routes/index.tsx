@@ -32,8 +32,8 @@ const options = [
   { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
 
-const firstHandprints = [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintBlue, handprintPinkTwo, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo];
-const handprints = [...firstHandprints, ...Array.from({ length: 36 }, (_, index) => index % 2 === 0 ? handprintPinkOne : handprintPinkTwo)];
+const colorHandprints = Array.from({ length: 36 }, (_, index) => [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo][index % 6]);
+const pinkHandprints = Array.from({ length: 36 }, (_, index) => index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -196,9 +196,16 @@ function Index() {
       {selected?.slug === "social-media" && (
         <div className={`handprint-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="social-reveal-title" onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
           <div className="handprint-field" aria-hidden="true">
-            {handprints.map((src, index) => (
-              <img key={`${src}-${index}`} className="painted-handprint" style={{ "--hand-delay": `${index * 0.034}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
-            ))}
+            <div className="handprint-layer handprint-color-layer">
+              {colorHandprints.map((src, index) => (
+                <img key={`color-${index}`} className="painted-handprint" style={{ "--hand-delay": `${index * 0.018}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
+              ))}
+            </div>
+            <div className="handprint-layer handprint-pink-layer">
+              {pinkHandprints.map((src, index) => (
+                <img key={`pink-${index}`} className="painted-handprint" style={{ "--hand-delay": `${0.5 + index * 0.022}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
+              ))}
+            </div>
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
           <section className="handprint-content">
