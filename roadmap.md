@@ -51,6 +51,6 @@
 - [x] Verify the steel panel opens and closes cleanly on mobile and desktop.
 - [x] Replace the synthetic steel treatment with a photorealistic fabricated stainless-steel sign.
 - [x] Verify the photographed sign, content, rise, and close interaction on mobile and desktop.
-- [ ] Restyle all five creation choices as expressive descriptor/object phrases and update the question copy.
-- [ ] Replace the steel reveal with a handmade handprint sequence that resolves mostly pink with message and Next control.
-- [ ] Verify handprint coverage, timing, typography, dismissal, and mobile/desktop layouts.
+- [x] Restyle all five creation choices as expressive descriptor/object phrases and update the question copy.
+- [x] Replace the steel reveal with a handmade handprint sequence that resolves mostly pink with message and Next control.
+- [x] Verify handprint coverage, timing, typography, dismissal, and mobile/desktop layouts.
