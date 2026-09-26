@@ -63,3 +63,6 @@
 - [x] Replace the handprint grid with an accelerating, individually scattered takeover over the live prairie.
 - [x] Change the reveal message to the new two-line white copy and verify mobile and desktop.
 - [x] Smooth the handprint pacing, simplify the prints into cleaner solid shapes, and improve descriptor readability.
+
+- [ ] Attach a continuing directional line and arrow to Next, then slide into the new focus question with three choices.
+- [ ] Verify the scene transition and focus choices on mobile and desktop.
