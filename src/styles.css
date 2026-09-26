@@ -250,13 +250,13 @@
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: handprint-backdrop-in .12s ease-out both; }
-  .handprint-modal::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--paint-pink); opacity: 0; transition: opacity 1.35s ease-in-out; }
+  .handprint-modal::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--paint-pink); opacity: 0; transition: opacity .55s ease-in-out; }
   .handprint-modal.show-focus::before { opacity: 1; }
   .social-journey-track { position: absolute; inset: 0 auto 0 0; z-index: 1; width: 200%; display: flex; transform: translate3d(0, 0, 0) rotate(0); transition: transform 1.35s cubic-bezier(.45, 0, .25, 1); will-change: transform; }
   .handprint-modal.show-focus .social-journey-track { transform: translate3d(-50%, .15%, 0) rotate(.08deg); }
   .social-journey-scene { position: relative; width: 50%; height: 100%; flex: 0 0 50%; overflow: hidden; }
   .handprint-scene { z-index: 1; overflow: visible; }
-  .handprint-field { position: absolute; inset: 0; pointer-events: none; transition: opacity 1.15s ease-in-out .15s; }
+  .handprint-field { position: absolute; inset: 0; pointer-events: none; transition: opacity .7s ease-in-out .5s; }
   .handprint-modal.show-focus .handprint-field, .handprint-modal.show-focus .focus-handprint-field { opacity: 0; }
   .painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; opacity: 0; will-change: transform, opacity; backface-visibility: hidden; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.72); transform-origin: center; animation: handprint-stamp .24s cubic-bezier(.2,.74,.28,1) var(--hand-delay) both; }
   .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .7s both; }
@@ -269,7 +269,7 @@
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
   .focus-scene { isolation: isolate; overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
-  .focus-handprint-field { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; transition: opacity 1.15s ease-in-out .15s; }
+  .focus-handprint-field { position: absolute; inset: 0; z-index: -1; overflow: visible; pointer-events: none; transition: opacity .7s ease-in-out .5s; }
   .focus-painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; backface-visibility: hidden; }
   .focus-copy { position: relative; z-index: 1; width: min(91vw, 49rem); text-align: center; }
   .focus-step { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 2vw, 1.35rem); transform: rotate(-2deg); }
