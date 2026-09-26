@@ -86,6 +86,17 @@ function Index() {
   const [socialStep, setSocialStep] = useState<"reveal" | "focus">("reveal");
   const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
   const closeTimer = useRef<number | null>(null);
+  const panTimer = useRef<number | null>(null);
+  const [fields, setFields] = useState<{ reveal: boolean; focus: boolean }>({ reveal: true, focus: false });
+
+  const goToStep = (step: "reveal" | "focus") => {
+    if (panTimer.current) window.clearTimeout(panTimer.current);
+    setFields({ reveal: true, focus: true });
+    setSocialStep(step);
+    panTimer.current = window.setTimeout(() => {
+      setFields(step === "focus" ? { reveal: false, focus: true } : { reveal: true, focus: false });
+    }, 1450);
+  };
 
   const closeInfo = () => {
     if (closing) return;
@@ -111,8 +122,10 @@ function Index() {
     if (closing) return;
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
+      if (panTimer.current) window.clearTimeout(panTimer.current);
       setSelected(null);
       setSocialStep("reveal");
+      setFields({ reveal: true, focus: false });
       setFocusChoice(null);
       setClosing(null);
     }, 650);
@@ -238,7 +251,7 @@ function Index() {
           <div className="social-journey-track">
             <section className="social-journey-scene handprint-scene">
               <div className="handprint-field" aria-hidden="true">
-                {handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
+                {fields.reveal && handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`hand-${index}`}
                     className="painted-handprint"
@@ -255,11 +268,12 @@ function Index() {
                     } as CSSProperties}
                     src={src}
                     alt=""
+                    decoding="async"
                     width={480}
                     height={480}
                   />
                 ))}
-                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
+                {fields.reveal && rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`right-edge-hand-${index}`}
                     className="painted-handprint right-edge-handprint"
@@ -276,6 +290,7 @@ function Index() {
                     } as CSSProperties}
                     src={src}
                     alt=""
+                    decoding="async"
                     width={480}
                     height={480}
                   />
@@ -287,13 +302,13 @@ function Index() {
                   <span>The Mystic Method is about helping you channel your best ideas...</span>
                 </h2>
                 <div className="next-paper-wrap">
-                  <Button type="button" className="next-paper" onClick={() => setSocialStep("focus")}>Next</Button>
+                  <Button type="button" className="next-paper" onClick={() => goToStep("focus")}>Next</Button>
                 </div>
               </div>
             </section>
             <section className="social-journey-scene focus-scene">
               <div className="focus-handprint-field" aria-hidden="true">
-                {handprints.map(({ src, x, y, rotation, size, gust }, index) => (
+                {fields.focus && handprints.map(({ src, x, y, rotation, size, gust }, index) => (
                   <img
                     key={`focus-hand-${index}`}
                     className="focus-painted-handprint"
@@ -309,12 +324,13 @@ function Index() {
                     } as CSSProperties}
                     src={src}
                     alt=""
+                    decoding="async"
                     width={480}
                     height={480}
                   />
                 ))}
               </div>
-              <Button variant="quiet" type="button" className="focus-back" onClick={() => setSocialStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
+              <Button variant="quiet" type="button" className="focus-back" onClick={() => goToStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
               <div className="focus-copy">
                 <p className="focus-step">Choose your path</p>
                 <h2 id="focus-title">What do you want to focus on?</h2>
