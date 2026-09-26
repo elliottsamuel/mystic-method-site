@@ -220,10 +220,10 @@
   .info-trigger { width: 2rem !important; min-width: 2rem !important; height: 2rem !important; min-height: 2rem !important; aspect-ratio: 1; flex: 0 0 2rem; padding: 0 !important; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 18%, transparent); }
   .info-trigger svg { width: 1.05rem; height: 1.05rem; }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: .55rem 3.3rem; border: 0; border-radius: 0; background-color: transparent !important; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
+  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: .55rem 3.3rem; border: 0; border-radius: 0; background-color: transparent !important; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: .42rem; white-space: nowrap; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; }
-  .choice-descriptor { margin-left: -1.7rem; color: var(--paper) !important; font-family: var(--font-display); font-size: clamp(1.52rem, 2.6vw, 2.15rem); font-style: italic; font-weight: 700; line-height: .82; text-transform: none; text-shadow: 3px 3px 0 var(--foreground); }
-  .choice-thing { margin-left: 2rem; color: var(--foreground) !important; font-family: var(--font-condensed); font-size: clamp(1.18rem, 1.9vw, 1.65rem); font-weight: 600; line-height: .88; text-transform: uppercase; text-shadow: 2px 2px 0 color-mix(in oklab, var(--paper) 72%, transparent); }
+  .choice-descriptor { color: var(--paper) !important; font-family: var(--font-display); font-size: clamp(1.22rem, 2vw, 1.72rem); font-style: italic; font-weight: 700; line-height: .88; text-transform: none; text-shadow: 3px 3px 0 var(--foreground); }
+  .choice-thing { color: var(--foreground) !important; font-family: var(--font-condensed); font-size: clamp(1.38rem, 2.25vw, 1.9rem); font-weight: 600; line-height: .88; text-transform: uppercase; text-shadow: 2px 2px 0 color-mix(in oklab, var(--paper) 72%, transparent); }
   .choice-leaf:hover, .choice-leaf:focus-visible { background-color: transparent !important; filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
   .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 33.5%; background-image: url("./assets/choice-wood-social.png"); }
   .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 44.5%; background-image: url("./assets/choice-wood-app.png"); }
@@ -249,19 +249,14 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--paper); animation: handprint-backdrop-in .18s ease-out both; }
-  .handprint-field { position: absolute; inset: -8vmax; pointer-events: none; }
-  .handprint-layer { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(6, 1fr); place-items: center; }
-  .painted-handprint { width: clamp(9rem, 20vmax, 22rem); max-width: none; height: auto; opacity: 0; filter: saturate(1.05) contrast(1.03); transform: rotate(-9deg); animation: handprint-stamp .22s cubic-bezier(.15,.84,.3,1.14) var(--hand-delay) both; }
-  .painted-handprint:nth-child(3n+1) { transform: rotate(-20deg); }
-  .painted-handprint:nth-child(3n+2) { transform: rotate(14deg); }
-  .painted-handprint:nth-child(4n) { transform: rotate(29deg); }
-  .handprint-pink-layer .painted-handprint { width: clamp(10rem, 22vmax, 24rem); }
+  .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: handprint-backdrop-in .12s ease-out both; }
+  .handprint-field { position: absolute; inset: 0; pointer-events: none; }
+  .painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; opacity: 0; filter: saturate(1.08) contrast(1.04); transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.16); transform-origin: center; animation: handprint-stamp .2s cubic-bezier(.12,.86,.32,1.12) var(--hand-delay) both; }
   .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out 1.38s both; }
   .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .handprint-content { position: relative; z-index: 4; width: min(88vw, 52rem); height: 100svh; margin: auto; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 0 max(2.1rem, env(safe-area-inset-bottom)); pointer-events: none; }
-  .handprint-content h2 { align-self: center; max-width: 46rem; color: var(--paint-ink); font-family: var(--font-display); font-size: clamp(2.55rem, 6vw, 5.4rem); font-weight: 400; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paper); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .42s ease-out 1.38s both; }
-  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 1.58s both; }
+  .handprint-content h2 { align-self: center; max-width: 49rem; display: grid; gap: .7em; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.25rem, 5.2vw, 4.8rem); font-weight: 600; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .42s ease-out 2.02s both; }
+  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 2.18s both; }
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
@@ -280,7 +275,7 @@
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes handprint-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes handprint-stamp { 0% { opacity: 0; scale: .18; } 68% { opacity: 1; scale: 1.72; } 100% { opacity: 1; scale: 1.62; } }
+@keyframes handprint-stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.16); } 68% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(1.06); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(1); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 @keyframes handprint-close { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
 
@@ -291,8 +286,9 @@
   .prairie-intro h1 { font-size: 3.75rem; }
   .prairie-question { top: 21.8%; max-width: 17rem; font-size: 1.1rem; }
   .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: .45rem 2.4rem; }
-  .choice-descriptor { margin-left: -1.4rem; font-size: 1.48rem; }
-  .choice-thing { margin-left: 1.7rem; max-width: 13rem; font-size: 1.08rem; }
+  .choice-leaf { gap: .3rem; }
+  .choice-descriptor { font-size: clamp(.94rem, 4.2vw, 1.12rem); }
+  .choice-thing { font-size: clamp(1.08rem, 4.8vw, 1.28rem); }
   .leaf-social { top: 31.5%; }
   .leaf-app { top: 42.5%; }
   .leaf-web { top: 53.5%; }
@@ -304,11 +300,8 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .handprint-field { inset: -7vmax; }
-  .handprint-layer { grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(9, 1fr); }
-  .painted-handprint { width: clamp(8.5rem, 29vmax, 14rem); }
-  .handprint-pink-layer .painted-handprint { width: clamp(9rem, 31vmax, 15rem); }
+  .painted-handprint { width: clamp(11rem, calc(var(--hand-size) * 1.2), 20rem); }
   .handprint-content { width: min(86vw, 28rem); padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); }
-  .handprint-content h2 { font-size: clamp(2.4rem, 10.8vw, 3.7rem); line-height: .94; }
+  .handprint-content h2 { gap: .62em; font-size: clamp(2rem, 9.2vw, 3.15rem); line-height: .96; }
   .next-paper { min-width: 9.5rem; min-height: 4.25rem; font-size: 2rem; }
 }

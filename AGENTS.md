@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
-- Render the social-media reveal as sequential raster painted handprints that fill the frame, shift toward pink, then reveal the message and handmade Next control; avoid vector-style artwork because tactile realism is essential.
+- Render the social-media reveal as individually scattered raster handprints stamped over the live prairie, accelerating from varied colors toward dense pink coverage before revealing the message; never use a grid, added backdrop color, or vector-style artwork because organic tactile realism is essential.
