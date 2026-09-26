@@ -112,17 +112,10 @@ function Index() {
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
+      setSocialStep("reveal");
+      setFocusChoice(null);
       setClosing(null);
-    }, 480);
-  };
-
-  const finishSocialClose = () => {
-    if (closing !== "social") return;
-    if (closeTimer.current) window.clearTimeout(closeTimer.current);
-    setSelected(null);
-    setSocialStep("reveal");
-    setFocusChoice(null);
-    setClosing(null);
+    }, 650);
   };
 
   useEffect(() => {
@@ -241,7 +234,7 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`handprint-modal ${socialStep === "focus" ? "show-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby={socialStep === "focus" ? "focus-title" : "social-reveal-title"} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
+        <div className={`handprint-modal ${socialStep === "focus" ? "show-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby={socialStep === "focus" ? "focus-title" : "social-reveal-title"}>
           <div className="social-journey-track">
             <section className="social-journey-scene handprint-scene">
               <div className="handprint-field" aria-hidden="true">
@@ -294,7 +287,6 @@ function Index() {
                   <span>The Mystic Method is about helping you channel your best ideas...</span>
                 </h2>
                 <div className="next-paper-wrap">
-                  <span className="journey-line" aria-hidden="true"><span /></span>
                   <Button type="button" className="next-paper" onClick={() => setSocialStep("focus")}>Next</Button>
                 </div>
               </div>
@@ -341,8 +333,8 @@ function Index() {
                   ))}
                 </div>
               </div>
-              <div className="focus-path" aria-hidden="true"><span /></div>
             </section>
+            <div className="journey-continuous-line" aria-hidden="true"><span /></div>
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
         </div>
