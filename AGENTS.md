@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
-- Render the social-media reveal with a photographic underwater volume plus one lightweight WebGL refraction shader; cap pixel density and avoid physics simulation so realism remains reliable and performant.
+- Render the social-media reveal as one nearly full-screen stainless-steel panel that rises quickly from below and reverses downward on close.

@@ -1,5 +1,5 @@
-import { ClientOnly, createFileRoute } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
@@ -28,8 +28,6 @@ const options = [
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
-const WaterFillCanvas = lazy(() => import("@/components/WaterFillCanvas"));
-
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -63,7 +61,7 @@ function Index() {
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
       setClosing(null);
-    }, 1200);
+    }, 420);
   };
 
   const finishSocialClose = () => {
@@ -186,22 +184,15 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`water-fill-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
-          <div className="water-photo-volume" aria-hidden="true" />
-          <div className="water-render" aria-hidden="true">
-            <ClientOnly fallback={<div className="water-fallback" />}>
-              <Suspense fallback={<div className="water-fallback" />}>
-                <WaterFillCanvas closing={closing === "social"} />
-              </Suspense>
-            </ClientOnly>
-          </div>
-          <Button variant="quiet" aria-label="Close expanded view" onMouseDown={(event) => { event.stopPropagation(); closeSocial(); }} className="social-board-close"><X size={25} strokeWidth={1.8} /></Button>
-          <div className="water-content">
-            <div className="water-message" onMouseDown={(event) => event.stopPropagation()}>
+        <div className={`steel-panel-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
+          <section className="steel-panel" onMouseDown={(event) => event.stopPropagation()}>
+            <div className="steel-panel-sheen" aria-hidden="true" />
+            <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="steel-panel-close"><X size={26} strokeWidth={1.8} /></Button>
+            <div className="steel-panel-content">
               <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
               <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
             </div>
-          </div>
+          </section>
         </div>
       )}
 
