@@ -78,6 +78,13 @@ const focusHandprints = [
   { src: handprintPinkOne, x: 8, y: 99, rotation: -17, size: 72 },
   { src: handprintPinkTwo, x: 40, y: 89, rotation: 35, size: 75 },
   { src: handprintPinkOne, x: 73, y: 101, rotation: -29, size: 69 },
+  { src: handprintPinkTwo, x: 34, y: 3, rotation: 42, size: 88 },
+  { src: handprintPinkOne, x: 67, y: 1, rotation: -38, size: 90 },
+  { src: handprintPinkTwo, x: 95, y: 18, rotation: 16, size: 84 },
+  { src: handprintPinkOne, x: 8, y: 66, rotation: -33, size: 88 },
+  { src: handprintPinkTwo, x: 48, y: 70, rotation: 28, size: 91 },
+  { src: handprintPinkOne, x: 88, y: 83, rotation: -24, size: 87 },
+  { src: handprintPinkTwo, x: 51, y: 106, rotation: 37, size: 90 },
 ] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
