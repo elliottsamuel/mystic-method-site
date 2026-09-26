@@ -2,8 +2,8 @@
 
 ## What will change
 - Remove the separate pink backdrop and paper texture from the focus screen.
-- Continue the same live prairie and accumulated handmade handprints across the full two-screen journey.
-- Let oversized prints cross the join between screens so no edge, line, or visual break appears during the slide.
+- Continue the accumulated handmade handprint surface across the full two-screen journey; the hidden prairie does not extend into the focus screen.
+- Let oversized prints cross the join between screens so no edge, line, background change, or visual break appears during the slide.
 - Keep the existing focus question and three choices, restyled only as needed to sit naturally within the continued hand-painted scene.
 
 ## Motion and performance
