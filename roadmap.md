@@ -49,3 +49,5 @@
 - [x] Verify the rebuilt water fill and reverse drain visually on mobile and desktop.
 - [x] Replace the rejected water reveal with a fast, nearly full-screen stainless-steel panel and close control.
 - [x] Verify the steel panel opens and closes cleanly on mobile and desktop.
+- [x] Replace the synthetic steel treatment with a photorealistic fabricated stainless-steel sign.
+- [x] Verify the photographed sign, content, rise, and close interaction on mobile and desktop.
