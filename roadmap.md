@@ -62,4 +62,4 @@
 - [x] Return each timber choice to one line with a slightly larger object label.
 - [x] Replace the handprint grid with an accelerating, individually scattered takeover over the live prairie.
 - [x] Change the reveal message to the new two-line white copy and verify mobile and desktop.
-- [ ] Smooth the handprint pacing, simplify the prints into cleaner solid shapes, and improve descriptor readability.
+- [x] Smooth the handprint pacing, simplify the prints into cleaner solid shapes, and improve descriptor readability.
