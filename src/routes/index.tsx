@@ -257,6 +257,24 @@ function Index() {
               </div>
             </section>
             <section className="social-journey-scene focus-scene">
+              <div className="focus-handprint-field" aria-hidden="true">
+                {handprints.map(({ src, x, y, rotation, size }, index) => (
+                  <img
+                    key={`focus-hand-${index}`}
+                    className="focus-painted-handprint"
+                    style={{
+                      "--hand-x": `${x}%`,
+                      "--hand-y": `${y}%`,
+                      "--hand-rotation": `${rotation}deg`,
+                      "--hand-size": `${size}vmax`,
+                    } as CSSProperties}
+                    src={src}
+                    alt=""
+                    width={480}
+                    height={480}
+                  />
+                ))}
+              </div>
               <Button variant="quiet" type="button" className="focus-back" onClick={() => setSocialStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
               <div className="focus-copy">
                 <p className="focus-step">Choose your path</p>
