@@ -47,3 +47,5 @@
 - [x] Verify the waterline, submerged treatment, copy reveal, and dismissal on mobile and desktop.
 - [x] Replace the flat water tint with optically refracted grass, a dimensional meniscus, caustics, currents, and bubbles.
 - [x] Verify the rebuilt water fill and reverse drain visually on mobile and desktop.
+- [x] Replace the rejected water reveal with a fast, nearly full-screen stainless-steel panel and close control.
+- [x] Verify the steel panel opens and closes cleanly on mobile and desktop.
