@@ -187,7 +187,7 @@ function Index() {
       {selected?.slug === "social-media" && (
         <div className={`steel-panel-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
           <section className="steel-panel" onMouseDown={(event) => event.stopPropagation()}>
-            <img className="steel-panel-photo" src={stainlessSteelPanel} alt="" width={1280} height={1536} aria-hidden="true" />
+            <img className="steel-panel-photo" src={stainlessSteelPanel} alt="" width={1161} height={1476} aria-hidden="true" />
             <div className="steel-panel-sheen" aria-hidden="true" />
             <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="steel-panel-close"><X size={26} strokeWidth={1.8} /></Button>
             <div className="steel-panel-content">
