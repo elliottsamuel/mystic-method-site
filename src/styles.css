@@ -72,6 +72,10 @@
   --steel-mid: oklch(0.76 0.008 245);
   --steel-dark: oklch(0.53 0.009 245);
   --steel-ink: oklch(0.19 0.012 245);
+  --paint-pink: oklch(0.69 0.24 350);
+  --paint-pink-deep: oklch(0.48 0.22 350);
+  --paint-ink: oklch(0.18 0.045 350);
+  --paper-yellow: oklch(0.91 0.16 92);
   --card: oklch(0.96 0.024 102);
   --card-foreground: oklch(0.2 0.04 132);
   --popover: oklch(0.96 0.024 102);
@@ -210,12 +214,14 @@
   .grass-blade-f14 { left: 86%; width: 1.7rem; height: 93%; background-position: 44.44% 0; animation-name: blade-breeze-b; animation-duration: 4.6s; animation-delay: -1.9s; }
   .prairie-intro { position: absolute; z-index: 8; top: 5.5%; left: 50%; width: min(94%, 68rem); transform: translateX(-50%); text-align: center; color: var(--paper); text-shadow: 0 2px 18px var(--background); }
   .prairie-intro h1 { font-size: clamp(4.1rem, 7.8vw, 7.6rem); font-weight: 700; line-height: .88; }
-  .prairie-question { position: absolute; z-index: 11; top: 26%; left: 50%; display: flex; align-items: center; gap: .5rem; transform: translateX(-50%); color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 600; white-space: nowrap; text-shadow: 0 2px 12px var(--background); }
+  .prairie-question { position: absolute; z-index: 11; top: 25%; left: 50%; width: min(90vw, 34rem); display: flex; align-items: center; justify-content: center; gap: .5rem; transform: translateX(-50%); color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.18rem, 1.8vw, 1.55rem); font-weight: 600; line-height: 1.08; text-align: center; text-shadow: 0 2px 12px var(--background); }
   .info-trigger { width: 2rem !important; min-width: 2rem !important; height: 2rem !important; min-height: 2rem !important; aspect-ratio: 1; flex: 0 0 2rem; padding: 0 !important; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 18%, transparent); }
   .info-trigger svg { width: 1.05rem; height: 1.05rem; }
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
-  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: 0 3.3rem; border: 0; border-radius: 0; background-color: transparent !important; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); font-family: var(--font-condensed); font-size: clamp(1.58rem, 2.35vw, 2rem); font-weight: 600; line-height: .95; text-transform: uppercase; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
+  .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: .8rem 3.3rem; border: 0; border-radius: 0; background-color: transparent !important; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); display: flex; align-items: baseline; justify-content: center; gap: .42rem; white-space: normal; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; color: var(--foreground); text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 50%, transparent); }
+  .choice-descriptor { font-family: var(--font-display); font-size: clamp(1.58rem, 2.7vw, 2.25rem); font-style: italic; font-weight: 700; line-height: .9; text-transform: none; }
+  .choice-thing { font-family: var(--font-condensed); font-size: clamp(1.25rem, 2vw, 1.75rem); font-weight: 600; line-height: .92; text-transform: uppercase; }
   .choice-leaf:hover, .choice-leaf:focus-visible { background-color: transparent !important; filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
   .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 33.5%; background-image: url("./assets/choice-wood-social.png"); }
   .leaf-app { --plank-angle: .85deg; --plank-shift: .8rem; top: 44.5%; background-image: url("./assets/choice-wood-app.png"); }
@@ -241,19 +247,46 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .steel-panel-modal { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden; padding: clamp(.8rem, 2.5vw, 1.5rem); background: color-mix(in oklab, var(--background) 18%, transparent); }
-  .steel-panel { position: relative; width: calc(100vw - clamp(1rem, 3vw, 2.5rem)); height: calc(100svh - clamp(1rem, 3vw, 2.5rem)); overflow: hidden; border-radius: .35rem; background: var(--steel-mid); box-shadow: 0 2.2rem 5.5rem color-mix(in oklab, var(--background) 70%, transparent); transform-origin: center bottom; animation: steel-panel-rise .42s cubic-bezier(.17,.88,.32,1.12) both; }
-  .steel-panel-photo { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; }
-  .steel-panel-grass { position: absolute; left: -4%; right: -4%; bottom: -1.5%; z-index: 3; height: clamp(4rem, 14vh, 9rem); pointer-events: none; background-repeat: repeat-x; background-position: center bottom; background-size: auto 100%; filter: brightness(.92) saturate(1.05); }
-  .steel-panel-sheen { position: absolute; inset: 2.5%; z-index: 1; pointer-events: none; border-radius: .4rem; background: linear-gradient(105deg, transparent 40%, color-mix(in oklab, var(--paper) 18%, transparent) 49%, transparent 58%); transform: translateX(-45%); mix-blend-mode: screen; animation: steel-sheen 1.1s ease-out .2s both; }
-  .steel-panel-content { position: relative; z-index: 2; width: min(70%, 42rem); height: 100%; margin: auto; display: grid; align-content: center; gap: 1.5rem; color: var(--steel-ink); font-family: var(--font-display); font-size: clamp(1.4rem, 3vw, 2.2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px color-mix(in oklab, var(--steel-light) 75%, transparent); animation: steel-copy-arrive .3s ease-out .34s both; }
-  .steel-panel-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 4; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--foreground) 35%, transparent); border-radius: 9999px; color: var(--foreground) !important; background: color-mix(in oklab, var(--paper) 48%, transparent); box-shadow: 0 4px 14px color-mix(in oklab, var(--foreground) 18%, transparent); backdrop-filter: blur(6px); }
-  .steel-panel-close:hover, .steel-panel-close:focus-visible { background: color-mix(in oklab, var(--paper) 78%, transparent); }
+  .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--paper); animation: handprint-backdrop-in .18s ease-out both; }
+  .handprint-field { position: absolute; inset: -12vmax; pointer-events: none; }
+  .painted-handprint { position: absolute; width: clamp(14rem, 34vmax, 38rem); height: auto; opacity: 0; filter: saturate(1.05) contrast(1.03); transform: translate(-50%, -50%) rotate(var(--hand-rotate)) scale(.28); animation: handprint-stamp .32s cubic-bezier(.15,.84,.3,1.18) var(--hand-delay) both; }
+  .handprint-01 { --hand-delay: .02s; --hand-rotate: -24deg; left: 9%; top: 14%; }
+  .handprint-02 { --hand-delay: .10s; --hand-rotate: 19deg; left: 40%; top: 4%; }
+  .handprint-03 { --hand-delay: .18s; --hand-rotate: -8deg; left: 76%; top: 14%; }
+  .handprint-04 { --hand-delay: .26s; --hand-rotate: 31deg; left: 95%; top: 36%; }
+  .handprint-05 { --hand-delay: .34s; --hand-rotate: 12deg; left: 18%; top: 42%; }
+  .handprint-06 { --hand-delay: .42s; --hand-rotate: -35deg; left: 54%; top: 31%; }
+  .handprint-07 { --hand-delay: .50s; --hand-rotate: -12deg; left: 82%; top: 60%; }
+  .handprint-08 { --hand-delay: .58s; --hand-rotate: 25deg; left: 3%; top: 72%; }
+  .handprint-09 { --hand-delay: .66s; --hand-rotate: 8deg; left: 44%; top: 69%; }
+  .handprint-10 { --hand-delay: .74s; --hand-rotate: -28deg; left: 72%; top: 91%; }
+  .handprint-11 { --hand-delay: .82s; --hand-rotate: 17deg; left: 28%; top: 98%; }
+  .handprint-12 { --hand-delay: .90s; --hand-rotate: 36deg; left: 104%; top: 91%; }
+  .handprint-13 { --hand-delay: .98s; --hand-rotate: -4deg; left: 58%; top: 8%; }
+  .handprint-14 { --hand-delay: 1.06s; --hand-rotate: 22deg; left: 5%; top: 28%; }
+  .handprint-15 { --hand-delay: 1.14s; --hand-rotate: -21deg; left: 96%; top: 8%; }
+  .handprint-16 { --hand-delay: 1.22s; --hand-rotate: 7deg; left: 37%; top: 28%; }
+  .handprint-17 { --hand-delay: 1.30s; --hand-rotate: -31deg; left: 67%; top: 48%; }
+  .handprint-18 { --hand-delay: 1.38s; --hand-rotate: 28deg; left: 13%; top: 58%; }
+  .handprint-19 { --hand-delay: 1.46s; --hand-rotate: -10deg; left: 38%; top: 51%; }
+  .handprint-20 { --hand-delay: 1.54s; --hand-rotate: 14deg; left: 94%; top: 73%; }
+  .handprint-21 { --hand-delay: 1.62s; --hand-rotate: 34deg; left: 59%; top: 76%; }
+  .handprint-22 { --hand-delay: 1.70s; --hand-rotate: -19deg; left: 16%; top: 88%; }
+  .handprint-23 { --hand-delay: 1.78s; --hand-rotate: 3deg; left: 89%; top: 27%; }
+  .handprint-24 { --hand-delay: 1.86s; --hand-rotate: 26deg; left: 49%; top: 100%; }
+  .handprint-25 { --hand-delay: 1.94s; --hand-rotate: -28deg; left: 2%; top: 104%; }
+  .handprint-26 { --hand-delay: 2.02s; --hand-rotate: 11deg; left: 104%; top: 52%; }
+  .handprint-27 { --hand-delay: 2.10s; --hand-rotate: -16deg; left: 73%; top: 18%; }
+  .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.1rem; min-width: 3.1rem; height: 3.1rem; min-height: 3.1rem; padding: 0; border: 2px solid var(--paint-ink); border-radius: 9999px; color: var(--paint-ink) !important; background: var(--paper-yellow); box-shadow: 3px 4px 0 color-mix(in oklab, var(--paint-ink) 75%, transparent); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out 2.25s both; }
+  .handprint-content { position: relative; z-index: 4; width: min(88vw, 52rem); height: 100svh; margin: auto; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 0 max(2.1rem, env(safe-area-inset-bottom)); pointer-events: none; }
+  .handprint-content h2 { align-self: center; max-width: 48rem; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.65rem, 6.5vw, 5.8rem); font-weight: 700; line-height: .88; text-align: center; text-wrap: balance; text-shadow: 0 3px 0 color-mix(in oklab, var(--paint-ink) 42%, transparent), 0 9px 25px color-mix(in oklab, var(--paint-ink) 46%, transparent); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .48s ease-out 2.32s both; }
+  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .38s ease-out 2.58s both; }
+  .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
+  .next-paper::after { content: ""; position: absolute; inset: 13% 9%; border: 2px solid color-mix(in oklab, var(--paint-ink) 55%, transparent); transform: rotate(1deg); pointer-events: none; }
+  .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
-  .steel-panel-modal.modal-closing { animation: steel-modal-close .42s ease-in both; }
-  .steel-panel-modal.modal-closing .steel-panel { animation: steel-panel-drop .42s cubic-bezier(.55,0,.9,.42) both; }
-  .steel-panel-modal.modal-closing .steel-panel-content { animation: steel-copy-leave .15s ease-in both; }
+  .handprint-modal.modal-closing { animation: handprint-close .48s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -266,20 +299,21 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
-@keyframes steel-panel-rise { from { opacity: .65; transform: translateY(115%) scale(.93) rotate(0deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(-1.4deg); } }
-@keyframes steel-panel-drop { from { opacity: 1; transform: translateY(0) scale(1) rotate(-1.4deg); } to { opacity: .5; transform: translateY(115%) scale(.94) rotate(0deg); } }
-@keyframes steel-modal-close { from { background: color-mix(in oklab, var(--background) 18%, transparent); } to { background: transparent; } }
-@keyframes steel-copy-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
-@keyframes steel-copy-leave { from { opacity: 1; } to { opacity: 0; } }
-@keyframes steel-sheen { from { transform: translateX(-38%); } to { transform: translateX(38%); } }
+@keyframes handprint-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes handprint-stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--hand-rotate)) scale(.28); } 68% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotate)) scale(1.06); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotate)) scale(1); } }
+@keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
+@keyframes handprint-close { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .steel-panel-modal, .steel-panel-modal * { animation-duration: .01ms; animation-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
   .prairie-intro h1 { font-size: 3.75rem; }
-  .prairie-question { top: 23%; font-size: 1.05rem; }
-  .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: 0 2.4rem; font-size: 1.52rem; }
+  .prairie-question { top: 22.5%; max-width: 16rem; font-size: 1.1rem; }
+  .prairie-question > span { max-width: 12rem; }
+  .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: .65rem 2.4rem; gap: .32rem; }
+  .choice-descriptor { font-size: 1.55rem; }
+  .choice-thing { max-width: 10rem; font-size: 1.18rem; }
   .leaf-social { top: 31.5%; }
   .leaf-app { top: 42.5%; }
   .leaf-web { top: 53.5%; }
@@ -291,6 +325,8 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .steel-panel { width: calc(100vw - 1rem); height: calc(100svh - 1rem); }
-  .steel-panel-content { width: min(82%, 25rem); font-size: clamp(1.25rem, 5.3vw, 1.65rem); }
+  .painted-handprint { width: clamp(15rem, 43vmax, 26rem); }
+  .handprint-content { width: min(86vw, 28rem); padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); }
+  .handprint-content h2 { font-size: clamp(2.65rem, 12vw, 4.1rem); line-height: .9; }
+  .next-paper { min-width: 9.5rem; min-height: 4.25rem; font-size: 2rem; }
 }
