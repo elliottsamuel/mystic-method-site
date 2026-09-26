@@ -32,8 +32,28 @@ const options = [
   { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
 
-const colorHandprints = Array.from({ length: 36 }, (_, index) => [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo][index % 6]);
-const pinkHandprints = Array.from({ length: 36 }, (_, index) => index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
+const handprintSources = [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo];
+const openingHandprints = [
+  { x: 24, y: 12, rotation: -18, size: 34 },
+  { x: 76, y: 88, rotation: 24, size: 38 },
+  { x: 82, y: 28, rotation: -34, size: 31 },
+  { x: 18, y: 68, rotation: 38, size: 36 },
+  { x: 52, y: 47, rotation: -5, size: 33 },
+];
+const scatter = (seed: number) => {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  return value - Math.floor(value);
+};
+const handprints = Array.from({ length: 144 }, (_, index) => {
+  const opening = openingHandprints[index];
+  const x = opening?.x ?? -6 + scatter(index + 1) * 112;
+  const y = opening?.y ?? -6 + scatter(index + 401) * 112;
+  const rotation = opening?.rotation ?? -44 + scatter(index + 809) * 88;
+  const size = opening?.size ?? 42 + scatter(index + 1201) * 18;
+  const delay = 0.011 * index + 0.6 * (1 - Math.exp(-index / 8));
+  const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
+  return { src, x, y, rotation, size, delay };
+});
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -196,20 +216,30 @@ function Index() {
       {selected?.slug === "social-media" && (
         <div className={`handprint-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="social-reveal-title" onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
           <div className="handprint-field" aria-hidden="true">
-            <div className="handprint-layer handprint-color-layer">
-              {colorHandprints.map((src, index) => (
-                <img key={`color-${index}`} className="painted-handprint" style={{ "--hand-delay": `${index * 0.018}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
-              ))}
-            </div>
-            <div className="handprint-layer handprint-pink-layer">
-              {pinkHandprints.map((src, index) => (
-                <img key={`pink-${index}`} className="painted-handprint" style={{ "--hand-delay": `${0.5 + index * 0.022}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
-              ))}
-            </div>
+            {handprints.map(({ src, x, y, rotation, size, delay }, index) => (
+              <img
+                key={`hand-${index}`}
+                className="painted-handprint"
+                style={{
+                  "--hand-x": `${x}%`,
+                  "--hand-y": `${y}%`,
+                  "--hand-rotation": `${rotation}deg`,
+                  "--hand-size": `${size}vmax`,
+                  "--hand-delay": `${delay}s`,
+                } as CSSProperties}
+                src={src}
+                alt=""
+                width={816}
+                height={816}
+              />
+            ))}
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
           <section className="handprint-content">
-            <h2 id="social-reveal-title">There’s only one thing standing between you and a viral social media post.</h2>
+            <h2 id="social-reveal-title">
+              <span>Whatever you want to create is easier than you think.</span>
+              <span>The Mystic Method is about helping you channel your best ideas...</span>
+            </h2>
             <div className="next-paper-wrap">
               <Button type="button" className="next-paper">Next</Button>
             </div>

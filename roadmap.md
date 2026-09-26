@@ -59,3 +59,6 @@
 - [x] Rebuild the reveal on neutral paper with many smaller handprints, mostly pink only through accumulated paint.
 - [x] Use an elegant light serif, remove the headline panel and Next inset line, and restyle the close control as torn white paper.
 - [x] Verify the refined landing labels and reveal sequence on mobile and desktop.
+- [x] Return each timber choice to one line with a slightly larger object label.
+- [x] Replace the handprint grid with an accelerating, individually scattered takeover over the live prairie.
+- [x] Change the reveal message to the new two-line white copy and verify mobile and desktop.
