@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
@@ -25,24 +25,15 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { descriptor: "Viral", thing: "social media post", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
-  { descriptor: "Engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
-  { descriptor: "Effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
-  { descriptor: "Captivating", thing: "marketing", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
-  { descriptor: "World-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
+  { lead: "A viral", thing: "social media post", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
+  { lead: "An engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
+  { lead: "An effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
+  { lead: "A captivating", thing: "marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
+  { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
 
-const handprints = [
-  [handprintBlue, "handprint-01"], [handprintYellow, "handprint-02"], [handprintCoral, "handprint-03"],
-  [handprintGreen, "handprint-04"], [handprintPinkOne, "handprint-05"], [handprintBlue, "handprint-06"],
-  [handprintPinkTwo, "handprint-07"], [handprintYellow, "handprint-08"], [handprintCoral, "handprint-09"],
-  [handprintPinkOne, "handprint-10"], [handprintGreen, "handprint-11"], [handprintPinkTwo, "handprint-12"],
-  [handprintPinkOne, "handprint-13"], [handprintPinkTwo, "handprint-14"], [handprintCoral, "handprint-15"],
-  [handprintPinkOne, "handprint-16"], [handprintPinkTwo, "handprint-17"], [handprintPinkOne, "handprint-18"],
-  [handprintPinkTwo, "handprint-19"], [handprintYellow, "handprint-20"], [handprintPinkOne, "handprint-21"],
-  [handprintPinkTwo, "handprint-22"], [handprintPinkOne, "handprint-23"], [handprintPinkTwo, "handprint-24"],
-  [handprintPinkOne, "handprint-25"], [handprintPinkTwo, "handprint-26"], [handprintPinkOne, "handprint-27"],
-] as const;
+const colorHandprints = Array.from({ length: 36 }, (_, index) => [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo][index % 6]);
+const pinkHandprints = Array.from({ length: 36 }, (_, index) => index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -150,14 +141,14 @@ function Index() {
         </div>
 
         <div className="prairie-question">
-          <span>What do you want to create?</span>
+          <span className="prairie-question-copy"><span>What do you</span><span>want to create?</span></span>
           <Button variant="quiet" aria-label="About The Mystic Method" onClick={() => setShowInfo(true)} className="info-trigger"><Info aria-hidden="true" /></Button>
         </div>
 
         <div className="leaf-field">
           {options.map((option) => (
             <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
-              <span className="choice-descriptor">{option.descriptor}</span>
+              <span className="choice-descriptor">{option.lead}</span>
               <span className="choice-thing">{option.thing}</span>
             </Button>
           ))}
@@ -205,11 +196,18 @@ function Index() {
       {selected?.slug === "social-media" && (
         <div className={`handprint-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="social-reveal-title" onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
           <div className="handprint-field" aria-hidden="true">
-            {handprints.map(([src, className], index) => (
-              <img key={`${className}-${index}`} className={`painted-handprint ${className}`} src={src} alt="" width={816} height={816} />
-            ))}
+            <div className="handprint-layer handprint-color-layer">
+              {colorHandprints.map((src, index) => (
+                <img key={`color-${index}`} className="painted-handprint" style={{ "--hand-delay": `${index * 0.018}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
+              ))}
+            </div>
+            <div className="handprint-layer handprint-pink-layer">
+              {pinkHandprints.map((src, index) => (
+                <img key={`pink-${index}`} className="painted-handprint" style={{ "--hand-delay": `${0.5 + index * 0.022}s` } as CSSProperties} src={src} alt="" width={816} height={816} />
+              ))}
+            </div>
           </div>
-          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><X size={27} strokeWidth={2} /></Button>
+          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
           <section className="handprint-content">
             <h2 id="social-reveal-title">There’s only one thing standing between you and a viral social media post.</h2>
             <div className="next-paper-wrap">
