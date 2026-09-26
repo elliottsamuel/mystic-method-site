@@ -40,13 +40,17 @@ const openingHandprints = [
   { x: 18, y: 68, rotation: 38, size: 36 },
   { x: 52, y: 47, rotation: -5, size: 33 },
 ];
-const handprints = Array.from({ length: 112 }, (_, index) => {
+const scatter = (seed: number) => {
+  const value = Math.sin(seed * 12.9898) * 43758.5453;
+  return value - Math.floor(value);
+};
+const handprints = Array.from({ length: 144 }, (_, index) => {
   const opening = openingHandprints[index];
-  const x = opening?.x ?? -4 + ((index * 47 + index * index * 7) % 109);
-  const y = opening?.y ?? -5 + ((index * 71 + index * index * 11) % 111);
-  const rotation = opening?.rotation ?? -42 + ((index * 53) % 85);
-  const size = opening?.size ?? 36 + ((index * 17) % 18);
-  const delay = 0.013 * index + 0.58 * (1 - Math.exp(-index / 8));
+  const x = opening?.x ?? -6 + scatter(index + 1) * 112;
+  const y = opening?.y ?? -6 + scatter(index + 401) * 112;
+  const rotation = opening?.rotation ?? -44 + scatter(index + 809) * 88;
+  const size = opening?.size ?? 42 + scatter(index + 1201) * 18;
+  const delay = 0.011 * index + 0.6 * (1 - Math.exp(-index / 8));
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
