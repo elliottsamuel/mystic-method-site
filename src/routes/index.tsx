@@ -189,6 +189,7 @@ function Index() {
           <section className="steel-panel" onMouseDown={(event) => event.stopPropagation()}>
             <img className="steel-panel-photo" src={stainlessSteelPanel} alt="" width={1024} height={1536} aria-hidden="true" />
             <div className="steel-panel-sheen" aria-hidden="true" />
+            <div className="steel-panel-grass" style={{ backgroundImage: `url(${grassBladesSheet})` }} aria-hidden="true" />
             <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="steel-panel-close"><X size={26} strokeWidth={1.8} /></Button>
             <div className="steel-panel-content">
               <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>

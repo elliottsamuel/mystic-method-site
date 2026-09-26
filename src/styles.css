@@ -266,8 +266,8 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
-@keyframes steel-panel-rise { from { opacity: .65; transform: translateY(115%) scale(.93); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes steel-panel-drop { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: .5; transform: translateY(115%) scale(.94); } }
+@keyframes steel-panel-rise { from { opacity: .65; transform: translateY(115%) scale(.93) rotate(0deg); } to { opacity: 1; transform: translateY(0) scale(1) rotate(-1.4deg); } }
+@keyframes steel-panel-drop { from { opacity: 1; transform: translateY(0) scale(1) rotate(-1.4deg); } to { opacity: .5; transform: translateY(115%) scale(.94) rotate(0deg); } }
 @keyframes steel-modal-close { from { background: color-mix(in oklab, var(--background) 18%, transparent); } to { background: transparent; } }
 @keyframes steel-copy-arrive { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
 @keyframes steel-copy-leave { from { opacity: 1; } to { opacity: 0; } }
