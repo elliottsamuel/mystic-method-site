@@ -250,15 +250,37 @@
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: handprint-backdrop-in .12s ease-out both; }
+  .social-journey-track { position: absolute; inset: 0 auto 0 0; width: 200%; display: flex; transform: translate3d(0, 0, 0); transition: transform .9s cubic-bezier(.72, 0, .2, 1); will-change: transform; }
+  .handprint-modal.show-focus .social-journey-track { transform: translate3d(-50%, 0, 0); }
+  .social-journey-scene { position: relative; width: 50%; height: 100%; flex: 0 0 50%; overflow: hidden; }
   .handprint-field { position: absolute; inset: 0; pointer-events: none; }
   .painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; opacity: 0; will-change: transform, opacity; backface-visibility: hidden; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.72); transform-origin: center; animation: handprint-stamp .24s cubic-bezier(.2,.74,.28,1) var(--hand-delay) both; }
   .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .7s both; }
   .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .handprint-content { position: relative; z-index: 4; width: min(88vw, 52rem); height: 100svh; margin: auto; display: grid; grid-template-rows: 1fr auto; align-items: center; justify-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 0 max(2.1rem, env(safe-area-inset-bottom)); pointer-events: none; }
   .handprint-content h2 { align-self: center; max-width: 49rem; display: grid; gap: .7em; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.25rem, 5.2vw, 4.8rem); font-weight: 600; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); opacity: 0; transform: translateY(1rem) rotate(-1deg); animation: copy-handmade-in .42s ease-out 2.45s both; }
-  .next-paper-wrap { padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 2.6s both; }
+  .next-paper-wrap { position: relative; width: 100vw; display: grid; place-items: center; padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 2.6s both; }
+  .journey-line { position: absolute; z-index: -1; top: calc(50% - .5rem); left: calc(50% + 2.75rem); width: max(66vw, 34rem); border-top: 3px solid var(--paper-yellow); transform: rotate(-1deg); transform-origin: left center; }
+  .journey-line span { position: absolute; left: 43%; top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
   .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
+  .focus-scene { isolation: isolate; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: var(--paint-pink); }
+  .focus-scene::before { content: ""; position: absolute; inset: -12%; z-index: -2; background: center / cover no-repeat url("./assets/handprint-pink-2-solid.webp"); opacity: .2; transform: rotate(-14deg) scale(1.25); filter: saturate(.8) contrast(1.08); }
+  .focus-scene::after { content: ""; position: absolute; inset: 0; z-index: -1; background-image: repeating-linear-gradient(97deg, color-mix(in oklab, var(--paper) 9%, transparent) 0 1px, transparent 1px 7px); opacity: .48; mix-blend-mode: soft-light; }
+  .focus-copy { width: min(91vw, 49rem); text-align: center; }
+  .focus-step { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 2vw, 1.35rem); transform: rotate(-2deg); }
+  .focus-copy h2 { margin: 0 auto clamp(2rem, 6vh, 4.5rem); max-width: 42rem; color: var(--paper); font-size: clamp(3rem, 6.5vw, 6.2rem); font-weight: 600; line-height: .9; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); }
+  .focus-options { display: grid; width: min(100%, 38rem); margin: 0 auto; gap: clamp(.85rem, 2vh, 1.25rem); }
+  .focus-option { position: relative; width: 100%; min-height: clamp(4.8rem, 9vh, 6.2rem); padding: .75rem 2rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--paint-ink) !important; clip-path: polygon(1% 8%, 11% 3%, 24% 6%, 39% 2%, 55% 5%, 70% 1%, 86% 6%, 99% 3%, 97% 30%, 100% 51%, 97% 72%, 99% 96%, 82% 93%, 68% 98%, 51% 94%, 34% 98%, 18% 94%, 2% 98%, 4% 70%, 1% 48%, 4% 27%); font-family: var(--font-condensed); font-size: clamp(1.65rem, 3.2vw, 2.55rem); font-weight: 600; text-transform: uppercase; transition: transform .18s ease, filter .18s ease; }
+  .focus-option-1 { transform: rotate(-1.2deg) translateX(-1.2rem); background: var(--paper-yellow) !important; }
+  .focus-option-2 { transform: rotate(.8deg) translateX(1rem); }
+  .focus-option-3 { transform: rotate(-.5deg) translateX(-.35rem); background: color-mix(in oklab, var(--paper) 82%, var(--paint-pink)) !important; }
+  .focus-option:hover, .focus-option:focus-visible { filter: brightness(1.05); transform: rotate(0) translateX(0) scale(1.025); }
+  .focus-option[aria-pressed="true"] { color: var(--paper) !important; background: var(--paint-ink) !important; transform: rotate(0) translateX(0) scale(1.02); }
+  .focus-back { position: absolute; top: max(1.2rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); z-index: 3; width: 3.15rem; min-width: 3.15rem; height: 3.15rem; min-height: 3.15rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper-yellow) !important; clip-path: polygon(9% 12%, 38% 4%, 65% 8%, 93% 18%, 96% 48%, 88% 82%, 58% 96%, 27% 91%, 5% 70%, 2% 38%); }
+  .focus-back svg { width: 1.45rem; height: 1.45rem; }
+  .focus-path { position: absolute; left: 0; right: 0; bottom: clamp(1.3rem, 4vh, 3rem); border-top: 3px solid var(--paper-yellow); transform: rotate(.5deg); }
+  .focus-path span { position: absolute; right: 12%; top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .handprint-modal.modal-closing { animation: handprint-close .48s ease-in both; }
@@ -279,7 +301,7 @@
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 @keyframes handprint-close { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } .social-journey-track { transition-duration: .01ms; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
@@ -304,4 +326,12 @@
   .handprint-content { width: min(86vw, 28rem); padding-bottom: max(1.2rem, env(safe-area-inset-bottom)); }
   .handprint-content h2 { gap: .62em; font-size: clamp(2rem, 9.2vw, 3.15rem); line-height: .96; }
   .next-paper { min-width: 9.5rem; min-height: 4.25rem; font-size: 2rem; }
+  .journey-line { left: calc(50% + 2rem); width: 90vw; }
+  .focus-scene { padding-inline: 1rem; }
+  .focus-copy { width: min(92vw, 28rem); }
+  .focus-copy h2 { margin-bottom: 2.2rem; font-size: clamp(2.75rem, 13vw, 4rem); }
+  .focus-options { gap: .9rem; }
+  .focus-option { min-height: 4.55rem; padding-inline: 1.25rem; font-size: clamp(1.55rem, 7vw, 2rem); }
+  .focus-option-1 { transform: rotate(-1.2deg) translateX(-.45rem); }
+  .focus-option-2 { transform: rotate(.8deg) translateX(.4rem); }
 }
