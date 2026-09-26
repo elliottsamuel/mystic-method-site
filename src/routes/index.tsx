@@ -54,6 +54,12 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
   const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
   return { src, x, y, rotation, size, delay };
 });
+const rightEdgeHandprints = [
+  { src: handprintPinkOne, x: 104, y: 12, rotation: -24, size: 58, delay: 2.02 },
+  { src: handprintPinkTwo, x: 116, y: 38, rotation: 31, size: 62, delay: 2.08 },
+  { src: handprintPinkOne, x: 108, y: 66, rotation: -9, size: 64, delay: 2.14 },
+  { src: handprintPinkTwo, x: 121, y: 91, rotation: 22, size: 60, delay: 2.2 },
+] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
@@ -231,6 +237,23 @@ function Index() {
                   <img
                     key={`hand-${index}`}
                     className="painted-handprint"
+                    style={{
+                      "--hand-x": `${x}%`,
+                      "--hand-y": `${y}%`,
+                      "--hand-rotation": `${rotation}deg`,
+                      "--hand-size": `${size}vmax`,
+                      "--hand-delay": `${delay}s`,
+                    } as CSSProperties}
+                    src={src}
+                    alt=""
+                    width={480}
+                    height={480}
+                  />
+                ))}
+                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay }, index) => (
+                  <img
+                    key={`right-edge-hand-${index}`}
+                    className="painted-handprint right-edge-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
