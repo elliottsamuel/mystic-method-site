@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { Check, Info, X } from "lucide-react";
+import { ArrowLeft, Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
 import handprintBlue from "@/assets/handprint-blue-solid.webp";
@@ -57,6 +57,7 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
+const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -64,6 +65,8 @@ function Index() {
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const [socialStep, setSocialStep] = useState<"reveal" | "focus">("reveal");
+  const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
   const closeTimer = useRef<number | null>(null);
 
   const closeInfo = () => {
@@ -80,6 +83,8 @@ function Index() {
     setClosing("choice");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
+      setSocialStep("reveal");
+      setFocusChoice(null);
       setClosing(null);
     }, 300);
   };
@@ -97,6 +102,8 @@ function Index() {
     if (closing !== "social") return;
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
     setSelected(null);
+    setSocialStep("reveal");
+    setFocusChoice(null);
     setClosing(null);
   };
 
@@ -120,6 +127,8 @@ function Index() {
   const choose = async (option: (typeof options)[number]) => {
     if (selected || showInfo) return;
     setSelected(option);
+    setSocialStep("reveal");
+    setFocusChoice(null);
     if (option.slug === "social-media") return;
     if (savedEmail) {
       await supabase.from("waitlist_signups").upsert(
@@ -214,36 +223,63 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`handprint-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="social-reveal-title" onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
-          <div className="handprint-field" aria-hidden="true">
-            {handprints.map(({ src, x, y, rotation, size, delay }, index) => (
-              <img
-                key={`hand-${index}`}
-                className="painted-handprint"
-                style={{
-                  "--hand-x": `${x}%`,
-                  "--hand-y": `${y}%`,
-                  "--hand-rotation": `${rotation}deg`,
-                  "--hand-size": `${size}vmax`,
-                  "--hand-delay": `${delay}s`,
-                } as CSSProperties}
-                src={src}
-                alt=""
-                width={480}
-                height={480}
-              />
-            ))}
+        <div className={`handprint-modal ${socialStep === "focus" ? "show-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby={socialStep === "focus" ? "focus-title" : "social-reveal-title"} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
+          <div className="social-journey-track">
+            <section className="social-journey-scene handprint-scene">
+              <div className="handprint-field" aria-hidden="true">
+                {handprints.map(({ src, x, y, rotation, size, delay }, index) => (
+                  <img
+                    key={`hand-${index}`}
+                    className="painted-handprint"
+                    style={{
+                      "--hand-x": `${x}%`,
+                      "--hand-y": `${y}%`,
+                      "--hand-rotation": `${rotation}deg`,
+                      "--hand-size": `${size}vmax`,
+                      "--hand-delay": `${delay}s`,
+                    } as CSSProperties}
+                    src={src}
+                    alt=""
+                    width={480}
+                    height={480}
+                  />
+                ))}
+              </div>
+              <div className="handprint-content">
+                <h2 id="social-reveal-title">
+                  <span>Whatever you want to create is easier than you think.</span>
+                  <span>The Mystic Method is about helping you channel your best ideas...</span>
+                </h2>
+                <div className="next-paper-wrap">
+                  <span className="journey-line" aria-hidden="true"><span /></span>
+                  <Button type="button" className="next-paper" onClick={() => setSocialStep("focus")}>Next</Button>
+                </div>
+              </div>
+            </section>
+            <section className="social-journey-scene focus-scene">
+              <Button variant="quiet" type="button" className="focus-back" onClick={() => setSocialStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
+              <div className="focus-copy">
+                <p className="focus-step">Choose your path</p>
+                <h2 id="focus-title">What do you want to focus on?</h2>
+                <div className="focus-options">
+                  {focusOptions.map((option, index) => (
+                    <Button
+                      key={option}
+                      variant="quiet"
+                      type="button"
+                      aria-pressed={focusChoice === option}
+                      className={`focus-option focus-option-${index + 1}`}
+                      onClick={() => setFocusChoice(option)}
+                    >
+                      <span>{option}</span>
+                    </Button>
+                  ))}
+                </div>
+              </div>
+              <div className="focus-path" aria-hidden="true"><span /></div>
+            </section>
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
-          <section className="handprint-content">
-            <h2 id="social-reveal-title">
-              <span>Whatever you want to create is easier than you think.</span>
-              <span>The Mystic Method is about helping you channel your best ideas...</span>
-            </h2>
-            <div className="next-paper-wrap">
-              <Button type="button" className="next-paper">Next</Button>
-            </div>
-          </section>
         </div>
       )}
 
