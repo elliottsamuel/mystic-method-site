@@ -251,10 +251,10 @@
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
   .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: var(--paper); animation: handprint-backdrop-in .18s ease-out both; }
   .handprint-field { position: absolute; inset: -8vmax; display: grid; grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(8, 1fr); place-items: center; pointer-events: none; }
-  .painted-handprint { width: clamp(9rem, 20vmax, 22rem); max-width: none; height: auto; opacity: 0; filter: saturate(1.05) contrast(1.03); transform: rotate(-9deg) scale(.28); animation: handprint-stamp .22s cubic-bezier(.15,.84,.3,1.14) var(--hand-delay) both; }
-  .painted-handprint:nth-child(3n+1) { transform: rotate(-20deg) scale(.28); }
-  .painted-handprint:nth-child(3n+2) { transform: rotate(14deg) scale(.28); }
-  .painted-handprint:nth-child(4n) { transform: rotate(29deg) scale(.28); }
+  .painted-handprint { width: clamp(9rem, 20vmax, 22rem); max-width: none; height: auto; opacity: 0; filter: saturate(1.05) contrast(1.03); transform: rotate(-9deg); animation: handprint-stamp .22s cubic-bezier(.15,.84,.3,1.14) var(--hand-delay) both; }
+  .painted-handprint:nth-child(3n+1) { transform: rotate(-20deg); }
+  .painted-handprint:nth-child(3n+2) { transform: rotate(14deg); }
+  .painted-handprint:nth-child(4n) { transform: rotate(29deg); }
   .painted-handprint:nth-child(n+13) { width: clamp(10rem, 22vmax, 24rem); }
   .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 5; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out 1.75s both; }
   .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
@@ -279,7 +279,7 @@
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes handprint-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes handprint-stamp { 0% { opacity: 0; scale: .28; } 68% { opacity: 1; scale: 3.15; } 100% { opacity: 1; scale: 3; } }
+@keyframes handprint-stamp { 0% { opacity: 0; scale: .18; } 68% { opacity: 1; scale: 1.72; } 100% { opacity: 1; scale: 1.62; } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 @keyframes handprint-close { from { opacity: 1; transform: scale(1); } to { opacity: 0; transform: scale(.97); } }
 
