@@ -10,4 +10,4 @@
 <!-- LOVABLE:END -->
 
 - Keep the expanded social board dismissible through both its visible side margins and a persistent close control, so dismissal is obvious on every device.
-- Render the social-media reveal as one nearly full-screen stainless-steel panel that rises quickly from below and reverses downward on close.
+- Render the social-media reveal as sequential raster painted handprints that fill the frame, shift toward pink, then reveal the message and handmade Next control; avoid vector-style artwork because tactile realism is essential.

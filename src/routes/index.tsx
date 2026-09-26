@@ -3,7 +3,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
-import stainlessSteelPanel from "@/assets/stainless-steel-sign-weathered.jpg";
+import handprintBlue from "@/assets/handprint-blue.png";
+import handprintCoral from "@/assets/handprint-coral.png";
+import handprintGreen from "@/assets/handprint-green.png";
+import handprintPinkOne from "@/assets/handprint-pink-1.png";
+import handprintPinkTwo from "@/assets/handprint-pink-2.png";
+import handprintYellow from "@/assets/handprint-yellow.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -20,11 +25,23 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { label: "Social media", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
-  { label: "A mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
-  { label: "A website", experience: "website experience", slug: "website", station: "leaf-web" },
-  { label: "A marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
-  { label: "A product", experience: "product experience", slug: "product", station: "leaf-product" },
+  { descriptor: "Viral", thing: "social media post", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
+  { descriptor: "Engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
+  { descriptor: "Effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
+  { descriptor: "Captivating", thing: "marketing", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
+  { descriptor: "World-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
+] as const;
+
+const handprints = [
+  [handprintBlue, "handprint-01"], [handprintYellow, "handprint-02"], [handprintCoral, "handprint-03"],
+  [handprintGreen, "handprint-04"], [handprintPinkOne, "handprint-05"], [handprintBlue, "handprint-06"],
+  [handprintPinkTwo, "handprint-07"], [handprintYellow, "handprint-08"], [handprintCoral, "handprint-09"],
+  [handprintPinkOne, "handprint-10"], [handprintGreen, "handprint-11"], [handprintPinkTwo, "handprint-12"],
+  [handprintPinkOne, "handprint-13"], [handprintPinkTwo, "handprint-14"], [handprintCoral, "handprint-15"],
+  [handprintPinkOne, "handprint-16"], [handprintPinkTwo, "handprint-17"], [handprintPinkOne, "handprint-18"],
+  [handprintPinkTwo, "handprint-19"], [handprintYellow, "handprint-20"], [handprintPinkOne, "handprint-21"],
+  [handprintPinkTwo, "handprint-22"], [handprintPinkOne, "handprint-23"], [handprintPinkTwo, "handprint-24"],
+  [handprintPinkOne, "handprint-25"], [handprintPinkTwo, "handprint-26"], [handprintPinkOne, "handprint-27"],
 ] as const;
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
@@ -62,7 +79,7 @@ function Index() {
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
       setClosing(null);
-    }, 420);
+    }, 480);
   };
 
   const finishSocialClose = () => {
@@ -133,14 +150,15 @@ function Index() {
         </div>
 
         <div className="prairie-question">
-          <span>What are you creating?</span>
+          <span>What do you want to create?</span>
           <Button variant="quiet" aria-label="About The Mystic Method" onClick={() => setShowInfo(true)} className="info-trigger"><Info aria-hidden="true" /></Button>
         </div>
 
         <div className="leaf-field">
           {options.map((option) => (
             <Button key={option.slug} variant="quiet" onClick={() => choose(option)} className={`choice-leaf ${option.station}`}>
-              <span>{option.label}</span>
+              <span className="choice-descriptor">{option.descriptor}</span>
+              <span className="choice-thing">{option.thing}</span>
             </Button>
           ))}
         </div>
@@ -185,15 +203,17 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`steel-panel-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-label="Social media" onMouseDown={closeSocial} onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
-          <section className="steel-panel" onMouseDown={(event) => event.stopPropagation()}>
-            <img className="steel-panel-photo" src={stainlessSteelPanel} alt="" width={1024} height={1536} aria-hidden="true" />
-            <div className="steel-panel-sheen" aria-hidden="true" />
-            <div className="steel-panel-grass" style={{ backgroundImage: `url(${grassBladesSheet})` }} aria-hidden="true" />
-            <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="steel-panel-close"><X size={26} strokeWidth={1.8} /></Button>
-            <div className="steel-panel-content">
-              <p>Creating a great piece of marketing requires knowing where you want to take your customer.</p>
-              <p>The process that follows will guide you through the necessary steps to creating a transformative experience.</p>
+        <div className={`handprint-modal ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="social-reveal-title" onAnimationEnd={(event) => { if (event.target === event.currentTarget) finishSocialClose(); }}>
+          <div className="handprint-field" aria-hidden="true">
+            {handprints.map(([src, className], index) => (
+              <img key={`${className}-${index}`} className={`painted-handprint ${className}`} src={src} alt="" width={816} height={816} />
+            ))}
+          </div>
+          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><X size={27} strokeWidth={2} /></Button>
+          <section className="handprint-content">
+            <h2 id="social-reveal-title">There’s only one thing standing between you and a viral social media post.</h2>
+            <div className="next-paper-wrap">
+              <Button type="button" className="next-paper">Next</Button>
             </div>
           </section>
         </div>
