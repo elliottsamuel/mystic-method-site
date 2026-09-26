@@ -69,3 +69,4 @@
 - [x] Continue the accumulated handprint surface seamlessly into the focus scene, without extending the hidden prairie.
 - [x] Extend handprint coverage beyond only the right edge, center the reveal copy, and soften the horizontal pan.
 - [x] Keep the painted canvas fully continuous during the pan and scatter the handprints outward on close.
+- [ ] Keep focus controls above the paint, continue the directional line without a break, and make the gust close reliably from either scene without crashing.
