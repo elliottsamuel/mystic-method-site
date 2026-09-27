@@ -67,7 +67,7 @@ function ShowPage() {
     setAudienceStatus("sending");
     const { error } = await supabase.from("waitlist_signups").insert({
       email: audienceEmail.trim().toLowerCase(),
-      interest: "show-live-audience",
+      interest: "general",
     });
     setAudienceStatus(error ? "error" : "done");
   }
