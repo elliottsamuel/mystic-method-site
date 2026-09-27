@@ -261,7 +261,8 @@
   .glass-palette-2 { --glass-a: var(--glass-cyan); --glass-b: var(--glass-violet); --glass-c: var(--glass-magenta); --glass-d: var(--glass-lime); --glass-e: var(--glass-amber); --glass-f: var(--glass-coral); }
   .glass-palette-3 { --glass-a: var(--glass-lime); --glass-b: var(--glass-cyan); --glass-c: var(--glass-amber); --glass-d: var(--glass-coral); --glass-e: var(--glass-violet); --glass-f: var(--glass-magenta); }
   .glass-field { position: absolute; inset: -4%; z-index: 1; overflow: hidden; background: transparent; }
-  .glass-pane { position: absolute; width: clamp(42rem, 78vw, 88rem); height: auto; max-width: none; object-fit: contain; opacity: .82; mix-blend-mode: hard-light; filter: saturate(1.08) contrast(1.03) drop-shadow(0 1rem 1.5rem color-mix(in oklab, var(--glass-ink) 22%, transparent)); transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); transform-origin: center; animation: glass-lock .92s cubic-bezier(.18,.75,.22,1) var(--glass-delay) both; }
+  .glass-field::after { content: ""; position: absolute; inset: 0; z-index: 8; pointer-events: none; background: color-mix(in oklab, var(--glass-ink) 11%, transparent); opacity: 0; animation: glass-shade-in .34s ease-out .82s both; }
+  .glass-pane { position: absolute; width: clamp(42rem, 78vw, 88rem); height: auto; max-width: none; object-fit: contain; opacity: .76; mix-blend-mode: screen; filter: saturate(.92) contrast(.84) brightness(1.03) blur(.15px); transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.04); transform-origin: center; animation: glass-lock .92s cubic-bezier(.22,.65,.28,1) var(--glass-delay) both; }
   .glass-pane-1 { z-index: 2; top: -22rem; left: -28%; }
   .glass-pane-2 { z-index: 3; top: -21rem; right: -27%; }
   .glass-pane-3 { z-index: 5; top: calc(50% - 31rem); left: -31%; }
@@ -286,6 +287,7 @@
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .glass-modal.modal-closing { animation: none; }
   .glass-modal.modal-closing .glass-pane { animation: glass-release .43s cubic-bezier(.5,.03,.88,.3) var(--glass-exit-delay) both; }
+  .glass-modal.modal-closing .glass-field::after { animation: glass-shade-out .08s linear both; }
   .glass-modal.modal-closing .glass-content, .glass-modal.modal-closing .glass-close { animation: glass-content-out .16s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
@@ -300,8 +302,10 @@
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
-@keyframes glass-lock { 0% { opacity: 0; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); } 60% { opacity: .86; } 84% { transform: translate(.6%, -.4%) rotate(-.6deg) scale(1.018); } 100% { opacity: .82; transform: translate(0, 0) rotate(0) scale(1); } }
-@keyframes glass-release { from { opacity: .82; transform: translate(0, 0) rotate(0) scale(1); } 18% { opacity: .88; transform: translate(0, 0) rotate(1deg) scale(1.015); } 88% { opacity: .82; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.08); } }
+@keyframes glass-lock { from { opacity: 0; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.04); } to { opacity: .76; transform: translate(0, 0) rotate(0) scale(1); } }
+@keyframes glass-release { from { opacity: .76; transform: translate(0, 0) rotate(0) scale(1); } 88% { opacity: .72; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.04); } }
+@keyframes glass-shade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glass-shade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
 

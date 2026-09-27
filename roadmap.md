@@ -81,3 +81,4 @@
 - [x] Remove only the solid pink backing layer from Social Content for review.
 - [x] Remove the remaining transition flash and give every glass pane a fast, dramatic opposite-direction exit.
 - [x] Replace the pane field with six tactile, semi-transparent glass pieces whose overlaps mix visibly, then pull them out through nearby side edges.
+- [x] Flatten the six glass pieces, remove the settling jump, and add a subtle late darkening layer.
