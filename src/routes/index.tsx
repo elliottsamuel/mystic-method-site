@@ -86,7 +86,7 @@ function Index() {
       setSelected(null);
       setFocusChoice(null);
       setClosing(null);
-    }, 900);
+    }, 1050);
   };
 
   useEffect(() => {
