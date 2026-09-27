@@ -88,3 +88,4 @@
 - [x] Refine the glass composition, gradual purple tint, two-screen sizing, Back control, and coordinated close.
 - [x] Remove the floating inner panes, smooth and quicken the full close, update the website label, and enlarge italic descriptors.
 - [x] Replace all four unavailable-item panels with a thrown photorealistic rock and delayed signup reveal over a blurred prairie.
+- [x] Darken the signup rock, remove automatic field focus, and match its white sans-serif form treatment to the homepage.
