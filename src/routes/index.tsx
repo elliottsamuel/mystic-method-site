@@ -68,16 +68,24 @@ const handprints = Array.from({ length: 84 }, (_, index) => {
   return { src, x, y, rotation, size, delay, gust: gustFor(x, y, index) };
 });
 const rightEdgeHandprints = [
+  { src: handprintPinkTwo, x: 98, y: -2, rotation: 14, size: 64, delay: 1.96 },
   { src: handprintPinkOne, x: 104, y: 12, rotation: -24, size: 58, delay: 2.02 },
   { src: handprintPinkTwo, x: 116, y: 38, rotation: 31, size: 62, delay: 2.08 },
+  { src: handprintPinkOne, x: 128, y: 22, rotation: -16, size: 68, delay: 2.11 },
   { src: handprintPinkOne, x: 108, y: 66, rotation: -9, size: 64, delay: 2.14 },
   { src: handprintPinkTwo, x: 121, y: 91, rotation: 22, size: 60, delay: 2.2 },
+  { src: handprintPinkOne, x: 132, y: 58, rotation: 28, size: 70, delay: 2.22 },
+  { src: handprintPinkTwo, x: 126, y: 108, rotation: -21, size: 66, delay: 2.25 },
 ].map((handprint, index) => ({ ...handprint, gust: gustFor(handprint.x, handprint.y, index + 500) }));
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
-const gustHandprints = handprints.filter((_, index) => index >= 60 && index % 2 === 0);
+const focusExitHandprints = handprints.slice(56).map((handprint, index) => ({
+  ...handprint,
+  size: Math.min(handprint.size * 1.42, 94),
+  gust: gustFor(handprint.x, handprint.y, index + 700),
+}));
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -121,7 +129,7 @@ function Index() {
       setSocialStep("reveal");
       setFocusChoice(null);
       setClosing(null);
-    }, 650);
+    }, 720);
   };
 
   useEffect(() => {
@@ -247,7 +255,7 @@ function Index() {
                 {handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`hand-${index}`}
-                    className={`painted-handprint ${index >= 60 && index % 2 === 0 ? "gust-handprint" : "settled-handprint"}`}
+                    className="painted-handprint exit-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
@@ -258,6 +266,7 @@ function Index() {
                       "--gust-y": `${gust.y}vh`,
                       "--gust-rotation": `${gust.rotation}deg`,
                       "--gust-delay": `${gust.delay}s`,
+                      "--exit-delay": `${(handprints.length - index) * 0.0018}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""
@@ -269,7 +278,7 @@ function Index() {
                 {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`right-edge-hand-${index}`}
-                    className="painted-handprint right-edge-handprint gust-handprint"
+                    className="painted-handprint right-edge-handprint exit-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
@@ -280,6 +289,7 @@ function Index() {
                       "--gust-y": `${gust.y}vh`,
                       "--gust-rotation": `${gust.rotation}deg`,
                       "--gust-delay": `${gust.delay}s`,
+                      "--exit-delay": `${index * 0.006}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""
@@ -302,10 +312,10 @@ function Index() {
             <section className="social-journey-scene focus-scene">
               <div className="focus-handprint-field" aria-hidden="true">
                 <img className="focus-painted-canvas" src={focusHandprintsBaked} alt="" width={1200} height={1200} decoding="async" />
-                {gustHandprints.map(({ src, x, y, rotation, size, gust }, index) => (
+                {focusExitHandprints.map(({ src, x, y, rotation, size, gust }, index) => (
                   <img
                     key={`focus-hand-${index}`}
-                    className="focus-painted-handprint gust-handprint"
+                    className="focus-painted-handprint exit-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
@@ -315,6 +325,7 @@ function Index() {
                       "--gust-y": `${gust.y}vh`,
                       "--gust-rotation": `${gust.rotation}deg`,
                       "--gust-delay": `${gust.delay}s`,
+                      "--exit-delay": `${(focusExitHandprints.length - index) * 0.004}s`,
                     } as CSSProperties}
                     src={src}
                     alt=""
