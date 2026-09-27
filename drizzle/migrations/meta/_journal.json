@@ -8,6 +8,13 @@
       "when": 1790277592195,
       "tag": "0000_create_waitlist_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1790496191543,
+      "tag": "0001_create_show_contestant_applications",
+      "breakpoints": true
     }
   ]
 }

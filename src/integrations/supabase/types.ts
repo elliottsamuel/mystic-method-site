@@ -14,6 +14,30 @@ export type Database = {
   }
   public: {
     Tables: {
+      show_contestant_applications: {
+        Row: {
+          challenge: string
+          created_at: string
+          email: string
+          id: string
+          name: string
+        }
+        Insert: {
+          challenge: string
+          created_at?: string
+          email: string
+          id?: string
+          name: string
+        }
+        Update: {
+          challenge?: string
+          created_at?: string
+          email?: string
+          id?: string
+          name?: string
+        }
+        Relationships: []
+      }
       waitlist_signups: {
         Row: {
           created_at: string
