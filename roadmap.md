@@ -77,4 +77,4 @@
 - [x] Build the complete /show game-show experience from the supplied brief and verify every interaction.
 
 - [x] Replace the Social Content handprint journey with a vibrant ’80s stained-glass transition and palette-shifting focus choices.
-- [ ] Recompose Social Content with nine larger, translucent, textured glass shards and richer overlap.
+- [x] Recompose Social Content with nine larger, translucent, textured glass shards and richer overlap.
