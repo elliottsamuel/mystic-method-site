@@ -4,8 +4,7 @@ import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Music2, Pause, Play, Sparkles, Volume2, Zap } from "lucide-react";
 import showStage from "@/assets/mystic-show-stage.jpg";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
-import { applyToShow } from "@/lib/show.functions";
+import { applyToShow, joinShowAudience } from "@/lib/show.functions";
 
 export const Route = createFileRoute("/show")({
   head: () => ({ meta: [
@@ -48,6 +47,7 @@ type FormStatus = "idle" | "sending" | "done" | "error";
 
 function ShowPage() {
   const submitApplication = useServerFn(applyToShow);
+  const submitAudience = useServerFn(joinShowAudience);
   const [audienceEmail, setAudienceEmail] = useState("");
   const [audienceStatus, setAudienceStatus] = useState<FormStatus>("idle");
   const [pointIndex, setPointIndex] = useState(0);
@@ -68,11 +68,12 @@ function ShowPage() {
     event.preventDefault();
     if (!audienceEmail.trim()) return;
     setAudienceStatus("sending");
-    const { error } = await supabase.from("waitlist_signups").upsert(
-      { email: audienceEmail.trim().toLowerCase(), interest: "show-live-audience" },
-      { onConflict: "email,interest", ignoreDuplicates: true },
-    );
-    setAudienceStatus(error ? "error" : "done");
+    try {
+      await submitAudience({ data: { email: audienceEmail } });
+      setAudienceStatus("done");
+    } catch {
+      setAudienceStatus("error");
+    }
   }
 
   async function submitContestant(event: FormEvent<HTMLFormElement>) {
