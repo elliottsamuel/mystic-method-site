@@ -72,4 +72,4 @@
 - [x] Keep focus controls above the paint, continue the directional line without a break, and make the gust close reliably from either scene without crashing.
 - [x] Stabilize the painted scene across Next and Back, neutralize focus choices, tighten close clearing, and update the two home labels.
 - [x] Keep all social copy above the moving paint, unify both gust exits, and shorten the home label to “social content.”
-- [ ] Replace broad social-exit fades with staggered sliding handprints and strengthen the painted join between both views.
+- [x] Replace broad social-exit fades with staggered sliding handprints and strengthen the painted join between both views.
