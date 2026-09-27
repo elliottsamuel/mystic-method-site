@@ -245,17 +245,14 @@
   .info-modal-panel { position: relative; width: 100%; min-height: clamp(19rem, 43vh, 25rem); display: flex; align-items: center; justify-content: center; padding: 5rem clamp(3rem, 8vw, 6rem); background: center / 100% 100% no-repeat url("./assets/choice-wood-social.png"); filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
   .info-modal-copy { display: grid; gap: 1.15rem; max-width: 32rem; color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.42rem, 2.7vw, 2rem); font-weight: 700; line-height: 1.12; text-align: center; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .info-close { position: relative; flex: 0 0 auto; width: 3rem; min-width: 3rem; height: 3rem; min-height: 3rem; padding: 0; border: 1px solid color-mix(in oklab, var(--paper) 65%, transparent); border-radius: 9999px; color: var(--paper) !important; background: color-mix(in oklab, var(--background) 35%, transparent); }
-  .choice-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 55%, transparent); backdrop-filter: blur(7px); animation: info-fade .25s ease-out both; }
-  .choice-modal-stage { width: min(94%, 46rem); display: flex; flex-direction: column; align-items: center; gap: clamp(1.5rem, 4vh, 2.5rem); }
-  .choice-modal-panel { width: 100%; min-height: clamp(20rem, 47vh, 27rem); display: flex; align-items: center; justify-content: center; padding: 5rem clamp(3rem, 8vw, 6rem); background-position: center; background-size: 100% 100%; background-repeat: no-repeat; filter: drop-shadow(0 22px 24px color-mix(in oklab, var(--background) 55%, transparent)); animation: content-arrive .35s ease-out both; }
-  .choice-modal-mobile-app .choice-modal-panel { background-image: url("./assets/choice-wood-app.png"); }
-  .choice-modal-website .choice-modal-panel { background-image: url("./assets/choice-wood-web.png"); }
-  .choice-modal-marketing-campaign .choice-modal-panel { background-image: url("./assets/choice-wood-campaign.png"); }
-  .choice-modal-product .choice-modal-panel { background-image: url("./assets/choice-wood-product.png"); }
-  .choice-modal-content { width: min(100%, 34rem); text-align: center; }
-  .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
-  .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
-  .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
+  .choice-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 25%, transparent); backdrop-filter: blur(11px) saturate(.82); animation: rock-backdrop-in .3s ease-out both; }
+  .choice-modal-stage { width: min(96vw, 52rem); display: flex; flex-direction: column; align-items: center; gap: clamp(.8rem, 2vh, 1.25rem); }
+  .choice-modal-panel { position: relative; width: min(90vw, 48rem); aspect-ratio: 1 / .9; display: flex; align-items: center; justify-content: center; padding: clamp(5rem, 12vw, 8rem); animation: rock-land .62s cubic-bezier(.16,.76,.22,1.18) both; }
+  .choice-modal-rock { position: absolute; inset: 50% auto auto 50%; z-index: 0; width: 112%; max-width: none; height: 112%; object-fit: contain; transform: translate(-50%, -50%); filter: drop-shadow(0 2rem 1.3rem color-mix(in oklab, var(--background) 68%, transparent)); }
+  .choice-modal-content { position: relative; z-index: 1; width: min(100%, 31rem); text-align: center; opacity: 0; animation: rock-copy-in .34s ease-out .55s forwards; }
+  .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.45rem, 2.7vw, 2.15rem); font-weight: 700; line-height: 1.08; text-shadow: 0 1px 0 color-mix(in oklab, var(--paper) 48%, transparent); }
+  .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 54%, transparent); background: color-mix(in oklab, var(--paper) 74%, transparent); color: var(--foreground); }
+  .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 62%, transparent); }
   .glass-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; isolation: isolate; background: transparent; --glass-a: var(--glass-cyan); --glass-b: var(--glass-magenta); --glass-c: var(--glass-coral); --glass-d: var(--glass-amber); --glass-e: var(--glass-lime); --glass-f: var(--glass-violet); }
   .glass-palette-1 { --glass-a: var(--glass-coral); --glass-b: var(--glass-magenta); --glass-c: var(--glass-amber); --glass-d: var(--glass-violet); --glass-e: var(--glass-cyan); --glass-f: var(--glass-lime); }
   .glass-palette-2 { --glass-a: var(--glass-cyan); --glass-b: var(--glass-violet); --glass-c: var(--glass-magenta); --glass-d: var(--glass-lime); --glass-e: var(--glass-amber); --glass-f: var(--glass-coral); }
@@ -294,7 +291,9 @@
   .glass-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 20; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--glass-ink) !important; background: var(--paper) !important; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); box-shadow: 3px 3px 0 color-mix(in oklab, var(--glass-ink) 70%, transparent); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .72s both; }
   .glass-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
-  .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
+  .modal-closing .info-modal-panel { animation: modal-panel-out .3s ease-in both; }
+  .modal-closing .choice-modal-panel { animation: rock-leave .3s ease-in both; }
+  .modal-closing .choice-modal-content { animation: glass-foreground-out .14s ease-in both; }
   .glass-modal.modal-closing { animation: none; }
   .glass-modal.modal-closing .glass-pane { animation: glass-release .32s cubic-bezier(.55,.04,.9,.32) var(--glass-exit-delay) both; }
   .glass-modal.modal-closing .glass-journey, .glass-modal.modal-closing .glass-close { animation: glass-foreground-out .24s ease-out both; }
@@ -309,6 +308,10 @@
 @keyframes blade-breeze-b { from { transform: rotate(-1.5deg) translate3d(-3%, 0, 0); } to { transform: rotate(3.1deg) translate3d(5.5%, -.25%, 0); } }
 @keyframes info-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rock-backdrop-in { from { opacity: 0; backdrop-filter: blur(0) saturate(1); } to { opacity: 1; backdrop-filter: blur(11px) saturate(.82); } }
+@keyframes rock-land { 0% { opacity: 0; transform: translate3d(72vw, -66vh, 0) rotate(24deg) scale(.3); } 72% { opacity: 1; transform: translate3d(-1.5vw, 1vh, 0) rotate(-2deg) scale(1.03); } 100% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); } }
+@keyframes rock-copy-in { from { opacity: 0; transform: translateY(.65rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes rock-leave { from { opacity: 1; transform: translate3d(0, 0, 0) rotate(0) scale(1); } to { opacity: 0; transform: translate3d(-8vw, 12vh, 0) rotate(-6deg) scale(.86); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
@@ -337,8 +340,10 @@
   .leaf-product { top: 75.5%; }
   .info-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
   .info-modal-panel { min-height: 20rem; padding: 4rem 2.9rem; }
-  .choice-modal-stage { width: min(96%, 28rem); gap: 1.4rem; }
-  .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
+  .choice-modal-stage { width: 100%; gap: .6rem; }
+  .choice-modal-panel { width: min(104vw, 31rem); min-height: 0; padding: 4.8rem 3.35rem 4.25rem; }
+  .choice-modal-content h2 { font-size: clamp(1.25rem, 5.7vw, 1.72rem); }
+  .choice-modal .leaf-form { grid-template-columns: 1fr; gap: .5rem; margin-top: 1.25rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
   .glass-intro h2 { width: min(88vw, 28rem); font-size: clamp(2.15rem, 9.5vw, 3.15rem); line-height: .95; }

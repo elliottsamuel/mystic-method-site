@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { ArrowLeft, Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
+import signupRock from "@/assets/signup-rock.png";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -254,8 +255,9 @@ function Index() {
 
       {selected && selected.slug !== "social-media" && (
         <div className={`choice-modal ${closing === "choice" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeChoice(); }}>
-          <div className={`choice-modal-stage choice-modal-${selected.slug}`}>
+          <div className="choice-modal-stage">
             <div className="choice-modal-panel">
+              <img className="choice-modal-rock" src={signupRock} alt="" width={1024} height={1024} loading="lazy" aria-hidden="true" />
               <div className="choice-modal-content">
             {savedEmail ? (
               <h2 id="soon-title"><Check className="mr-2 inline" />We’ll email you as soon as the {selected.experience} is ready.</h2>
