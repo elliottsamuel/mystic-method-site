@@ -84,4 +84,4 @@
 - [x] Flatten the six glass pieces, remove the settling jump, and add a subtle late darkening layer.
 - [x] Replace the chunky sea-glass pieces with six thin, irregular rectangular stained-glass sheets.
 - [x] Restore the earlier lightweight nine-pane angular glass design and remove the rendered sheet assets.
-- [ ] Restore the two-screen Social Content journey with larger upper panes, faster assembly, settled tint, and a continuous hand-drawn path.
+- [x] Restore the two-screen Social Content journey with larger upper panes, faster assembly, settled tint, and a continuous hand-drawn path.

@@ -270,11 +270,23 @@
   .glass-pane-4 { --pane-color: var(--glass-d); --pane-depth: 5; }
   .glass-pane-5 { --pane-color: var(--glass-e); --pane-depth: 4; }
   .glass-pane-6 { --pane-color: var(--glass-f); --pane-depth: 6; }
-  .glass-content { position: absolute; inset: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 7vw, 8rem); padding: max(5.5rem, env(safe-area-inset-top)) clamp(2rem, 7vw, 8rem) max(3rem, env(safe-area-inset-bottom)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); }
-  .glass-intro { display: grid; gap: 1.15rem; font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 4rem); font-weight: 700; line-height: .95; text-wrap: balance; opacity: 0; transform: translateX(-1.5rem); animation: glass-copy-in .45s ease-out .8s both; }
-  .glass-focus { width: min(100%, 38rem); justify-self: center; text-align: center; opacity: 0; transform: translateX(1.5rem); animation: glass-copy-in .45s ease-out .98s both; }
-  .glass-kicker { margin-bottom: .35rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 1.6vw, 1.35rem); transform: rotate(-2deg); }
-  .glass-focus h2 { margin: 0 auto clamp(1.5rem, 4vh, 2.6rem); max-width: 35rem; color: var(--paper); font-size: clamp(2.7rem, 5.5vw, 5.5rem); font-weight: 700; line-height: .87; text-wrap: balance; }
+  .glass-pane:nth-child(1), .glass-pane:nth-child(2) { inset: -9% -7% -3%; }
+  .glass-shade { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: color-mix(in oklab, var(--glass-magenta) 18%, color-mix(in oklab, var(--glass-ink) 30%, transparent)); opacity: 0; animation: glass-shade-in .28s ease-out .6s forwards; }
+  .glass-journey { position: absolute; inset: 0; z-index: 10; width: 200%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); transform: translate3d(0, 0, 0); transition: transform .85s cubic-bezier(.38,.04,.22,1); }
+  .show-glass-focus .glass-journey { transform: translate3d(-50%, 0, 0); }
+  .glass-intro, .glass-focus { position: relative; z-index: 2; width: 100vw; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(5.5rem, env(safe-area-inset-top)) clamp(1.25rem, 7vw, 8rem) max(5.5rem, env(safe-area-inset-bottom)); text-align: center; }
+  .glass-intro { gap: clamp(2rem, 7vh, 4rem); opacity: 0; animation: glass-copy-in .36s ease-out .58s both; transition: opacity .35s ease, transform .65s ease; }
+  .show-glass-focus .glass-intro { opacity: 0; transform: translateX(-2rem); }
+  .glass-intro h2 { width: min(92vw, 62rem); color: var(--paper); font-family: var(--font-display); font-size: clamp(3rem, 6.5vw, 6.6rem); font-weight: 700; line-height: .88; text-wrap: balance; }
+  .glass-focus { width: 100vw; opacity: 0; transform: translateX(2rem); transition: opacity .42s ease .25s, transform .62s ease .15s; }
+  .show-glass-focus .glass-focus { opacity: 1; transform: translateX(0); }
+  .glass-focus h2 { margin: 0 auto clamp(1.7rem, 5vh, 3rem); max-width: 35rem; color: var(--paper); font-size: clamp(3.2rem, 6vw, 6rem); font-weight: 700; line-height: .87; text-wrap: balance; }
+  .glass-next { position: relative; z-index: 3; min-width: 9.5rem; min-height: 4.6rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--glass-ink) !important; clip-path: polygon(3% 11%, 22% 4%, 45% 8%, 66% 3%, 96% 10%, 92% 34%, 98% 59%, 93% 91%, 69% 96%, 46% 92%, 21% 98%, 4% 89%, 8% 61%, 2% 34%); font-family: var(--font-hand); font-size: 1.65rem; transform: rotate(-1.5deg); }
+  .glass-next i { display: none; }
+  .glass-path { position: absolute; z-index: 1; left: calc(25% + 4.7rem); right: 7%; top: calc(50% + clamp(7.5rem, 15vh, 10rem)); height: 1.15rem; pointer-events: none; opacity: 0; animation: glass-path-in .3s ease-out .88s forwards; }
+  .glass-path::before, .glass-path::after, .glass-path span { content: ""; position: absolute; display: block; background: var(--paper-yellow); }
+  .glass-path::before { left: 0; right: 0; top: .45rem; height: 3px; clip-path: polygon(0 22%, 18% 0, 37% 41%, 56% 10%, 76% 46%, 100% 18%, 100% 100%, 77% 74%, 55% 100%, 36% 72%, 17% 100%, 0 70%); }
+  .glass-path::after { left: calc(50% - .5rem); top: .04rem; width: 1.05rem; height: 1.05rem; background: transparent; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
   .glass-options { display: grid; gap: clamp(.75rem, 1.8vh, 1.05rem); }
   .glass-option { width: 100%; min-height: clamp(4.25rem, 8vh, 5.6rem); padding: .7rem 1.5rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(1% 8%, 11% 3%, 24% 6%, 39% 2%, 55% 5%, 70% 1%, 86% 6%, 99% 3%, 97% 30%, 100% 51%, 97% 72%, 99% 96%, 82% 93%, 68% 98%, 51% 94%, 34% 98%, 18% 94%, 2% 98%, 4% 70%, 1% 48%, 4% 27%); box-shadow: 5px 5px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); font-family: var(--font-condensed); font-size: clamp(1.55rem, 2.4vw, 2.2rem); font-weight: 600; text-transform: uppercase; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
   .glass-option-1 { transform: rotate(-1.2deg) translateX(-.65rem); }
@@ -288,7 +300,7 @@
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .glass-modal.modal-closing { animation: none; }
   .glass-modal.modal-closing .glass-pane { animation: glass-release .43s cubic-bezier(.5,.03,.88,.3) var(--glass-exit-delay) both; }
-  .glass-modal.modal-closing .glass-content, .glass-modal.modal-closing .glass-close { animation: glass-content-out .16s ease-in both; }
+  .glass-modal.modal-closing .glass-journey, .glass-modal.modal-closing .glass-close, .glass-modal.modal-closing .glass-shade { animation: glass-content-out .16s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -306,6 +318,8 @@
 @keyframes glass-release { from { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } 84% { opacity: .84; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.08); } }
 @keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
+@keyframes glass-shade-in { to { opacity: 1; } }
+@keyframes glass-path-in { from { opacity: 0; transform: translateX(-1rem); } to { opacity: 1; transform: translateX(0); } }
 
 @media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .glass-modal, .glass-modal * { animation-duration: .01ms; animation-delay: 0s; } }
 
@@ -328,11 +342,12 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .glass-content { grid-template-columns: 1fr; align-content: center; gap: clamp(1.7rem, 4vh, 2.5rem); padding: max(4.8rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom)); }
-  .glass-intro { width: min(90vw, 28rem); margin: 0 auto; gap: .55rem; font-size: clamp(1.45rem, 6.5vw, 2rem); line-height: .98; text-align: center; }
+  .glass-pane:nth-child(1), .glass-pane:nth-child(2) { inset: -12% -10% -3%; }
+  .glass-intro { gap: clamp(2rem, 7vh, 3.25rem); }
+  .glass-intro h2 { width: min(91vw, 30rem); font-size: clamp(2.65rem, 12vw, 4rem); line-height: .9; }
   .glass-focus { width: min(91vw, 28rem); }
-  .glass-kicker { margin-bottom: .15rem; }
-  .glass-focus h2 { margin-bottom: 1.45rem; font-size: clamp(2.4rem, 11vw, 3.35rem); }
+  .glass-focus h2 { margin-bottom: 1.8rem; font-size: clamp(2.8rem, 13vw, 4rem); }
+  .glass-path { left: calc(25% + 4.6rem); right: 4%; top: calc(50% + 9.4rem); }
   .glass-options { gap: .68rem; }
   .glass-option { min-height: 3.8rem; padding-inline: 1rem; font-size: clamp(1.35rem, 6vw, 1.8rem); }
   .glass-option-1 { transform: rotate(-1.2deg) translateX(-.3rem); }
