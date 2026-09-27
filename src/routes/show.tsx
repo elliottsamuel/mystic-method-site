@@ -56,6 +56,7 @@ function ShowPage() {
   const [breathing, setBreathing] = useState(false);
   const [breathIn, setBreathIn] = useState(true);
   const [applicationStatus, setApplicationStatus] = useState<FormStatus>("idle");
+  const currentPoint = pointEvents[pointIndex] ?? pointEvents[0];
 
   useEffect(() => {
     if (!breathing) return;
@@ -153,8 +154,8 @@ function ShowPage() {
       <section className="show-section show-score-section" aria-labelledby="score-title">
         <div className="show-section-heading"><p className="show-kicker">Fairness not guaranteed</p><h2 id="score-title">The Points Board</h2></div>
         <div className="show-scoreboard" aria-live="polite">
-          <span className="show-score-value">{pointEvents[pointIndex][0]}</span>
-          <span className="show-score-reason">{pointEvents[pointIndex][1]}</span>
+          <span className="show-score-value">{currentPoint?.[0]}</span>
+          <span className="show-score-reason">{currentPoint?.[1]}</span>
         </div>
         <Button type="button" className="show-action-button" onClick={awardPoints}><Zap aria-hidden="true" /> Award Yourself Points</Button>
       </section>
@@ -188,9 +189,9 @@ function ShowPage() {
 
       <section className="show-section show-breath" aria-labelledby="breath-title">
         <div className="show-section-heading"><p className="show-kicker">A taste of round three</p><h2 id="breath-title">Breath Break</h2></div>
-        <button type="button" className={`show-breath-orb ${breathing ? (breathIn ? "is-inhaling" : "is-exhaling") : ""}`} onClick={() => setBreathing((value) => !value)} aria-label={breathing ? "Pause breathing exercise" : "Start breathing exercise"}>
+        <Button variant="quiet" type="button" className={`show-breath-orb ${breathing ? (breathIn ? "is-inhaling" : "is-exhaling") : ""}`} onClick={() => setBreathing((value) => !value)} aria-label={breathing ? "Pause breathing exercise" : "Start breathing exercise"}>
           <span>{breathing ? (breathIn ? "Breathe in" : "Breathe out") : "Begin"}</span>
-        </button>
+        </Button>
         <Button type="button" variant="quiet" className="show-breath-control" onClick={() => setBreathing((value) => !value)}>{breathing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{breathing ? "Pause" : "Start"}</Button>
         <p className="show-gentle-note">Go at your own pace.</p>
       </section>
