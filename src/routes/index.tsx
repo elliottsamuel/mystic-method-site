@@ -30,15 +30,15 @@ const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
 const glassPanes = [
-  { clip: "-2% -2%, 39% -2%, 31% 49%, -2% 62%", entry: "-64vw, -30vh", rotation: "-18deg", delay: ".02s" },
-  { clip: "35% -2%, 72% -2%, 61% 45%, 30% 50%", entry: "-5vw, -82vh", rotation: "13deg", delay: ".1s" },
-  { clip: "69% -2%, 102% -2%, 102% 58%, 61% 46%", entry: "64vw, -24vh", rotation: "-15deg", delay: ".06s" },
-  { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", delay: ".2s" },
-  { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", delay: ".28s" },
-  { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", delay: ".16s" },
-  { clip: "8% 12%, 42% 5%, 31% 52%, 1% 66%", entry: "-57vw, -55vh", rotation: "22deg", delay: ".36s" },
-  { clip: "39% 3%, 78% 9%, 62% 48%, 30% 53%", entry: "10vw, -76vh", rotation: "-17deg", delay: ".43s" },
-  { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", delay: ".5s" },
+  { clip: "-2% -2%, 39% -2%, 31% 49%, -2% 62%", entry: "-64vw, -30vh", rotation: "-18deg", exit: "82vw, 46vh", exitRotation: "31deg", delay: ".02s" },
+  { clip: "35% -2%, 72% -2%, 61% 45%, 30% 50%", entry: "-5vw, -82vh", rotation: "13deg", exit: "18vw, 104vh", exitRotation: "-27deg", delay: ".1s" },
+  { clip: "69% -2%, 102% -2%, 102% 58%, 61% 46%", entry: "64vw, -24vh", rotation: "-15deg", exit: "-84vw, 39vh", exitRotation: "24deg", delay: ".06s" },
+  { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", exit: "94vw, -33vh", exitRotation: "-32deg", delay: ".2s" },
+  { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", exit: "21vw, -106vh", exitRotation: "29deg", delay: ".28s" },
+  { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", exit: "-91vw, -47vh", exitRotation: "-25deg", delay: ".16s" },
+  { clip: "8% 12%, 42% 5%, 31% 52%, 1% 66%", entry: "-57vw, -55vh", rotation: "22deg", exit: "77vw, 89vh", exitRotation: "-38deg", delay: ".36s" },
+  { clip: "39% 3%, 78% 9%, 62% 48%, 30% 53%", entry: "10vw, -76vh", rotation: "-17deg", exit: "-25vw, 108vh", exitRotation: "34deg", delay: ".43s" },
+  { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", exit: "-61vw, -112vh", exitRotation: "-36deg", delay: ".5s" },
 ] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
@@ -206,8 +206,10 @@ function Index() {
                   "--glass-clip": `polygon(${pane.clip})`,
                   "--glass-entry": pane.entry,
                   "--glass-rotation": pane.rotation,
+                   "--glass-exit": pane.exit,
+                   "--glass-exit-rotation": pane.exitRotation,
                   "--glass-delay": pane.delay,
-                  "--glass-exit-delay": `${(glassPanes.length - index) * 0.018}s`,
+                   "--glass-exit-delay": `${(glassPanes.length - index) * 0.012}s`,
                 } as CSSProperties}
               />
             ))}
