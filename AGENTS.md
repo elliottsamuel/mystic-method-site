@@ -15,3 +15,4 @@
 - Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
 - Keep `/show` visually isolated as a cinematic 1980s game-show world, using a photographic stage plus lightweight atmospheric CSS so the prairie homepage remains unchanged.
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
+- Keep unavailable-choice rocks dark enough for white DM Sans copy, and style their signup forms with the homepage's tactile paper aesthetic without automatic field focus.

@@ -266,7 +266,7 @@ function Index() {
                 <h2 id="soon-title">Enter your email, and we’ll let you know as soon as the {selected.experience} is ready.</h2>
                 <form onSubmit={(event) => submit(event)} className="leaf-form">
                   <label className="sr-only" htmlFor="modal-email">Email address</label>
-                  <input id="modal-email" autoFocus type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
+                  <input id="modal-email" type="email" required value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com" />
                   <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Joining…" : "Let me know"}</Button>
                   {status === "error" && <p className="text-sm font-bold text-destructive">That didn’t work. Please try again.</p>}
                 </form>

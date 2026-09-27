@@ -248,11 +248,14 @@
   .choice-modal { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 1.25rem; background: color-mix(in oklab, var(--background) 25%, transparent); backdrop-filter: blur(11px) saturate(.82); animation: rock-backdrop-in .3s ease-out both; }
   .choice-modal-stage { width: min(96vw, 52rem); display: flex; flex-direction: column; align-items: center; gap: clamp(.8rem, 2vh, 1.25rem); }
   .choice-modal-panel { position: relative; width: min(90vw, 48rem); aspect-ratio: 1 / .9; display: flex; align-items: center; justify-content: center; padding: clamp(5rem, 12vw, 8rem); animation: rock-land .62s cubic-bezier(.16,.76,.22,1.18) both; }
-  .choice-modal-rock { position: absolute; inset: 50% auto auto 50%; z-index: 0; width: 112%; max-width: none; height: 112%; object-fit: contain; transform: translate(-50%, -50%); filter: drop-shadow(0 2rem 1.3rem color-mix(in oklab, var(--background) 68%, transparent)); }
+  .choice-modal-rock { position: absolute; inset: 50% auto auto 50%; z-index: 0; width: 112%; max-width: none; height: 112%; object-fit: contain; transform: translate(-50%, -50%); filter: brightness(.58) saturate(.8) contrast(1.08) drop-shadow(0 2rem 1.3rem color-mix(in oklab, var(--background) 68%, transparent)); }
   .choice-modal-content { position: relative; z-index: 1; width: min(100%, 31rem); text-align: center; opacity: 0; animation: rock-copy-in .34s ease-out .55s forwards; }
-  .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.45rem, 2.7vw, 2.15rem); font-weight: 700; line-height: 1.08; text-shadow: 0 1px 0 color-mix(in oklab, var(--paper) 48%, transparent); }
-  .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 54%, transparent); background: color-mix(in oklab, var(--paper) 74%, transparent); color: var(--foreground); }
-  .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 62%, transparent); }
+  .choice-modal-content h2 { color: var(--paper); font-family: var(--font-sans); font-size: clamp(1.3rem, 2.3vw, 1.85rem); font-weight: 600; line-height: 1.18; text-shadow: 0 2px 8px color-mix(in oklab, var(--background) 78%, transparent); text-wrap: balance; }
+  .choice-modal .leaf-form { font-family: var(--font-sans); }
+  .choice-modal .leaf-form input { min-height: 3.65rem; border: 2px solid color-mix(in oklab, var(--paper) 78%, transparent); border-radius: 0; background: color-mix(in oklab, var(--background) 28%, transparent); padding-inline: 1.1rem; color: var(--paper); font-family: var(--font-sans); font-size: 1rem; box-shadow: 4px 4px 0 color-mix(in oklab, var(--background) 48%, transparent); }
+  .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 68%, transparent); }
+  .choice-modal .leaf-form input:focus-visible { border-color: var(--paper-yellow); outline: 2px solid var(--paper-yellow); outline-offset: 3px; }
+  .choice-modal .leaf-form button { min-height: 3.65rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--foreground) !important; clip-path: polygon(3% 9%, 24% 3%, 47% 7%, 70% 2%, 97% 10%, 93% 35%, 98% 62%, 93% 92%, 69% 96%, 45% 92%, 20% 98%, 3% 89%, 7% 61%, 2% 33%); font-family: var(--font-sans); font-size: .96rem; font-weight: 700; box-shadow: 4px 4px 0 color-mix(in oklab, var(--background) 52%, transparent); }
   .glass-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; isolation: isolate; background: transparent; --glass-a: var(--glass-cyan); --glass-b: var(--glass-magenta); --glass-c: var(--glass-coral); --glass-d: var(--glass-amber); --glass-e: var(--glass-lime); --glass-f: var(--glass-violet); }
   .glass-palette-1 { --glass-a: var(--glass-coral); --glass-b: var(--glass-magenta); --glass-c: var(--glass-amber); --glass-d: var(--glass-violet); --glass-e: var(--glass-cyan); --glass-f: var(--glass-lime); }
   .glass-palette-2 { --glass-a: var(--glass-cyan); --glass-b: var(--glass-violet); --glass-c: var(--glass-magenta); --glass-d: var(--glass-lime); --glass-e: var(--glass-amber); --glass-f: var(--glass-coral); }
@@ -342,7 +345,7 @@
   .info-modal-panel { min-height: 20rem; padding: 4rem 2.9rem; }
   .choice-modal-stage { width: 100%; gap: .6rem; }
   .choice-modal-panel { width: min(104vw, 31rem); min-height: 0; padding: 4.8rem 3.35rem 4.25rem; }
-  .choice-modal-content h2 { font-size: clamp(1.25rem, 5.7vw, 1.72rem); }
+  .choice-modal-content h2 { font-size: clamp(1.15rem, 5vw, 1.48rem); }
   .choice-modal .leaf-form { grid-template-columns: 1fr; gap: .5rem; margin-top: 1.25rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
