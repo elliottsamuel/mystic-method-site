@@ -9,6 +9,7 @@ import handprintGreen from "@/assets/handprint-green-solid.webp";
 import handprintPinkOne from "@/assets/handprint-pink-1-solid.webp";
 import handprintPinkTwo from "@/assets/handprint-pink-2-solid.webp";
 import handprintYellow from "@/assets/handprint-yellow-solid.webp";
+import focusHandprintsBaked from "@/assets/focus-handprints-baked.webp";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -25,10 +26,10 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { lead: "A viral", thing: "social media post", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
+  { lead: "Viral", thing: "social media content", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
   { lead: "An engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
   { lead: "An effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
-  { lead: "A captivating", thing: "marketing campaign", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
+  { lead: "Captivating", thing: "marketing", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
   { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
 
@@ -76,6 +77,7 @@ const rightEdgeHandprints = [
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
+const gustHandprints = handprints.filter((_, index) => index >= 60 && index % 2 === 0);
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -86,16 +88,9 @@ function Index() {
   const [socialStep, setSocialStep] = useState<"reveal" | "focus">("reveal");
   const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
   const closeTimer = useRef<number | null>(null);
-  const panTimer = useRef<number | null>(null);
-  const [fields, setFields] = useState<{ reveal: boolean; focus: boolean }>({ reveal: true, focus: false });
 
   const goToStep = (step: "reveal" | "focus") => {
-    if (panTimer.current) window.clearTimeout(panTimer.current);
-    setFields({ reveal: true, focus: true });
     setSocialStep(step);
-    panTimer.current = window.setTimeout(() => {
-      setFields(step === "focus" ? { reveal: false, focus: true } : { reveal: true, focus: false });
-    }, 1450);
   };
 
   const closeInfo = () => {
@@ -122,10 +117,8 @@ function Index() {
     if (closing) return;
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
-      if (panTimer.current) window.clearTimeout(panTimer.current);
       setSelected(null);
       setSocialStep("reveal");
-      setFields({ reveal: true, focus: false });
       setFocusChoice(null);
       setClosing(null);
     }, 650);
@@ -251,10 +244,10 @@ function Index() {
           <div className="social-journey-track">
             <section className="social-journey-scene handprint-scene">
               <div className="handprint-field" aria-hidden="true">
-                {fields.reveal && handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
+                {handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`hand-${index}`}
-                    className="painted-handprint"
+                    className={`painted-handprint ${index >= 60 && index % 2 === 0 ? "gust-handprint" : "settled-handprint"}`}
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
@@ -273,10 +266,10 @@ function Index() {
                     height={480}
                   />
                 ))}
-                {fields.reveal && rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
+                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
                   <img
                     key={`right-edge-hand-${index}`}
-                    className="painted-handprint right-edge-handprint"
+                    className="painted-handprint right-edge-handprint gust-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
@@ -308,10 +301,11 @@ function Index() {
             </section>
             <section className="social-journey-scene focus-scene">
               <div className="focus-handprint-field" aria-hidden="true">
-                {fields.focus && handprints.map(({ src, x, y, rotation, size, gust }, index) => (
+                <img className="focus-painted-canvas" src={focusHandprintsBaked} alt="" width={1200} height={1200} decoding="async" />
+                {gustHandprints.map(({ src, x, y, rotation, size, gust }, index) => (
                   <img
                     key={`focus-hand-${index}`}
-                    className="focus-painted-handprint"
+                    className="focus-painted-handprint gust-handprint"
                     style={{
                       "--hand-x": `${x}%`,
                       "--hand-y": `${y}%`,
