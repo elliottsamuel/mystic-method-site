@@ -74,7 +74,8 @@ function ShowPage() {
 
   async function submitContestant(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const form = new FormData(formElement);
     setApplicationStatus("sending");
     const { error } = await supabase.from("show_contestant_applications").insert({
       name: String(form.get("name") ?? "").trim(),
@@ -83,7 +84,7 @@ function ShowPage() {
     });
     if (!error) {
       setApplicationStatus("done");
-      event.currentTarget.reset();
+      formElement.reset();
     } else {
       setApplicationStatus("error");
     }

@@ -74,4 +74,4 @@
 - [x] Keep all social copy above the moving paint, unify both gust exits, and shorten the home label to “social content.”
 - [x] Replace broad social-exit fades with staggered sliding handprints and strengthen the painted join between both views.
 
-- [ ] Build the complete /show game-show experience from the supplied brief and verify every interaction.
+- [x] Build the complete /show game-show experience from the supplied brief and verify every interaction.
