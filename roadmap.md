@@ -85,3 +85,4 @@
 - [x] Replace the chunky sea-glass pieces with six thin, irregular rectangular stained-glass sheets.
 - [x] Restore the earlier lightweight nine-pane angular glass design and remove the rendered sheet assets.
 - [x] Restore the two-screen Social Content journey with larger upper panes, faster assembly, settled tint, and a continuous hand-drawn path.
+- [ ] Refine the glass composition, gradual purple tint, two-screen sizing, Back control, and coordinated close.
