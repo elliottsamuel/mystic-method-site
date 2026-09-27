@@ -83,3 +83,4 @@
 - [x] Replace the pane field with six tactile, semi-transparent glass pieces whose overlaps mix visibly, then pull them out through nearby side edges.
 - [x] Flatten the six glass pieces, remove the settling jump, and add a subtle late darkening layer.
 - [x] Replace the chunky sea-glass pieces with six thin, irregular rectangular stained-glass sheets.
+- [x] Restore the earlier lightweight nine-pane angular glass design and remove the rendered sheet assets.
