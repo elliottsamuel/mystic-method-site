@@ -77,6 +77,13 @@
   --paint-pink-deep: oklch(0.48 0.22 350);
   --paint-ink: oklch(0.18 0.045 350);
   --paper-yellow: oklch(0.91 0.16 92);
+  --glass-ink: oklch(0.16 0.055 300);
+  --glass-cyan: oklch(0.79 0.18 197);
+  --glass-magenta: oklch(0.66 0.3 341);
+  --glass-coral: oklch(0.72 0.23 28);
+  --glass-amber: oklch(0.87 0.19 84);
+  --glass-lime: oklch(0.83 0.22 135);
+  --glass-violet: oklch(0.57 0.27 302);
   --card: oklch(0.96 0.024 102);
   --card-foreground: oklch(0.2 0.04 132);
   --popover: oklch(0.96 0.024 102);
@@ -249,54 +256,39 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .handprint-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; background: transparent; animation: handprint-backdrop-in .12s ease-out both; }
-  .social-journey-track { position: absolute; inset: 0 auto 0 0; z-index: 1; width: 200%; display: flex; transform: translate3d(0, 0, 0) rotate(0); transition: transform 1.35s cubic-bezier(.45, 0, .25, 1); }
-  .handprint-modal.show-focus .social-journey-track { transform: translate3d(-50%, .15%, 0) rotate(.08deg); }
-  .social-journey-scene { position: relative; width: 50%; height: 100%; flex: 0 0 50%; overflow: hidden; }
-  .handprint-scene { overflow: visible; }
-  .handprint-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
-  .painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); width: clamp(13rem, var(--hand-size), 34rem); max-width: none; height: auto; opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; animation: handprint-stamp .24s cubic-bezier(.2,.74,.28,1) var(--hand-delay) both; }
-  .handprint-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 20; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper) !important; box-shadow: none; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .7s both; }
-  .handprint-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
-  .handprint-content { position: relative; z-index: 12; width: 100%; height: 100svh; margin: auto; pointer-events: none; }
-  .handprint-content h2 { position: absolute; top: 50%; left: 50%; width: min(88vw, 49rem); display: grid; gap: .7em; color: var(--paper); font-family: var(--font-display); font-size: clamp(2.25rem, 5.2vw, 4.8rem); font-weight: 600; line-height: .96; text-align: center; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); opacity: 0; transform: translate(-50%, calc(-50% + 1rem)) rotate(-1deg); animation: copy-centered-in .42s ease-out 2.45s both; }
-  .next-paper-wrap { position: absolute; left: 0; right: 0; bottom: max(2.1rem, env(safe-area-inset-bottom)); width: 100vw; display: grid; place-items: center; padding-bottom: 1rem; pointer-events: auto; opacity: 0; transform: translateY(1rem) rotate(2deg); animation: copy-handmade-in .34s ease-out 2.6s both; }
-  .journey-continuous-line { position: absolute; z-index: 9; left: calc(25% + 2.75rem); right: 0; bottom: max(4.95rem, env(safe-area-inset-bottom)); border-top: 3px solid var(--paper-yellow); transform: rotate(-.25deg); transform-origin: left center; pointer-events: none; opacity: 0; animation: painted-canvas-show .3s ease-out 2.95s both; }
-  @keyframes painted-canvas-show { from { opacity: 0; } to { opacity: 1; } }
-  .journey-continuous-line span { position: absolute; left: min(43vw, 34rem); top: -9px; width: 17px; height: 17px; border-top: 3px solid var(--paper-yellow); border-right: 3px solid var(--paper-yellow); transform: rotate(45deg); }
-  .next-paper { position: relative; min-width: 10.5rem; min-height: 4.7rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--paint-ink) !important; clip-path: polygon(2% 8%, 12% 2%, 25% 6%, 39% 1%, 53% 5%, 67% 2%, 82% 7%, 97% 3%, 95% 27%, 100% 48%, 96% 67%, 99% 94%, 80% 97%, 66% 94%, 51% 99%, 36% 95%, 20% 98%, 3% 92%, 6% 70%, 1% 51%, 5% 28%); box-shadow: none; font-family: var(--font-display); font-size: 2.2rem; font-style: italic; font-weight: 700; transform: rotate(-2deg); }
-  .next-paper:hover, .next-paper:focus-visible { background: var(--paper-yellow) !important; transform: rotate(1deg) scale(1.04); }
-  .focus-scene { overflow: visible; display: grid; place-items: center; padding: max(5.5rem, env(safe-area-inset-top)) 1.5rem max(3rem, env(safe-area-inset-bottom)); background: transparent; }
-  .focus-scene::before { content: ""; position: absolute; inset: 0; z-index: 0; background: var(--paint-pink); }
-  .focus-handprint-field { position: absolute; inset: 0; z-index: 1; overflow: visible; pointer-events: none; }
-  .focus-painted-canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-  .focus-painted-handprint { position: absolute; left: var(--hand-x); top: var(--hand-y); z-index: 2; width: clamp(13rem, var(--hand-size), 42rem); max-width: none; height: auto; transform: translate(-50%, -50%) rotate(var(--hand-rotation)); transform-origin: center; }
-  .focus-copy { position: relative; z-index: 12; width: min(91vw, 49rem); text-align: center; }
-  .focus-step { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 2vw, 1.35rem); transform: rotate(-2deg); }
-  .focus-copy h2 { margin: 0 auto clamp(2rem, 6vh, 4.5rem); max-width: 42rem; color: var(--paper); font-size: clamp(3rem, 6.5vw, 6.2rem); font-weight: 600; line-height: .9; text-wrap: balance; text-shadow: 2px 2px 0 var(--paint-pink-deep); }
-  .focus-options { display: grid; width: min(100%, 38rem); margin: 0 auto; gap: clamp(.85rem, 2vh, 1.25rem); }
-  .focus-option { position: relative; width: 100%; min-height: clamp(4.8rem, 9vh, 6.2rem); padding: .75rem 2rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--paint-ink) !important; clip-path: polygon(1% 8%, 11% 3%, 24% 6%, 39% 2%, 55% 5%, 70% 1%, 86% 6%, 99% 3%, 97% 30%, 100% 51%, 97% 72%, 99% 96%, 82% 93%, 68% 98%, 51% 94%, 34% 98%, 18% 94%, 2% 98%, 4% 70%, 1% 48%, 4% 27%); font-family: var(--font-condensed); font-size: clamp(1.65rem, 3.2vw, 2.55rem); font-weight: 600; text-transform: uppercase; transition: transform .18s ease, filter .18s ease; }
-  .focus-option-1 { transform: rotate(-1.2deg) translateX(-1.2rem); }
-  .focus-option-2 { transform: rotate(.8deg) translateX(1rem); }
-  .focus-option-3 { transform: rotate(-.5deg) translateX(-.35rem); }
-  .focus-option:hover, .focus-option:focus-visible { filter: brightness(1.05); transform: rotate(0) translateX(0) scale(1.025); }
-  .focus-option[aria-pressed="true"] { color: var(--paper) !important; background: var(--paint-ink) !important; transform: rotate(0) translateX(0) scale(1.02); }
-  .focus-back { position: absolute; top: max(1.2rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); z-index: 13; width: 3.15rem; min-width: 3.15rem; height: 3.15rem; min-height: 3.15rem; padding: 0; border: 0; border-radius: 0; color: var(--paint-ink) !important; background: var(--paper-yellow) !important; clip-path: polygon(9% 12%, 38% 4%, 65% 8%, 93% 18%, 96% 48%, 88% 82%, 58% 96%, 27% 91%, 5% 70%, 2% 38%); }
-  .focus-back svg { width: 1.45rem; height: 1.45rem; }
+  .glass-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; isolation: isolate; background: var(--glass-magenta); --glass-a: var(--glass-cyan); --glass-b: var(--glass-magenta); --glass-c: var(--glass-coral); --glass-d: var(--glass-amber); --glass-e: var(--glass-lime); --glass-f: var(--glass-violet); }
+  .glass-palette-1 { --glass-a: var(--glass-coral); --glass-b: var(--glass-magenta); --glass-c: var(--glass-amber); --glass-d: var(--glass-violet); --glass-e: var(--glass-cyan); --glass-f: var(--glass-lime); }
+  .glass-palette-2 { --glass-a: var(--glass-cyan); --glass-b: var(--glass-violet); --glass-c: var(--glass-magenta); --glass-d: var(--glass-lime); --glass-e: var(--glass-amber); --glass-f: var(--glass-coral); }
+  .glass-palette-3 { --glass-a: var(--glass-lime); --glass-b: var(--glass-cyan); --glass-c: var(--glass-amber); --glass-d: var(--glass-coral); --glass-e: var(--glass-violet); --glass-f: var(--glass-magenta); }
+  .glass-field { position: absolute; inset: -2%; z-index: 1; overflow: hidden; background: var(--glass-b); }
+  .glass-field::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(112deg, transparent 20%, color-mix(in oklab, var(--paper) 20%, transparent) 34%, transparent 43%, transparent 67%, color-mix(in oklab, var(--paper) 14%, transparent) 74%, transparent 82%); mix-blend-mode: screen; }
+  .glass-pane { position: absolute; inset: -1px; clip-path: var(--glass-clip); background: var(--pane-color); opacity: .96; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); transform-origin: center; animation: glass-lock .86s cubic-bezier(.16,.78,.24,1) var(--glass-delay) both; }
+  .glass-pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(128deg, color-mix(in oklab, var(--paper) 18%, transparent), transparent 42%, color-mix(in oklab, var(--glass-ink) 15%, transparent)); border: 2px solid color-mix(in oklab, var(--glass-ink) 58%, transparent); }
+  .glass-pane-1 { --pane-color: var(--glass-a); }
+  .glass-pane-2 { --pane-color: var(--glass-b); }
+  .glass-pane-3 { --pane-color: var(--glass-c); }
+  .glass-pane-4 { --pane-color: var(--glass-d); }
+  .glass-pane-5 { --pane-color: var(--glass-e); }
+  .glass-pane-6 { --pane-color: var(--glass-f); }
+  .glass-content { position: absolute; inset: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 7vw, 8rem); padding: max(5.5rem, env(safe-area-inset-top)) clamp(2rem, 7vw, 8rem) max(3rem, env(safe-area-inset-bottom)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); }
+  .glass-intro { display: grid; gap: 1.15rem; font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 4rem); font-weight: 700; line-height: .95; text-wrap: balance; opacity: 0; transform: translateX(-1.5rem); animation: glass-copy-in .45s ease-out .8s both; }
+  .glass-focus { width: min(100%, 38rem); justify-self: center; text-align: center; opacity: 0; transform: translateX(1.5rem); animation: glass-copy-in .45s ease-out .98s both; }
+  .glass-kicker { margin-bottom: .35rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1rem, 1.6vw, 1.35rem); transform: rotate(-2deg); }
+  .glass-focus h2 { margin: 0 auto clamp(1.5rem, 4vh, 2.6rem); max-width: 35rem; color: var(--paper); font-size: clamp(2.7rem, 5.5vw, 5.5rem); font-weight: 700; line-height: .87; text-wrap: balance; }
+  .glass-options { display: grid; gap: clamp(.75rem, 1.8vh, 1.05rem); }
+  .glass-option { width: 100%; min-height: clamp(4.25rem, 8vh, 5.6rem); padding: .7rem 1.5rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(1% 8%, 11% 3%, 24% 6%, 39% 2%, 55% 5%, 70% 1%, 86% 6%, 99% 3%, 97% 30%, 100% 51%, 97% 72%, 99% 96%, 82% 93%, 68% 98%, 51% 94%, 34% 98%, 18% 94%, 2% 98%, 4% 70%, 1% 48%, 4% 27%); box-shadow: 5px 5px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); font-family: var(--font-condensed); font-size: clamp(1.55rem, 2.4vw, 2.2rem); font-weight: 600; text-transform: uppercase; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+  .glass-option-1 { transform: rotate(-1.2deg) translateX(-.65rem); }
+  .glass-option-2 { transform: rotate(.7deg) translateX(.55rem); }
+  .glass-option-3 { transform: rotate(-.45deg) translateX(-.2rem); }
+  .glass-option:hover, .glass-option:focus-visible { transform: rotate(0) translateX(0) scale(1.02); }
+  .glass-option[aria-pressed="true"] { background: var(--paper-yellow) !important; color: var(--glass-ink) !important; transform: rotate(0) translateX(0) scale(1.025); }
+  .glass-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 20; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--glass-ink) !important; background: var(--paper) !important; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); box-shadow: 3px 3px 0 color-mix(in oklab, var(--glass-ink) 70%, transparent); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .72s both; }
+  .glass-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
-  .handprint-modal.modal-closing { animation: none; }
-  .handprint-modal.modal-closing:not(.show-focus) .handprint-scene .exit-handprint,
-  .handprint-modal.modal-closing.show-focus .focus-scene .exit-handprint { animation: handprint-slide-out .56s cubic-bezier(.52, .08, .82, .38) var(--exit-delay) both; }
-  .handprint-modal.modal-closing:not(.show-focus) .focus-painted-handprint,
-  .handprint-modal.modal-closing.show-focus .handprint-scene .painted-handprint { visibility: hidden; }
-  .handprint-modal.modal-closing .handprint-content,
-  .handprint-modal.modal-closing .focus-copy,
-  .handprint-modal.modal-closing .focus-back,
-  .handprint-modal.modal-closing .journey-continuous-line,
-  .handprint-modal.modal-closing .handprint-close { animation: gust-copy-clear .14s ease-in both; }
-  .handprint-modal.modal-closing.show-focus .focus-scene::before,
-  .handprint-modal.modal-closing.show-focus .focus-painted-canvas { animation: painted-underlay-release .01s linear .05s both; }
+  .glass-modal.modal-closing { animation: none; }
+  .glass-modal.modal-closing .glass-pane { animation: glass-release .62s cubic-bezier(.52,.04,.78,.35) var(--glass-exit-delay) both; }
+  .glass-modal.modal-closing .glass-content, .glass-modal.modal-closing .glass-close { animation: glass-content-out .16s ease-in both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -309,16 +301,13 @@
 @keyframes content-arrive { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
-@keyframes handprint-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
-@keyframes handprint-stamp { 0% { opacity: 0; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(.72); } 100% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(1); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
-@keyframes copy-centered-in { from { opacity: 0; transform: translate(-50%, calc(-50% + 1rem)) rotate(-1deg) scale(.96); } to { opacity: 1; transform: translate(-50%, -50%) rotate(0) scale(1); } }
-@keyframes handprint-slide-out { 0% { opacity: 1; transform: translate(-50%, -50%) rotate(var(--hand-rotation)) scale(1); } 76% { opacity: 1; } 100% { opacity: 0; transform: translate(calc(-50% + var(--gust-x)), calc(-50% + var(--gust-y))) rotate(calc(var(--hand-rotation) + var(--gust-rotation))) scale(.96); } }
-@keyframes gust-copy-clear { to { opacity: 0; transform: scale(.97); } }
-@keyframes painted-canvas-clear { to { opacity: 0; } }
-@keyframes painted-underlay-release { to { opacity: 0; } }
+@keyframes glass-lock { 0% { opacity: .2; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); } 75% { opacity: .98; } 100% { opacity: .96; transform: translate(0, 0) rotate(0) scale(1); } }
+@keyframes glass-release { from { opacity: .96; transform: translate(0, 0) rotate(0) scale(1); } 72% { opacity: .96; } to { opacity: 0; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); } }
+@keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
+@keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
 
-@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .handprint-modal, .handprint-modal * { animation-duration: .01ms; animation-delay: 0s; } .social-journey-track { transition-duration: .01ms; transition-delay: 0s; } }
+@media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .glass-modal, .glass-modal * { animation-duration: .01ms; animation-delay: 0s; } }
 
 @media (max-width: 640px) {
   .prairie-intro { top: 4.5%; width: calc(100% - 1.5rem); }
@@ -339,18 +328,15 @@
   .choice-modal-panel { min-height: 21rem; padding: 4rem 2.65rem; }
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
-  .painted-handprint, .focus-painted-handprint { width: clamp(11rem, calc(var(--hand-size) * 1.2), 20rem); }
-  .handprint-content h2 { width: min(86vw, 28rem); gap: .62em; font-size: clamp(2rem, 9.2vw, 3.15rem); line-height: .96; }
-  .next-paper-wrap { bottom: max(1.2rem, env(safe-area-inset-bottom)); }
-  .next-paper { min-width: 9.5rem; min-height: 4.25rem; font-size: 2rem; }
-  .journey-continuous-line { left: calc(25% + 2rem); bottom: max(4.25rem, env(safe-area-inset-bottom)); }
-  .focus-scene { padding-inline: 1rem; }
-  .focus-copy { width: min(92vw, 28rem); }
-  .focus-copy h2 { margin-bottom: 2.2rem; font-size: clamp(2.75rem, 13vw, 4rem); }
-  .focus-options { gap: .9rem; }
-  .focus-option { min-height: 4.55rem; padding-inline: 1.25rem; font-size: clamp(1.55rem, 7vw, 2rem); }
-  .focus-option-1 { transform: rotate(-1.2deg) translateX(-.45rem); }
-  .focus-option-2 { transform: rotate(.8deg) translateX(.4rem); }
+  .glass-content { grid-template-columns: 1fr; align-content: center; gap: clamp(1.7rem, 4vh, 2.5rem); padding: max(4.8rem, env(safe-area-inset-top)) 1rem max(1.25rem, env(safe-area-inset-bottom)); }
+  .glass-intro { width: min(90vw, 28rem); margin: 0 auto; gap: .55rem; font-size: clamp(1.45rem, 6.5vw, 2rem); line-height: .98; text-align: center; }
+  .glass-focus { width: min(91vw, 28rem); }
+  .glass-kicker { margin-bottom: .15rem; }
+  .glass-focus h2 { margin-bottom: 1.45rem; font-size: clamp(2.4rem, 11vw, 3.35rem); }
+  .glass-options { gap: .68rem; }
+  .glass-option { min-height: 3.8rem; padding-inline: 1rem; font-size: clamp(1.35rem, 6vw, 1.8rem); }
+  .glass-option-1 { transform: rotate(-1.2deg) translateX(-.3rem); }
+  .glass-option-2 { transform: rotate(.7deg) translateX(.25rem); }
 }
 
 /* The Mystic Method Show */

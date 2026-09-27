@@ -1,15 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowLeft, Check, Info, X } from "lucide-react";
+import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
-import handprintBlue from "@/assets/handprint-blue-solid.webp";
-import handprintCoral from "@/assets/handprint-coral-solid.webp";
-import handprintGreen from "@/assets/handprint-green-solid.webp";
-import handprintPinkOne from "@/assets/handprint-pink-1-solid.webp";
-import handprintPinkTwo from "@/assets/handprint-pink-2-solid.webp";
-import handprintYellow from "@/assets/handprint-yellow-solid.webp";
-import focusHandprintsBaked from "@/assets/focus-handprints-baked.webp";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -33,59 +26,29 @@ const options = [
   { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
 
-const handprintSources = [handprintBlue, handprintYellow, handprintCoral, handprintGreen, handprintPinkOne, handprintPinkTwo];
-const openingHandprints = [
-  { x: 24, y: 12, rotation: -18, size: 34 },
-  { x: 76, y: 88, rotation: 24, size: 38 },
-  { x: 82, y: 28, rotation: -34, size: 31 },
-  { x: 18, y: 68, rotation: 38, size: 36 },
-  { x: 52, y: 47, rotation: -5, size: 33 },
-];
-const scatter = (seed: number) => {
-  const value = Math.sin(seed * 12.9898) * 43758.5453;
-  return value - Math.floor(value);
-};
-const gustFor = (x: number, y: number, seed: number) => {
-  const centeredX = x - 50;
-  const centeredY = y - 50;
-  const angle = Math.atan2(centeredY, centeredX) + (scatter(seed + 1901) - 0.5) * 0.7;
-  const distance = 96 + scatter(seed + 2203) * 54;
-  return {
-    x: Math.cos(angle) * distance,
-    y: Math.sin(angle) * distance,
-    rotation: (scatter(seed + 2503) - 0.5) * 150,
-    delay: scatter(seed + 2801) * 0.075,
-  };
-};
-const handprints = Array.from({ length: 84 }, (_, index) => {
-  const opening = openingHandprints[index];
-  const x = opening?.x ?? -6 + scatter(index + 1) * 112;
-  const y = opening?.y ?? -6 + scatter(index + 401) * 112;
-  const rotation = opening?.rotation ?? -44 + scatter(index + 809) * 88;
-  const size = opening?.size ?? 48 + scatter(index + 1201) * 18;
-  const delay = 0.006 * index + 1.7 * (1 - Math.exp(-index / 13));
-  const src = index < 20 ? handprintSources[index % handprintSources.length] : (index % 2 === 0 ? handprintPinkOne : handprintPinkTwo);
-  return { src, x, y, rotation, size, delay, gust: gustFor(x, y, index) };
-});
-const rightEdgeHandprints = [
-  { src: handprintPinkTwo, x: 98, y: -2, rotation: 14, size: 64, delay: 1.96 },
-  { src: handprintPinkOne, x: 104, y: 12, rotation: -24, size: 58, delay: 2.02 },
-  { src: handprintPinkTwo, x: 116, y: 38, rotation: 31, size: 62, delay: 2.08 },
-  { src: handprintPinkOne, x: 128, y: 22, rotation: -16, size: 68, delay: 2.11 },
-  { src: handprintPinkOne, x: 108, y: 66, rotation: -9, size: 64, delay: 2.14 },
-  { src: handprintPinkTwo, x: 121, y: 91, rotation: 22, size: 60, delay: 2.2 },
-  { src: handprintPinkOne, x: 132, y: 58, rotation: 28, size: 70, delay: 2.22 },
-  { src: handprintPinkTwo, x: 126, y: 108, rotation: -21, size: 66, delay: 2.25 },
-].map((handprint, index) => ({ ...handprint, gust: gustFor(handprint.x, handprint.y, index + 500) }));
-
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
-const focusExitHandprints = handprints.slice(56).map((handprint, index) => ({
-  ...handprint,
-  size: Math.min(handprint.size * 1.42, 94),
-  gust: gustFor(handprint.x, handprint.y, index + 700),
-}));
+const glassPanes = [
+  { clip: "0 0, 31% 0, 22% 100%, 0 100%", entry: "-55vw, -18vh", rotation: "-13deg", delay: ".02s" },
+  { clip: "26% 0, 56% 0, 45% 57%, 19% 100%", entry: "8vw, -75vh", rotation: "9deg", delay: ".08s" },
+  { clip: "53% 0, 79% 0, 71% 100%, 43% 58%", entry: "18vw, -70vh", rotation: "-8deg", delay: ".14s" },
+  { clip: "77% 0, 100% 0, 100% 100%, 69% 100%", entry: "58vw, -8vh", rotation: "14deg", delay: ".05s" },
+  { clip: "0 0, 24% 0, 38% 48%, 0 61%", entry: "-62vw, 4vh", rotation: "18deg", delay: ".18s" },
+  { clip: "22% 0, 54% 0, 61% 43%, 37% 51%", entry: "-26vw, -70vh", rotation: "-11deg", delay: ".23s" },
+  { clip: "54% 0, 83% 0, 69% 47%, 60% 44%", entry: "31vw, -68vh", rotation: "12deg", delay: ".29s" },
+  { clip: "82% 0, 100% 0, 100% 61%, 68% 47%", entry: "62vw, -3vh", rotation: "-17deg", delay: ".2s" },
+  { clip: "0 59%, 37% 47%, 30% 100%, 0 100%", entry: "-64vw, 19vh", rotation: "-9deg", delay: ".33s" },
+  { clip: "37% 48%, 61% 43%, 56% 100%, 30% 100%", entry: "-8vw, 72vh", rotation: "14deg", delay: ".38s" },
+  { clip: "61% 43%, 70% 47%, 84% 100%, 56% 100%", entry: "16vw, 76vh", rotation: "-12deg", delay: ".43s" },
+  { clip: "70% 47%, 100% 60%, 100% 100%, 83% 100%", entry: "64vw, 24vh", rotation: "9deg", delay: ".35s" },
+  { clip: "7% 17%, 29% 8%, 38% 48%, 13% 61%", entry: "-46vw, -48vh", rotation: "21deg", delay: ".48s" },
+  { clip: "31% 4%, 55% 9%, 61% 43%, 38% 48%", entry: "2vw, -68vh", rotation: "-16deg", delay: ".52s" },
+  { clip: "61% 9%, 89% 14%, 70% 47%, 61% 43%", entry: "45vw, -52vh", rotation: "19deg", delay: ".56s" },
+  { clip: "13% 61%, 38% 48%, 31% 92%, 4% 87%", entry: "-58vw, 52vh", rotation: "-15deg", delay: ".59s" },
+  { clip: "38% 48%, 61% 43%, 56% 94%, 31% 92%", entry: "4vw, 76vh", rotation: "11deg", delay: ".63s" },
+  { clip: "61% 43%, 70% 47%, 94% 88%, 56% 94%", entry: "54vw, 56vh", rotation: "-18deg", delay: ".67s" },
+] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
   const [showInfo, setShowInfo] = useState(false);
@@ -93,13 +56,9 @@ function Index() {
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [socialStep, setSocialStep] = useState<"reveal" | "focus">("reveal");
   const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
+  const [glassCycle, setGlassCycle] = useState(0);
   const closeTimer = useRef<number | null>(null);
-
-  const goToStep = (step: "reveal" | "focus") => {
-    setSocialStep(step);
-  };
 
   const closeInfo = () => {
     if (closing) return;
@@ -115,7 +74,6 @@ function Index() {
     setClosing("choice");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
-      setSocialStep("reveal");
       setFocusChoice(null);
       setClosing(null);
     }, 300);
@@ -126,10 +84,9 @@ function Index() {
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
-      setSocialStep("reveal");
       setFocusChoice(null);
       setClosing(null);
-    }, 720);
+    }, 1050);
   };
 
   useEffect(() => {
@@ -152,8 +109,8 @@ function Index() {
   const choose = async (option: (typeof options)[number]) => {
     if (selected || showInfo) return;
     setSelected(option);
-    setSocialStep("reveal");
     setFocusChoice(null);
+    setGlassCycle((cycle) => cycle + 1);
     if (option.slug === "social-media") return;
     if (savedEmail) {
       await supabase.from("waitlist_signups").upsert(
@@ -248,116 +205,50 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`handprint-modal ${socialStep === "focus" ? "show-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby={socialStep === "focus" ? "focus-title" : "social-reveal-title"}>
-          <div className="social-journey-track">
-            <section className="social-journey-scene handprint-scene">
-              <div className="handprint-field" aria-hidden="true">
-                {handprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
-                  <img
-                    key={`hand-${index}`}
-                    className="painted-handprint exit-handprint"
-                    style={{
-                      "--hand-x": `${x}%`,
-                      "--hand-y": `${y}%`,
-                      "--hand-rotation": `${rotation}deg`,
-                      "--hand-size": `${size}vmax`,
-                      "--hand-delay": `${delay}s`,
-                      "--gust-x": `${gust.x}vw`,
-                      "--gust-y": `${gust.y}vh`,
-                      "--gust-rotation": `${gust.rotation}deg`,
-                      "--gust-delay": `${gust.delay}s`,
-                      "--exit-delay": `${(handprints.length - index) * 0.0018}s`,
-                    } as CSSProperties}
-                    src={src}
-                    alt=""
-                    decoding="async"
-                    width={480}
-                    height={480}
-                  />
-                ))}
-                {rightEdgeHandprints.map(({ src, x, y, rotation, size, delay, gust }, index) => (
-                  <img
-                    key={`right-edge-hand-${index}`}
-                    className="painted-handprint right-edge-handprint exit-handprint"
-                    style={{
-                      "--hand-x": `${x}%`,
-                      "--hand-y": `${y}%`,
-                      "--hand-rotation": `${rotation}deg`,
-                      "--hand-size": `${size}vmax`,
-                      "--hand-delay": `${delay}s`,
-                      "--gust-x": `${gust.x}vw`,
-                      "--gust-y": `${gust.y}vh`,
-                      "--gust-rotation": `${gust.rotation}deg`,
-                      "--gust-delay": `${gust.delay}s`,
-                      "--exit-delay": `${index * 0.006}s`,
-                    } as CSSProperties}
-                    src={src}
-                    alt=""
-                    decoding="async"
-                    width={480}
-                    height={480}
-                  />
-                ))}
-              </div>
-              <div className="handprint-content">
-                <h2 id="social-reveal-title">
-                  <span>Whatever you want to create is easier than you think.</span>
-                  <span>The Mystic Method is about helping you channel your best ideas...</span>
-                </h2>
-                <div className="next-paper-wrap">
-                  <Button type="button" className="next-paper" onClick={() => goToStep("focus")}>Next</Button>
-                </div>
-              </div>
-            </section>
-            <section className="social-journey-scene focus-scene">
-              <div className="focus-handprint-field" aria-hidden="true">
-                <img className="focus-painted-canvas" src={focusHandprintsBaked} alt="" width={1200} height={1200} decoding="async" />
-                {focusExitHandprints.map(({ src, x, y, rotation, size, gust }, index) => (
-                  <img
-                    key={`focus-hand-${index}`}
-                    className="focus-painted-handprint exit-handprint"
-                    style={{
-                      "--hand-x": `${x}%`,
-                      "--hand-y": `${y}%`,
-                      "--hand-rotation": `${rotation}deg`,
-                      "--hand-size": `${size}vmax`,
-                      "--gust-x": `${gust.x}vw`,
-                      "--gust-y": `${gust.y}vh`,
-                      "--gust-rotation": `${gust.rotation}deg`,
-                      "--gust-delay": `${gust.delay}s`,
-                      "--exit-delay": `${(focusExitHandprints.length - index) * 0.004}s`,
-                    } as CSSProperties}
-                    src={src}
-                    alt=""
-                    decoding="async"
-                    width={480}
-                    height={480}
-                  />
-                ))}
-              </div>
-              <Button variant="quiet" type="button" className="focus-back" onClick={() => goToStep("reveal")} aria-label="Back to introduction"><ArrowLeft aria-hidden="true" /></Button>
-              <div className="focus-copy">
-                <p className="focus-step">Choose your path</p>
-                <h2 id="focus-title">What do you want to focus on?</h2>
-                <div className="focus-options">
-                  {focusOptions.map((option, index) => (
-                    <Button
-                      key={option}
-                      variant="quiet"
-                      type="button"
-                      aria-pressed={focusChoice === option}
-                      className={`focus-option focus-option-${index + 1}`}
-                      onClick={() => setFocusChoice(option)}
-                    >
-                      <span>{option}</span>
-                    </Button>
-                  ))}
-                </div>
-              </div>
-            </section>
-            <div className="journey-continuous-line" aria-hidden="true"><span /></div>
+        <div className={`glass-modal glass-palette-${focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
+          <div key={glassCycle} className="glass-field" aria-hidden="true">
+            {glassPanes.map((pane, index) => (
+              <span
+                key={index}
+                className={`glass-pane glass-pane-${(index % 6) + 1}`}
+                style={{
+                  "--glass-clip": `polygon(${pane.clip})`,
+                  "--glass-entry": pane.entry,
+                  "--glass-rotation": pane.rotation,
+                  "--glass-delay": pane.delay,
+                  "--glass-exit-delay": `${(glassPanes.length - index) * 0.018}s`,
+                } as CSSProperties}
+              />
+            ))}
           </div>
-          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="handprint-close"><span aria-hidden="true">×</span></Button>
+          <div className="glass-content">
+            <div className="glass-intro">
+              <p>Whatever you want to create is easier than you think.</p>
+              <p>The Mystic Method is about helping you channel your best ideas...</p>
+            </div>
+            <div className="glass-focus">
+              <p className="glass-kicker">Choose your path</p>
+              <h2 id="glass-title">What do you want to focus on?</h2>
+              <div className="glass-options">
+                {focusOptions.map((option, index) => (
+                  <Button
+                    key={option}
+                    variant="quiet"
+                    type="button"
+                    aria-pressed={focusChoice === option}
+                    className={`glass-option glass-option-${index + 1}`}
+                    onClick={() => {
+                      setFocusChoice(option);
+                      setGlassCycle((cycle) => cycle + 1);
+                    }}
+                  >
+                    <span>{option}</span>
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="glass-close"><span aria-hidden="true">×</span></Button>
         </div>
       )}
 
