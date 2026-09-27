@@ -1,10 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useState, type FormEvent } from "react";
 import { ArrowLeft, Music2, Pause, Play, Sparkles, Volume2, Zap } from "lucide-react";
 import showStage from "@/assets/mystic-show-stage.jpg";
 import { Button } from "@/components/ui/button";
-import { applyToShow, joinShowAudience } from "@/lib/show.functions";
+import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/show")({
   head: () => ({ meta: [
@@ -46,8 +45,6 @@ const highIdeas = [
 type FormStatus = "idle" | "sending" | "done" | "error";
 
 function ShowPage() {
-  const submitApplication = useServerFn(applyToShow);
-  const submitAudience = useServerFn(joinShowAudience);
   const [audienceEmail, setAudienceEmail] = useState("");
   const [audienceStatus, setAudienceStatus] = useState<FormStatus>("idle");
   const [pointIndex, setPointIndex] = useState(0);
@@ -68,27 +65,26 @@ function ShowPage() {
     event.preventDefault();
     if (!audienceEmail.trim()) return;
     setAudienceStatus("sending");
-    try {
-      await submitAudience({ data: { email: audienceEmail } });
-      setAudienceStatus("done");
-    } catch {
-      setAudienceStatus("error");
-    }
+    const { error } = await supabase.from("waitlist_signups").insert({
+      email: audienceEmail.trim().toLowerCase(),
+      interest: "show-live-audience",
+    });
+    setAudienceStatus(error ? "error" : "done");
   }
 
   async function submitContestant(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
     setApplicationStatus("sending");
-    try {
-      await submitApplication({ data: {
-        name: String(form.get("name") ?? ""),
-        email: String(form.get("email") ?? ""),
-        challenge: String(form.get("challenge") ?? ""),
-      } });
+    const { error } = await supabase.from("show_contestant_applications").insert({
+      name: String(form.get("name") ?? "").trim(),
+      email: String(form.get("email") ?? "").trim().toLowerCase(),
+      challenge: String(form.get("challenge") ?? "").trim(),
+    });
+    if (!error) {
       setApplicationStatus("done");
       event.currentTarget.reset();
-    } catch {
+    } else {
       setApplicationStatus("error");
     }
   }
