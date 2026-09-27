@@ -256,20 +256,22 @@
   .choice-modal-content h2 { color: var(--foreground); font-family: var(--font-display); font-size: clamp(1.55rem, 3vw, 2.35rem); font-weight: 700; line-height: 1.13; text-shadow: 0 1px 1px color-mix(in oklab, var(--paper) 45%, transparent); }
   .choice-modal .leaf-form input { border-color: color-mix(in oklab, var(--foreground) 46%, transparent); background: color-mix(in oklab, var(--paper) 64%, transparent); color: var(--foreground); }
   .choice-modal .leaf-form input::placeholder { color: color-mix(in oklab, var(--foreground) 58%, transparent); }
-  .glass-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; isolation: isolate; background: var(--glass-magenta); --glass-a: var(--glass-cyan); --glass-b: var(--glass-magenta); --glass-c: var(--glass-coral); --glass-d: var(--glass-amber); --glass-e: var(--glass-lime); --glass-f: var(--glass-violet); }
+  .glass-modal { position: fixed; inset: 0; z-index: 70; overflow: hidden; isolation: isolate; background: transparent; --glass-a: var(--glass-cyan); --glass-b: var(--glass-magenta); --glass-c: var(--glass-coral); --glass-d: var(--glass-amber); --glass-e: var(--glass-lime); --glass-f: var(--glass-violet); }
   .glass-palette-1 { --glass-a: var(--glass-coral); --glass-b: var(--glass-magenta); --glass-c: var(--glass-amber); --glass-d: var(--glass-violet); --glass-e: var(--glass-cyan); --glass-f: var(--glass-lime); }
   .glass-palette-2 { --glass-a: var(--glass-cyan); --glass-b: var(--glass-violet); --glass-c: var(--glass-magenta); --glass-d: var(--glass-lime); --glass-e: var(--glass-amber); --glass-f: var(--glass-coral); }
   .glass-palette-3 { --glass-a: var(--glass-lime); --glass-b: var(--glass-cyan); --glass-c: var(--glass-amber); --glass-d: var(--glass-coral); --glass-e: var(--glass-violet); --glass-f: var(--glass-magenta); }
-  .glass-field { position: absolute; inset: -2%; z-index: 1; overflow: hidden; background: var(--glass-b); }
-  .glass-field::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(112deg, transparent 20%, color-mix(in oklab, var(--paper) 20%, transparent) 34%, transparent 43%, transparent 67%, color-mix(in oklab, var(--paper) 14%, transparent) 74%, transparent 82%); mix-blend-mode: screen; }
-  .glass-pane { position: absolute; inset: -1px; clip-path: var(--glass-clip); background: var(--pane-color); opacity: .96; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); transform-origin: center; animation: glass-lock .86s cubic-bezier(.16,.78,.24,1) var(--glass-delay) both; }
-  .glass-pane::after { content: ""; position: absolute; inset: 0; background: linear-gradient(128deg, color-mix(in oklab, var(--paper) 18%, transparent), transparent 42%, color-mix(in oklab, var(--glass-ink) 15%, transparent)); border: 2px solid color-mix(in oklab, var(--glass-ink) 58%, transparent); }
-  .glass-pane-1 { --pane-color: var(--glass-a); }
-  .glass-pane-2 { --pane-color: var(--glass-b); }
-  .glass-pane-3 { --pane-color: var(--glass-c); }
-  .glass-pane-4 { --pane-color: var(--glass-d); }
-  .glass-pane-5 { --pane-color: var(--glass-e); }
-  .glass-pane-6 { --pane-color: var(--glass-f); }
+  .glass-field { position: absolute; inset: -3%; z-index: 1; overflow: hidden; background: transparent; }
+  .glass-field::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--glass-b); opacity: 0; animation: glass-ground .35s ease-out .64s both; }
+  .glass-field::after { content: ""; position: absolute; inset: 0; z-index: 20; pointer-events: none; background: linear-gradient(112deg, transparent 15%, color-mix(in oklab, var(--paper) 24%, transparent) 29%, transparent 38%, transparent 63%, color-mix(in oklab, var(--paper) 18%, transparent) 73%, transparent 84%); mix-blend-mode: screen; opacity: .7; }
+  .glass-pane { position: absolute; inset: -2px; z-index: calc(2 + var(--pane-depth, 0)); clip-path: var(--glass-clip); background-color: color-mix(in oklab, var(--pane-color) 84%, transparent); background-image: radial-gradient(ellipse at 24% 18%, color-mix(in oklab, var(--paper) 28%, transparent), transparent 25%), radial-gradient(ellipse at 74% 68%, color-mix(in oklab, var(--glass-ink) 18%, transparent), transparent 29%), linear-gradient(127deg, color-mix(in oklab, var(--paper) 20%, transparent), transparent 38%, color-mix(in oklab, var(--glass-ink) 16%, transparent)); background-blend-mode: screen, multiply, normal; opacity: .88; mix-blend-mode: hard-light; backdrop-filter: saturate(1.22) contrast(1.04); box-shadow: inset 0 0 3rem color-mix(in oklab, var(--paper) 14%, transparent); transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.15); transform-origin: center; animation: glass-lock 1s cubic-bezier(.16,.78,.24,1) var(--glass-delay) both; }
+  .glass-pane::before { content: ""; position: absolute; inset: -3%; background: center / 48rem 48rem repeat url("./assets/stained-glass-texture.png"); mix-blend-mode: soft-light; filter: contrast(1.18) brightness(1.04); opacity: .68; transform: scale(1.06); }
+  .glass-pane::after { content: ""; position: absolute; inset: 0; border: 3px solid color-mix(in oklab, var(--glass-ink) 55%, transparent); box-shadow: inset 2px 2px 0 color-mix(in oklab, var(--paper) 30%, transparent), inset -2px -2px 0 color-mix(in oklab, var(--glass-ink) 22%, transparent); }
+  .glass-pane-1 { --pane-color: var(--glass-a); --pane-depth: 1; }
+  .glass-pane-2 { --pane-color: var(--glass-b); --pane-depth: 3; }
+  .glass-pane-3 { --pane-color: var(--glass-c); --pane-depth: 2; }
+  .glass-pane-4 { --pane-color: var(--glass-d); --pane-depth: 5; }
+  .glass-pane-5 { --pane-color: var(--glass-e); --pane-depth: 4; }
+  .glass-pane-6 { --pane-color: var(--glass-f); --pane-depth: 6; }
   .glass-content { position: absolute; inset: 0; z-index: 10; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(2rem, 7vw, 8rem); padding: max(5.5rem, env(safe-area-inset-top)) clamp(2rem, 7vw, 8rem) max(3rem, env(safe-area-inset-bottom)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); }
   .glass-intro { display: grid; gap: 1.15rem; font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 4rem); font-weight: 700; line-height: .95; text-wrap: balance; opacity: 0; transform: translateX(-1.5rem); animation: glass-copy-in .45s ease-out .8s both; }
   .glass-focus { width: min(100%, 38rem); justify-self: center; text-align: center; opacity: 0; transform: translateX(1.5rem); animation: glass-copy-in .45s ease-out .98s both; }
@@ -302,8 +304,9 @@
 @keyframes modal-fade-out { from { opacity: 1; } to { opacity: 0; } }
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
-@keyframes glass-lock { 0% { opacity: .2; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); } 75% { opacity: .98; } 100% { opacity: .96; transform: translate(0, 0) rotate(0) scale(1); } }
-@keyframes glass-release { from { opacity: .96; transform: translate(0, 0) rotate(0) scale(1); } 72% { opacity: .96; } to { opacity: 0; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.08); } }
+@keyframes glass-ground { from { opacity: 0; } to { opacity: .7; } }
+@keyframes glass-lock { 0% { opacity: .12; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.15); } 62% { opacity: .94; } 82% { transform: translate(-.7%, .5%) rotate(.7deg) scale(1.025); } 100% { opacity: .88; transform: translate(0, 0) rotate(0) scale(1); } }
+@keyframes glass-release { from { opacity: .88; transform: translate(0, 0) rotate(0) scale(1); } 68% { opacity: .9; } to { opacity: 0; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.15); } }
 @keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
 

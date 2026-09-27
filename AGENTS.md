@@ -9,7 +9,7 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
-- Keep Social Content as a lightweight full-screen stained-glass environment made from a small set of CSS panes; this preserves vivid motion without the mobile memory pressure of many raster layers.
-- Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with large irregular panes, restrained seams, and paper-like choice controls.
+- Keep Social Content as a lightweight full-screen stained-glass environment made from nine large textured CSS panes; this preserves vivid motion and real-looking overlap without mobile raster-memory pressure.
+- Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with translucent mottled glass, visible color mixing, restrained seams, and paper-like choice controls.
 - Reassemble the same glass panes into a distinct palette when a focus choice changes, and reverse their entry directions when the experience closes.
 - Keep `/show` visually isolated as a cinematic 1980s game-show world, using a photographic stage plus lightweight atmospheric CSS so the prairie homepage remains unchanged.
