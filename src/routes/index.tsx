@@ -21,7 +21,7 @@ export const Route = createFileRoute("/")({
 const options = [
   { lead: "Viral", thing: "social content", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
   { lead: "An engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
-  { lead: "An effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
+  { lead: "A lovable", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
   { lead: "Captivating", thing: "marketing", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
   { lead: "A world-class", thing: "product", experience: "product experience", slug: "product", station: "leaf-product" },
 ] as const;
@@ -36,9 +36,6 @@ const glassPanes = [
   { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", exit: "-110vw, 5vh", exitRotation: "25deg", delay: ".2s" },
   { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", exit: "105vw, 8vh", exitRotation: "-21deg", delay: ".28s" },
   { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", exit: "109vw, 7vh", exitRotation: "27deg", delay: ".16s" },
-  { clip: "7% 31%, 37% 20%, 48% 72%, 21% 85%", entry: "-57vw, -55vh", rotation: "22deg", exit: "-112vw, -5vh", exitRotation: "31deg", delay: ".36s" },
-  { clip: "43% 17%, 82% 27%, 69% 68%, 35% 55%", entry: "10vw, -76vh", rotation: "-17deg", exit: "108vw, -4vh", exitRotation: "-28deg", delay: ".43s" },
-  { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", exit: "111vw, 6vh", exitRotation: "30deg", delay: ".5s" },
 ] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
