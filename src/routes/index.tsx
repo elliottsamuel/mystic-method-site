@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { Check, Info, X } from "lucide-react";
+import { ArrowLeft, Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
 import { Button } from "@/components/ui/button";
@@ -36,8 +36,8 @@ const glassPanes = [
   { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", exit: "-110vw, 5vh", exitRotation: "25deg", delay: ".2s" },
   { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", exit: "105vw, 8vh", exitRotation: "-21deg", delay: ".28s" },
   { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", exit: "109vw, 7vh", exitRotation: "27deg", delay: ".16s" },
-  { clip: "8% 12%, 42% 5%, 31% 52%, 1% 66%", entry: "-57vw, -55vh", rotation: "22deg", exit: "-112vw, -5vh", exitRotation: "31deg", delay: ".36s" },
-  { clip: "39% 3%, 78% 9%, 62% 48%, 30% 53%", entry: "10vw, -76vh", rotation: "-17deg", exit: "108vw, -4vh", exitRotation: "-28deg", delay: ".43s" },
+  { clip: "7% 31%, 37% 20%, 48% 72%, 21% 85%", entry: "-57vw, -55vh", rotation: "22deg", exit: "-112vw, -5vh", exitRotation: "31deg", delay: ".36s" },
+  { clip: "43% 17%, 82% 27%, 69% 68%, 35% 55%", entry: "10vw, -76vh", rotation: "-17deg", exit: "108vw, -4vh", exitRotation: "-28deg", delay: ".43s" },
   { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", exit: "111vw, 6vh", exitRotation: "30deg", delay: ".5s" },
 ] as const;
 function Index() {
@@ -78,6 +78,7 @@ function Index() {
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
       setFocusChoice(null);
+      setSocialStep("intro");
       setClosing(null);
     }, 650);
   };
@@ -219,14 +220,16 @@ function Index() {
           </div>
           <div className="glass-shade" aria-hidden="true" />
           <div className="glass-journey">
-            <div className="glass-path" aria-hidden="true"><span /></div>
             <div className="glass-intro">
               <h2 id="glass-title">Creating viral social media content is easy when you understand a few simple things.</h2>
               <Button variant="quiet" type="button" className="glass-next" onClick={() => setSocialStep("focus")}>
-                <span>Next</span><i aria-hidden="true" />
+                <span>Next</span>
               </Button>
             </div>
             <div className="glass-focus">
+              <Button variant="quiet" type="button" className="glass-back" aria-label="Back to introduction" onClick={() => setSocialStep("intro")}>
+                <ArrowLeft aria-hidden="true" /><span>Back</span>
+              </Button>
               <p className="glass-kicker">Choose Your Path</p>
               <h2>Where do you want to focus?</h2>
               <div className="glass-options">
