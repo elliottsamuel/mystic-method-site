@@ -71,4 +71,4 @@
 - [x] Keep the painted canvas fully continuous during the pan and scatter the handprints outward on close.
 - [x] Keep focus controls above the paint, continue the directional line without a break, and make the gust close reliably from either scene without crashing.
 - [x] Stabilize the painted scene across Next and Back, neutralize focus choices, tighten close clearing, and update the two home labels.
-- [ ] Keep all social copy above the moving paint, unify both gust exits, and shorten the home label to “social content.”
+- [x] Keep all social copy above the moving paint, unify both gust exits, and shorten the home label to “social content.”
