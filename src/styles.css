@@ -280,7 +280,8 @@
   .glass-intro h2 { width: min(92vw, 62rem); color: var(--paper); font-family: var(--font-display); font-size: clamp(3rem, 6.5vw, 6.6rem); font-weight: 700; line-height: .88; text-wrap: balance; }
   .glass-focus { width: 100vw; opacity: 0; transform: translateX(2rem); transition: opacity .42s ease .25s, transform .62s ease .15s; }
   .show-glass-focus .glass-focus { opacity: 1; transform: translateX(0); }
-  .glass-focus h2 { margin: 0 auto clamp(1.7rem, 5vh, 3rem); max-width: 35rem; color: var(--paper); font-size: clamp(3.2rem, 6vw, 6rem); font-weight: 700; line-height: .87; text-wrap: balance; }
+  .glass-kicker { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1.15rem, 1.8vw, 1.55rem); transform: rotate(-2deg); }
+  .glass-focus h2 { margin: 0 auto clamp(1.7rem, 5vh, 3rem); max-width: 42rem; color: var(--paper); font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 700; line-height: .87; text-wrap: balance; }
   .glass-next { position: relative; z-index: 3; min-width: 9.5rem; min-height: 4.6rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--glass-ink) !important; clip-path: polygon(3% 11%, 22% 4%, 45% 8%, 66% 3%, 96% 10%, 92% 34%, 98% 59%, 93% 91%, 69% 96%, 46% 92%, 21% 98%, 4% 89%, 8% 61%, 2% 34%); font-family: var(--font-hand); font-size: 1.65rem; transform: rotate(-1.5deg); }
   .glass-next i { display: none; }
   .glass-path { position: absolute; z-index: 1; left: calc(25% + 4.7rem); right: 7%; top: calc(50% + clamp(7.5rem, 15vh, 10rem)); height: 1.15rem; pointer-events: none; opacity: 0; animation: glass-path-in .3s ease-out .88s forwards; }
@@ -346,7 +347,8 @@
   .glass-intro { gap: clamp(2rem, 7vh, 3.25rem); }
   .glass-intro h2 { width: min(91vw, 30rem); font-size: clamp(2.65rem, 12vw, 4rem); line-height: .9; }
   .glass-focus { width: min(91vw, 28rem); }
-  .glass-focus h2 { margin-bottom: 1.8rem; font-size: clamp(2.8rem, 13vw, 4rem); }
+  .glass-kicker { margin-bottom: .3rem; }
+  .glass-focus h2 { margin-bottom: 1.8rem; font-size: clamp(2.65rem, 12vw, 3.8rem); }
   .glass-path { left: calc(25% + 4.6rem); right: 4%; top: calc(50% + 9.4rem); }
   .glass-options { gap: .68rem; }
   .glass-option { min-height: 3.8rem; padding-inline: 1rem; font-size: clamp(1.35rem, 6vw, 1.8rem); }

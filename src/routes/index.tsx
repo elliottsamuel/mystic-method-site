@@ -227,7 +227,8 @@ function Index() {
               </Button>
             </div>
             <div className="glass-focus">
-              <h2>Choose Your Path</h2>
+              <p className="glass-kicker">Choose Your Path</p>
+              <h2>Where do you want to focus?</h2>
               <div className="glass-options">
                 {focusOptions.map((option, index) => (
                   <Button
