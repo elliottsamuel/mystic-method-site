@@ -75,3 +75,5 @@
 - [x] Replace broad social-exit fades with staggered sliding handprints and strengthen the painted join between both views.
 
 - [x] Build the complete /show game-show experience from the supplied brief and verify every interaction.
+
+- [ ] Replace the Social Content handprint journey with a vibrant ’80s stained-glass transition and palette-shifting focus choices.
