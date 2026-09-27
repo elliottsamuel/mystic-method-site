@@ -26,7 +26,7 @@ export const Route = createFileRoute("/")({
 });
 
 const options = [
-  { lead: "Viral", thing: "social media content", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
+  { lead: "Viral", thing: "social content", experience: "social media content experience", slug: "social-media", station: "leaf-social" },
   { lead: "An engaging", thing: "mobile app", experience: "mobile app experience", slug: "mobile-app", station: "leaf-app" },
   { lead: "An effective", thing: "website", experience: "website experience", slug: "website", station: "leaf-web" },
   { lead: "Captivating", thing: "marketing", experience: "marketing campaign experience", slug: "marketing-campaign", station: "leaf-campaign" },
