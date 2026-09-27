@@ -12,18 +12,9 @@ const audienceSchema = z.object({
 });
 
 async function insertPublicRow(table: string, body: Record<string, string>) {
-  const baseUrl = process.env["SUPABASE_URL"]!;
-  const apiKey = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
-  const response = await fetch(`${baseUrl}/rest/v1/${table}`, {
-    method: "POST",
-    headers: {
-      apikey: apiKey,
-      "Content-Type": "application/json",
-      Prefer: "return=minimal",
-    },
-    body: JSON.stringify(body),
-  });
-  if (!response.ok) throw new Error("Submission could not be saved");
+  const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+  const { error } = await supabaseAdmin.from(table).insert(body);
+  if (error) throw new Error("Submission could not be saved");
 }
 
 export const joinShowAudience = createServerFn({ method: "POST" })
