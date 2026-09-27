@@ -3,6 +3,12 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
+import glassCyan from "@/assets/glass-cyan.webp";
+import glassMagenta from "@/assets/glass-magenta.webp";
+import glassCoral from "@/assets/glass-coral.webp";
+import glassAmber from "@/assets/glass-amber.webp";
+import glassLime from "@/assets/glass-lime.webp";
+import glassViolet from "@/assets/glass-violet.webp";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -29,16 +35,14 @@ const options = [
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
+const glassAssets = [glassCyan, glassMagenta, glassCoral, glassAmber, glassLime, glassViolet] as const;
 const glassPanes = [
-  { clip: "-2% -2%, 39% -2%, 31% 49%, -2% 62%", entry: "-64vw, -30vh", rotation: "-18deg", exit: "82vw, 46vh", exitRotation: "31deg", delay: ".02s" },
-  { clip: "35% -2%, 72% -2%, 61% 45%, 30% 50%", entry: "-5vw, -82vh", rotation: "13deg", exit: "18vw, 104vh", exitRotation: "-27deg", delay: ".1s" },
-  { clip: "69% -2%, 102% -2%, 102% 58%, 61% 46%", entry: "64vw, -24vh", rotation: "-15deg", exit: "-84vw, 39vh", exitRotation: "24deg", delay: ".06s" },
-  { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", exit: "94vw, -33vh", exitRotation: "-32deg", delay: ".2s" },
-  { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", exit: "21vw, -106vh", exitRotation: "29deg", delay: ".28s" },
-  { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", exit: "-91vw, -47vh", exitRotation: "-25deg", delay: ".16s" },
-  { clip: "8% 12%, 42% 5%, 31% 52%, 1% 66%", entry: "-57vw, -55vh", rotation: "22deg", exit: "77vw, 89vh", exitRotation: "-38deg", delay: ".36s" },
-  { clip: "39% 3%, 78% 9%, 62% 48%, 30% 53%", entry: "10vw, -76vh", rotation: "-17deg", exit: "-25vw, 108vh", exitRotation: "34deg", delay: ".43s" },
-  { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", exit: "-61vw, -112vh", exitRotation: "-36deg", delay: ".5s" },
+  { entry: "-82vw, -10vh", rotation: "-14deg", exit: "-106vw, -4vh", exitRotation: "-21deg", delay: ".02s" },
+  { entry: "78vw, -18vh", rotation: "12deg", exit: "104vw, -7vh", exitRotation: "19deg", delay: ".09s" },
+  { entry: "-86vw, 4vh", rotation: "16deg", exit: "-110vw, 5vh", exitRotation: "24deg", delay: ".16s" },
+  { entry: "84vw, 6vh", rotation: "-13deg", exit: "108vw, 3vh", exitRotation: "-22deg", delay: ".23s" },
+  { entry: "-88vw, 16vh", rotation: "-11deg", exit: "-112vw, 8vh", exitRotation: "-18deg", delay: ".3s" },
+  { entry: "86vw, 14vh", rotation: "15deg", exit: "110vw, 9vh", exitRotation: "23deg", delay: ".37s" },
 ] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
@@ -77,7 +81,7 @@ function Index() {
       setSelected(null);
       setFocusChoice(null);
       setClosing(null);
-    }, 1050);
+    }, 650);
   };
 
   useEffect(() => {
@@ -199,17 +203,20 @@ function Index() {
         <div className={`glass-modal glass-palette-${focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
           <div key={glassCycle} className="glass-field" aria-hidden="true">
             {glassPanes.map((pane, index) => (
-              <span
+              <img
                 key={index}
-                className={`glass-pane glass-pane-${(index % 6) + 1}`}
+                src={glassAssets[(index + (focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0)) % glassAssets.length] ?? glassCyan}
+                alt=""
+                width={640}
+                height={640}
+                className={`glass-pane glass-pane-${index + 1}`}
                 style={{
-                  "--glass-clip": `polygon(${pane.clip})`,
                   "--glass-entry": pane.entry,
                   "--glass-rotation": pane.rotation,
-                   "--glass-exit": pane.exit,
-                   "--glass-exit-rotation": pane.exitRotation,
+                  "--glass-exit": pane.exit,
+                  "--glass-exit-rotation": pane.exitRotation,
                   "--glass-delay": pane.delay,
-                   "--glass-exit-delay": `${(glassPanes.length - index) * 0.012}s`,
+                  "--glass-exit-delay": `${index * 0.018}s`,
                 } as CSSProperties}
               />
             ))}
