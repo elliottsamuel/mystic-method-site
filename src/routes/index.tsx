@@ -48,6 +48,7 @@ function Index() {
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
   const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
+  const [socialStep, setSocialStep] = useState<"intro" | "focus">("intro");
   const [glassCycle, setGlassCycle] = useState(0);
   const closeTimer = useRef<number | null>(null);
 
@@ -66,6 +67,7 @@ function Index() {
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
       setFocusChoice(null);
+      setSocialStep("intro");
       setClosing(null);
     }, 300);
   };
@@ -101,6 +103,7 @@ function Index() {
     if (selected || showInfo) return;
     setSelected(option);
     setFocusChoice(null);
+    setSocialStep("intro");
     setGlassCycle((cycle) => cycle + 1);
     if (option.slug === "social-media") return;
     if (savedEmail) {
@@ -196,7 +199,7 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`glass-modal glass-palette-${focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
+        <div className={`glass-modal glass-palette-${focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0} ${socialStep === "focus" ? "show-glass-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
           <div key={glassCycle} className="glass-field" aria-hidden="true">
             {glassPanes.map((pane, index) => (
               <span
@@ -214,14 +217,18 @@ function Index() {
               />
             ))}
           </div>
-          <div className="glass-content">
+          <div className="glass-shade" aria-hidden="true" />
+          <div className="glass-journey">
+            <div className="glass-path" aria-hidden="true"><span /></div>
             <div className="glass-intro">
-              <p>Whatever you want to create is easier than you think.</p>
-              <p>The Mystic Method is about helping you channel your best ideas...</p>
+              <h2 id="glass-title">Creating viral social media content is easy when you understand a few simple things.</h2>
+              <Button variant="quiet" type="button" className="glass-next" onClick={() => setSocialStep("focus")}>
+                <span>Next</span><i aria-hidden="true" />
+              </Button>
             </div>
             <div className="glass-focus">
-              <p className="glass-kicker">Choose your path</p>
-              <h2 id="glass-title">What do you want to focus on?</h2>
+              <p className="glass-kicker">Choose Your Path</p>
+              <h2>Where do you want to focus?</h2>
               <div className="glass-options">
                 {focusOptions.map((option, index) => (
                   <Button
