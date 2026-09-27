@@ -15,3 +15,4 @@
 - Close the social experience by sliding the currently visible raster handprints outward in a staggered reverse-build motion, revealing the prairie without a broad surface fade.
 - Animate only the currently visible handprint field during closing, because compositing both painted scenes at once can exhaust mobile browser memory.
 - Keep the completed focus-side paint as one baked raster surface with a preloaded overlapping handprint exit layer; release the baked underlay behind those moving prints rather than fading it visibly.
+- Keep `/show` visually isolated as a cinematic 1980s game-show world, using a photographic stage plus lightweight atmospheric CSS so the prairie homepage remains unchanged.
