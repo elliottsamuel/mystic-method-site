@@ -42,7 +42,26 @@ const highIdeas = [
   "Whose permission are you waiting for?",
 ] as const;
 
+const breathPatterns = {
+  easy: {
+    label: "In & Out",
+    short: "Two parts",
+    phases: ["Breathe in", "Breathe out"],
+  },
+  three: {
+    label: "Three-Part",
+    short: "In · Hold · Out",
+    phases: ["Breathe in", "Hold", "Breathe out"],
+  },
+  box: {
+    label: "Box Breathing",
+    short: "Four equal sides",
+    phases: ["Breathe in", "Hold", "Breathe out", "Hold"],
+  },
+} as const;
+
 type FormStatus = "idle" | "sending" | "done" | "error";
+type BreathMode = keyof typeof breathPatterns;
 
 function ShowPage() {
   const [audienceEmail, setAudienceEmail] = useState("");
@@ -50,16 +69,33 @@ function ShowPage() {
   const [pointIndex, setPointIndex] = useState(0);
   const [ideaIndex, setIdeaIndex] = useState(0);
   const [ideaVisible, setIdeaVisible] = useState(false);
+  const [breathMode, setBreathMode] = useState<BreathMode>("easy");
   const [breathing, setBreathing] = useState(false);
-  const [breathIn, setBreathIn] = useState(true);
+  const [breathPhase, setBreathPhase] = useState(0);
+  const [breathCount, setBreathCount] = useState(4);
   const [applicationStatus, setApplicationStatus] = useState<FormStatus>("idle");
   const currentPoint = pointEvents[pointIndex] ?? pointEvents[0];
+  const activeBreath = breathPatterns[breathMode];
+  const activeBreathPhase = activeBreath.phases[breathPhase] ?? activeBreath.phases[0];
 
   useEffect(() => {
     if (!breathing) return;
-    const timer = window.setInterval(() => setBreathIn((value) => !value), 5000);
+    const timer = window.setInterval(() => {
+      setBreathCount((count) => {
+        if (count > 1) return count - 1;
+        setBreathPhase((phase) => (phase + 1) % activeBreath.phases.length);
+        return 4;
+      });
+    }, 1000);
     return () => window.clearInterval(timer);
-  }, [breathing]);
+  }, [activeBreath.phases.length, breathing]);
+
+  function selectBreathMode(mode: BreathMode) {
+    setBreathMode(mode);
+    setBreathing(false);
+    setBreathPhase(0);
+    setBreathCount(4);
+  }
 
   async function joinAudience(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -187,10 +223,36 @@ function ShowPage() {
 
       <section className="show-section show-breath" aria-labelledby="breath-title">
         <div className="show-section-heading"><p className="show-kicker">A taste of round three</p><h2 id="breath-title">Breath Break</h2></div>
-        <Button variant="quiet" type="button" className={`show-breath-orb ${breathing ? (breathIn ? "is-inhaling" : "is-exhaling") : ""}`} onClick={() => setBreathing((value) => !value)} aria-label={breathing ? "Pause breathing exercise" : "Start breathing exercise"}>
-          <span>{breathing ? (breathIn ? "Breathe in" : "Breathe out") : "Begin"}</span>
-        </Button>
-        <Button type="button" variant="quiet" className="show-breath-control" onClick={() => setBreathing((value) => !value)}>{breathing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{breathing ? "Pause" : "Start"}</Button>
+        <div className="show-breath-modes" aria-label="Choose a breathing rhythm">
+          {(Object.keys(breathPatterns) as BreathMode[]).map((mode) => (
+            <Button
+              key={mode}
+              type="button"
+              variant="quiet"
+              className={breathMode === mode ? "is-active" : ""}
+              onClick={() => selectBreathMode(mode)}
+              aria-pressed={breathMode === mode}
+            >
+              <strong>{breathPatterns[mode].label}</strong>
+              <span>{breathPatterns[mode].short}</span>
+            </Button>
+          ))}
+        </div>
+        <div className={`show-breath-stage mode-${breathMode} ${breathing ? "is-running" : "is-paused"}`}>
+          <div className="show-breath-track" aria-hidden="true">
+            <span className="show-breath-corner corner-one" />
+            <span className="show-breath-corner corner-two" />
+            <span className="show-breath-corner corner-three" />
+            <span className="show-breath-corner corner-four" />
+            <span key={`${breathMode}-${breathPhase}`} className={`show-breath-ball phase-${breathPhase}`} />
+          </div>
+          <div className="show-breath-readout" aria-live="polite">
+            <span className="show-breath-phase">{breathing ? activeBreathPhase : activeBreath.label}</span>
+            <strong>{breathing ? breathCount : "—"}</strong>
+            <span className="show-breath-step">{breathing ? `${breathPhase + 1} / ${activeBreath.phases.length}` : "Ready when you are"}</span>
+          </div>
+        </div>
+        <Button type="button" className="show-action-button show-breath-control" onClick={() => setBreathing((value) => !value)}>{breathing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}{breathing ? "Pause" : "Start breathing"}</Button>
         <p className="show-gentle-note">Go at your own pace.</p>
       </section>
 

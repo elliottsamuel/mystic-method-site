@@ -89,3 +89,4 @@
 - [x] Remove the floating inner panes, smooth and quicken the full close, update the website label, and enlarge italic descriptors.
 - [x] Replace all four unavailable-item panels with a thrown photorealistic rock and delayed signup reveal over a blurred prairie.
 - [x] Darken the signup rock, remove automatic field focus, and match its white sans-serif form treatment to the homepage.
+- [x] Replace the show’s single breath orb with three selectable timed rhythms and an animated square-stage visual.
