@@ -14,3 +14,4 @@
 - Continue the social experience as one horizontally traveling painted environment: late raster handprints extend beyond the right join into a fully covered focus area with no background fade, while the persistent close control remains outside the moving track.
 - Close the social experience by scattering individual handprints rapidly outward from the viewport center, like a strong gust revealing the prairie beneath.
 - Animate only the currently visible handprint field during the closing gust, because compositing both full painted scenes at once can exhaust mobile browser memory.
+- Keep the completed focus-side paint as one baked raster surface with only a small separate gust layer, preventing navigation from mounting a second full handprint field.

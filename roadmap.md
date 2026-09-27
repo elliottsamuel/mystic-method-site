@@ -70,3 +70,4 @@
 - [x] Extend handprint coverage beyond only the right edge, center the reveal copy, and soften the horizontal pan.
 - [x] Keep the painted canvas fully continuous during the pan and scatter the handprints outward on close.
 - [x] Keep focus controls above the paint, continue the directional line without a break, and make the gust close reliably from either scene without crashing.
+- [x] Stabilize the painted scene across Next and Back, neutralize focus choices, tighten close clearing, and update the two home labels.
