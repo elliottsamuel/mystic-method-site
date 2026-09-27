@@ -86,3 +86,4 @@
 - [x] Restore the earlier lightweight nine-pane angular glass design and remove the rendered sheet assets.
 - [x] Restore the two-screen Social Content journey with larger upper panes, faster assembly, settled tint, and a continuous hand-drawn path.
 - [x] Refine the glass composition, gradual purple tint, two-screen sizing, Back control, and coordinated close.
+- [x] Remove the floating inner panes, smooth and quicken the full close, update the website label, and enlarge italic descriptors.

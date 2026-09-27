@@ -229,7 +229,7 @@
   .leaf-field { position: absolute; inset: 0; z-index: 7; }
   .choice-leaf { position: absolute; left: 50%; min-height: clamp(5.7rem, 9.8vh, 6.7rem); width: min(78vw, 32rem); padding: .55rem 3.3rem; border: 0; border-radius: 0; background-color: transparent !important; background-position: center; background-repeat: no-repeat; background-size: 100% 100%; color: var(--foreground) !important; filter: drop-shadow(0 13px 12px color-mix(in oklab, var(--background) 60%, transparent)); display: flex; flex-direction: row; align-items: baseline; justify-content: center; gap: .42rem; white-space: nowrap; transform: translateX(-50%) translateX(var(--plank-shift)) rotate(var(--plank-angle)); transform-origin: center; }
   .choice-leaf span { position: relative; z-index: 1; }
-  .choice-descriptor { color: var(--paper) !important; font-family: var(--font-display); font-size: clamp(1.5rem, 2.4vw, 2.02rem); font-style: italic; font-weight: 700; line-height: .88; text-transform: none; text-shadow: 1px 1px 0 var(--foreground); }
+  .choice-descriptor { color: var(--paper) !important; font-family: var(--font-display); font-size: clamp(1.5625rem, 2.4vw, 2.0825rem); font-style: italic; font-weight: 700; line-height: .88; text-transform: none; text-shadow: 1px 1px 0 var(--foreground); }
   .choice-thing { color: var(--foreground) !important; font-family: var(--font-condensed); font-size: clamp(1.38rem, 2.25vw, 1.9rem); font-weight: 600; line-height: .88; text-transform: uppercase; text-shadow: 2px 2px 0 color-mix(in oklab, var(--paper) 72%, transparent); }
   .choice-leaf:hover, .choice-leaf:focus-visible { background-color: transparent !important; filter: brightness(1.04) drop-shadow(0 17px 15px color-mix(in oklab, var(--background) 68%, transparent)); transform: translateX(-50%) translateX(var(--plank-shift)) translateY(-3px) rotate(var(--plank-angle)) scale(1.025); }
   .leaf-social { --plank-angle: -1.2deg; --plank-shift: -1.2rem; top: 33.5%; background-image: url("./assets/choice-wood-social.png"); }
@@ -296,8 +296,9 @@
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
   .modal-closing .info-modal-panel, .modal-closing .choice-modal-panel { animation: modal-panel-out .3s ease-in both; }
   .glass-modal.modal-closing { animation: none; }
-  .glass-modal.modal-closing .glass-pane { animation: glass-release .43s cubic-bezier(.5,.03,.88,.3) var(--glass-exit-delay) both; }
-  .glass-modal.modal-closing .glass-journey, .glass-modal.modal-closing .glass-close, .glass-modal.modal-closing .glass-shade { animation: glass-foreground-out .2s ease-in both; }
+  .glass-modal.modal-closing .glass-pane { animation: glass-release .32s cubic-bezier(.55,.04,.9,.32) var(--glass-exit-delay) both; }
+  .glass-modal.modal-closing .glass-journey, .glass-modal.modal-closing .glass-close { animation: glass-foreground-out .24s ease-out both; }
+  .glass-modal.modal-closing .glass-shade { animation: glass-shade-out .2s ease-out both; }
   .leaf-form { display: grid; grid-template-columns: 1fr auto; gap: .65rem; max-width: 35rem; margin: 2rem auto 0; }
   .leaf-form input { min-height: 3.25rem; border: 1px solid color-mix(in oklab, var(--paper) 50%, transparent); border-radius: .2rem; background: color-mix(in oklab, var(--paper) 12%, transparent); padding: 0 1rem; color: var(--primary-foreground); outline: none; }
   .leaf-form input::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
@@ -312,11 +313,12 @@
 @keyframes modal-panel-out { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(8px) scale(.985); } }
 @keyframes copy-handmade-in { from { opacity: 0; transform: translateY(1rem) rotate(-2deg) scale(.96); } to { opacity: 1; transform: translateY(0) rotate(0) scale(1); } }
 @keyframes glass-lock { from { opacity: .12; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.15); } to { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } }
-@keyframes glass-release { from { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } 84% { opacity: .84; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.08); } }
+@keyframes glass-release { from { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } 68% { opacity: .86; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.05); } }
 @keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
 @keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
 @keyframes glass-foreground-out { to { opacity: 0; } }
 @keyframes glass-shade-in { to { opacity: 1; } }
+@keyframes glass-shade-out { from { opacity: 1; } to { opacity: 0; } }
 
 @media (prefers-reduced-motion: reduce) { .grass-blade, .info-modal, .info-modal-panel, .choice-modal, .choice-modal-panel, .glass-modal, .glass-modal * { animation-duration: .01ms; animation-delay: 0s; } }
 
@@ -326,7 +328,7 @@
   .prairie-question { top: 21.8%; max-width: 17rem; font-size: 1.1rem; }
   .choice-leaf { width: min(90vw, 23rem); min-height: 4.9rem; padding: .45rem 2.4rem; }
   .choice-leaf { gap: .3rem; }
-  .choice-descriptor { font-size: clamp(1.18rem, 5.1vw, 1.36rem); }
+  .choice-descriptor { font-size: clamp(1.2425rem, 5.1vw, 1.4225rem); }
   .choice-thing { font-size: clamp(1.08rem, 4.8vw, 1.28rem); }
   .leaf-social { top: 31.5%; }
   .leaf-app { top: 42.5%; }
