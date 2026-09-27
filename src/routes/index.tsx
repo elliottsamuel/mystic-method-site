@@ -30,24 +30,15 @@ const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
 const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
 const glassPanes = [
-  { clip: "0 0, 31% 0, 22% 100%, 0 100%", entry: "-55vw, -18vh", rotation: "-13deg", delay: ".02s" },
-  { clip: "26% 0, 56% 0, 45% 57%, 19% 100%", entry: "8vw, -75vh", rotation: "9deg", delay: ".08s" },
-  { clip: "53% 0, 79% 0, 71% 100%, 43% 58%", entry: "18vw, -70vh", rotation: "-8deg", delay: ".14s" },
-  { clip: "77% 0, 100% 0, 100% 100%, 69% 100%", entry: "58vw, -8vh", rotation: "14deg", delay: ".05s" },
-  { clip: "0 0, 24% 0, 38% 48%, 0 61%", entry: "-62vw, 4vh", rotation: "18deg", delay: ".18s" },
-  { clip: "22% 0, 54% 0, 61% 43%, 37% 51%", entry: "-26vw, -70vh", rotation: "-11deg", delay: ".23s" },
-  { clip: "54% 0, 83% 0, 69% 47%, 60% 44%", entry: "31vw, -68vh", rotation: "12deg", delay: ".29s" },
-  { clip: "82% 0, 100% 0, 100% 61%, 68% 47%", entry: "62vw, -3vh", rotation: "-17deg", delay: ".2s" },
-  { clip: "0 59%, 37% 47%, 30% 100%, 0 100%", entry: "-64vw, 19vh", rotation: "-9deg", delay: ".33s" },
-  { clip: "37% 48%, 61% 43%, 56% 100%, 30% 100%", entry: "-8vw, 72vh", rotation: "14deg", delay: ".38s" },
-  { clip: "61% 43%, 70% 47%, 84% 100%, 56% 100%", entry: "16vw, 76vh", rotation: "-12deg", delay: ".43s" },
-  { clip: "70% 47%, 100% 60%, 100% 100%, 83% 100%", entry: "64vw, 24vh", rotation: "9deg", delay: ".35s" },
-  { clip: "7% 17%, 29% 8%, 38% 48%, 13% 61%", entry: "-46vw, -48vh", rotation: "21deg", delay: ".48s" },
-  { clip: "31% 4%, 55% 9%, 61% 43%, 38% 48%", entry: "2vw, -68vh", rotation: "-16deg", delay: ".52s" },
-  { clip: "61% 9%, 89% 14%, 70% 47%, 61% 43%", entry: "45vw, -52vh", rotation: "19deg", delay: ".56s" },
-  { clip: "13% 61%, 38% 48%, 31% 92%, 4% 87%", entry: "-58vw, 52vh", rotation: "-15deg", delay: ".59s" },
-  { clip: "38% 48%, 61% 43%, 56% 94%, 31% 92%", entry: "4vw, 76vh", rotation: "11deg", delay: ".63s" },
-  { clip: "61% 43%, 70% 47%, 94% 88%, 56% 94%", entry: "54vw, 56vh", rotation: "-18deg", delay: ".67s" },
+  { clip: "-2% -2%, 39% -2%, 31% 49%, -2% 62%", entry: "-64vw, -30vh", rotation: "-18deg", delay: ".02s" },
+  { clip: "35% -2%, 72% -2%, 61% 45%, 30% 50%", entry: "-5vw, -82vh", rotation: "13deg", delay: ".1s" },
+  { clip: "69% -2%, 102% -2%, 102% 58%, 61% 46%", entry: "64vw, -24vh", rotation: "-15deg", delay: ".06s" },
+  { clip: "-2% 57%, 31% 47%, 42% 102%, -2% 102%", entry: "-72vw, 19vh", rotation: "15deg", delay: ".2s" },
+  { clip: "30% 48%, 62% 44%, 70% 102%, 41% 102%", entry: "-6vw, 80vh", rotation: "-12deg", delay: ".28s" },
+  { clip: "62% 44%, 102% 56%, 102% 102%, 69% 102%", entry: "70vw, 28vh", rotation: "17deg", delay: ".16s" },
+  { clip: "8% 12%, 42% 5%, 31% 52%, 1% 66%", entry: "-57vw, -55vh", rotation: "22deg", delay: ".36s" },
+  { clip: "39% 3%, 78% 9%, 62% 48%, 30% 53%", entry: "10vw, -76vh", rotation: "-17deg", delay: ".43s" },
+  { clip: "30% 51%, 63% 46%, 94% 90%, 52% 103%", entry: "38vw, 82vh", rotation: "19deg", delay: ".5s" },
 ] as const;
 function Index() {
   const [selected, setSelected] = useState<(typeof options)[number] | null>(null);
