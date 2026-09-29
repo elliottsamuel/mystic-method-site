@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import { ArrowLeft, Music2, Pause, Play, Sparkles, Volume2, Zap } from "lucide-react";
 import showStage from "@/assets/mystic-show-stage.jpg";
 import { Button } from "@/components/ui/button";
@@ -18,11 +18,11 @@ export const Route = createFileRoute("/show")({
 });
 
 const rounds = [
-  { name: "See Your Destination", note: "Name the place you’re trying to reach." },
-  { name: "Visualize the Path", note: "Make the invisible route appear." },
-  { name: "Feel the Transformation", note: "Your Breathwork Guide changes the atmosphere." },
-  { name: "Follow Your Strategy", note: "Turn the High Ideas into your next moves." },
-  { name: "Enjoy Yourself", note: "Because the point is also the pointlessness." },
+  { name: "See Your Destination", note: "Get Clear on Where You’re Going." },
+  { name: "Visualize the Path", note: "Discover How Resourceful You Actually Are." },
+  { name: "Feel the Transformation", note: "Your Breathwork Guide Brings the Vibes." },
+  { name: "Act Like the River", note: "Follow the Pathless Path." },
+  { name: "Be Yourself", note: "Your Mother Would Be Proud." },
 ] as const;
 
 const pointEvents = [
@@ -43,20 +43,32 @@ const highIdeas = [
 ] as const;
 
 const breathPatterns = {
-  easy: {
-    label: "In & Out",
-    short: "Two parts",
-    phases: ["Breathe in", "Breathe out"],
+  box: {
+    label: "Box Breathing",
+    short: "Four sides",
+    phases: [
+      { label: "Breathe in", duration: 5 },
+      { label: "Hold", duration: 5 },
+      { label: "Breathe out", duration: 5 },
+      { label: "Hold", duration: 5 },
+    ],
   },
   three: {
     label: "Three-Part",
-    short: "In · Hold · Out",
-    phases: ["Breathe in", "Hold", "Breathe out"],
+    short: "5 · 5 · 10",
+    phases: [
+      { label: "Breathe in", duration: 5 },
+      { label: "Hold", duration: 5 },
+      { label: "Breathe out", duration: 10 },
+    ],
   },
-  box: {
-    label: "Box Breathing",
-    short: "Four equal sides",
-    phases: ["Breathe in", "Hold", "Breathe out", "Hold"],
+  easy: {
+    label: "In & Out",
+    short: "5 in · 5 out",
+    phases: [
+      { label: "Breathe in", duration: 5 },
+      { label: "Breathe out", duration: 5 },
+    ],
   },
 } as const;
 
@@ -69,10 +81,10 @@ function ShowPage() {
   const [pointIndex, setPointIndex] = useState(0);
   const [ideaIndex, setIdeaIndex] = useState(0);
   const [ideaVisible, setIdeaVisible] = useState(false);
-  const [breathMode, setBreathMode] = useState<BreathMode>("easy");
+  const [breathMode, setBreathMode] = useState<BreathMode>("box");
   const [breathing, setBreathing] = useState(false);
   const [breathPhase, setBreathPhase] = useState(0);
-  const [breathCount, setBreathCount] = useState(4);
+  const [breathCount, setBreathCount] = useState(5);
   const [applicationStatus, setApplicationStatus] = useState<FormStatus>("idle");
   const currentPoint = pointEvents[pointIndex] ?? pointEvents[0];
   const activeBreath = breathPatterns[breathMode];
@@ -83,18 +95,19 @@ function ShowPage() {
     const timer = window.setInterval(() => {
       setBreathCount((count) => {
         if (count > 1) return count - 1;
-        setBreathPhase((phase) => (phase + 1) % activeBreath.phases.length);
-        return 4;
+        const nextPhase = (breathPhase + 1) % activeBreath.phases.length;
+        setBreathPhase(nextPhase);
+        return activeBreath.phases[nextPhase]?.duration ?? 5;
       });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [activeBreath.phases.length, breathing]);
+  }, [activeBreath.phases, breathPhase, breathing]);
 
   function selectBreathMode(mode: BreathMode) {
     setBreathMode(mode);
     setBreathing(false);
     setBreathPhase(0);
-    setBreathCount(4);
+    setBreathCount(breathPatterns[mode].phases[0].duration);
   }
 
   async function joinAudience(event: FormEvent<HTMLFormElement>) {
@@ -238,7 +251,10 @@ function ShowPage() {
             </Button>
           ))}
         </div>
-        <div className={`show-breath-stage mode-${breathMode} ${breathing ? "is-running" : "is-paused"}`}>
+        <div
+          className={`show-breath-stage mode-${breathMode} ${breathing ? "is-running" : "is-paused"}`}
+          style={{ "--breath-duration": `${activeBreathPhase.duration}s` } as CSSProperties}
+        >
           <div className="show-breath-track" aria-hidden="true">
             <span className="show-breath-corner corner-one" />
             <span className="show-breath-corner corner-two" />
@@ -247,7 +263,7 @@ function ShowPage() {
             <span key={`${breathMode}-${breathPhase}`} className={`show-breath-ball phase-${breathPhase}`} />
           </div>
           <div className="show-breath-readout" aria-live="polite">
-            <span className="show-breath-phase">{breathing ? activeBreathPhase : activeBreath.label}</span>
+            <span className="show-breath-phase">{breathing ? activeBreathPhase.label : activeBreath.label}</span>
             <strong>{breathing ? breathCount : "—"}</strong>
             <span className="show-breath-step">{breathing ? `${breathPhase + 1} / ${activeBreath.phases.length}` : "Ready when you are"}</span>
           </div>
