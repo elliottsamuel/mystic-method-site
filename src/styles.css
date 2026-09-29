@@ -458,10 +458,15 @@
 .show-breath-modes button.is-active { border-color: var(--show-gold); background: color-mix(in oklab, var(--show-violet) 48%, var(--show-night)); color: var(--show-cream); box-shadow: 0 0 20px color-mix(in oklab, var(--show-hot) 25%, transparent), inset 0 0 18px color-mix(in oklab, var(--show-gold) 8%, transparent); }
 .show-breath-stage { position: relative; width: min(82vw, 31rem); aspect-ratio: 1; padding: clamp(1.2rem, 4vw, 2.2rem); border: 1px solid color-mix(in oklab, var(--show-gold) 24%, transparent); background: linear-gradient(135deg, color-mix(in oklab, var(--show-violet) 18%, transparent), transparent 45%), color-mix(in oklab, var(--show-night) 75%, transparent); box-shadow: 0 0 50px color-mix(in oklab, var(--show-hot) 13%, transparent), inset 0 0 55px color-mix(in oklab, var(--show-teal) 8%, transparent); }
 .show-breath-stage::before { content: ""; position: absolute; inset: .55rem; border: 1px solid color-mix(in oklab, var(--show-cream) 8%, transparent); pointer-events: none; }
-.show-breath-track { position: absolute; inset: clamp(2.25rem, 8vw, 4rem); border: 2px solid color-mix(in oklab, var(--show-teal) 42%, transparent); box-shadow: 0 0 16px color-mix(in oklab, var(--show-teal) 22%, transparent), inset 0 0 20px color-mix(in oklab, var(--show-violet) 18%, transparent); }
+.show-breath-track { position: absolute; inset: clamp(2.25rem, 8vw, 4rem); border: 2px solid color-mix(in oklab, var(--show-teal) 42%, transparent); box-shadow: 0 0 16px color-mix(in oklab, var(--show-teal) 22%, transparent), inset 0 0 20px color-mix(in oklab, var(--show-violet) 18%, transparent); transition: inset .55s ease, border-color .35s ease, clip-path .55s ease, background-color .35s ease, box-shadow .35s ease; }
+.mode-three .show-breath-track { border: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: color-mix(in oklab, var(--show-teal) 46%, transparent); box-shadow: 0 0 18px color-mix(in oklab, var(--show-teal) 26%, transparent); }
+.mode-three .show-breath-track::before { content: ""; position: absolute; inset: 3px; clip-path: polygon(50% 0, 100% 100%, 0 100%); background: color-mix(in oklab, var(--show-night) 94%, var(--show-violet)); }
+.mode-easy .show-breath-track { inset: calc(50% - 1px) clamp(2.25rem, 8vw, 4rem) auto; height: 2px; border: 0; background: color-mix(in oklab, var(--show-teal) 52%, transparent); box-shadow: 0 0 18px color-mix(in oklab, var(--show-teal) 30%, transparent); }
 .show-breath-corner { position: absolute; width: .48rem; aspect-ratio: 1; border-radius: 50%; background: var(--show-gold); box-shadow: 0 0 9px var(--show-gold); }
 .corner-one { top: 0; left: 0; transform: translate(-50%, -50%); }.corner-two { top: 0; right: 0; transform: translate(50%, -50%); }.corner-three { right: 0; bottom: 0; transform: translate(50%, 50%); }.corner-four { bottom: 0; left: 0; transform: translate(-50%, 50%); }
-.show-breath-ball { position: absolute; z-index: 3; top: 0; left: 0; width: clamp(1.15rem, 4vw, 1.65rem); aspect-ratio: 1; border: 2px solid var(--show-cream); border-radius: 50%; background: var(--show-teal); box-shadow: 0 0 8px var(--show-cream), 0 0 20px var(--show-teal), 0 0 42px var(--show-teal); transform: translate(-50%, -50%); animation-duration: 4s; animation-timing-function: linear; animation-fill-mode: forwards; }
+.mode-three .corner-one { top: 0; left: 50%; }.mode-three .corner-two { top: 100%; right: 0; }.mode-three .corner-three { right: 100%; bottom: 0; }.mode-three .corner-four { display: none; }
+.mode-easy .corner-one { top: 50%; left: 0; }.mode-easy .corner-two { top: 50%; right: 0; }.mode-easy .corner-three, .mode-easy .corner-four { display: none; }
+.show-breath-ball { position: absolute; z-index: 3; top: 0; left: 0; width: clamp(1.15rem, 4vw, 1.65rem); aspect-ratio: 1; border: 2px solid var(--show-cream); border-radius: 50%; background: var(--show-teal); box-shadow: 0 0 8px var(--show-cream), 0 0 20px var(--show-teal), 0 0 42px var(--show-teal); transform: translate(-50%, -50%); animation-duration: var(--breath-duration, 5s); animation-timing-function: linear; animation-fill-mode: forwards; }
 .show-breath-stage.is-paused .show-breath-ball { animation-play-state: paused; }
 .mode-easy .show-breath-ball.phase-0 { animation-name: breath-easy-in; }.mode-easy .show-breath-ball.phase-1 { animation-name: breath-easy-out; }
 .mode-three .show-breath-ball.phase-0 { animation-name: breath-three-in; }.mode-three .show-breath-ball.phase-1 { animation-name: breath-three-hold; }.mode-three .show-breath-ball.phase-2 { animation-name: breath-three-out; }
@@ -505,13 +510,13 @@
 @keyframes show-applause { 50% { filter: brightness(1.5); box-shadow: 0 0 70px var(--show-gold); } }
 @keyframes breath-easy-in { from { top: 50%; left: 0; } to { top: 50%; left: 100%; } }
 @keyframes breath-easy-out { from { top: 50%; left: 100%; } to { top: 50%; left: 0; } }
-@keyframes breath-three-in { from { top: 100%; left: 0; } to { top: 0; left: 0; } }
-@keyframes breath-three-hold { from { top: 0; left: 0; } to { top: 0; left: 100%; } }
-@keyframes breath-three-out { from { top: 0; left: 100%; } to { top: 100%; left: 0; } }
-@keyframes breath-box-in { from { top: 100%; left: 0; } to { top: 0; left: 0; } }
-@keyframes breath-box-hold-one { from { top: 0; left: 0; } to { top: 0; left: 100%; } }
-@keyframes breath-box-out { from { top: 0; left: 100%; } to { top: 100%; left: 100%; } }
-@keyframes breath-box-hold-two { from { top: 100%; left: 100%; } to { top: 100%; left: 0; } }
+@keyframes breath-three-in { from { top: 0; left: 50%; } to { top: 100%; left: 100%; } }
+@keyframes breath-three-hold { from { top: 100%; left: 100%; } to { top: 100%; left: 0; } }
+@keyframes breath-three-out { from { top: 100%; left: 0; } to { top: 0; left: 50%; } }
+@keyframes breath-box-in { from { top: 0; left: 0; } to { top: 0; left: 100%; } }
+@keyframes breath-box-hold-one { from { top: 0; left: 100%; } to { top: 100%; left: 100%; } }
+@keyframes breath-box-out { from { top: 100%; left: 100%; } to { top: 100%; left: 0; } }
+@keyframes breath-box-hold-two { from { top: 100%; left: 0; } to { top: 0; left: 0; } }
 
 @media (max-width: 640px) {
   .show-nav { padding: .8rem 1rem; }

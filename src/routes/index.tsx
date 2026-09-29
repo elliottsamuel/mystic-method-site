@@ -49,6 +49,21 @@ function Index() {
   const [socialStep, setSocialStep] = useState<"intro" | "focus">("intro");
   const [glassCycle, setGlassCycle] = useState(0);
   const closeTimer = useRef<number | null>(null);
+  const rockPreload = useRef<Promise<void> | null>(null);
+  const openingChoice = useRef(false);
+
+  const preloadRock = () => {
+    if (rockPreload.current) return rockPreload.current;
+    rockPreload.current = new Promise((resolve) => {
+      const image = new Image();
+      const finish = () => resolve();
+      image.addEventListener("load", finish, { once: true });
+      image.addEventListener("error", finish, { once: true });
+      image.src = signupRock;
+      if (image.complete) resolve();
+    });
+    return rockPreload.current;
+  };
 
   const closeInfo = () => {
     if (closing) return;
@@ -98,9 +113,16 @@ function Index() {
     if (closeTimer.current) window.clearTimeout(closeTimer.current);
   }, []);
 
+  useEffect(() => {
+    void preloadRock();
+  }, []);
+
   const choose = async (option: (typeof options)[number]) => {
-    if (selected || showInfo) return;
+    if (selected || showInfo || openingChoice.current) return;
+    openingChoice.current = true;
+    if (option.slug !== "social-media") await preloadRock();
     setSelected(option);
+    openingChoice.current = false;
     setFocusChoice(null);
     setSocialStep("intro");
     setGlassCycle((cycle) => cycle + 1);
@@ -219,7 +241,7 @@ function Index() {
           <div className="glass-shade" aria-hidden="true" />
           <div className="glass-journey">
             <div className="glass-intro">
-              <h2 id="glass-title">Creating viral social media content is easy when you understand a few simple things.</h2>
+              <h2 id="glass-title">Creating viral social media content is easy with the Mystic Method.</h2>
               <Button variant="quiet" type="button" className="glass-next" onClick={() => setSocialStep("focus")}>
                 <span>Next</span>
               </Button>
@@ -257,7 +279,7 @@ function Index() {
         <div className={`choice-modal ${closing === "choice" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="soon-title" onMouseDown={(event) => { if (event.target === event.currentTarget) closeChoice(); }}>
           <div className="choice-modal-stage">
             <div className="choice-modal-panel">
-              <img className="choice-modal-rock" src={signupRock} alt="" width={1024} height={1024} loading="lazy" aria-hidden="true" />
+              <img className="choice-modal-rock" src={signupRock} alt="" width={1024} height={1024} aria-hidden="true" />
               <div className="choice-modal-content">
             {savedEmail ? (
               <h2 id="soon-title"><Check className="mr-2 inline" />We’ll email you as soon as the {selected.experience} is ready.</h2>
