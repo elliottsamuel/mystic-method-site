@@ -271,16 +271,14 @@
   .glass-pane-5 { --pane-color: var(--glass-e); --pane-depth: 4; }
   .glass-pane-6 { --pane-color: var(--glass-f); --pane-depth: 6; }
   .glass-shade { position: absolute; inset: 0; z-index: 8; pointer-events: none; background: color-mix(in oklab, var(--glass-violet) 38%, color-mix(in oklab, var(--glass-ink) 26%, transparent)); opacity: 0; animation: glass-shade-in 1.15s ease-in-out .42s forwards; }
-  .glass-journey { position: absolute; inset: 0; z-index: 10; width: 200%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); transform: translate3d(0, 0, 0); transition: transform .85s cubic-bezier(.38,.04,.22,1); }
-  .show-glass-focus .glass-journey { transform: translate3d(-50%, 0, 0); }
-  .glass-intro, .glass-focus { position: relative; z-index: 2; width: 100vw; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(5.5rem, env(safe-area-inset-top)) clamp(1.25rem, 7vw, 8rem) max(5.5rem, env(safe-area-inset-bottom)); text-align: center; }
+  .glass-journey { position: absolute; inset: 0; z-index: 10; width: 300%; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); color: var(--paper); text-shadow: 2px 2px 0 color-mix(in oklab, var(--glass-ink) 72%, transparent); transform: translate3d(0, 0, 0); transition: transform .85s cubic-bezier(.38,.04,.22,1); }
+  .show-glass-persona .glass-journey { transform: translate3d(-33.333%, 0, 0); }
+  .show-glass-describe .glass-journey { transform: translate3d(-66.666%, 0, 0); }
+  .glass-intro { position: relative; z-index: 2; width: 100vw; min-height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: max(5.5rem, env(safe-area-inset-top)) clamp(1.25rem, 7vw, 8rem) max(5.5rem, env(safe-area-inset-bottom)); text-align: center; }
   .glass-intro { opacity: 0; animation: glass-copy-in .36s ease-out .58s both; transition: opacity .35s ease, transform .65s ease; }
-  .show-glass-focus .glass-intro { opacity: 0; transform: translateX(-2rem); }
+  .show-glass-persona .glass-intro, .show-glass-describe .glass-intro { opacity: 0; transform: translateX(-2rem); }
   .glass-intro h2 { width: min(88vw, 53rem); color: var(--paper); font-family: var(--font-display); font-size: clamp(2.45rem, 4.8vw, 5rem); font-weight: 700; line-height: .93; text-wrap: balance; transform: translateY(-5vh); }
-  .glass-focus { width: 100vw; opacity: 0; transform: translateX(2rem); transition: opacity .42s ease .25s, transform .62s ease .15s; }
-  .show-glass-focus .glass-focus { opacity: 1; transform: translateX(0); }
   .glass-kicker { margin-bottom: .45rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1.15rem, 1.8vw, 1.55rem); transform: rotate(-2deg); }
-  .glass-focus h2 { margin: 0 auto clamp(1.7rem, 5vh, 3rem); max-width: 42rem; color: var(--paper); font-size: clamp(3rem, 5.5vw, 5.5rem); font-weight: 700; line-height: .87; text-wrap: balance; }
   .glass-next { position: absolute; z-index: 3; bottom: max(10vh, calc(env(safe-area-inset-bottom) + 2rem)); left: 50%; min-width: 10rem; min-height: 4.8rem; border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--glass-ink) !important; clip-path: polygon(3% 11%, 22% 4%, 45% 8%, 66% 3%, 96% 10%, 92% 34%, 98% 59%, 93% 91%, 69% 96%, 46% 92%, 21% 98%, 4% 89%, 8% 61%, 2% 34%); font-family: var(--font-hand); font-size: 1.65rem; transform: translateX(-50%) rotate(-1.5deg); }
   .glass-back { position: absolute; top: max(1.1rem, env(safe-area-inset-top)); left: max(1rem, env(safe-area-inset-left)); z-index: 4; display: inline-flex; align-items: center; gap: .35rem; min-height: 3.25rem; padding: .45rem 1rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(4% 9%, 28% 3%, 54% 7%, 76% 2%, 97% 13%, 93% 43%, 98% 71%, 91% 94%, 64% 91%, 39% 97%, 6% 90%, 9% 56%); font-family: var(--font-hand); font-size: 1.1rem; transform: rotate(-1.5deg); }
   .glass-back svg { width: 1.1rem; height: 1.1rem; }
@@ -291,6 +289,51 @@
   .glass-option-3 { transform: rotate(-.45deg) translateX(-.2rem); }
   .glass-option:hover, .glass-option:focus-visible { transform: rotate(0) translateX(0) scale(1.02); }
   .glass-option[aria-pressed="true"] { background: var(--paper-yellow) !important; color: var(--glass-ink) !important; transform: rotate(0) translateX(0) scale(1.025); }
+  .persona-screen { position: relative; width: 100vw; height: 100%; min-height: 100%; overflow: hidden; color: var(--paper); text-align: center; text-shadow: 1px 2px 0 color-mix(in oklab, var(--glass-ink) 68%, transparent); }
+  .persona-scroll { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: max(6rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3rem) max(5rem, env(safe-area-inset-bottom)); scrollbar-color: color-mix(in oklab, var(--paper-yellow) 72%, transparent) transparent; }
+  .persona-heading { width: min(92vw, 48rem); margin: 0 auto 3.2rem; }
+  .persona-heading h2, .persona-describe h2 { margin: .45rem auto 1.4rem; color: var(--paper); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 700; line-height: .88; text-wrap: balance; }
+  .persona-heading > p:not(.glass-kicker) { max-width: 43rem; margin: .55rem auto; font-size: clamp(.95rem, 1.4vw, 1.12rem); line-height: 1.45; text-shadow: 0 1px 4px var(--glass-ink); }
+  .persona-heading > p:last-child { color: color-mix(in oklab, var(--paper) 78%, transparent); font-size: .94rem; }
+  .persona-form-flow { width: min(94vw, 54rem); display: grid; gap: 1.25rem; margin: 0 auto; }
+  .persona-question { position: relative; padding: clamp(1.35rem, 3vw, 2.2rem); background: color-mix(in oklab, var(--glass-ink) 56%, transparent); border: 1px solid color-mix(in oklab, var(--paper) 26%, transparent); box-shadow: 8px 8px 0 color-mix(in oklab, var(--glass-ink) 30%, transparent); backdrop-filter: blur(7px); }
+  .persona-question:nth-child(even) { transform: rotate(.25deg); }.persona-question:nth-child(odd) { transform: rotate(-.2deg); }
+  .persona-number { position: absolute; top: .75rem; left: .9rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: 1rem; }
+  .persona-question h3 { margin-bottom: 1.15rem; color: var(--paper); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; }
+  .persona-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
+  .persona-choice { min-height: 3.7rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(2% 8%, 30% 3%, 58% 7%, 97% 2%, 94% 35%, 99% 68%, 95% 94%, 61% 97%, 28% 93%, 3% 98%, 6% 61%); font-family: var(--font-condensed); font-size: clamp(.9rem, 1.5vw, 1.2rem); font-weight: 700; line-height: 1; text-transform: uppercase; transition: transform .18s ease, background-color .18s ease; }
+  .persona-choice svg { width: 1rem; height: 1rem; }
+  .persona-choice:hover, .persona-choice:focus-visible { transform: translateY(-2px) rotate(-.5deg); }
+  .persona-choice[aria-pressed="true"] { background: var(--paper-yellow) !important; box-shadow: 3px 3px 0 var(--glass-ink); transform: rotate(-1deg); }
+  .persona-custom { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: .55rem; }
+  .persona-custom input, .persona-description-wrap textarea { width: 100%; border: 2px solid color-mix(in oklab, var(--paper) 72%, transparent); border-radius: 0; background: color-mix(in oklab, var(--glass-ink) 72%, transparent); color: var(--paper); outline: 0; }
+  .persona-custom input { min-height: 3.55rem; padding: 0 1rem; }
+  .persona-custom button, .persona-continue { border: 0; border-radius: 0; background: var(--paper-yellow) !important; color: var(--glass-ink) !important; font-family: var(--font-condensed); font-weight: 800; text-transform: uppercase; }
+  .persona-custom button:last-child { background: var(--paper) !important; }
+  .persona-saved { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 3.8rem; color: var(--paper-yellow); font-family: var(--font-condensed); font-size: 1.55rem; font-weight: 700; text-transform: uppercase; }
+  .persona-edit { gap: .25rem; color: var(--paper) !important; font-family: var(--font-hand); font-size: .85rem; }.persona-edit svg { width: .9rem; }
+  .persona-avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+  .persona-avatar { position: relative; aspect-ratio: 1; overflow: hidden; border: 3px solid color-mix(in oklab, var(--paper) 42%, transparent); border-radius: 0; padding: 0; background: color-mix(in oklab, var(--glass-ink) 65%, transparent) !important; clip-path: polygon(3% 5%, 96% 1%, 99% 94%, 58% 98%, 4% 94%); transition: transform .18s ease, border-color .18s ease; }
+  .persona-avatar img { width: 100%; height: 100%; object-fit: cover; }
+  .persona-avatar[aria-pressed="true"], .persona-avatar.is-selected { border-color: var(--paper-yellow); transform: rotate(-2deg) scale(1.04); box-shadow: 0 0 0 3px var(--glass-ink), 0 0 0 6px var(--paper-yellow); }
+  .persona-upload { display: grid; place-content: center; gap: .35rem; cursor: pointer; color: var(--paper); font-family: var(--font-condensed); font-size: .78rem; font-weight: 700; text-transform: uppercase; }.persona-upload svg { margin: auto; }.persona-upload input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .persona-continue { min-width: 12rem; min-height: 4.3rem; margin: 2.5rem auto 0; clip-path: polygon(3% 9%, 28% 3%, 54% 7%, 78% 2%, 97% 12%, 93% 44%, 98% 77%, 91% 95%, 58% 91%, 29% 97%, 4% 89%, 8% 52%); font-size: 1.3rem; box-shadow: 5px 5px 0 var(--glass-ink); }
+  .persona-describe .persona-scroll { display: flex; flex-direction: column; align-items: center; }
+  .persona-portrait { width: clamp(8rem, 18vw, 12rem); aspect-ratio: 1; object-fit: cover; border: 5px solid var(--paper); clip-path: polygon(3% 6%, 95% 1%, 99% 93%, 67% 98%, 5% 94%); box-shadow: 8px 8px 0 color-mix(in oklab, var(--glass-ink) 62%, transparent); transform: rotate(-1.5deg); }
+  .persona-describe .glass-kicker { margin-top: 1.2rem; }
+  .persona-describe h2 { max-width: 53rem; font-size: clamp(2.6rem, 5vw, 4.8rem); }
+  .persona-summary { display: flex; flex-wrap: wrap; justify-content: center; gap: .55rem; margin-bottom: 1.5rem; }
+  .persona-summary span { padding: .45rem .9rem; background: var(--paper); color: var(--glass-ink); clip-path: polygon(3% 8%, 97% 2%, 94% 94%, 5% 98%); font-family: var(--font-condensed); font-weight: 700; text-shadow: none; text-transform: uppercase; }
+  .persona-description-wrap { width: min(94vw, 48rem); }
+  .persona-description-tools { display: flex; justify-content: space-between; gap: .7rem; margin-bottom: .7rem; }
+  .persona-description-tools button { gap: .4rem; min-height: 2.8rem; border: 1px solid color-mix(in oklab, var(--paper) 48%, transparent); color: var(--paper) !important; background: color-mix(in oklab, var(--glass-ink) 58%, transparent) !important; }
+  .persona-description-tools button[aria-pressed="true"] { color: var(--glass-ink) !important; background: var(--paper-yellow) !important; }
+  .persona-prompts { margin-bottom: .8rem; padding: 1.2rem 1.4rem; background: var(--paper-yellow); color: var(--glass-ink); text-align: left; text-shadow: none; transform: rotate(-.25deg); }
+  .persona-prompts strong { font-family: var(--font-hand); font-size: 1.15rem; }.persona-prompts ul { display: grid; gap: .35rem; margin: .65rem 0 0; padding-left: 1.2rem; font-size: .9rem; }
+  .persona-description-wrap textarea { min-height: 16rem; resize: vertical; padding: 1.2rem; font: 1rem/1.55 var(--font-sans); box-shadow: 7px 7px 0 color-mix(in oklab, var(--glass-ink) 45%, transparent); }
+  .persona-description-wrap textarea:focus { border-color: var(--paper-yellow); box-shadow: 7px 7px 0 var(--glass-ink), 0 0 0 2px var(--paper-yellow); }
+  .persona-description-wrap textarea::placeholder { color: color-mix(in oklab, var(--paper) 62%, transparent); }
+  .persona-voice-status { margin-top: .7rem; color: var(--paper); font-size: .82rem; }.persona-voice-status.is-listening { color: var(--paper-yellow); animation: pulse 1.3s ease-in-out infinite; }
   .glass-close { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right)); z-index: 20; width: 3.25rem; min-width: 3.25rem; height: 3.25rem; min-height: 3.25rem; padding: 0; border: 0; border-radius: 0; color: var(--glass-ink) !important; background: var(--paper) !important; clip-path: polygon(12% 10%, 35% 3%, 57% 7%, 78% 3%, 95% 20%, 92% 43%, 98% 66%, 87% 90%, 62% 95%, 39% 91%, 14% 97%, 4% 74%, 8% 51%, 3% 28%); box-shadow: 3px 3px 0 color-mix(in oklab, var(--glass-ink) 70%, transparent); opacity: 0; transform: rotate(5deg); animation: copy-handmade-in .3s ease-out .72s both; }
   .glass-close span { font-family: var(--font-hand); font-size: 2.4rem; font-weight: 400; line-height: 1; transform: rotate(-6deg); }
   .modal-closing { pointer-events: none; animation: modal-fade-out .3s ease-in both; }
@@ -350,9 +393,7 @@
   .leaf-form { grid-template-columns: 1fr; }
   .leaf-form button { width: 100%; }
   .glass-intro h2 { width: min(88vw, 28rem); font-size: clamp(2.15rem, 9.5vw, 3.15rem); line-height: .95; }
-  .glass-focus { width: 100vw; padding-inline: .75rem; }
   .glass-kicker { margin-bottom: .3rem; }
-  .glass-focus h2 { max-width: 22rem; margin-bottom: 1.8rem; font-size: clamp(2.55rem, 11vw, 3.5rem); }
   .glass-options { width: min(94vw, 30rem); gap: .78rem; }
   .glass-option { min-height: 4.55rem; padding-inline: 1rem; font-size: clamp(1.5rem, 6.5vw, 1.95rem); }
   .glass-next { bottom: max(8vh, calc(env(safe-area-inset-bottom) + 1.5rem)); }
@@ -360,6 +401,21 @@
   .glass-option { min-height: 3.8rem; padding-inline: 1rem; font-size: clamp(1.35rem, 6vw, 1.8rem); }
   .glass-option-1 { transform: rotate(-1.2deg) translateX(-.3rem); }
   .glass-option-2 { transform: rotate(.7deg) translateX(.25rem); }
+  .persona-scroll { padding: max(5.4rem, env(safe-area-inset-top)) .8rem max(4rem, env(safe-area-inset-bottom)); }
+  .persona-heading { margin-bottom: 2rem; }
+  .persona-heading h2, .persona-describe h2 { font-size: clamp(2.55rem, 12vw, 3.45rem); }
+  .persona-heading > p:not(.glass-kicker) { font-size: .9rem; }
+  .persona-form-flow { width: 100%; gap: .85rem; }
+  .persona-question { padding: 1.25rem .75rem .9rem; }
+  .persona-question h3 { margin-bottom: .85rem; font-size: 1.7rem; }
+  .persona-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
+  .persona-choice { min-height: 3.2rem; font-size: .95rem; }
+  .persona-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .persona-custom { grid-template-columns: 1fr 1fr; }.persona-custom label { grid-column: 1 / -1; }
+  .persona-avatars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .persona-avatar { min-height: 0; }
+  .persona-description-tools { align-items: stretch; }.persona-description-tools button { flex: 1; padding-inline: .55rem; font-size: .8rem; }
+  .persona-description-wrap textarea { min-height: 14rem; }
 }
 
 /* The Mystic Method Show */
