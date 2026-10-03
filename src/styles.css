@@ -292,17 +292,24 @@
   .persona-screen { position: relative; width: 100vw; height: 100%; min-height: 100%; overflow: hidden; color: var(--paper); text-align: center; text-shadow: 1px 2px 0 color-mix(in oklab, var(--glass-ink) 68%, transparent); }
   .persona-scroll { height: 100%; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; padding: max(7.5rem, env(safe-area-inset-top)) clamp(1rem, 4vw, 3rem) max(5rem, env(safe-area-inset-bottom)); scrollbar-color: color-mix(in oklab, var(--paper-yellow) 72%, transparent) transparent; }
   .persona-heading { width: min(92vw, 48rem); margin: 0 auto 3.2rem; }
+  .persona-heading-sequence { position: relative; isolation: isolate; display: grid; min-height: clamp(16rem, 36vh, 22rem); place-items: center; overflow: hidden; padding: clamp(2.5rem, 6vw, 4.5rem); background: linear-gradient(132deg, color-mix(in oklab, var(--glass-cyan) 34%, var(--glass-ink)), color-mix(in oklab, var(--glass-violet) 54%, var(--glass-ink)) 52%, color-mix(in oklab, var(--glass-magenta) 40%, var(--glass-ink))); clip-path: polygon(2% 7%, 20% 1%, 49% 5%, 75% 0, 98% 9%, 95% 48%, 100% 91%, 74% 97%, 48% 94%, 21% 100%, 1% 91%, 5% 49%); box-shadow: 0 1.4rem 3rem color-mix(in oklab, var(--glass-ink) 35%, transparent); }
+  .persona-heading-sequence::before { content: ""; position: absolute; z-index: -1; inset: 4% 46% 22% -8%; background: color-mix(in oklab, var(--glass-coral) 48%, transparent); clip-path: polygon(8% 3%, 95% 0, 100% 88%, 2% 100%); mix-blend-mode: screen; }
+  .persona-heading-block { grid-area: 1 / 1; width: 100%; text-shadow: none; }
+  .persona-heading-intro { animation: persona-copy-first 4.4s ease-in-out both; }
+  .persona-heading-question { opacity: 0; animation: persona-copy-second .65s ease-out 3.45s both; }
   .persona-heading h2, .persona-describe h2 { margin: .45rem auto 1.4rem; color: var(--paper); font-size: clamp(3rem, 6vw, 5.5rem); font-weight: 700; line-height: .88; text-wrap: balance; }
-  .persona-heading > p:not(.glass-kicker) { max-width: 43rem; margin: .65rem auto; font-size: clamp(1.08rem, 1.6vw, 1.28rem); line-height: 1.45; text-shadow: none; }
-  .persona-heading > p:last-child { color: color-mix(in oklab, var(--paper) 88%, transparent); font-size: clamp(1rem, 1.35vw, 1.12rem); }
+  .persona-heading-block > p:not(.glass-kicker) { max-width: 43rem; margin: .65rem auto; color: var(--paper); font-size: clamp(1.35rem, 2.3vw, 1.8rem); line-height: 1.38; text-shadow: none; }
   .persona-form-flow { width: min(94vw, 54rem); display: grid; gap: 1.25rem; margin: 0 auto; }
-  .persona-question { position: relative; isolation: isolate; padding: clamp(1.65rem, 3.4vw, 2.5rem); background: linear-gradient(118deg, color-mix(in oklab, var(--glass-violet) 66%, transparent), color-mix(in oklab, var(--glass-magenta) 52%, var(--glass-ink)) 54%, color-mix(in oklab, var(--glass-cyan) 40%, var(--glass-ink))); clip-path: polygon(1% 8%, 19% 2%, 47% 5%, 71% 1%, 99% 10%, 96% 44%, 100% 83%, 81% 97%, 55% 94%, 25% 99%, 2% 91%, 5% 52%); box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--glass-ink) 28%, transparent); backdrop-filter: blur(5px); }
+  .persona-question { position: relative; isolation: isolate; padding: clamp(2rem, 4vw, 3rem) clamp(1.8rem, 5vw, 4rem); background: linear-gradient(118deg, color-mix(in oklab, var(--glass-violet) 66%, transparent), color-mix(in oklab, var(--glass-magenta) 52%, var(--glass-ink)) 54%, color-mix(in oklab, var(--glass-cyan) 40%, var(--glass-ink))); clip-path: polygon(1% 8%, 19% 2%, 47% 5%, 71% 1%, 99% 10%, 96% 44%, 100% 83%, 81% 97%, 55% 94%, 25% 99%, 2% 91%, 5% 52%); box-shadow: 0 1rem 2.5rem color-mix(in oklab, var(--glass-ink) 28%, transparent); backdrop-filter: blur(5px); transition: filter .35s ease, transform .35s cubic-bezier(.2,.8,.2,1); }
   .persona-question::before { content: ""; position: absolute; z-index: -1; inset: 8% 1% 4% 36%; background: color-mix(in oklab, var(--glass-coral) 22%, transparent); clip-path: polygon(7% 0, 100% 11%, 93% 100%, 0 88%); mix-blend-mode: screen; opacity: .7; }
+  .persona-question::after { content: ""; position: absolute; z-index: -1; inset: -18% -8%; background: conic-gradient(from 210deg at 50% 50%, transparent, color-mix(in oklab, var(--glass-cyan) 72%, transparent), color-mix(in oklab, var(--glass-amber) 64%, transparent), color-mix(in oklab, var(--glass-magenta) 68%, transparent), transparent 76%); opacity: 0; transform: scale(.72) rotate(-12deg); pointer-events: none; }
+  .persona-question:has(.persona-choice[aria-pressed="true"]) { filter: saturate(1.18) brightness(1.08); }
+  .persona-question:has(.persona-choice[aria-pressed="true"])::after { animation: persona-question-bloom .75s cubic-bezier(.16,.8,.24,1) both; }
   .persona-question:nth-child(even) { transform: rotate(.25deg); }.persona-question:nth-child(odd) { transform: rotate(-.2deg); }
   .persona-number { position: absolute; top: .65rem; left: 1rem; color: var(--paper-yellow); font-family: var(--font-hand); font-size: clamp(1.45rem, 2.4vw, 2rem); line-height: 1; }
   .persona-question h3 { margin-bottom: 1.15rem; color: var(--paper); font-family: var(--font-display); font-size: clamp(1.7rem, 3vw, 2.4rem); line-height: 1; }
-  .persona-choices { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; }
-  .persona-choice { min-height: 3.7rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(2% 8%, 30% 3%, 58% 7%, 97% 2%, 94% 35%, 99% 68%, 95% 94%, 61% 97%, 28% 93%, 3% 98%, 6% 61%); font-family: var(--font-condensed); font-size: clamp(.9rem, 1.5vw, 1.2rem); font-weight: 700; line-height: 1; text-transform: uppercase; transition: transform .18s ease, background-color .18s ease; }
+  .persona-choices { width: min(94%, 46rem); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .55rem; margin-inline: auto; }
+  .persona-choice { min-width: 0; min-height: 3.45rem; padding-inline: .65rem; border: 0; border-radius: 0; background: var(--paper) !important; color: var(--glass-ink) !important; clip-path: polygon(2% 8%, 30% 3%, 58% 7%, 97% 2%, 94% 35%, 99% 68%, 95% 94%, 61% 97%, 28% 93%, 3% 98%, 6% 61%); font-family: var(--font-condensed); font-size: clamp(.82rem, 1.35vw, 1.08rem); font-weight: 700; line-height: 1; white-space: normal; text-transform: uppercase; transition: transform .18s ease, background-color .18s ease; }
   .persona-choice svg { width: 1rem; height: 1rem; }
   .persona-choice:hover, .persona-choice:focus-visible { transform: translateY(-2px) rotate(-.5deg); }
   .persona-choice[aria-pressed="true"] { background: var(--paper-yellow) !important; box-shadow: 3px 3px 0 var(--glass-ink); transform: rotate(-1deg); }
@@ -313,7 +320,7 @@
   .persona-custom button:last-child { background: var(--paper) !important; }
   .persona-saved { display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 3.8rem; color: var(--paper-yellow); font-family: var(--font-condensed); font-size: 1.55rem; font-weight: 700; text-transform: uppercase; }
   .persona-edit { gap: .25rem; color: var(--paper) !important; font-family: var(--font-hand); font-size: .85rem; }.persona-edit svg { width: .9rem; }
-  .persona-avatars { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; }
+  .persona-avatars { width: min(94%, 46rem); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; margin-inline: auto; }
   .persona-avatar { position: relative; width: 100%; height: auto; min-width: 0; aspect-ratio: 1; overflow: hidden; border: 3px solid color-mix(in oklab, var(--paper) 42%, transparent); border-radius: 0; padding: 0; background: color-mix(in oklab, var(--glass-ink) 65%, transparent) !important; clip-path: polygon(3% 5%, 96% 1%, 99% 94%, 58% 98%, 4% 94%); transition: transform .18s ease, border-color .18s ease; }
   .persona-avatar img { width: 100%; height: 100%; object-fit: cover; }
   .persona-avatar[aria-pressed="true"], .persona-avatar.is-selected { border-color: var(--paper-yellow); transform: rotate(-2deg) scale(1.04); box-shadow: 0 0 0 3px var(--glass-ink), 0 0 0 6px var(--paper-yellow); }
@@ -376,6 +383,9 @@
 @keyframes glass-lock { from { opacity: .12; transform: translate(var(--glass-entry)) rotate(var(--glass-rotation)) scale(1.15); } to { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } }
 @keyframes glass-release { from { opacity: .9; transform: translate(0, 0) rotate(0) scale(1); } 68% { opacity: .86; } to { opacity: 0; transform: translate(var(--glass-exit)) rotate(var(--glass-exit-rotation)) scale(1.05); } }
 @keyframes glass-copy-in { from { opacity: 0; transform: translateX(1.5rem); } to { opacity: 1; transform: translateX(0); } }
+@keyframes persona-copy-first { 0% { opacity: 0; transform: translateY(1rem); } 14%, 68% { opacity: 1; transform: translateY(0); } 88%, 100% { opacity: 0; transform: translateY(-.75rem); } }
+@keyframes persona-copy-second { from { opacity: 0; transform: translateY(1rem); } to { opacity: 1; transform: translateY(0); } }
+@keyframes persona-question-bloom { 0% { opacity: 0; transform: scale(.72) rotate(-12deg); } 45% { opacity: .78; transform: scale(1.04) rotate(2deg); } 100% { opacity: .24; transform: scale(1) rotate(0); } }
 @keyframes glass-content-out { to { opacity: 0; transform: scale(.98); } }
 @keyframes glass-foreground-out { to { opacity: 0; } }
 @keyframes glass-shade-in { to { opacity: 1; } }
@@ -415,16 +425,17 @@
   .glass-option-2 { transform: rotate(.7deg) translateX(.25rem); }
   .persona-scroll { padding: max(7.8rem, env(safe-area-inset-top)) .8rem max(4rem, env(safe-area-inset-bottom)); }
   .persona-heading { margin-bottom: 2rem; }
+  .persona-heading-sequence { min-height: 18.5rem; padding: 2.3rem 1.5rem; }
   .persona-heading h2, .persona-describe h2 { font-size: clamp(2.55rem, 12vw, 3.45rem); }
-  .persona-heading > p:not(.glass-kicker) { font-size: 1.05rem; line-height: 1.48; }
+  .persona-heading-block > p:not(.glass-kicker) { font-size: 1.3rem; line-height: 1.4; }
   .persona-form-flow { width: 100%; gap: .85rem; }
-  .persona-question { padding: 1.8rem .75rem 1.1rem; }
+  .persona-question { padding: 2rem 1.25rem 1.5rem; }
   .persona-question h3 { margin-bottom: .85rem; font-size: 1.7rem; }
-  .persona-choices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .42rem; }
-  .persona-choice { min-height: 3.2rem; font-size: .95rem; }
+  .persona-choices { width: 92%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  .persona-choice { min-height: 3.05rem; padding-inline: .5rem; font-size: .88rem; }
   .persona-choice:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .persona-custom { grid-template-columns: 1fr 1fr; }.persona-custom label { grid-column: 1 / -1; }
-  .persona-avatars { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+  .persona-avatars { width: 92%; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
   .persona-avatar { min-height: 0; }
   .persona-description-tools { align-items: stretch; }.persona-description-tools button { flex: 1; padding-inline: .55rem; font-size: .8rem; }
   .persona-description-wrap textarea { min-height: 14rem; }

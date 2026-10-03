@@ -217,10 +217,16 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
         <Button variant="quiet" type="button" className="glass-back" aria-label="Back to introduction" onClick={onBackToIntro}><ArrowLeft aria-hidden="true" /><span>Back</span></Button>
         <div className="persona-scroll">
           <header className="persona-heading">
-            <p className="glass-kicker">Step one: See your destination</p>
-            <h2 id="persona-title">Who are you talking to?</h2>
-            <p>The first step to creating viral content is getting crystal clear about who you’re talking to.</p>
-            <p>Let’s identify one person in your audience. You can come back and create others later; for now, start with one.</p>
+            <div className="persona-heading-sequence">
+              <div className="persona-heading-block persona-heading-intro">
+                <p className="glass-kicker">Step one: See your destination</p>
+                <p>The first step to creating viral content is getting crystal clear about who you’re talking to.</p>
+              </div>
+              <div className="persona-heading-block persona-heading-question">
+                <h2 id="persona-title">Who are you talking to?</h2>
+                <p>Let’s identify one person in your audience. You can come back and create others later; for now, start with one.</p>
+              </div>
+            </div>
           </header>
 
           <div className="persona-form-flow">
