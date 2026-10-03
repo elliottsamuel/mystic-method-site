@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
 import { createPortal } from "react-dom";
-import { ArrowLeft, Check, HelpCircle, Mic, MicOff, Pencil, Upload, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, HelpCircle, Mic, MicOff, Upload, X } from "lucide-react";
 import avatarMaya from "@/assets/persona-avatar-maya.jpg";
 import avatarJordan from "@/assets/persona-avatar-jordan.jpg";
 import avatarRiley from "@/assets/persona-avatar-riley.jpg";
@@ -114,14 +114,18 @@ function DetailOverlay({ kind, name, age, gender, work, onClose }: { kind: Detai
   );
 }
 
-function PaperChoices({ options, value, onSelect }: { options: readonly string[]; value: string; onSelect: (value: string) => void }) {
+function PaperChoices({ options, value, customValue = "", onSelect }: { options: readonly string[]; value: string; customValue?: string; onSelect: (value: string) => void }) {
   return (
     <div className="persona-choices">
-      {options.map((option) => (
-        <Button key={option} type="button" variant="quiet" className="persona-choice" aria-pressed={value === option} onClick={() => onSelect(option)}>
-          {value === option && <Check aria-hidden="true" />}{option}
-        </Button>
-      ))}
+      {options.map((option) => {
+        const isCustom = option === "Other" && Boolean(customValue);
+        const selected = value === option || (isCustom && value === customValue);
+        return (
+          <Button key={option} type="button" variant="quiet" className="persona-choice" aria-pressed={selected} onClick={() => onSelect(option)}>
+            {selected && <Check aria-hidden="true" />}{isCustom ? customValue : option}
+          </Button>
+        );
+      })}
     </div>
   );
 }
@@ -130,11 +134,15 @@ function CustomAnswer({ label, value, onSave, onCancel }: { label: string; value
   const [draft, setDraft] = useState(value);
   return (
     <form className="persona-custom" onSubmit={(event) => { event.preventDefault(); if (draft.trim()) onSave(draft.trim()); }}>
-      <label><span className="sr-only">{label}</span><input value={draft} onChange={(event) => setDraft(event.target.value)} placeholder={label} autoFocus /></label>
-      <Button type="submit">Save</Button>
-      <Button type="button" variant="quiet" onClick={onCancel}>Cancel</Button>
+      <label><span className="sr-only">{label}</span><input value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={label} /></label>
+      <Button type="submit" aria-label="Save custom answer"><Check aria-hidden="true" /></Button>
+      <Button type="button" variant="quiet" aria-label="Cancel custom answer" onClick={onCancel}><X aria-hidden="true" /></Button>
     </form>
   );
+}
+
+function SelectionFlash({ eventId }: { eventId: number }) {
+  return eventId > 0 ? <span key={eventId} className="persona-selection-flash" aria-hidden="true" /> : null;
 }
 
 export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: PersonaStep; onStepChange: (step: PersonaStep) => void; onBackToIntro: () => void }) {
@@ -149,6 +157,8 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
   const [detailKind, setDetailKind] = useState<DetailKind | null>(null);
   const [listening, setListening] = useState(false);
   const [voiceMessage, setVoiceMessage] = useState("");
+  const [introFrame, setIntroFrame] = useState(0);
+  const [selectionEvent, setSelectionEvent] = useState({ field: "", id: 0 });
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
 
   useEffect(() => () => {
@@ -172,9 +182,14 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
   const selectedAvatar = uploadedAvatar || avatars.find((item) => item.id === avatar)?.src || "";
   const complete = Boolean(age && gender && name && work && selectedAvatar);
 
+  function celebrate(field: string) {
+    setSelectionEvent((current) => ({ field, id: current.id + 1 }));
+  }
+
   function chooseWithOther(field: CustomField, value: string, setter: (value: string) => void) {
     if (value === "Other") { setCustomField(field); return; }
     setter(value);
+    celebrate(field);
     setCustomField(null);
   }
 
@@ -207,10 +222,6 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
     recognition.start();
   }
 
-  const editButton = (field: CustomField) => (
-    <Button type="button" variant="quiet" className="persona-edit" onClick={() => setCustomField(field)}><Pencil aria-hidden="true" /> Edit</Button>
-  );
-
   return (
     <>
       <section className="persona-screen" aria-labelledby="persona-title">
@@ -218,38 +229,38 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
         <div className="persona-scroll">
           <header className="persona-heading">
             <div className="persona-heading-sequence">
-              <div className="persona-heading-block persona-heading-intro">
-                <p className="glass-kicker">Step one: See your destination</p>
-                <p>The first step to creating viral content is getting crystal clear about who you’re talking to.</p>
+              <div key={introFrame} className={`persona-heading-block persona-heading-frame persona-heading-frame-${introFrame + 1}`}>
+                {introFrame === 0 && <><p className="glass-kicker">Step one: See your destination</p><h2 id="persona-title">Who are you talking to?</h2></>}
+                {introFrame === 1 && <p>Let’s identify one person in your audience.</p>}
+                {introFrame === 2 && <p>You can come back and create others later. For now, start with one.</p>}
               </div>
-              <div className="persona-heading-block persona-heading-question">
-                <h2 id="persona-title">Who are you talking to?</h2>
-                <p>Let’s identify one person in your audience. You can come back and create others later; for now, start with one.</p>
-              </div>
+              {introFrame > 0 && <Button type="button" variant="quiet" className="persona-frame-control persona-frame-previous" aria-label="Previous introduction" onClick={() => setIntroFrame((current) => current - 1)}><ArrowLeft aria-hidden="true" /></Button>}
+              {introFrame < 2 && <Button type="button" variant="quiet" className="persona-frame-control persona-frame-next" aria-label="Next introduction" onClick={() => setIntroFrame((current) => current + 1)}><ArrowRight aria-hidden="true" /></Button>}
+              <div className="persona-frame-progress" aria-label={`Introduction ${introFrame + 1} of 3`}>{[0, 1, 2].map((frame) => <span key={frame} className={frame === introFrame ? "is-current" : ""} />)}</div>
             </div>
           </header>
 
           <div className="persona-form-flow">
-            <section className="persona-question animate-fade-in"><span className="persona-number">01</span><h3>How old are they?</h3><PaperChoices options={ageOptions} value={age} onSelect={setAge} /></section>
+            <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "age" ? selectionEvent.id : 0} /><span className="persona-number">01</span><h3>How old are they?</h3><PaperChoices options={ageOptions} value={age} onSelect={(value) => { setAge(value); celebrate("age"); }} /></section>
 
-            {age && <section className="persona-question animate-fade-in"><span className="persona-number">02</span><h3>What is their gender?</h3>
-              {gender && customField !== "gender" && !genderOptions.includes(gender) ? <div className="persona-saved"><span>{gender}</span>{editButton("gender")}</div> : <PaperChoices options={genderOptions} value={gender} onSelect={(value) => chooseWithOther("gender", value, setGender)} />}
-              {customField === "gender" && <CustomAnswer label="How do they describe their gender?" value={genderOptions.includes(gender) ? "" : gender} onSave={(value) => { setGender(value); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+            {age && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "gender" ? selectionEvent.id : 0} /><span className="persona-number">02</span><h3>What is their gender?</h3>
+              <PaperChoices options={genderOptions} value={gender} customValue={genderOptions.includes(gender) ? "" : gender} onSelect={(value) => chooseWithOther("gender", value, setGender)} />
+              {customField === "gender" && <CustomAnswer label="How do they describe their gender?" value={genderOptions.includes(gender) ? "" : gender} onSave={(value) => { setGender(value); celebrate("gender"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
             </section>}
 
-            {gender && <section className="persona-question animate-fade-in"><span className="persona-number">03</span><h3>What’s their name?</h3>
-              {name && customField !== "name" && !suggestedNames.includes(name as never) ? <div className="persona-saved"><span>{name}</span>{editButton("name")}</div> : <PaperChoices options={[...suggestedNames, "Other"]} value={name} onSelect={(value) => chooseWithOther("name", value, setName)} />}
-              {customField === "name" && <CustomAnswer label="Enter their name" value={suggestedNames.includes(name as never) ? "" : name} onSave={(value) => { setName(value); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+            {gender && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "name" ? selectionEvent.id : 0} /><span className="persona-number">03</span><h3>What’s their name?</h3>
+              <PaperChoices options={[...suggestedNames, "Other"]} value={name} customValue={suggestedNames.includes(name as never) ? "" : name} onSelect={(value) => chooseWithOther("name", value, setName)} />
+              {customField === "name" && <CustomAnswer label="Enter their name" value={suggestedNames.includes(name as never) ? "" : name} onSave={(value) => { setName(value); celebrate("name"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
             </section>}
 
-            {name && <section className="persona-question animate-fade-in"><span className="persona-number">04</span><h3>What do they do?</h3>
-              {work && customField !== "work" && !workOptions.includes(work) ? <div className="persona-saved"><span>{work}</span>{editButton("work")}</div> : <PaperChoices options={workOptions} value={work} onSelect={(value) => chooseWithOther("work", value, setWork)} />}
-              {customField === "work" && <CustomAnswer label="Describe their work" value={workOptions.includes(work) ? "" : work} onSave={(value) => { setWork(value); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+            {name && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "work" ? selectionEvent.id : 0} /><span className="persona-number">04</span><h3>What do they do?</h3>
+              <PaperChoices options={workOptions} value={work} customValue={workOptions.includes(work) ? "" : work} onSelect={(value) => chooseWithOther("work", value, setWork)} />
+              {customField === "work" && <CustomAnswer label="Describe their work" value={workOptions.includes(work) ? "" : work} onSave={(value) => { setWork(value); celebrate("work"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
             </section>}
 
-            {work && <section className="persona-question persona-avatar-question animate-fade-in"><span className="persona-number">05</span><h3>What do they look like?</h3><div className="persona-avatars">
-              {avatars.map((item) => <Button key={item.id} type="button" variant="quiet" className="persona-avatar" aria-label={`Choose avatar ${item.id}`} aria-pressed={avatar === item.id && !uploadedAvatar} onClick={() => { setAvatar(item.id); if (uploadedAvatar) URL.revokeObjectURL(uploadedAvatar); setUploadedAvatar(""); }}><img src={item.src} alt={item.alt} width={768} height={768} /></Button>)}
-              <label className={`persona-avatar persona-upload ${avatar === "upload" ? "is-selected" : ""}`}>{uploadedAvatar ? <img src={uploadedAvatar} alt="Your uploaded avatar" /> : <><Upload aria-hidden="true" /><span>Upload yours</span></>}<input type="file" accept="image/*" onChange={uploadAvatar} /></label>
+            {work && <section className="persona-question persona-avatar-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "avatar" ? selectionEvent.id : 0} /><span className="persona-number">05</span><h3>What do they look like?</h3><div className="persona-avatars">
+              {avatars.map((item) => <Button key={item.id} type="button" variant="quiet" className="persona-avatar" aria-label={`Choose avatar ${item.id}`} aria-pressed={avatar === item.id && !uploadedAvatar} onClick={() => { setAvatar(item.id); celebrate("avatar"); if (uploadedAvatar) URL.revokeObjectURL(uploadedAvatar); setUploadedAvatar(""); }}><img src={item.src} alt={item.alt} width={768} height={768} /></Button>)}
+              <label className={`persona-avatar persona-upload ${avatar === "upload" ? "is-selected" : ""}`} aria-label="Upload your own avatar">{uploadedAvatar ? <img src={uploadedAvatar} alt="Your uploaded avatar" /> : <Upload aria-hidden="true" />}<input type="file" accept="image/*" onChange={(event) => { uploadAvatar(event); if (event.target.files?.[0]) celebrate("avatar"); }} /></label>
             </div></section>}
           </div>
           {complete && <Button type="button" className="persona-continue animate-fade-in" onClick={() => onStepChange("describe")}>Continue</Button>}

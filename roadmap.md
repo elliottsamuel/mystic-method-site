@@ -94,3 +94,8 @@
 - [x] Replace the Social Content focus choices with a progressive persona builder, avatars, reflection prompts, and voice-assisted description.
 - [x] Refine the persona builder with preloaded portraits, irregular glass questions, larger copy, and immersive help and attribute overlays.
 - [x] Sequence the persona introduction, inset all question controls, and add a vivid glass response to each selection.
+
+- [x] Split the persona introduction into three manually navigated frames with forward and back controls.
+- [x] Make persona question spaces taller and replay a richer full-panel response on every selection.
+- [x] Square all avatar choices, simplify upload to its icon, and make custom “Other” answers editable in place.
+- [x] Verify the revised persona flow on phone and desktop.
