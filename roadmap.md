@@ -91,3 +91,4 @@
 - [x] Darken the signup rock, remove automatic field focus, and match its white sans-serif form treatment to the homepage.
 - [x] Replace the show’s single breath orb with three selectable timed rhythms and an animated square-stage visual.
 - [x] Correct all breath paths and counts, morph the stage by pattern, update requested copy, and preload the signup rock.
+- [x] Replace the Social Content focus choices with a progressive persona builder, avatars, reflection prompts, and voice-assisted description.

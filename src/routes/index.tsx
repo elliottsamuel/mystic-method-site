@@ -1,10 +1,11 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowLeft, Check, Info, X } from "lucide-react";
+import { Check, Info, X } from "lucide-react";
 import prairieWide from "@/assets/prairie-wide.jpg";
 import grassBladesSheet from "@/assets/grass-blades-sheet.png";
 import signupRock from "@/assets/signup-rock.png";
 import { Button } from "@/components/ui/button";
+import { PersonaBuilder } from "@/components/persona-builder";
 import { supabase } from "@/integrations/supabase/client";
 
 export const Route = createFileRoute("/")({
@@ -29,7 +30,6 @@ const options = [
 
 const grassBlades = Array.from({ length: 10 }, (_, index) => index + 1);
 const frontBlades = Array.from({ length: 14 }, (_, index) => index + 1);
-const focusOptions = ["A single post", "My overall strategy", "I’m just getting started"] as const;
 const glassPanes = [
   { clip: "-2% -2%, 39% -2%, 31% 49%, -2% 62%", entry: "-64vw, -30vh", rotation: "-18deg", exit: "-108vw, -8vh", exitRotation: "-27deg", delay: ".02s" },
   { clip: "35% -2%, 72% -2%, 61% 45%, 30% 50%", entry: "-5vw, -82vh", rotation: "13deg", exit: "-104vw, -7vh", exitRotation: "22deg", delay: ".1s" },
@@ -45,8 +45,7 @@ function Index() {
   const [email, setEmail] = useState("");
   const [savedEmail, setSavedEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const [focusChoice, setFocusChoice] = useState<(typeof focusOptions)[number] | null>(null);
-  const [socialStep, setSocialStep] = useState<"intro" | "focus">("intro");
+  const [socialStep, setSocialStep] = useState<"intro" | "persona" | "describe">("intro");
   const [glassCycle, setGlassCycle] = useState(0);
   const closeTimer = useRef<number | null>(null);
   const rockPreload = useRef<Promise<void> | null>(null);
@@ -79,7 +78,6 @@ function Index() {
     setClosing("choice");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
-      setFocusChoice(null);
       setSocialStep("intro");
       setClosing(null);
     }, 300);
@@ -90,7 +88,6 @@ function Index() {
     setClosing("social");
     closeTimer.current = window.setTimeout(() => {
       setSelected(null);
-      setFocusChoice(null);
       setSocialStep("intro");
       setClosing(null);
     }, 650);
@@ -123,7 +120,6 @@ function Index() {
     if (option.slug !== "social-media") await preloadRock();
     setSelected(option);
     openingChoice.current = false;
-    setFocusChoice(null);
     setSocialStep("intro");
     setGlassCycle((cycle) => cycle + 1);
     if (option.slug === "social-media") return;
@@ -220,7 +216,7 @@ function Index() {
       )}
 
       {selected?.slug === "social-media" && (
-        <div className={`glass-modal glass-palette-${focusChoice ? focusOptions.indexOf(focusChoice) + 1 : 0} ${socialStep === "focus" ? "show-glass-focus" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
+        <div className={`glass-modal ${socialStep === "persona" ? "show-glass-persona" : ""} ${socialStep === "describe" ? "show-glass-describe" : ""} ${closing === "social" ? "modal-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="glass-title">
           <div key={glassCycle} className="glass-field" aria-hidden="true">
             {glassPanes.map((pane, index) => (
               <span
@@ -242,34 +238,11 @@ function Index() {
           <div className="glass-journey">
             <div className="glass-intro">
               <h2 id="glass-title">Creating viral social media content is easy with the Mystic Method.</h2>
-              <Button variant="quiet" type="button" className="glass-next" onClick={() => setSocialStep("focus")}>
+              <Button variant="quiet" type="button" className="glass-next" onClick={() => setSocialStep("persona")}>
                 <span>Next</span>
               </Button>
             </div>
-            <div className="glass-focus">
-              <Button variant="quiet" type="button" className="glass-back" aria-label="Back to introduction" onClick={() => setSocialStep("intro")}>
-                <ArrowLeft aria-hidden="true" /><span>Back</span>
-              </Button>
-              <p className="glass-kicker">Choose Your Path</p>
-              <h2>Where do you want to focus?</h2>
-              <div className="glass-options">
-                {focusOptions.map((option, index) => (
-                  <Button
-                    key={option}
-                    variant="quiet"
-                    type="button"
-                    aria-pressed={focusChoice === option}
-                    className={`glass-option glass-option-${index + 1}`}
-                    onClick={() => {
-                      setFocusChoice(option);
-                      setGlassCycle((cycle) => cycle + 1);
-                    }}
-                  >
-                    <span>{option}</span>
-                  </Button>
-                ))}
-              </div>
-            </div>
+            <PersonaBuilder step={socialStep === "describe" ? "describe" : "persona"} onStepChange={setSocialStep} onBackToIntro={() => setSocialStep("intro")} />
           </div>
           <Button variant="quiet" aria-label="Close expanded view" onClick={closeSocial} className="glass-close"><span aria-hidden="true">×</span></Button>
         </div>
