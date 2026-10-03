@@ -93,3 +93,4 @@
 - [x] Correct all breath paths and counts, morph the stage by pattern, update requested copy, and preload the signup rock.
 - [x] Replace the Social Content focus choices with a progressive persona builder, avatars, reflection prompts, and voice-assisted description.
 - [x] Refine the persona builder with preloaded portraits, irregular glass questions, larger copy, and immersive help and attribute overlays.
+- [x] Sequence the persona introduction, inset all question controls, and add a vivid glass response to each selection.
