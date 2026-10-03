@@ -92,3 +92,4 @@
 - [x] Replace the show’s single breath orb with three selectable timed rhythms and an animated square-stage visual.
 - [x] Correct all breath paths and counts, morph the stage by pattern, update requested copy, and preload the signup rock.
 - [x] Replace the Social Content focus choices with a progressive persona builder, avatars, reflection prompts, and voice-assisted description.
+- [x] Refine the persona builder with preloaded portraits, irregular glass questions, larger copy, and immersive help and attribute overlays.
