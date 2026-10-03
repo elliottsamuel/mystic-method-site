@@ -95,7 +95,7 @@
 - [x] Refine the persona builder with preloaded portraits, irregular glass questions, larger copy, and immersive help and attribute overlays.
 - [x] Sequence the persona introduction, inset all question controls, and add a vivid glass response to each selection.
 
-- [ ] Split the persona introduction into three manually navigated frames with forward and back controls.
-- [ ] Make persona question spaces taller and replay a richer full-panel response on every selection.
-- [ ] Square all avatar choices, simplify upload to its icon, and make custom “Other” answers editable in place.
-- [ ] Verify the revised persona flow on phone and desktop.
+- [x] Split the persona introduction into three manually navigated frames with forward and back controls.
+- [x] Make persona question spaces taller and replay a richer full-panel response on every selection.
+- [x] Square all avatar choices, simplify upload to its icon, and make custom “Other” answers editable in place.
+- [x] Verify the revised persona flow on phone and desktop.
