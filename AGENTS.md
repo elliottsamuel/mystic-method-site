@@ -13,7 +13,7 @@
 - Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with tactile translucent glass, visible overlap mixing, and paper-like choice controls.
 - Reassemble the same six glass panes into a distinct palette when a focus choice changes; on close, pull each pane rapidly through its nearest side edge with no crossing or full-field overlay.
 - Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
-- Build Social Content’s first step as a progressive persona journey over the stationary glass field: age, inclusive gender, name, work, avatar, then prompted voice-capable description.
+- Build Social Content’s first step as a progressive persona journey over the stationary glass field: age, inclusive gender, name, work, avatar, then voice-capable description with full-screen contextual guidance for each selected attribute.
 - Keep `/show` visually isolated as a cinematic 1980s game-show world, using a photographic stage plus lightweight atmospheric CSS so the prairie homepage remains unchanged.
 - Keep `/show` breathwork synchronized to three selectable patterns: a 5-count four-sided box, a 5/5/10 triangle, and a 5/5 horizontal line, with the live phase count centered.
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
