@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useRef, useState, type ChangeEvent } from "react";
+import { createPortal } from "react-dom";
 import { ArrowLeft, Check, HelpCircle, Mic, MicOff, Pencil, Upload, X } from "lucide-react";
 import avatarMaya from "@/assets/persona-avatar-maya.jpg";
 import avatarJordan from "@/assets/persona-avatar-jordan.jpg";
@@ -269,7 +270,7 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
             {voiceMessage && <p className={`persona-voice-status ${listening ? "is-listening" : ""}`} role="status">{voiceMessage}</p>}
           </div>
         </div>
-        {detailKind && <DetailOverlay kind={detailKind} name={name} age={age} gender={gender} work={work} onClose={() => setDetailKind(null)} />}
+        {detailKind && createPortal(<DetailOverlay kind={detailKind} name={name} age={age} gender={gender} work={work} onClose={() => setDetailKind(null)} />, document.body)}
       </section>
     </>
   );
