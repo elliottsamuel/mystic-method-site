@@ -99,3 +99,7 @@
 - [x] Make persona question spaces taller and replay a richer full-panel response on every selection.
 - [x] Square all avatar choices, simplify upload to its icon, and make custom “Other” answers editable in place.
 - [x] Verify the revised persona flow on phone and desktop.
+- [x] Fix the intro frame height, persistent step label, and copy scale.
+- [x] Speed the selection flourish and keep every question number visible.
+- [x] Rename gender choices and transform Other choices into inline editors.
+- [x] Verify the tightened persona flow on phone and desktop.

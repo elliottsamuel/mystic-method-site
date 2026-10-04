@@ -36,7 +36,7 @@ declare global {
 }
 
 const ageOptions = ["18–24", "25–34", "35–44", "45–54", "55+"];
-const genderOptions = ["Woman", "Man", "Nonbinary", "Gender-fluid", "Other"];
+const genderOptions = ["Female", "Male", "Nonbinary", "Gender-fluid", "Other"];
 const workOptions = ["Self-employed", "Business owner", "Employee", "Student or exploring", "Other"];
 const avatars = [
   { id: "maya", src: avatarMaya, alt: "A smiling person with short curly hair" },
@@ -53,8 +53,8 @@ const prompts = [
 ];
 
 const nameSets = {
-  Woman: ["Maya", "Sofia", "Aisha", "Emma"],
-  Man: ["Jordan", "Mateo", "Marcus", "Ethan"],
+  Female: ["Maya", "Sofia", "Aisha", "Emma"],
+  Male: ["Jordan", "Mateo", "Marcus", "Ethan"],
   Nonbinary: ["Riley", "Alex", "Quinn", "Avery"],
   neutral: ["Sam", "Taylor", "Casey", "Jamie"],
 } as const;
@@ -114,12 +114,27 @@ function DetailOverlay({ kind, name, age, gender, work, onClose }: { kind: Detai
   );
 }
 
-function PaperChoices({ options, value, customValue = "", onSelect }: { options: readonly string[]; value: string; customValue?: string; onSelect: (value: string) => void }) {
+function PaperChoices({ options, value, customValue = "", customLabel = "Enter another answer", editingCustom = false, onSelect, onSaveCustom, onCancelCustom }: { options: readonly string[]; value: string; customValue?: string; customLabel?: string; editingCustom?: boolean; onSelect: (value: string) => void; onSaveCustom?: (value: string) => void; onCancelCustom?: () => void }) {
+  const [draft, setDraft] = useState(customValue);
+
+  useEffect(() => {
+    if (editingCustom) setDraft(customValue);
+  }, [customValue, editingCustom]);
+
   return (
     <div className="persona-choices">
       {options.map((option) => {
         const isCustom = option === "Other" && Boolean(customValue);
         const selected = value === option || (isCustom && value === customValue);
+        if (option === "Other" && editingCustom) {
+          return (
+            <form key={option} className="persona-choice persona-choice-editing" onSubmit={(event) => { event.preventDefault(); if (draft.trim()) onSaveCustom?.(draft.trim()); }}>
+              <label><span className="sr-only">{customLabel}</span><input value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={customLabel} /></label>
+              <Button type="submit" variant="quiet" aria-label="Save custom answer"><Check aria-hidden="true" /></Button>
+              <Button type="button" variant="quiet" aria-label="Cancel custom answer" onClick={onCancelCustom}><X aria-hidden="true" /></Button>
+            </form>
+          );
+        }
         return (
           <Button key={option} type="button" variant="quiet" className="persona-choice" aria-pressed={selected} onClick={() => onSelect(option)}>
             {selected && <Check aria-hidden="true" />}{isCustom ? customValue : option}
@@ -127,17 +142,6 @@ function PaperChoices({ options, value, customValue = "", onSelect }: { options:
         );
       })}
     </div>
-  );
-}
-
-function CustomAnswer({ label, value, onSave, onCancel }: { label: string; value: string; onSave: (value: string) => void; onCancel: () => void }) {
-  const [draft, setDraft] = useState(value);
-  return (
-    <form className="persona-custom" onSubmit={(event) => { event.preventDefault(); if (draft.trim()) onSave(draft.trim()); }}>
-      <label><span className="sr-only">{label}</span><input value={draft} onChange={(event) => setDraft(event.target.value)} aria-label={label} /></label>
-      <Button type="submit" aria-label="Save custom answer"><Check aria-hidden="true" /></Button>
-      <Button type="button" variant="quiet" aria-label="Cancel custom answer" onClick={onCancel}><X aria-hidden="true" /></Button>
-    </form>
   );
 }
 
@@ -228,9 +232,10 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
         <Button variant="quiet" type="button" className="glass-back" aria-label="Back to introduction" onClick={onBackToIntro}><ArrowLeft aria-hidden="true" /><span>Back</span></Button>
         <div className="persona-scroll">
           <header className="persona-heading">
+            <p className="glass-kicker persona-step-kicker">Step one: See your destination</p>
             <div className="persona-heading-sequence">
               <div key={introFrame} className={`persona-heading-block persona-heading-frame persona-heading-frame-${introFrame + 1}`}>
-                {introFrame === 0 && <><p className="glass-kicker">Step one: See your destination</p><h2 id="persona-title">Who are you talking to?</h2></>}
+                {introFrame === 0 && <h2 id="persona-title">Who are you talking to?</h2>}
                 {introFrame === 1 && <p>Let’s identify one person in your audience.</p>}
                 {introFrame === 2 && <p>You can come back and create others later. For now, start with one.</p>}
               </div>
@@ -244,18 +249,15 @@ export function PersonaBuilder({ step, onStepChange, onBackToIntro }: { step: Pe
             <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "age" ? selectionEvent.id : 0} /><span className="persona-number">01</span><h3>How old are they?</h3><PaperChoices options={ageOptions} value={age} onSelect={(value) => { setAge(value); celebrate("age"); }} /></section>
 
             {age && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "gender" ? selectionEvent.id : 0} /><span className="persona-number">02</span><h3>What is their gender?</h3>
-              <PaperChoices options={genderOptions} value={gender} customValue={genderOptions.includes(gender) ? "" : gender} onSelect={(value) => chooseWithOther("gender", value, setGender)} />
-              {customField === "gender" && <CustomAnswer label="How do they describe their gender?" value={genderOptions.includes(gender) ? "" : gender} onSave={(value) => { setGender(value); celebrate("gender"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+              <PaperChoices options={genderOptions} value={gender} customValue={genderOptions.includes(gender) ? "" : gender} customLabel="How do they describe their gender?" editingCustom={customField === "gender"} onSelect={(value) => chooseWithOther("gender", value, setGender)} onSaveCustom={(value) => { setGender(value); celebrate("gender"); setCustomField(null); }} onCancelCustom={() => setCustomField(null)} />
             </section>}
 
             {gender && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "name" ? selectionEvent.id : 0} /><span className="persona-number">03</span><h3>What’s their name?</h3>
-              <PaperChoices options={[...suggestedNames, "Other"]} value={name} customValue={suggestedNames.includes(name as never) ? "" : name} onSelect={(value) => chooseWithOther("name", value, setName)} />
-              {customField === "name" && <CustomAnswer label="Enter their name" value={suggestedNames.includes(name as never) ? "" : name} onSave={(value) => { setName(value); celebrate("name"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+              <PaperChoices options={[...suggestedNames, "Other"]} value={name} customValue={suggestedNames.includes(name as never) ? "" : name} customLabel="Enter their name" editingCustom={customField === "name"} onSelect={(value) => chooseWithOther("name", value, setName)} onSaveCustom={(value) => { setName(value); celebrate("name"); setCustomField(null); }} onCancelCustom={() => setCustomField(null)} />
             </section>}
 
             {name && <section className="persona-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "work" ? selectionEvent.id : 0} /><span className="persona-number">04</span><h3>What do they do?</h3>
-              <PaperChoices options={workOptions} value={work} customValue={workOptions.includes(work) ? "" : work} onSelect={(value) => chooseWithOther("work", value, setWork)} />
-              {customField === "work" && <CustomAnswer label="Describe their work" value={workOptions.includes(work) ? "" : work} onSave={(value) => { setWork(value); celebrate("work"); setCustomField(null); }} onCancel={() => setCustomField(null)} />}
+              <PaperChoices options={workOptions} value={work} customValue={workOptions.includes(work) ? "" : work} customLabel="Describe their work" editingCustom={customField === "work"} onSelect={(value) => chooseWithOther("work", value, setWork)} onSaveCustom={(value) => { setWork(value); celebrate("work"); setCustomField(null); }} onCancelCustom={() => setCustomField(null)} />
             </section>}
 
             {work && <section className="persona-question persona-avatar-question animate-fade-in"><SelectionFlash eventId={selectionEvent.field === "avatar" ? selectionEvent.id : 0} /><span className="persona-number">05</span><h3>What do they look like?</h3><div className="persona-avatars">
