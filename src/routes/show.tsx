@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
-import { ArrowLeft, Music2, Pause, Play, Sparkles, Volume2, Zap } from "lucide-react";
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from "react";
+import { ArrowLeft, AudioLines, Music2, Pause, Play, Sparkles, Volume2, VolumeX, Zap } from "lucide-react";
 import showStage from "@/assets/mystic-show-stage.jpg";
+import soundtrackAsset from "@/assets/the-mystic-method.mp3.asset.json";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -75,6 +76,15 @@ const breathPatterns = {
 type FormStatus = "idle" | "sending" | "done" | "error";
 type BreathMode = keyof typeof breathPatterns;
 
+const playerLevels = [42, 76, 55, 88, 63, 96, 48, 72, 91, 58, 82, 67] as const;
+
+function formatTime(value: number) {
+  if (!Number.isFinite(value)) return "0:00";
+  const minutes = Math.floor(value / 60);
+  const seconds = Math.floor(value % 60).toString().padStart(2, "0");
+  return `${minutes}:${seconds}`;
+}
+
 function ShowPage() {
   const [audienceEmail, setAudienceEmail] = useState("");
   const [audienceStatus, setAudienceStatus] = useState<FormStatus>("idle");
@@ -86,6 +96,12 @@ function ShowPage() {
   const [breathPhase, setBreathPhase] = useState(0);
   const [breathCount, setBreathCount] = useState(5);
   const [applicationStatus, setApplicationStatus] = useState<FormStatus>("idle");
+  const [trackPlaying, setTrackPlaying] = useState(false);
+  const [trackTime, setTrackTime] = useState(0);
+  const [trackDuration, setTrackDuration] = useState(52.88);
+  const [trackVolume, setTrackVolume] = useState(.72);
+  const [visualizerOn, setVisualizerOn] = useState(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const currentPoint = pointEvents[pointIndex] ?? pointEvents[0];
   const activeBreath = breathPatterns[breathMode];
   const activeBreathPhase = activeBreath.phases[breathPhase] ?? activeBreath.phases[0];
@@ -151,10 +167,70 @@ function ShowPage() {
     }, 180);
   }
 
+  async function toggleTrack() {
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (audio.paused) {
+      try {
+        await audio.play();
+      } catch {
+        setTrackPlaying(false);
+      }
+    } else {
+      audio.pause();
+    }
+  }
+
+  function seekTrack(value: number) {
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.currentTime = value;
+    setTrackTime(value);
+  }
+
+  function changeVolume(value: number) {
+    const audio = audioRef.current;
+    setTrackVolume(value);
+    if (audio) audio.volume = value;
+  }
+
   return (
     <main className="show-page">
       <header className="show-nav">
         <Link to="/" className="show-home-link"><ArrowLeft aria-hidden="true" /> The Mystic Method</Link>
+        <div className={`show-player ${trackPlaying ? "is-playing" : ""} ${visualizerOn ? "visualizer-on" : ""}`}>
+          <audio
+            ref={audioRef}
+            src={soundtrackAsset.url}
+            preload="metadata"
+            onPlay={() => setTrackPlaying(true)}
+            onPause={() => setTrackPlaying(false)}
+            onEnded={() => setTrackPlaying(false)}
+            onTimeUpdate={(event) => setTrackTime(event.currentTarget.currentTime)}
+            onLoadedMetadata={(event) => { setTrackDuration(event.currentTarget.duration); event.currentTarget.volume = trackVolume; }}
+          />
+          <Button type="button" variant="quiet" className="show-player-transport" aria-label={trackPlaying ? "Pause The Mystic Method" : "Play The Mystic Method"} onClick={toggleTrack}>
+            {trackPlaying ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+          </Button>
+          <div className="show-player-display">
+            <div className="show-player-title"><span>Now playing</span><strong>The Mystic Method</strong></div>
+            <div className="show-player-viz" aria-hidden="true">
+              {playerLevels.map((level, index) => <i key={index} style={{ "--player-level": `${level}%`, "--player-delay": `${index * -.07}s` } as CSSProperties} />)}
+            </div>
+            <div className="show-player-timeline">
+              <span>{formatTime(trackTime)}</span>
+              <input type="range" min="0" max={trackDuration || 0} step=".1" value={Math.min(trackTime, trackDuration)} onChange={(event) => seekTrack(Number(event.target.value))} aria-label="Soundtrack progress" />
+              <span>{formatTime(trackDuration)}</span>
+            </div>
+          </div>
+          <div className="show-player-tools">
+            <label className="show-player-volume" aria-label="Soundtrack volume">
+              {trackVolume === 0 ? <VolumeX aria-hidden="true" /> : <Volume2 aria-hidden="true" />}
+              <input type="range" min="0" max="1" step=".05" value={trackVolume} onChange={(event) => changeVolume(Number(event.target.value))} />
+            </label>
+            <Button type="button" variant="quiet" className="show-player-visualizer" aria-label={`${visualizerOn ? "Turn off" : "Turn on"} soundtrack visualization`} aria-pressed={visualizerOn} onClick={() => setVisualizerOn((value) => !value)}><AudioLines aria-hidden="true" /></Button>
+          </div>
+        </div>
         <a href="#audience" className="show-nav-cta">Join the audience</a>
       </header>
 

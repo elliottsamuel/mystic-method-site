@@ -103,3 +103,6 @@
 - [x] Speed the selection flourish and keep every question number visible.
 - [x] Rename gender choices and transform Other choices into inline editors.
 - [x] Verify the tightened persona flow on phone and desktop.
+- [x] Add the supplied soundtrack to a fixed `/show` media bar.
+- [x] Build play, pause, seek, time, volume, and visualization controls.
+- [x] Verify player interaction, scrolling, and phone/desktop layouts.
