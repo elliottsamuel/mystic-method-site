@@ -109,4 +109,4 @@
 
 - [x] Start a separate magical homepage draft with a swirly angled wordmark and generated colorful smoke loop.
 - [x] Build a cloud-led scroll reveal of “What is creativity?” while preserving existing pages.
-- [ ] Verify the new homepage's video playback and cloud reveal.
+- [x] Verify the new homepage's video playback and cloud reveal.
