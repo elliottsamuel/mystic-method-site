@@ -39,7 +39,7 @@ function MagicalHome() {
       const style = scene.current?.style;
       style?.setProperty("--opening-opacity", String(1 - opening));
       style?.setProperty("--opening-y", `${-opening * 90}px`);
-      style?.setProperty("--cloud-y", `${-progress * 112}vh`);
+      style?.setProperty("--cloud-y", `${-progress * 205}vh`);
       style?.setProperty("--cloud-scale", String(1 + progress * 0.35));
       style?.setProperty("--question-opacity", String(reveal));
       style?.setProperty("--question-y", `${(1 - reveal) * 55}px`);
