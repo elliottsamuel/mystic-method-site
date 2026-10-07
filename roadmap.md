@@ -106,3 +106,7 @@
 - [x] Add the supplied soundtrack to a fixed `/show` media bar.
 - [x] Build play, pause, seek, time, volume, and visualization controls.
 - [x] Verify player interaction, scrolling, and phone/desktop layouts.
+
+- [x] Start a separate magical homepage draft with a swirly angled wordmark and generated colorful smoke loop.
+- [x] Build a cloud-led scroll reveal of “What is creativity?” while preserving existing pages.
+- [ ] Verify the new homepage's video playback and cloud reveal.
