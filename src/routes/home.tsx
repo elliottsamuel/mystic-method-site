@@ -6,6 +6,7 @@ import wordmark from "@/assets/mystic-wordmark.png";
 import clouds from "@/assets/mystic-clouds.png";
 import poster from "@/assets/mystic-smoke-poster.jpg";
 import smoke from "@/assets/mystic-smoke.mp4.asset.json";
+import smokeWebm from "@/assets/mystic-smoke.webm.asset.json";
 
 export const Route = createFileRoute("/home")({
   head: () => ({ meta: [
@@ -68,7 +69,7 @@ function MagicalHome() {
     <main className="mystic-home">
       <div className="mystic-home-scene" ref={scene}>
         <img className="mystic-home-poster" src={poster} alt="" width={1920} height={1080} aria-hidden="true" />
-        <video ref={video} className="mystic-home-film" src={smoke.url} poster={poster} muted loop playsInline preload="auto" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} />
+        <video ref={video} className="mystic-home-film" poster={poster} muted loop playsInline preload="auto" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}><source src={smokeWebm.url} type="video/webm" /><source src={smoke.url} type="video/mp4" /></video>
         <div className="mystic-home-softness" aria-hidden="true" />
         <div className="mystic-home-cloud-world" aria-hidden="true" />
         <section className="mystic-home-opening" aria-label="Mystic Method">
