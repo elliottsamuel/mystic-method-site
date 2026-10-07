@@ -10,12 +10,18 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as HomeRouteImport } from './routes/home'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HomeRoute = HomeRouteImport.update({
+  id: '/home',
+  path: '/home',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShowRoute = ShowRouteImport.update({
@@ -31,30 +37,34 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/home': typeof HomeRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/home': typeof HomeRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/home': typeof HomeRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/show' | '/social-media'
+  fullPaths: '/' | '/home' | '/show' | '/social-media'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/show' | '/social-media'
-  id: '__root__' | '/' | '/show' | '/social-media'
+  to: '/' | '/home' | '/show' | '/social-media'
+  id: '__root__' | '/' | '/home' | '/show' | '/social-media'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  HomeRoute: typeof HomeRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
 }
@@ -66,6 +76,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home': {
+      id: '/home'
+      path: '/home'
+      fullPath: '/home'
+      preLoaderRoute: typeof HomeRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/show': {
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  HomeRoute: HomeRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
 }
