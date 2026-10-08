@@ -668,55 +668,71 @@
   .show-page *, .show-page *::before, .show-page *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
 }
 
-/* Isolated magical homepage draft. */
+/* Scroll-driven magical homepage; archives load independent snapshot selectors. */
 .mystic-home {
-  --mystic-ink: oklch(.25 .075 320);
-  --mystic-air: oklch(.97 .025 310);
-  --mystic-sky: oklch(.88 .075 200);
-  --mystic-veil: oklch(.12 .03 300 / .1);
-  --mystic-chalk: oklch(.97 .02 90);
-  --mystic-mask-solid: oklch(1 0 0);
-  --mystic-mask-clear: oklch(1 0 0 / 0);
-  --mystic-focus: oklch(.49 .15 320);
-  height: 240svh;
-  background: var(--mystic-sky);
-  color: var(--mystic-ink);
-  letter-spacing: 0;
+  --mystic-ink: oklch(.25 .075 320); --mystic-air: oklch(.97 .025 310); --mystic-sky: oklch(.88 .075 200);
+  --mystic-veil: oklch(.17 .035 300 / .18); --mystic-chalk: oklch(.97 .02 90);
+  --mystic-mask-solid: oklch(1 0 0); --mystic-mask-clear: oklch(1 0 0 / 0); --mystic-focus: oklch(.49 .15 320);
+  --glass-cyan: oklch(.76 .14 205 / .65); --glass-magenta: oklch(.62 .22 345 / .6); --glass-coral: oklch(.73 .18 28 / .64);
+  --glass-amber: oklch(.85 .17 85 / .64); --glass-lime: oklch(.83 .19 132 / .6); --glass-violet: oklch(.57 .2 292 / .6);
+  --glass-edge: oklch(.25 .055 300 / .32); --glass-light: oklch(.99 .005 90 / .3);
+  --storm-dark: oklch(.12 .02 275); --storm-shade: oklch(.12 .02 275 / .47);
+  height: 800svh; background: var(--mystic-sky); color: var(--mystic-ink); letter-spacing: 0;
 }
-.mystic-home-scene { --opening-opacity: 1; --opening-y: 0px; --cloud-y: 0vh; --cloud-scale: 1; --question-opacity: 0; --question-y: 55px; --cloud-world: 0; position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; isolation: isolate; }
+.mystic-home-scene { --opening: 1; --clouds: 0; --air: 0; --glass: 0; --storm: 0; --quote: 0; --invitation: 0; position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; isolation: isolate; }
 .mystic-home-poster, .mystic-home-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.mystic-home-film { opacity: .72; }
 .mystic-home-softness { position: absolute; inset: 0; background: var(--mystic-veil); }
-.mystic-home-cloud-world { position: absolute; inset: 0; background: var(--mystic-air); opacity: var(--cloud-world); }
-.mystic-home-opening { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; opacity: var(--opening-opacity); transform: translateY(var(--opening-y)); }
-.mystic-home-logo { width: min(70%, 770px); margin: 0; }
+.mystic-home-cloud-world { position: absolute; inset: 0; background: var(--mystic-air); opacity: var(--air); }
+.mystic-home-opening { position: absolute; inset: 0; z-index: 3; display: flex; justify-content: center; align-items: center; padding: 1.5rem; opacity: var(--opening); pointer-events: none; }
+.mystic-home-logo { position: relative; z-index: 2; width: min(75%, 770px); margin: 0; }
 .mystic-home-logo img { display: block; width: 100%; height: auto; }
-.mystic-home-scroll { position: absolute; bottom: 13%; display: flex; flex-direction: column; gap: .7rem; height: auto; padding: .8rem 1.4rem; color: var(--mystic-chalk); font-family: var(--font-sans); font-size: 13px; font-weight: 500; background: transparent; }
+.mystic-home-scroll { position: absolute; bottom: 11%; display: flex; flex-direction: column; gap: .6rem; height: auto; padding: .8rem 1.4rem; color: var(--mystic-chalk); font-family: var(--font-sans); font-size: 13px; background: transparent; pointer-events: auto; }
 .mystic-home-scroll:hover { background: transparent; }
-.mystic-home-rising-smoke { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--opening-opacity) * .45); mask-image: linear-gradient(to bottom, var(--mystic-mask-solid), var(--mystic-mask-solid) 20%, var(--mystic-mask-clear) 64%); }
-.mystic-home-question { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 2rem; opacity: var(--question-opacity); transform: translateY(var(--question-y)); pointer-events: none; }
-.mystic-home-question h2 { margin: 0; text-align: center; font-family: var(--font-display); font-size: 112px; font-weight: 400; line-height: .98; letter-spacing: 0; }
-.mystic-home-question em { font-weight: 600; }
-.mystic-home-clouds { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.mystic-home-clouds img { position: absolute; display: block; max-width: none; width: 120%; left: -10%; height: 77vh; object-fit: fill; mask-image: linear-gradient(to bottom, var(--mystic-mask-solid) 45%, var(--mystic-mask-clear) 98%); }
-.mystic-home-cloud-far { top: 84%; transform: translateY(var(--cloud-far-y, 0vh)) scaleX(-1); opacity: .65; }
-.mystic-home-cloud-near { top: 97%; transform: translateY(var(--cloud-near-y, 0vh)) scale(1.2); }
-.mystic-home-cloud-sweep { top: 82%; transform: translateY(var(--cloud-y)) scale(var(--cloud-scale)); will-change: transform; }
-.mystic-home-clouds .mystic-home-cloud-bottom { top: 72%; opacity: var(--question-opacity); transform: translateY(var(--cloud-bottom-y, 0vh)) scaleX(-1); }
-.mystic-home-clouds .mystic-home-cloud-top { top: -65%; opacity: var(--question-opacity); transform: translateY(var(--cloud-top-y, 0vh)) rotate(180deg); }
-.mystic-home-motion { position: absolute; z-index: 5; top: 1.4rem; right: 1.4rem; width: 38px; height: 38px; min-width: 38px; padding: 0; color: var(--mystic-ink); opacity: .65; background: transparent; border-radius: 50%; }
-.mystic-home-motion:hover { opacity: 1; background: var(--mystic-veil); }
+.mystic-logo-smoke { position: absolute; z-index: 3; width: min(78%, 850px); height: 62%; top: 0; pointer-events: none; opacity: .32; mix-blend-mode: screen; mask-image: radial-gradient(ellipse at 28% 58%, var(--mystic-mask-solid) 3%, var(--mystic-mask-clear) 44%), radial-gradient(ellipse at 68% 72%, var(--mystic-mask-solid) 2%, var(--mystic-mask-clear) 43%); }
+.mystic-logo-smoke video { width: 100%; height: 100%; object-fit: cover; transform: scaleY(-1); }
+.mystic-home-clouds { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+.mystic-home-clouds img { position: absolute; display: block; max-width: none; width: 130%; left: -15%; height: 80vh; object-fit: fill; mask-image: linear-gradient(to bottom, var(--mystic-mask-solid) 35%, var(--mystic-mask-clear) 98%); }
+.mystic-home-cloud-far { top: 82%; transform: translateY(var(--cloud-shift, 0vh)) scaleX(-1); opacity: calc(.65 * (1 - var(--storm))); }
+.mystic-home-cloud-near { top: 95%; transform: translateY(var(--cloud-shift, 0vh)) scale(1.15); opacity: calc(1 - var(--storm)); }
+.mystic-home-clouds .mystic-home-cloud-top { top: -58%; transform: rotate(180deg); opacity: var(--clouds); }
+.mystic-process { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
+.mystic-process-word { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; font-family: var(--font-display); font-size: 128px; font-weight: 600; line-height: 1; text-align: center; padding: 1.5rem; }
+.mystic-process-word-0 { opacity: var(--word-0-opacity, 0); transform: translateX(var(--word-0-x, 0vw)); filter: blur(var(--word-0-blur, 0px)); }
+.mystic-process-word-1 { opacity: var(--word-1-opacity, 0); transform: translateX(var(--word-1-x, 0vw)); filter: blur(var(--word-1-blur, 0px)); }
+.mystic-process-word-2 { opacity: var(--word-2-opacity, 0); transform: translateX(var(--word-2-x, 0vw)); filter: blur(var(--word-2-blur, 0px)); }
+.mystic-process-word-3 { opacity: var(--word-3-opacity, 0); transform: translateX(var(--word-3-x, 0vw)); filter: blur(var(--word-3-blur, 0px)); }
+.mystic-process-invitation { position: absolute; bottom: 21%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 1rem; font: 13px var(--font-sans); opacity: var(--invitation); }
+.mystic-process-glass { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--glass); }
+.mystic-process-pane { position: absolute; width: 100%; height: 120%; left: 5%; top: -10%; background: linear-gradient(120deg, var(--glass-light), transparent 25%, var(--pane-color) 48%, var(--glass-edge)), var(--pane-color); box-shadow: inset 0 0 80px var(--glass-edge); will-change: transform; }
+.mystic-process-pane::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(113deg, transparent 0 4px, var(--glass-light) 5px, transparent 6px 11px); opacity: .12; }
+.mystic-process-pane-0 { --pane-color: var(--glass-cyan); clip-path: polygon(0 0, 56% 0, 35% 64%, 0 85%); transform: translate(var(--pane-0-x, 120vw),var(--pane-0-y,0vh)) rotate(var(--pane-0-r,0deg)); }
+.mystic-process-pane-1 { --pane-color: var(--glass-magenta); clip-path: polygon(49% 0, 100% 0, 83% 58%, 29% 68%); transform: translate(var(--pane-1-x,120vw),var(--pane-1-y,0vh)) rotate(var(--pane-1-r,0deg)); }
+.mystic-process-pane-2 { --pane-color: var(--glass-coral); clip-path: polygon(87% 0, 100% 0, 100% 100%, 49% 100%, 64% 56%); transform: translate(var(--pane-2-x,120vw),var(--pane-2-y,0vh)) rotate(var(--pane-2-r,0deg)); }
+.mystic-process-pane-3 { --pane-color: var(--glass-amber); clip-path: polygon(0 53%, 38% 37%, 59% 100%, 0 100%); transform: translate(var(--pane-3-x,120vw),var(--pane-3-y,0vh)) rotate(var(--pane-3-r,0deg)); }
+.mystic-process-pane-4 { --pane-color: var(--glass-lime); clip-path: polygon(30% 60%, 76% 41%, 67% 100%, 26% 100%); transform: translate(var(--pane-4-x,120vw),var(--pane-4-y,0vh)) rotate(var(--pane-4-r,0deg)); }
+.mystic-process-pane-5 { --pane-color: var(--glass-violet); clip-path: polygon(75% 38%, 100% 22%, 100% 100%, 55% 100%); transform: translate(var(--pane-5-x,120vw),var(--pane-5-y,0vh)) rotate(var(--pane-5-r,0deg)); }
+.mystic-storm-scene { position: absolute; inset: 0; z-index: 3; opacity: var(--storm); background: var(--storm-dark); }
+.mystic-storm-scene video { width: 100%; height: 100%; object-fit: cover; }
+.mystic-storm-shade { position: absolute; inset: 0; background: var(--storm-shade); }
+.mystic-storm-quote { position: absolute; inset: 0; z-index: 6; display: grid; place-items: center; padding: 2rem; color: var(--mystic-chalk); opacity: var(--quote); transform: translateY(var(--quote-y,45px)); filter: blur(var(--quote-blur,12px)); pointer-events: none; }
+.mystic-storm-quote blockquote { margin: 0; width: min(100%, 850px); text-align: center; }
+.mystic-storm-quote p { margin: 0 0 2rem; font-family: var(--font-display); font-size: 76px; font-weight: 400; line-height: 1.13; }
+.mystic-storm-quote em { font-weight: 600; }
+.mystic-storm-quote cite { font: 12px var(--font-sans); text-transform: uppercase; font-style: normal; }
+.mystic-storm-next { position: absolute; bottom: 8%; }
 .mystic-home button:focus-visible { outline: 2px solid var(--mystic-focus); outline-offset: 5px; }
-@keyframes mystic-scroll-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 @media (max-width: 640px) {
-  .mystic-home-opening { padding: 1.25rem; }
   .mystic-home-logo { width: 100%; max-width: 440px; }
-  .mystic-home-scroll { bottom: 14%; }
-  .mystic-home-question h2 { font-size: 64px; }
+  .mystic-logo-smoke { width: 100%; height: 60%; }
+  .mystic-process-word { font-size: 68px; }
   .mystic-home-clouds img { width: 180%; left: -40%; }
-  .mystic-home-clouds .mystic-home-cloud-top { top: -65%; }
+  .mystic-storm-quote { padding: 1.2rem; }
+  .mystic-storm-quote p { font-size: 42px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .mystic-home-scroll svg { animation: none; }
+  .mystic-process-word { filter: none; }
+  .mystic-storm-quote { filter: none; transform: none; }
 }
 
 .prompt-record { --record-paper: oklch(.97 .004 100); --record-ink: oklch(.23 .01 100); --record-rule: oklch(.8 .01 100); background: var(--record-paper); color: var(--record-ink); position: relative; padding: 5rem 1.5rem; border-top: 1px solid var(--record-rule); font-family: ui-monospace, monospace; }
@@ -737,3 +753,16 @@
 .mystic-five-cta { position: absolute; bottom: 1.6rem; font-family: var(--font-sans); font-size: 13px; letter-spacing: .2em; text-transform: uppercase; padding: .6rem 1.2rem; border-radius: 999px; background: oklch(.25 .075 320 / .35); }
 .mystic-prompts-footer { background: oklch(.97 .025 310); padding: 1.5rem; text-align: center; font-family: ui-monospace, monospace; font-size: 12px; }
 .mystic-prompts-footer a { color: oklch(.25 .075 320); text-decoration: underline; text-underline-offset: 3px; }
+
+/* Complementary portals; all colors remain scoped semantic tokens. */
+.mystic-five-wrap, .mystic-prompts-footer { --portal-paper: oklch(.97 .025 310); --portal-ink: oklch(.25 .075 320); --portal-chalk: oklch(.97 .02 90); --portal-shade: oklch(.25 .075 320 / .35); --portal-shadow: oklch(.3 .15 320 / .6); --portal-shadow-hover: oklch(.3 .15 320 / .75); --portal-focus: oklch(.49 .15 320); --portal-pink: oklch(.72 .19 340); --portal-gold: oklch(.82 .16 70); --portal-lime: oklch(.85 .2 130); --portal-cyan: oklch(.78 .14 200); --portal-violet: oklch(.55 .2 290); --kumara-night: oklch(.22 .05 185); --kumara-teal: oklch(.5 .12 180); --kumara-gold: oklch(.88 .12 88); --kumara-light: oklch(.9 .1 160); background: var(--portal-paper); }
+.mystic-five-wrap { flex-direction: column; align-items: center; gap: 3rem; }
+.mystic-five-card { color: var(--portal-chalk); background: conic-gradient(from 210deg at 40% 60%, var(--portal-pink),var(--portal-gold),var(--portal-lime),var(--portal-cyan),var(--portal-violet),var(--portal-pink)); box-shadow: 0 30px 60px -25px var(--portal-shadow); }
+.mystic-five-card:hover { box-shadow: 0 40px 80px -25px var(--portal-shadow-hover); }
+.mystic-five-card:focus-visible { outline-color: var(--portal-focus); }
+.mystic-five-numeral { font-size: 340px; text-shadow: 6px 8px 0 var(--portal-shade); }
+.mystic-five-cta { letter-spacing: 0; display: flex; align-items: center; gap: .6rem; background: var(--portal-shade); }
+.mystic-k-card { background: repeating-linear-gradient(135deg, transparent 0 36px, var(--kumara-teal) 37px 38px, transparent 39px 72px), radial-gradient(ellipse at 65% 35%, var(--kumara-teal), var(--kumara-night) 75%); color: var(--kumara-gold); }
+.mystic-k-letter { font-style: normal; transform: rotate(7deg); text-shadow: 2px 2px 0 var(--kumara-night), 4px 4px 0 var(--kumara-light); }
+.mystic-prompts-footer a { color: var(--portal-ink); }
+@media (max-width: 640px) { .mystic-five-numeral { font-size: 280px; } }
