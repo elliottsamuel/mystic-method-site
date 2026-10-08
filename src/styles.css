@@ -673,7 +673,10 @@
   --mystic-ink: oklch(.25 .075 320);
   --mystic-air: oklch(.97 .025 310);
   --mystic-sky: oklch(.88 .075 200);
-  --mystic-veil: oklch(.97 .02 85 / .14);
+  --mystic-veil: oklch(.12 .03 300 / .1);
+  --mystic-chalk: oklch(.97 .02 90);
+  --mystic-mask-solid: oklch(1 0 0);
+  --mystic-mask-clear: oklch(1 0 0 / 0);
   --mystic-focus: oklch(.49 .15 320);
   height: 240svh;
   background: var(--mystic-sky);
@@ -684,32 +687,42 @@
 .mystic-home-poster, .mystic-home-film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .mystic-home-softness { position: absolute; inset: 0; background: var(--mystic-veil); }
 .mystic-home-cloud-world { position: absolute; inset: 0; background: var(--mystic-air); opacity: var(--cloud-world); }
-.mystic-home-opening { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 2rem 1.5rem 15vh; opacity: var(--opening-opacity); transform: translateY(var(--opening-y)); }
+.mystic-home-opening { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 1.5rem; opacity: var(--opening-opacity); transform: translateY(var(--opening-y)); }
 .mystic-home-logo { width: min(70%, 770px); margin: 0; }
 .mystic-home-logo img { display: block; width: 100%; height: auto; }
-.mystic-home-scroll { display: flex; flex-direction: column; gap: 1rem; height: auto; margin-top: 1.5rem; padding: .8rem 1.4rem; color: var(--mystic-ink); font-family: var(--font-sans); font-size: 12px; font-weight: 500; background: transparent; }
+.mystic-home-scroll { position: absolute; bottom: 13%; display: flex; flex-direction: column; gap: .7rem; height: auto; padding: .8rem 1.4rem; color: var(--mystic-chalk); font-family: var(--font-sans); font-size: 13px; font-weight: 500; background: transparent; }
 .mystic-home-scroll:hover { background: transparent; }
-.mystic-home-scroll svg { animation: mystic-scroll-float 2.5s ease-in-out infinite; }
+.mystic-home-rising-smoke { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 3; pointer-events: none; mix-blend-mode: screen; opacity: calc(var(--opening-opacity) * .45); mask-image: linear-gradient(to bottom, var(--mystic-mask-solid), var(--mystic-mask-solid) 20%, var(--mystic-mask-clear) 64%); }
 .mystic-home-question { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; padding: 2rem; opacity: var(--question-opacity); transform: translateY(var(--question-y)); pointer-events: none; }
 .mystic-home-question h2 { margin: 0; text-align: center; font-family: var(--font-display); font-size: 112px; font-weight: 400; line-height: .98; letter-spacing: 0; }
 .mystic-home-question em { font-weight: 600; }
 .mystic-home-clouds { position: absolute; inset: 0; z-index: 4; pointer-events: none; }
-.mystic-home-clouds img { position: absolute; display: block; max-width: none; width: 120%; left: -10%; height: 77vh; object-fit: fill; }
+.mystic-home-clouds img { position: absolute; display: block; max-width: none; width: 120%; left: -10%; height: 77vh; object-fit: fill; mask-image: linear-gradient(to bottom, var(--mystic-mask-solid) 45%, var(--mystic-mask-clear) 98%); }
+.mystic-home-cloud-far { top: 84%; transform: translateY(var(--cloud-far-y, 0vh)) scaleX(-1); opacity: .65; }
+.mystic-home-cloud-near { top: 97%; transform: translateY(var(--cloud-near-y, 0vh)) scale(1.2); }
 .mystic-home-cloud-sweep { top: 82%; transform: translateY(var(--cloud-y)) scale(var(--cloud-scale)); will-change: transform; }
-.mystic-home-clouds .mystic-home-cloud-bottom { top: 63%; opacity: var(--question-opacity); transform: scaleX(-1); }
-.mystic-home-clouds .mystic-home-cloud-top { top: -55%; opacity: var(--question-opacity); transform: rotate(180deg); }
+.mystic-home-clouds .mystic-home-cloud-bottom { top: 72%; opacity: var(--question-opacity); transform: translateY(var(--cloud-bottom-y, 0vh)) scaleX(-1); }
+.mystic-home-clouds .mystic-home-cloud-top { top: -65%; opacity: var(--question-opacity); transform: translateY(var(--cloud-top-y, 0vh)) rotate(180deg); }
 .mystic-home-motion { position: absolute; z-index: 5; top: 1.4rem; right: 1.4rem; width: 38px; height: 38px; min-width: 38px; padding: 0; color: var(--mystic-ink); opacity: .65; background: transparent; border-radius: 50%; }
 .mystic-home-motion:hover { opacity: 1; background: var(--mystic-veil); }
 .mystic-home button:focus-visible { outline: 2px solid var(--mystic-focus); outline-offset: 5px; }
 @keyframes mystic-scroll-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(7px); } }
 @media (max-width: 640px) {
-  .mystic-home-opening { padding-bottom: 13vh; }
+  .mystic-home-opening { padding: 1.25rem; }
   .mystic-home-logo { width: 100%; max-width: 440px; }
-  .mystic-home-scroll { margin-top: 2.5rem; }
+  .mystic-home-scroll { bottom: 14%; }
   .mystic-home-question h2 { font-size: 64px; }
   .mystic-home-clouds img { width: 180%; left: -40%; }
-  .mystic-home-clouds .mystic-home-cloud-top { top: -59%; }
+  .mystic-home-clouds .mystic-home-cloud-top { top: -65%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .mystic-home-scroll svg { animation: none; }
 }
+
+.prompt-record { --record-paper: oklch(.97 .004 100); --record-ink: oklch(.23 .01 100); --record-rule: oklch(.8 .01 100); background: var(--record-paper); color: var(--record-ink); position: relative; padding: 5rem 1.5rem; border-top: 1px solid var(--record-rule); font-family: ui-monospace, monospace; }
+.prompt-record-inner { max-width: 850px; margin: 0 auto; }
+.prompt-record-label { font-size: 11px; text-transform: uppercase; }
+.prompt-record h2 { font-size: 30px; margin: 1rem 0 3rem; }
+.prompt-record article { border-top: 1px solid var(--record-rule); padding: 2rem 0; }
+.prompt-record h3 { font-size: 13px; margin-bottom: 1.5rem; }
+.prompt-record article p { font-size: 14px; line-height: 1.9; white-space: pre-wrap; overflow-wrap: anywhere; }

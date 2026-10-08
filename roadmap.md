@@ -110,3 +110,9 @@
 - [x] Start a separate magical homepage draft with a swirly angled wordmark and generated colorful smoke loop.
 - [x] Build a cloud-led scroll reveal of “What is creativity?” while preserving existing pages.
 - [x] Verify the new homepage's video playback and cloud reveal.
+
+- [x] Preserve the original magical design at /home_001 with its exact creation prompt and isolated styling.
+- [x] Move the prairie to /5 and use the magical design at / without duplicating /home.
+- [x] Restyle the logo as chalk, remove unwanted controls, and add upward-flowing video and layered clouds.
+- [x] Verify the homepage versions and /5 on desktop and phone without browser errors.
+- [ ] Publish the archived and revised homepage.
