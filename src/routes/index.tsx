@@ -23,7 +23,7 @@ export const Route = createFileRoute("/")({
 });
 
 const words = ["Creativity", "is", "a", "process"];
-const directions = [[-135, -105], [90, -140], [150, -25], [-150, 25], [-90, 140], [135, 110]];
+const directions: [number, number][] = [[-135, -105], [90, -140], [150, -25], [-150, 25], [-90, 140], [135, 110]];
 
 function MagicalHome() {
   const journey = useRef<HTMLElement>(null);
@@ -116,7 +116,7 @@ function MagicalHome() {
         </div>
         <div className="mystic-process-glass" aria-hidden="true">{directions.map((_, index) => <div key={index} className={`mystic-process-pane mystic-process-pane-${index}`} />)}</div>
         <section className="mystic-storm-quote" aria-label="Inspiration">
-          <blockquote><p><span>Inspiration exists,</span><br /><em>but it has to find</em><br /><span>you working.</span></p><cite>Pablo Picasso</cite></blockquote>
+          <blockquote><p><span>What is now proved</span><br /><em>was once only</em><br /><span>imagined.</span></p><cite>William Blake</cite></blockquote>
           <ArrowDown className="mystic-storm-next" size={30} strokeWidth={1} aria-hidden="true" />
         </section>
       </div>
