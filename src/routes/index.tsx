@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,7 +6,6 @@ import wordmark from "@/assets/mystic-wordmark-chalk.png";
 import clouds from "@/assets/mystic-clouds.png";
 import poster from "@/assets/mystic-prismatic-poster.jpg";
 import smoke from "@/assets/mystic-prismatic-smoke.mp4.asset.json";
-import { PromptRecord } from "@/components/prompt-record";
 import smokeWebm from "@/assets/mystic-prismatic-smoke.webm.asset.json";
 
 export const Route = createFileRoute("/")({
@@ -94,7 +93,13 @@ function MagicalHome() {
         </div>
       </div>
     </main>
-    <PromptRecord version="current" />
+    <section className="mystic-five-wrap" aria-label="More from the Mystic Method">
+      <Link to="/5" className="mystic-five-card" aria-label="Open page 5">
+        <span className="mystic-five-numeral" aria-hidden="true">5</span>
+        <span className="mystic-five-cta">Enter →</span>
+      </Link>
+    </section>
+    <footer className="mystic-prompts-footer"><Link to="/prompts">Prompts</Link></footer>
     </>
   );
 }
