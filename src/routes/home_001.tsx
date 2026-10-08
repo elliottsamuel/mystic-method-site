@@ -7,10 +7,11 @@ import clouds from "@/assets/mystic-clouds.png";
 import poster from "@/assets/mystic-smoke-poster.jpg";
 import smoke from "@/assets/mystic-smoke.mp4.asset.json";
 import { PromptRecord } from "@/components/prompt-record";
+import archiveCss from "@/archive001.css?url";
 import smokeWebm from "@/assets/mystic-smoke.webm.asset.json";
 
 export const Route = createFileRoute("/home_001")({
-  head: () => ({ meta: [
+  head: () => ({ links: [{ rel: "stylesheet", href: archiveCss }], meta: [
     { title: "Mystic Method — Home 001 Archive" },
     { name: "description", content: "Enter a world of creative possibility. Explore the question: what is creativity?" },
     { property: "og:title", content: "Mystic Method — Home 001 Archive" },
