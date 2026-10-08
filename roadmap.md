@@ -115,4 +115,6 @@
 - [x] Move the prairie to /5 and use the magical design at / without duplicating /home.
 - [x] Restyle the logo as chalk, remove unwanted controls, and add upward-flowing video and layered clouds.
 - [x] Verify the homepage versions and /5 on desktop and phone without browser errors.
-- [ ] Publish the archived and revised homepage.
+- [x] Preserve the current homepage as /home_002 with isolated snapshot styles and correctly associated prompt records.
+- [x] Build the calmer looping intro, reversible stained-glass word journey, and rendered window storm with an attributed quote.
+- [x] Add the contrasting K link below 5, log this exact prompt, and verify the complete scroll journey and archive.

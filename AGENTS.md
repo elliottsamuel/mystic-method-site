@@ -17,6 +17,7 @@
 - Keep `/show` visually isolated as a cinematic 1980s game-show world, using a photographic stage plus lightweight atmospheric CSS so the prairie homepage remains unchanged.
 - Keep `/show` soundtrack playback in the fixed top bar with native audio state and an optional player-contained visualization, without autoplay.
 - Serve the current magical homepage at `/`, the prairie at `/5`, and frozen numbered archives at `/home_NNN` with isolated snapshot CSS and verbatim prompt records; avoid a duplicate `/home` route.
+- Drive the current homepage's word, glass, and storm transitions from one pure scroll timeline so forward and backward scrolling remain deterministic; archive route CSS must use snapshot-specific selectors to preserve previous designs.
 - Keep `/show` breathwork synchronized to three selectable patterns: a 5-count four-sided box, a 5/5/10 triangle, and a 5/5 horizontal line, with the live phase count centered.
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
 - Keep unavailable-choice rocks dark enough for white DM Sans copy, and style their signup forms with the homepage's tactile paper aesthetic without automatic field focus.
