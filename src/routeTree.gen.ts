@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R5RouteImport } from './routes/5'
 import { Route as Home_001RouteImport } from './routes/home_001'
+import { Route as Home_002RouteImport } from './routes/home_002'
 import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
@@ -29,6 +30,11 @@ const R5Route = R5RouteImport.update({
 const Home_001Route = Home_001RouteImport.update({
   id: '/home_001',
   path: '/home_001',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Home_002Route = Home_002RouteImport.update({
+  id: '/home_002',
+  path: '/home_002',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PromptsRoute = PromptsRouteImport.update({
@@ -51,6 +57,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/home_001': typeof Home_001Route
+  '/home_002': typeof Home_002Route
   '/prompts': typeof PromptsRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
@@ -59,6 +66,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/home_001': typeof Home_001Route
+  '/home_002': typeof Home_002Route
   '/prompts': typeof PromptsRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
@@ -68,20 +76,36 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/home_001': typeof Home_001Route
+  '/home_002': typeof Home_002Route
   '/prompts': typeof PromptsRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/5' | '/home_001' | '/prompts' | '/show' | '/social-media'
+  fullPaths:
+    | '/'
+    | '/5'
+    | '/home_001'
+    | '/home_002'
+    | '/prompts'
+    | '/show'
+    | '/social-media'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/5' | '/home_001' | '/prompts' | '/show' | '/social-media'
+  to:
+    | '/'
+    | '/5'
+    | '/home_001'
+    | '/home_002'
+    | '/prompts'
+    | '/show'
+    | '/social-media'
   id:
     | '__root__'
     | '/'
     | '/5'
     | '/home_001'
+    | '/home_002'
     | '/prompts'
     | '/show'
     | '/social-media'
@@ -91,6 +115,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R5Route: typeof R5Route
   Home_001Route: typeof Home_001Route
+  Home_002Route: typeof Home_002Route
   PromptsRoute: typeof PromptsRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
@@ -117,6 +142,13 @@ declare module '@tanstack/react-router' {
       path: '/home_001'
       fullPath: '/home_001'
       preLoaderRoute: typeof Home_001RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home_002': {
+      id: '/home_002'
+      path: '/home_002'
+      fullPath: '/home_002'
+      preLoaderRoute: typeof Home_002RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/prompts': {
@@ -147,6 +179,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R5Route: R5Route,
   Home_001Route: Home_001Route,
+  Home_002Route: Home_002Route,
   PromptsRoute: PromptsRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
