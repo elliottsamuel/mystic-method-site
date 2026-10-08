@@ -114,4 +114,5 @@
 - [x] Preserve the original magical design at /home_001 with its exact creation prompt and isolated styling.
 - [x] Move the prairie to /5 and use the magical design at / without duplicating /home.
 - [x] Restyle the logo as chalk, remove unwanted controls, and add upward-flowing video and layered clouds.
-- [ ] Verify the homepage versions and /5, then publish.
+- [x] Verify the homepage versions and /5 on desktop and phone without browser errors.
+- [ ] Publish the archived and revised homepage.
