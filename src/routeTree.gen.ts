@@ -10,7 +10,8 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as HomeRouteImport } from './routes/home'
+import { Route as R5RouteImport } from './routes/5'
+import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 
@@ -19,9 +20,14 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const HomeRoute = HomeRouteImport.update({
-  id: '/home',
-  path: '/home',
+const R5Route = R5RouteImport.update({
+  id: '/5',
+  path: '/5',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Home_001Route = Home_001RouteImport.update({
+  id: '/home_001',
+  path: '/home_001',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ShowRoute = ShowRouteImport.update({
@@ -37,34 +43,38 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
-  '/home': typeof HomeRoute
+  '/5': typeof R5Route
+  '/home_001': typeof Home_001Route
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
-  '/home': typeof HomeRoute
+  '/5': typeof R5Route
+  '/home_001': typeof Home_001Route
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
-  '/home': typeof HomeRoute
+  '/5': typeof R5Route
+  '/home_001': typeof Home_001Route
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/home' | '/show' | '/social-media'
+  fullPaths: '/' | '/5' | '/home_001' | '/show' | '/social-media'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/home' | '/show' | '/social-media'
-  id: '__root__' | '/' | '/home' | '/show' | '/social-media'
+  to: '/' | '/5' | '/home_001' | '/show' | '/social-media'
+  id: '__root__' | '/' | '/5' | '/home_001' | '/show' | '/social-media'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  HomeRoute: typeof HomeRoute
+  R5Route: typeof R5Route
+  Home_001Route: typeof Home_001Route
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
 }
@@ -78,11 +88,18 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/home': {
-      id: '/home'
-      path: '/home'
-      fullPath: '/home'
-      preLoaderRoute: typeof HomeRouteImport
+    '/5': {
+      id: '/5'
+      path: '/5'
+      fullPath: '/5'
+      preLoaderRoute: typeof R5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home_001': {
+      id: '/home_001'
+      path: '/home_001'
+      fullPath: '/home_001'
+      preLoaderRoute: typeof Home_001RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/show': {
@@ -104,7 +121,8 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  HomeRoute: HomeRoute,
+  R5Route: R5Route,
+  Home_001Route: Home_001Route,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
 }

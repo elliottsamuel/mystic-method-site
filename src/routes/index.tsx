@@ -8,7 +8,7 @@ import poster from "@/assets/mystic-smoke-poster.jpg";
 import smoke from "@/assets/mystic-smoke.mp4.asset.json";
 import smokeWebm from "@/assets/mystic-smoke.webm.asset.json";
 
-export const Route = createFileRoute("/home")({
+export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "Mystic Method — A Little Creative Magic" },
     { name: "description", content: "Enter a world of creative possibility. Explore the question: what is creativity?" },
