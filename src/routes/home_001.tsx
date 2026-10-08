@@ -6,13 +6,14 @@ import wordmark from "@/assets/mystic-wordmark.png";
 import clouds from "@/assets/mystic-clouds.png";
 import poster from "@/assets/mystic-smoke-poster.jpg";
 import smoke from "@/assets/mystic-smoke.mp4.asset.json";
+import { PromptRecord } from "@/components/prompt-record";
 import smokeWebm from "@/assets/mystic-smoke.webm.asset.json";
 
-export const Route = createFileRoute("/home")({
+export const Route = createFileRoute("/home_001")({
   head: () => ({ meta: [
-    { title: "Mystic Method — A Little Creative Magic" },
+    { title: "Mystic Method — Home 001 Archive" },
     { name: "description", content: "Enter a world of creative possibility. Explore the question: what is creativity?" },
-    { property: "og:title", content: "Mystic Method — A Little Creative Magic" },
+    { property: "og:title", content: "Mystic Method — Home 001 Archive" },
     { property: "og:description", content: "A magical journey into creativity, through color, smoke, and clouds." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -66,28 +67,31 @@ function MagicalHome() {
   };
 
   return (
-    <main className="mystic-home">
-      <div className="mystic-home-scene" ref={scene}>
-        <img className="mystic-home-poster" src={poster} alt="" width={1920} height={1080} aria-hidden="true" />
-        <video ref={video} className="mystic-home-film" poster={poster} muted loop playsInline preload="auto" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}><source src={smokeWebm.url} type="video/webm" /><source src={smoke.url} type="video/mp4" /></video>
-        <div className="mystic-home-softness" aria-hidden="true" />
-        <div className="mystic-home-cloud-world" aria-hidden="true" />
-        <section className="mystic-home-opening" aria-label="Mystic Method">
-          <h1 className="mystic-home-logo"><span className="sr-only">Mystic Method</span><img src={wordmark} alt="" width={1536} height={1024} /></h1>
-          <Button variant="quiet" className="mystic-home-scroll" aria-label="Scroll to What is creativity?" onClick={() => window.scrollTo({ top: window.innerHeight * 1.15, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>
+    <>
+    <main className="archive001-home">
+      <div className="archive001-home-scene" ref={scene}>
+        <img className="archive001-home-poster" src={poster} alt="" width={1920} height={1080} aria-hidden="true" />
+        <video ref={video} className="archive001-home-film" poster={poster} muted loop playsInline preload="auto" aria-hidden="true" onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)}><source src={smokeWebm.url} type="video/webm" /><source src={smoke.url} type="video/mp4" /></video>
+        <div className="archive001-home-softness" aria-hidden="true" />
+        <div className="archive001-home-cloud-world" aria-hidden="true" />
+        <section className="archive001-home-opening" aria-label="Mystic Method">
+          <h1 className="archive001-home-logo"><span className="sr-only">Mystic Method</span><img src={wordmark} alt="" width={1536} height={1024} /></h1>
+          <Button variant="quiet" className="archive001-home-scroll" aria-label="Scroll to What is creativity?" onClick={() => window.scrollTo({ top: window.innerHeight * 1.15, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" })}>
             <span>Scroll into the unknown</span><ArrowDown size={28} strokeWidth={1.3} aria-hidden="true" />
           </Button>
         </section>
-        <section className="mystic-home-question" aria-labelledby="creativity-question">
+        <section className="archive001-home-question" aria-labelledby="creativity-question">
           <h2 id="creativity-question">What is<br /><em>creativity?</em></h2>
         </section>
-        <div className="mystic-home-clouds" aria-hidden="true">
-          <img src={clouds} alt="" width={1536} height={1024} className="mystic-home-cloud-sweep" />
-          <img src={clouds} alt="" width={1536} height={1024} className="mystic-home-cloud-bottom" />
-          <img src={clouds} alt="" width={1536} height={1024} className="mystic-home-cloud-top" />
+        <div className="archive001-home-clouds" aria-hidden="true">
+          <img src={clouds} alt="" width={1536} height={1024} className="archive001-home-cloud-sweep" />
+          <img src={clouds} alt="" width={1536} height={1024} className="archive001-home-cloud-bottom" />
+          <img src={clouds} alt="" width={1536} height={1024} className="archive001-home-cloud-top" />
         </div>
-        <Button variant="quiet" className="mystic-home-motion" onClick={toggleMotion} aria-label={playing ? "Pause background animation" : "Play background animation"} title={playing ? "Pause background animation" : "Play background animation"}>{playing ? <Pause size={16} /> : <Play size={16} />}</Button>
+        <Button variant="quiet" className="archive001-home-motion" onClick={toggleMotion} aria-label={playing ? "Pause background animation" : "Play background animation"} title={playing ? "Pause background animation" : "Play background animation"}>{playing ? <Pause size={16} /> : <Play size={16} />}</Button>
       </div>
     </main>
+    <PromptRecord version="home_001" />
+    </>
   );
 }
