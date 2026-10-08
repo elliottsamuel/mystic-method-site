@@ -703,7 +703,7 @@
 .mystic-process-word-2 { opacity: var(--word-2-opacity, 0); transform: translateX(var(--word-2-x, 0vw)); filter: blur(var(--word-2-blur, 0px)); }
 .mystic-process-word-3 { opacity: var(--word-3-opacity, 0); transform: translateX(var(--word-3-x, 0vw)); filter: blur(var(--word-3-blur, 0px)); }
 .mystic-process-invitation { position: absolute; bottom: 21%; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 1rem; font: 13px var(--font-sans); opacity: var(--invitation); }
-.mystic-process-glass { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: var(--glass); }
+.mystic-process-glass { position: absolute; inset: 0; z-index: 5; pointer-events: none; opacity: calc(var(--glass) * .72); }
 .mystic-process-pane { position: absolute; width: 180%; height: 120%; left: -10%; top: -10%; background: linear-gradient(120deg, var(--glass-light), var(--pane-color) 32%, var(--pane-color) 72%, var(--glass-edge)); box-shadow: inset 0 0 80px var(--glass-edge); will-change: transform; }
 .mystic-process-pane::after { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(113deg, transparent 0 4px, var(--glass-light) 5px, transparent 6px 11px); opacity: .12; }
 .mystic-process-pane-0 { --pane-color: var(--glass-cyan); clip-path: polygon(0 0, 56% 0, 35% 64%, 0 85%); transform: translate(var(--pane-0-x, 120vw),var(--pane-0-y,0vh)) rotate(var(--pane-0-r,0deg)); }
@@ -719,6 +719,8 @@
 .mystic-storm-quote blockquote { margin: 0; width: min(100%, 850px); text-align: center; }
 .mystic-storm-quote p { margin: 0 0 2rem; font-family: var(--font-display); font-size: 76px; font-weight: 400; line-height: 1.13; }
 .mystic-storm-quote em { font-weight: 600; }
+.mystic-storm-quote p span { display: inline-block; transform: translateX(calc((1 - var(--quote)) * -35px)); }
+.mystic-storm-quote p span:last-child { transform: translateX(calc((1 - var(--quote)) * 35px)); }
 .mystic-storm-quote cite { font: 12px var(--font-sans); text-transform: uppercase; font-style: normal; }
 .mystic-storm-next { position: absolute; bottom: 8%; }
 .mystic-home button:focus-visible { outline: 2px solid var(--mystic-focus); outline-offset: 5px; }
@@ -733,6 +735,7 @@
 @media (prefers-reduced-motion: reduce) {
   .mystic-process-word { filter: none; }
   .mystic-storm-quote { filter: none; transform: none; }
+  .mystic-storm-quote p span { transform: none; }
 }
 
 .prompt-record { --record-paper: oklch(.97 .004 100); --record-ink: oklch(.23 .01 100); --record-rule: oklch(.8 .01 100); background: var(--record-paper); color: var(--record-ink); position: relative; padding: 5rem 1.5rem; border-top: 1px solid var(--record-rule); font-family: ui-monospace, monospace; }
