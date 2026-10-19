@@ -22,7 +22,8 @@
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
 - Keep unavailable-choice rocks dark enough for white DM Sans copy, and style their signup forms with the homepage's tactile paper aesthetic without automatic field focus.
 - Drive the fire, trail, paint, copy, project, and signup journey through one pure viewport-based timeline in one sticky scene; measure duration only on resize to preserve deterministic reverse motion without layout feedback.
-- Use native video playback for the visible trail and one-shot paint, pausing offscreen media and resetting paint before re-entry; native decoding makes continuous motion visible rather than relying on fragile scroll seeks.
+- Render the trail from compressed aspect-specific JPEG sprite sheets on a canvas using the pure scroll timeline, so forward and reverse motion select identical frames without video seeks; use native playback for one-shot paint and pause offscreen media.
+- Fade the looping cloud video behind signup from the same project exit timeline and pause it offscreen to avoid unnecessary decoding.
 - Choose portrait or landscape trail and paint footage by scene aspect ratio; preserve the aerial framing on mobile and hold the completed painting without looping. Keep paint copy opaque during its scene, with only scroll-driven drift and exit, so contrast against the footage reveals the words naturally.
 - Fit the agency headline using measured font metrics after fonts load and on resize, so the single-line name uses the available width without clipping or scroll-time layout changes.
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.

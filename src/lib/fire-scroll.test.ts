@@ -28,6 +28,11 @@ describe("featured project", () => {
 });
 
 describe("continuous homepage journey", () => {
+  it("fades clouds in only during the final Take Five transition", () => {
+    expect(homepageJourney(PROJECT_START + 2.6, 1000).sky).toBe(0);
+    expect(homepageJourney(PROJECT_START + 3.025, 1000).sky).toBeCloseTo(.5);
+    expect(homepageJourney(PROJECT_START + 3.45, 1000).sky).toBe(1);
+  });
   it("fades to white after Blake exits without a sliding section", () => {
     expect(homepageJourney(3.95, 1000).white).toBe(0);
     expect(homepageJourney(4.7, 1000).white).toBe(1);

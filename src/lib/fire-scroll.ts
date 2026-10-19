@@ -44,5 +44,6 @@ export function homepageJourney(scroll: number, viewport: number) {
     paintProgress: clamp((scroll - 7.45) / 1.5),
     rain: ease((scroll - 7.45) / .7) * (1 - ease((scroll - 10.7) / .75)),
     project: featuredProject((scroll - PROJECT_START) * viewport, viewport),
+    sky: ease((scroll - (PROJECT_START + 2.6)) / .85),
   };
 }
