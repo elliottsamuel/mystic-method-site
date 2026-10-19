@@ -8,18 +8,18 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import paintPortrait from "@/assets/mystic-white-full-paint-portrait.mp4.asset.json";
-import paintLandscape from "@/assets/mystic-white-full-paint-landscape.mp4.asset.json";
-import paintPortraitWebm from "@/assets/mystic-white-full-paint-portrait.webm.asset.json";
-import paintLandscapeWebm from "@/assets/mystic-white-full-paint-landscape.webm.asset.json";
-import paintPortraitPoster from "@/assets/mystic-white-full-paint-portrait.jpg.asset.json";
-import paintLandscapePoster from "@/assets/mystic-white-full-paint-landscape.jpg.asset.json";
-import trail from "@/assets/mystic-aerial-mountain-trail.mp4.asset.json";
-import trailWebm from "@/assets/mystic-aerial-mountain-trail.webm.asset.json";
-import trailPoster from "@/assets/mystic-aerial-mountain-trail.jpg.asset.json";
-import trailPortrait from "@/assets/mystic-aerial-mountain-trail-portrait.mp4.asset.json";
-import trailPortraitWebm from "@/assets/mystic-aerial-mountain-trail-portrait.webm.asset.json";
-import trailPortraitPoster from "@/assets/mystic-aerial-mountain-trail-portrait.jpg.asset.json";
+import paintPortrait from "@/assets/mystic-dark-action-paint-portrait.mp4.asset.json";
+import paintLandscape from "@/assets/mystic-dark-action-paint-landscape.mp4.asset.json";
+import paintPortraitWebm from "@/assets/mystic-dark-action-paint-portrait.webm.asset.json";
+import paintLandscapeWebm from "@/assets/mystic-dark-action-paint-landscape.webm.asset.json";
+import paintPortraitPoster from "@/assets/mystic-dark-action-paint-portrait.jpg.asset.json";
+import paintLandscapePoster from "@/assets/mystic-dark-action-paint-landscape.jpg.asset.json";
+import trail from "@/assets/mystic-nepal-trail-landscape.mp4.asset.json";
+import trailWebm from "@/assets/mystic-nepal-trail-landscape.webm.asset.json";
+import trailPoster from "@/assets/mystic-nepal-trail-landscape.jpg.asset.json";
+import trailPortrait from "@/assets/mystic-nepal-trail-portrait.mp4.asset.json";
+import trailPortraitWebm from "@/assets/mystic-nepal-trail-portrait.webm.asset.json";
+import trailPortraitPoster from "@/assets/mystic-nepal-trail-portrait.jpg.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
@@ -53,14 +53,7 @@ function FireHome() {
     const play = (video: HTMLVideoElement | null) => {
       if (video && !reduce.matches && document.visibilityState === "visible") void video.play().catch(() => {});
     };
-    const revealPaint = () => {
-      const video = paintVideo.current;
-      if (!video || !Number.isFinite(video.duration)) return;
-      const progress = reduce.matches ? 1 : clamp(video.currentTime / (video.duration * .72));
-      scene.current?.style.setProperty("--paint-reveal", String(progress));
-    };
-    const finishPaint = () => { paintFinished = true; revealPaint(); };
-    paintVideo.current?.addEventListener("timeupdate", revealPaint);
+    const finishPaint = () => { paintFinished = true; };
     paintVideo.current?.addEventListener("ended", finishPaint);
     let fireVisible = true;
     const resumeFire = () => {
@@ -92,7 +85,6 @@ function FireHome() {
       if (scroll < 7.45) {
         paintFinished = false;
         if (paintVideo.current && paintVideo.current.currentTime > 0) paintVideo.current.currentTime = 0;
-        el.style.setProperty("--paint-reveal", reduce.matches ? "1" : "0");
       }
       if (showPaint && !paintFinished) play(paintVideo.current);
       else paintVideo.current?.pause();
@@ -106,6 +98,7 @@ function FireHome() {
       s.setProperty("--white", String(motion.white));
       s.setProperty("--rain", String(motion.rain));
       s.setProperty("--trail", String(motion.trail));
+      s.setProperty("--paint-copy-visible", scroll >= 7.95 && motion.mystical.exit < 1 ? "visible" : "hidden");
       for (const [prefix, copy] of [["quote", motion.quote], ["agency", motion.agency], ["mystical", motion.mystical]] as const) {
         s.setProperty(`--${prefix}`, String(copy.reveal));
         s.setProperty(`--${prefix}-out`, String(copy.exit));
@@ -165,7 +158,7 @@ function FireHome() {
     measure(); update();
     void document.fonts.ready.then(() => { if (scene.current) fitAgency(); });
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); paintVideo.current?.removeEventListener("timeupdate", revealPaint); paintVideo.current?.removeEventListener("ended", finishPaint); cancelAnimationFrame(frame); };
+    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); paintVideo.current?.removeEventListener("ended", finishPaint); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
