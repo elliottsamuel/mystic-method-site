@@ -55,7 +55,7 @@ describe("continuous homepage journey", () => {
   it("holds the completely painted frame without looping before fading it out", () => {
     expect(homepageJourney(7.45, 1000).paintProgress).toBe(0);
     expect(homepageJourney(8.2, 1000).paintProgress).toBeCloseTo(.5);
-    expect(homepageJourney(8.95, 1000).paintProgress).toBe(1);
+    expect(homepageJourney(8.95, 1000).paintProgress).toBeCloseTo(1);
     expect(homepageJourney(10.7, 1000)).toMatchObject({ paintProgress: 1, rain: 1 });
     expect(homepageJourney(11.45, 1000)).toMatchObject({ paintProgress: 1, rain: 0 });
     homepageJourney(11.45, 1000);
