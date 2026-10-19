@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Replace macro paint with wide-view animated fine splatters and verify visible playback.
-- [ ] Make trail movement visible, keep the agency name on one line, and left-align the Currents text group with a closer URL.
-- [ ] Verify phone and desktop playback and layout, record the prompt, and update animation rules.
+- [x] Replace macro paint with wide-view animated fine splatters and verify visible playback.
+- [x] Make trail movement visible, keep the agency name on one line, and left-align the Currents text group with a closer URL.
+- [x] Verify phone and desktop playback and layout, record the prompt, and update animation rules.
 
 - [x] Confirm and retain the original centered Currents text formatting from its first appearance.
 - [x] Replace faded looping paint with full-frame saturated paint, white selectively italic copy, and a held final frame.
