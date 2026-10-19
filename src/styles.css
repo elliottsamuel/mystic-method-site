@@ -811,16 +811,17 @@
 .relax-projects-headline em span { display: block; }
 .relax-lake-card::before { content: ""; position: absolute; inset: 0; z-index: 2; background: oklch(.98 .01 220 / .35); pointer-events: none; opacity: 0; }
 .relax-projects-headline em { color: oklch(.98 .01 90); text-shadow: 0 2px 18px oklch(.2 .08 240 / .55); }
-@supports (animation-timeline: view()) {
-  .relax-bg { animation: relax-bg-out linear both; animation-timeline: --relax-projects; animation-range: entry 0% entry 55%; }
-  .relax-lake-card::before { animation: relax-card-light linear both; animation-timeline: --relax-projects; animation-range: entry 0% entry 40%; }
-  .relax-projects-headline { animation: relax-head-in linear both; animation-timeline: --relax-projects; animation-range: entry 5% entry 40%; }
-  .relax-projects-headline em { animation: relax-head-pink linear both; animation-timeline: --relax-projects; animation-range: entry 0% entry 55%; }
+@supports (animation-timeline: scroll()) {
+  .relax-bg { animation: relax-bg-out linear both; animation-timeline: scroll(root); animation-range: 80px 420px; }
+  .relax-lake-card::before { animation: relax-card-light linear both; animation-timeline: scroll(root); animation-range: 20px 260px; }
+  .relax-projects-headline { animation: relax-head-in linear both; animation-timeline: scroll(root); animation-range: 20px 240px; }
+  .relax-projects-headline em { animation: relax-head-pink linear both; animation-timeline: scroll(root); animation-range: 80px 420px; }
+}
 }
 @keyframes relax-card-light { from { opacity: 1; } to { opacity: 0; } }
 @keyframes relax-head-in { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
-@keyframes relax-bg-out { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes relax-head-pink { 0%, 45% { color: oklch(.98 .01 90); text-shadow: 0 2px 18px oklch(.2 .08 240 / .55); } 100% { color: oklch(.62 .22 350); text-shadow: none; } }
+@keyframes relax-bg-out { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes relax-head-pink { 0% { color: oklch(.98 .01 90); text-shadow: 0 2px 18px oklch(.2 .08 240 / .55); } 100% { color: oklch(.62 .22 350); text-shadow: none; } }
 .relax-lake-card { cursor: default; }
 .relax-lake-card:hover { transform: none; box-shadow: 0 30px 60px -25px oklch(.25 .1 220 / .6); }
 .relax-lake-title { font-family: "Cormorant Infant", serif; font-style: italic; font-size: clamp(1.6rem, 4.5vw, 2rem); max-width: 16ch; }
