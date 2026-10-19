@@ -123,6 +123,9 @@
 - [x] Quote type drift, difference-blend logo, email sequencing question raised (Oct 19, 2026)
 - [x] Standalone page with Taste of Kumara track player, projects intro, overhead lake card "Take a Dip in The Lake" (Oct 19, 2026)
 - [ ] Kit integration (deferred by user)
+- [ ] Lower and extend the Blake quote without changing its initial reveal time.
+- [ ] Stabilize the Currents rise, delay its label, and add a fade/70% scale exit beneath a matching Take Five card.
+- [ ] Verify homepage scrolling forward and backward and record the exact prompt.
 - [x] Refine homepage quote timing, first-scroll logo scaling, and two-scroll Currents hold.
 - [x] Replace relaxation background with a complete overhead pond, refine foreground fades, and add project links.
 - [x] Verify both page journeys on phone and desktop and log the request.
