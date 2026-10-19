@@ -9,8 +9,10 @@ import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
 import paint from "@/assets/mystic-paint-scroll.mp4.asset.json";
+import paintWebm from "@/assets/mystic-paint-scroll.webm.asset.json";
 import paintFinal from "@/assets/mystic-paint-final.jpg.asset.json";
 import trail from "@/assets/mystic-trail-scroll.mp4.asset.json";
+import trailWebm from "@/assets/mystic-trail-scroll.webm.asset.json";
 import trailPoster from "@/assets/mystic-trail-poster.jpg.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
@@ -124,8 +126,8 @@ function FireHome() {
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
         <div className="ember-white" aria-hidden="true" />
-        <div className="ember-trail" aria-hidden="true"><video ref={trailVideo} muted playsInline preload="auto" poster={trailPoster.url}><source src={trail.url} type="video/mp4" /></video></div>
-        <div className="ember-rain" aria-hidden="true"><video ref={paintVideo} muted playsInline preload="auto" poster={paintFinal.url}><source src={paint.url} type="video/mp4" /></video></div>
+        <div className="ember-trail" aria-hidden="true"><video ref={trailVideo} muted playsInline preload="auto" poster={trailPoster.url}><source src={trailWebm.url} type="video/webm" /><source src={trail.url} type="video/mp4" /></video></div>
+        <div className="ember-rain" aria-hidden="true"><video ref={paintVideo} muted playsInline preload="auto" poster={paintFinal.url}><source src={paintWebm.url} type="video/webm" /><source src={paint.url} type="video/mp4" /></video></div>
         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new type of creative agency.</h2></section>
         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> empower <em>you</em><br />to do your best work.</h2></section>
     <div className="mystic-agency-stage">
