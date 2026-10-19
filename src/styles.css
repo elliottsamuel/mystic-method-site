@@ -771,11 +771,19 @@
 @media (max-width: 640px) { .mystic-five-numeral { font-size: 280px; } }
 
 .mystic-agency { position: relative; background: var(--portal-paper, oklch(.97 .025 310)); padding: 4.5rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.mystic-agency-stage { position: relative; z-index: 2; background: var(--portal-paper, oklch(.97 .025 310)); }
+.mystic-agency-stage { --homepage-card-width: 420px; --homepage-card-radius: 28px; position: relative; z-index: 2; background: var(--portal-paper, oklch(.97 .025 310)); }
 .mystic-agency-hold { height: var(--agency-hold, 220vh); }
 .mystic-agency-stage > .mystic-agency { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; justify-content: flex-start; }
 .mystic-agency-stage .mystic-agency-headline { opacity: var(--agency-fade, 1); }
 .mystic-agency-feature { display: flex; flex-direction: column; align-items: center; width: 100%; transform: translateY(var(--feature-rise, 0px)); will-change: transform; }
+.mystic-agency-stage .mystic-agency-sub { opacity: var(--feature-label, 0); }
+.mystic-project-card-motion { width: min(var(--homepage-card-width), 100%); opacity: var(--feature-opacity, 1); transform: scale(var(--feature-scale, 1)); will-change: transform, opacity; }
+.mystic-agency-stage .mystic-currents-card { width: 100%; border-radius: var(--homepage-card-radius); transition: box-shadow .35s ease; }
+.mystic-agency-stage .mystic-currents-card:hover { transform: none; }
+.mystic-signup-motion { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; transform: translateY(var(--signup-rise, 100svh)); opacity: var(--signup-opacity, 0); will-change: transform, opacity; }
+.mystic-signup-motion[inert] { pointer-events: none; }
+.mystic-signup-motion .mystic-relax { width: 100%; padding: 0; background: transparent; }
+.mystic-signup-motion .mystic-relax-card { width: min(var(--homepage-card-width), 100%); aspect-ratio: 4 / 5; border-radius: var(--homepage-card-radius); transform: none; padding: 2rem 1.5rem; display: flex; flex-direction: column; justify-content: center; }
 .mystic-agency-headline { margin: 0; max-width: 900px; font-family: "Cormorant Infant", serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.05; color: oklch(.25 .075 320); }
 .mystic-agency-headline span { font-style: italic; }
 .mystic-agency-headline em { display: block; margin-top: 1.75rem; font-style: italic; color: oklch(.62 .22 350); }
@@ -839,7 +847,7 @@
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
 .ember-scroll { opacity: var(--cue, 1); transition: opacity .2s linear; }
-.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc(6vh + (1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 130px - var(--quote-out, 0) * var(--quote-out, 0) * 90vh)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: calc(var(--quote-drift, 0) * .06em); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
+.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc(18svh + (1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 32svh - var(--quote-out, 0) * var(--quote-out, 0) * 65svh)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: 0; filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
 .ember-quote p { margin: 0; display: flex; flex-direction: column; font-family: "Cormorant Infant", serif; font-size: clamp(2.4rem, 7vw, 6rem); line-height: 1.02; }
 .ember-quote em { color: oklch(0.82 0.13 65); }
 .ember-quote cite { display: block; margin-top: 1.6rem; font: 500 .85rem "DM Sans", sans-serif; letter-spacing: .35em; text-transform: uppercase; opacity: .7; font-style: normal; }
