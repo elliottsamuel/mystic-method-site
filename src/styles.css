@@ -788,3 +788,7 @@
 .ember-quote em { color: oklch(0.82 0.13 65); }
 .ember-quote cite { display: block; margin-top: 1.6rem; font: 500 .85rem "DM Sans", sans-serif; letter-spacing: .35em; text-transform: uppercase; opacity: .7; font-style: normal; }
 @media (prefers-reduced-motion: reduce) { .ember-smoke, .ember-opening h1 { animation: none; } }
+.version-index ol { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
+.version-index li { display: grid; grid-template-columns: 1fr auto auto auto; gap: 1.2rem; align-items: baseline; padding-bottom: .6rem; border-bottom: 1px dashed currentColor; }
+.version-index a { text-decoration: underline; }
+@media (max-width: 560px) { .version-index li { grid-template-columns: 1fr 1fr; gap: .4rem; } }
