@@ -93,7 +93,7 @@ function FireHome() {
         <div className="ember-white" aria-hidden="true" />
         <div className="ember-rain" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={rainWebm.url} type="video/webm" /><source src={rain.url} type="video/mp4" /></video></div>
         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>Mystic Method</em> is a new type of creative agency.</h2></section>
-        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we get<br />mystical.</h2></section>
+        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we empower you<br />to do your best work.</h2></section>
     <div className="mystic-agency-stage">
       <div className="mystic-agency-feature" ref={feature}>
       <div className="mystic-project-card-motion">
@@ -107,9 +107,9 @@ function FireHome() {
       </div>
       <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
     </div>
+        <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
       </div>
     </main>
-    <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
 }
 
@@ -135,7 +135,7 @@ function RelaxationSignup() {
           <p className="mystic-relax-note">It's on its way. Check your inbox, close your eyes, and breathe.</p>
         ) : (
           <>
-            <p className="mystic-relax-note">Leave your email and we'll send you a free five-minute guided relaxation.</p>
+            <p className="mystic-relax-note">Leave your email and we'll send you a free 5-minute guided relaxation meditation.</p>
             <form onSubmit={submit} noValidate={false}>
               <label className="sr-only" htmlFor="relax-email">Email address</label>
               <input id="relax-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@somewhere.com" autoComplete="email" />
