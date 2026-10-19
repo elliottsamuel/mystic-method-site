@@ -28,8 +28,9 @@ function driftingCopy(scroll: number, start: number) {
   return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75) / .53) };
 }
 
-export const HOMEPAGE_SCROLL_LENGTH = 15.15;
-export const PROJECT_START = 11.1;
+export const HOMEPAGE_SCROLL_LENGTH = 14.45;
+/** Project card rises over the paint while the mystical line exits (10.7–11.23). */
+export const PROJECT_START = 10.4;
 
 /** All layers share this immutable timeline; no layout reads or duration feedback. */
 export function homepageJourney(scroll: number, viewport: number) {
