@@ -123,3 +123,6 @@
 - [x] Quote type drift, difference-blend logo, email sequencing question raised (Oct 19, 2026)
 - [x] Standalone page with Taste of Kumara track player, projects intro, overhead lake card "Take a Dip in The Lake" (Oct 19, 2026)
 - [ ] Kit integration (deferred by user)
+- [x] Refine homepage quote timing, first-scroll logo scaling, and two-scroll Currents hold.
+- [x] Replace relaxation background with a complete overhead pond, refine foreground fades, and add project links.
+- [x] Verify both page journeys on phone and desktop and log the request.

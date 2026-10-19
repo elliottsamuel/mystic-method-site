@@ -7,6 +7,21 @@ const promptsPagePrompt = "Can you please add the prompts to a subpage and add a
 export type Version = "home_001" | "home_002" | "home_003" | "current";
 // Append new update prompts here. "current" = the live homepage at "/".
 export const prompts: { date: string; version: Version; text: string }[] = [
+  { date: "October 19, 2026", version: "current", text: `I don’t like the water animation. I wanted something from higher overhead and showing some of the surrounding parts of the body of water but it’s a small enough body of water than we can be overhead seeing all of it and still seeing some gentle moment. And then the Also from The Mystic Method text should only be visible after we scroll into the next section. And have the taste of Kumara card slide slower than the other stuff, and fade out instead of needing to reach the top of the screen. 
+
+Under the player put the text What is Kumara? Linking it to whatiskumara.com
+
+And then have the dip in a lake card fade in more slowly when it scrolls into place. 
+
+There’s a couple too many scrolls on the William Blake quote and there’s too much of a gap of scrolling over flames before the next section comes in. 
+
+When the currents card comes in on the home screen you don’t need to slow the scroll of that element but have it lock in place for two scrolls before move on. 
+
+The mystic method logo isn’t scaling properly. It jumps to a very large size as I scroll. This only happens the first time and then it works smoothly when I try again, so maybe this can help you troubleshoot 
+
+On the Take a Dip in the lake card, add the url below the text styled like on the currents card
+
+Change back to the fire to mysticmethod.com` },
   { date: "October 7, 2026", version: "home_001", text: initialPrompt },
   { date: "October 8, 2026", version: "home_002", text: revisionPrompt },
   { date: "October 8, 2026", version: "home_002", text: promptsPagePrompt },

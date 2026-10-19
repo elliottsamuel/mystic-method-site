@@ -8,6 +8,7 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
+import { fireOpening, featuredProject } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -22,9 +23,6 @@ export const Route = createFileRoute("/")({
 });
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-/** Viewport heights the agency headline stays parked before the featured project rises. */
-const PARK = .6;
-const RISE = 1;
 
 function FireHome() {
   const wrap = useRef<HTMLElement>(null);
@@ -39,27 +37,29 @@ function FireHome() {
       frame = 0;
       const el = scene.current, w = wrap.current;
       if (!el || !w) return;
-      const vh = innerHeight;
+      const vh = el.clientHeight;
       const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
       const st = stage.current, f = feature.current;
       if (st && f) {
-        const k = clamp((-st.getBoundingClientRect().top / vh - PARK) / RISE);
-        const e = k * k * (3 - 2 * k);
-        st.style.setProperty("--agency-fade", String(1 - clamp(e / .85)));
-        st.style.setProperty("--feature-rise", `${e * (vh / 2 - (f.offsetTop + f.offsetHeight / 2))}px`);
+        const motion = featuredProject(-st.getBoundingClientRect().top, vh, f.offsetTop + f.offsetHeight / 2 - vh / 2);
+        st.style.setProperty("--agency-fade", String(motion.headline));
+        st.style.setProperty("--feature-rise", `${motion.rise}px`);
+        st.style.setProperty("--agency-hold", `${motion.hold}px`);
       }
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
       s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
-      s.setProperty("--logo", String(1 - clamp(p / .22)));
-      s.setProperty("--logo-scale", String(1 + clamp(p / .22) * .7));
+      const logo = fireOpening(Math.max(0, -w.getBoundingClientRect().top / vh));
+      s.setProperty("--logo", String(logo.opacity));
+      s.setProperty("--logo-scale", String(logo.scale));
       s.setProperty("--cue", String(1 - clamp(p / .05)));
-      s.setProperty("--quote", String(clamp((p - .24) / .22)));
-      s.setProperty("--quote-out", String(clamp((p - .8) / .16)));
-      s.setProperty("--quote-drift", String(clamp((p - .24) / .56)));
+      s.setProperty("--quote", String(clamp((p - .18) / .17)));
+      s.setProperty("--quote-out", String(clamp((p - .65) / .13)));
+      s.setProperty("--quote-drift", String(clamp((p - .18) / .47)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
+    void document.fonts.ready.then(on);
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
     return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(frame); };
   }, []);
