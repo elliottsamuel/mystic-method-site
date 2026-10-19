@@ -119,3 +119,4 @@
 - [x] Build the calmer looping intro, reversible stained-glass word journey, and rendered window storm with an attributed quote.
 - [x] Add the contrasting K link below 5, log this exact prompt, and verify the complete scroll journey and archive.
 - [x] Flat cutout wordmark blended with flames, bigger logo, deeper fire fade at quote, agency section with Currents river card (Oct 19, 2026)
+- [x] Fixed logo black box (transparent wordmark), longer Blake quote linger, pink "Where we get mystical", "Take five" relaxation email signup (Oct 19, 2026)
