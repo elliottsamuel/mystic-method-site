@@ -9,6 +9,7 @@ import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
 import rain from "@/assets/mystic-rain-loop.mp4.asset.json";
+import rainWebm from "@/assets/mystic-rain-loop.webm.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
@@ -90,7 +91,7 @@ function FireHome() {
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
         <div className="ember-white" aria-hidden="true" />
-        <div className="ember-rain" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={rain.url} type="video/mp4" /></video></div>
+        <div className="ember-rain" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={rainWebm.url} type="video/webm" /><source src={rain.url} type="video/mp4" /></video></div>
         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>Mystic Method</em> is a new type of creative agency.</h2></section>
         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we get<br />mystical.</h2></section>
     <div className="mystic-agency-stage">
