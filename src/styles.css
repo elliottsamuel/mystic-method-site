@@ -818,9 +818,9 @@
 .relax-lake-title span { display: block; }
 .relax-projects-headline em { margin-top: 0; }
 @supports (animation-timeline: view()) {
-  .mystic-agency { animation: mystic-agency-in linear both; animation-timeline: view(); animation-range: entry 0% entry 60%; }
+  .mystic-agency { animation: mystic-agency-in linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
 }
-@keyframes mystic-agency-in { from { opacity: 0; transform: translateY(10vh); } to { opacity: 1; transform: none; } }
+@keyframes mystic-agency-in { from { transform: translateY(6vh); } to { transform: none; } }
 .relax-lake-sub { position: relative; z-index: 1; max-width: 28ch; font: 400 .95rem/1.5 "DM Sans", sans-serif; opacity: .92; text-shadow: 0 2px 14px oklch(.1 .05 240 / .8); }
 
 /* Fire homepage */
