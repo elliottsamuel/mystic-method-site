@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Replace trail with a closer, downward-looking Himalayan mountain path.
-- [ ] Use dark-biased thrown paint and brush strokes filling the frame from white.
-- [ ] Remove paint headline entrance fade, reveal mask, and shadow while preserving drift and exit; verify both screen sizes and log prompt.
+- [x] Replace trail with a closer, downward-looking Himalayan mountain path.
+- [x] Use dark-biased thrown paint and brush strokes accumulating from white; generated footage covers nearly all the frame but retains small white flecks.
+- [x] Remove paint headline entrance fade, reveal mask, and shadow while preserving drift and exit; verify both screen sizes and log prompt.
 
 - [x] Replace close-up dirt with a wide mountain-trail drone view from 10–20 feet overhead.
 - [x] Fit the larger agency name across the screen with side margins and naturally wrapped supporting words.
