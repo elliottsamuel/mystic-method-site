@@ -121,5 +121,5 @@
 - [x] Flat cutout wordmark blended with flames, bigger logo, deeper fire fade at quote, agency section with Currents river card (Oct 19, 2026)
 - [x] Fixed logo black box (transparent wordmark), longer Blake quote linger, pink "Where we get mystical", "Take five" relaxation email signup (Oct 19, 2026)
 - [x] Quote type drift, difference-blend logo, email sequencing question raised (Oct 19, 2026)
-- [ ] Standalone page with Taste of Kumara track player, projects intro, overhead lake card "Take a Dip in The Lake" (Oct 19, 2026)
+- [x] Standalone page with Taste of Kumara track player, projects intro, overhead lake card "Take a Dip in The Lake" (Oct 19, 2026)
 - [ ] Kit integration (deferred by user)
