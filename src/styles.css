@@ -855,7 +855,7 @@
 .ember-trail { position: absolute; inset: 0; opacity: var(--trail, 0); pointer-events: none; }
 .ember-trail::after { content: ""; position: absolute; inset: 0; background: oklch(0.12 0.02 60 / 0.38); }
 .ember-sky { position: absolute; inset: 0; opacity: var(--sky, 0); pointer-events: none; }
-.ember-rain video, .ember-trail canvas, .ember-sky video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ember-rain canvas, .ember-trail canvas, .ember-sky video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .ember-agency-copy, .ember-mystical-copy { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; pointer-events: none; will-change: transform, opacity; }
 .ember-agency-copy { color: var(--homepage-copy); opacity: calc(var(--agency, 0) * (1 - var(--agency-out, 0))); transform: translate3d(0, calc(18svh + (1 - var(--agency, 0)) * 30px - var(--agency-drift, 0) * 32svh - var(--agency-out, 0) * var(--agency-out, 0) * 65svh), 0) scale(calc(1 + var(--agency-drift, 0) * .04)); filter: blur(calc((1 - var(--agency, 0)) * 10px + var(--agency-out, 0) * 10px)); }
 .ember-mystical-copy { color: var(--homepage-rain-copy); visibility: var(--paint-copy-visible, hidden); opacity: calc(1 - var(--mystical-out, 0)); transform: translate3d(0, calc(18svh + (1 - var(--mystical, 0)) * 30px - var(--mystical-drift, 0) * 32svh - var(--mystical-out, 0) * var(--mystical-out, 0) * 65svh), 0) scale(calc(1 + var(--mystical-drift, 0) * .04)); filter: blur(calc(var(--mystical-out, 0) * 10px)); }
@@ -883,3 +883,6 @@
 .mystic-currents-card video { transform: translateZ(0); backface-visibility: hidden; }
 .ember-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: transparent; padding: 1rem; opacity: var(--signup-opacity, 0); pointer-events: none; }
 .ember-footer a { pointer-events: auto; }
+.ember-footer a, .mystic-prompts-footer.ember-footer a { color: oklch(1 0 0); text-decoration: none; }
+.mystic-relax-card button[type="submit"] { background: oklch(.72 .19 340); color: oklch(1 0 0); }
+.mystic-relax-card button[type="submit"]:hover { background: oklch(.66 .2 340); }

@@ -1,0 +1,108 @@
+{
+  "width": 640,
+  "height": 360,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 144,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "df517766-ca57-4b71-805f-20db75889984",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/df517766-ca57-4b71-805f-20db75889984/mystic-paint-sprite-landscape-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/df517766-ca57-4b71-805f-20db75889984/mystic-paint-sprite-landscape-0.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-0.jpg",
+      "size": 161994,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:04Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "86301939-74c9-458d-8e2a-cef71b68be99",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/86301939-74c9-458d-8e2a-cef71b68be99/mystic-paint-sprite-landscape-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/86301939-74c9-458d-8e2a-cef71b68be99/mystic-paint-sprite-landscape-1.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-1.jpg",
+      "size": 449267,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:06Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "7018bcd7-152a-48fd-bfa7-23da97e15b76",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/7018bcd7-152a-48fd-bfa7-23da97e15b76/mystic-paint-sprite-landscape-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/7018bcd7-152a-48fd-bfa7-23da97e15b76/mystic-paint-sprite-landscape-2.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-2.jpg",
+      "size": 598237,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:09Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a8cd94a8-10a2-4f21-ab9a-c61d8294f781",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a8cd94a8-10a2-4f21-ab9a-c61d8294f781/mystic-paint-sprite-landscape-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a8cd94a8-10a2-4f21-ab9a-c61d8294f781/mystic-paint-sprite-landscape-3.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-3.jpg",
+      "size": 587472,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:12Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "8f3ad8b0-1007-4b63-916b-07a4ec7f255b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/8f3ad8b0-1007-4b63-916b-07a4ec7f255b/mystic-paint-sprite-landscape-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/8f3ad8b0-1007-4b63-916b-07a4ec7f255b/mystic-paint-sprite-landscape-4.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-4.jpg",
+      "size": 584609,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:14Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "112e87db-b6cd-40d1-a82d-73b307f31384",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/112e87db-b6cd-40d1-a82d-73b307f31384/mystic-paint-sprite-landscape-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/112e87db-b6cd-40d1-a82d-73b307f31384/mystic-paint-sprite-landscape-5.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-5.jpg",
+      "size": 577374,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:17Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6a1f2c42-acdb-4f64-821c-beb8f6d41a2b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6a1f2c42-acdb-4f64-821c-beb8f6d41a2b/mystic-paint-sprite-landscape-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6a1f2c42-acdb-4f64-821c-beb8f6d41a2b/mystic-paint-sprite-landscape-6.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-6.jpg",
+      "size": 623132,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:19Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "b85c41c6-fcfa-492d-a195-e7fd8b139c49",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/b85c41c6-fcfa-492d-a195-e7fd8b139c49/mystic-paint-sprite-landscape-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/b85c41c6-fcfa-492d-a195-e7fd8b139c49/mystic-paint-sprite-landscape-7.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-7.jpg",
+      "size": 635059,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:22Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d298cc6d-472a-4f76-9c32-01ccdeb1d7ef",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d298cc6d-472a-4f76-9c32-01ccdeb1d7ef/mystic-paint-sprite-landscape-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d298cc6d-472a-4f76-9c32-01ccdeb1d7ef/mystic-paint-sprite-landscape-8.jpg",
+      "original_filename": "mystic-paint-sprite-landscape-8.jpg",
+      "size": 634565,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:24Z"
+    }
+  ]
+}
