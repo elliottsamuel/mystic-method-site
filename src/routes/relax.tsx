@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { AudioLines } from "lucide-react";
 import track from "@/assets/taste-of-kumara.mp3.asset.json";
 import lake from "@/assets/mystic-lake-loop.webm.asset.json";
+import water from "@/assets/relax-water-bg.mp4.asset.json";
 
 export const Route = createFileRoute("/relax")({
   head: () => ({ meta: [
@@ -18,6 +19,7 @@ export const Route = createFileRoute("/relax")({
 function RelaxPage() {
   return (
     <main className="relax-page">
+      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={water.url} type="video/mp4" /></video></div>
       <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
@@ -27,7 +29,7 @@ function RelaxPage() {
         </div>
       </section>
       <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
-        <h2 className="mystic-agency-headline relax-projects-headline"><em>Other Mystic Method projects</em></h2>
+        <h2 className="mystic-agency-headline relax-projects-headline"><em>Also from the Mystic Method</em></h2>
         <div className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
           <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
           <span className="mystic-currents-copy relax-lake-title"><span>Take a</span><span>Dip in The Lake</span></span>
