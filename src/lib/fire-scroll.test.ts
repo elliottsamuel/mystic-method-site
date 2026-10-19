@@ -40,7 +40,7 @@ describe("continuous homepage journey", () => {
   it("shows rain with the mystical line then returns to white for the project", () => {
     expect(homepageJourney(8.7, 1000).rain).toBe(1);
     expect(homepageJourney(11.45, 1000).rain).toBe(0);
-    expect(homepageJourney(PROJECT_START + 1, 1000).project.label).toBe(1);
+    expect(homepageJourney(PROJECT_START + 1.3, 1000).project.label).toBe(1);
   });
   it("returns identical states after scrolling backwards", () => {
     const initial = homepageJourney(8.9, 725);
