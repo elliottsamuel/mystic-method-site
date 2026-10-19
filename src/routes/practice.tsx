@@ -95,8 +95,8 @@ function PracticePage() {
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please check your email."); return; }
     setError(""); setSignup("sending");
     try {
-      const { error: signupError } = await supabase.from("waitlist_signups").upsert({ email: result.data.toLowerCase(), interest: "general" }, { onConflict: "email,interest", ignoreDuplicates: true });
-      if (signupError) throw signupError;
+      const { error: signupError } = await supabase.from("waitlist_signups").insert({ email: result.data.toLowerCase(), interest: "general" });
+      if (signupError && signupError.code !== "23505") throw signupError;
       setSignup("done");
     } catch { setError("We couldn’t save your signup. Please try again."); setSignup("idle"); }
   };
