@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Convert the existing trail into compressed JPEG sprites with deterministic forward/reverse scrolling.
+- [ ] Replace paint with colorful thick strokes throughout and complete frame coverage.
+- [ ] Fade in a looping blue sky behind Take Five and verify both screen sizes.
+
 - [x] Replace trail with a closer, downward-looking Himalayan mountain path.
 - [x] Use dark-biased thrown paint and brush strokes accumulating from white; generated footage covers nearly all the frame but retains small white flecks.
 - [x] Remove paint headline entrance fade, reveal mask, and shadow while preserving drift and exit; verify both screen sizes and log prompt.
