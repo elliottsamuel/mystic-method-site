@@ -771,7 +771,8 @@
 @media (max-width: 640px) { .mystic-five-numeral { font-size: 280px; } }
 
 .mystic-agency { position: relative; background: var(--portal-paper, oklch(.97 .025 310)); padding: 2.25rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
-.mystic-agency-stage { position: relative; z-index: 2; margin-top: -180vh; padding-bottom: 110vh; }
+.mystic-agency-stage { position: relative; z-index: 2; margin-top: -180vh; }
+.mystic-agency-hold { height: 110vh; }
 .mystic-agency-stage > .mystic-agency { position: sticky; top: 0; min-height: 100vh; transform: translateY(var(--agency-lag, 0px)); }
 .mystic-agency-headline { margin: 0; max-width: 900px; font-family: "Cormorant Infant", serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.05; color: oklch(.25 .075 320); }
 .mystic-agency-headline span { font-style: italic; }
@@ -799,7 +800,7 @@
 .relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
 .relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .relax-bg video { width: 100%; height: 100%; object-fit: cover; }
-.relax-player-wrap { position: relative; z-index: 1; min-height: calc(100svh - 70px); padding: 3rem 1.5rem 2rem; display: grid; place-items: center; }
+.relax-player-wrap { position: relative; z-index: 1; min-height: calc(100svh - 245px); padding: 3rem 1.5rem 2rem; display: grid; place-items: center; }
 .relax-player-card { width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: oklch(.99 .01 90); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: rotate(.5deg); }
 .relax-player-icon { margin: 0 auto .5rem; color: oklch(.62 .22 350); }
 .relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }

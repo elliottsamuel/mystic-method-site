@@ -81,6 +81,7 @@ function FireHome() {
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
     </section>
+    <div className="mystic-agency-hold" aria-hidden="true" />
     </div>
     <RelaxationSignup />
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
