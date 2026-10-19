@@ -1,6 +1,6 @@
 # Roadmap
 
-- [x] Start trail frames with first visibility, bring agency copy in earlier, and verify forward/reverse motion.
+- [x] Set the agency line to "a new approach to productivity", the paint frame to "Blending business best practices and mysticism", drop the Take 5 icon, collapse that card to its contents while keeping it centred, and use a solid pink button.
 - [x] Update agency, approach, and Take 5 copy with italic “we” and three distinct verb colors; log the prompt.
 
 - [x] Reduce desktop logo and remove the separate smoke layer.
