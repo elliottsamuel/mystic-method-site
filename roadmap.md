@@ -1,5 +1,10 @@
 # Roadmap
 
+- [ ] Reduce desktop logo and remove the separate smoke layer.
+- [ ] Widen trail framing, increase JPEG frame density, and slow scroll-driven travel.
+- [ ] Preserve the paint palette with broad stroked motion and eliminate all final white gaps.
+- [ ] Replace the ending with a seamlessly looping mostly-sky prairie and verify the journey.
+
 - [x] Convert the existing trail into compressed JPEG sprites with deterministic forward/reverse scrolling.
 - [x] Replace paint with colorful thick strokes throughout and complete frame coverage.
 - [x] Fade in a looping blue sky behind Take Five and verify both screen sizes.

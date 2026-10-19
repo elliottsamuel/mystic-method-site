@@ -1,0 +1,174 @@
+{
+  "width": 360,
+  "height": 640,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 240,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "286c7395-6ebf-4bef-9ee1-dde7424309a5",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/286c7395-6ebf-4bef-9ee1-dde7424309a5/mystic-trail-smooth-portrait-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/286c7395-6ebf-4bef-9ee1-dde7424309a5/mystic-trail-smooth-portrait-0.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-0.jpg",
+      "size": 658532,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:59:47Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4e565437-df12-42d7-9b66-5bc4037a308b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4e565437-df12-42d7-9b66-5bc4037a308b/mystic-trail-smooth-portrait-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4e565437-df12-42d7-9b66-5bc4037a308b/mystic-trail-smooth-portrait-1.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-1.jpg",
+      "size": 418590,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:59:50Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4a325843-57bc-4f4d-9c6b-57edbd0682fb",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4a325843-57bc-4f4d-9c6b-57edbd0682fb/mystic-trail-smooth-portrait-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4a325843-57bc-4f4d-9c6b-57edbd0682fb/mystic-trail-smooth-portrait-2.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-2.jpg",
+      "size": 418336,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:59:55Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d24e70b5-d034-4c79-ab80-1c90e80e16e9",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d24e70b5-d034-4c79-ab80-1c90e80e16e9/mystic-trail-smooth-portrait-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d24e70b5-d034-4c79-ab80-1c90e80e16e9/mystic-trail-smooth-portrait-3.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-3.jpg",
+      "size": 414552,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:00Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "720dc3e8-47d3-4d28-92e8-2e8ea4ab5094",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/720dc3e8-47d3-4d28-92e8-2e8ea4ab5094/mystic-trail-smooth-portrait-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/720dc3e8-47d3-4d28-92e8-2e8ea4ab5094/mystic-trail-smooth-portrait-4.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-4.jpg",
+      "size": 412745,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:05Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "5cee0a1a-1e53-4215-9e87-e0c42c9cf4b6",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/5cee0a1a-1e53-4215-9e87-e0c42c9cf4b6/mystic-trail-smooth-portrait-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/5cee0a1a-1e53-4215-9e87-e0c42c9cf4b6/mystic-trail-smooth-portrait-5.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-5.jpg",
+      "size": 418182,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:10Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4d68ee2a-cdf0-40e5-af07-4d27c54b2045",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4d68ee2a-cdf0-40e5-af07-4d27c54b2045/mystic-trail-smooth-portrait-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4d68ee2a-cdf0-40e5-af07-4d27c54b2045/mystic-trail-smooth-portrait-6.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-6.jpg",
+      "size": 419987,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:14Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e8f28da9-dd30-4ad5-8101-82eb83a8517d",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e8f28da9-dd30-4ad5-8101-82eb83a8517d/mystic-trail-smooth-portrait-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e8f28da9-dd30-4ad5-8101-82eb83a8517d/mystic-trail-smooth-portrait-7.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-7.jpg",
+      "size": 420568,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:18Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d73fb4aa-e60c-467b-bf89-b08d498c8d87",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d73fb4aa-e60c-467b-bf89-b08d498c8d87/mystic-trail-smooth-portrait-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d73fb4aa-e60c-467b-bf89-b08d498c8d87/mystic-trail-smooth-portrait-8.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-8.jpg",
+      "size": 421170,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:22Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "7dba4189-4448-4c68-953a-7ca75eb08e48",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/7dba4189-4448-4c68-953a-7ca75eb08e48/mystic-trail-smooth-portrait-9.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/7dba4189-4448-4c68-953a-7ca75eb08e48/mystic-trail-smooth-portrait-9.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-9.jpg",
+      "size": 418207,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:25Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "92c306cb-e62a-4b2b-9a38-894cde717b47",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/92c306cb-e62a-4b2b-9a38-894cde717b47/mystic-trail-smooth-portrait-10.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/92c306cb-e62a-4b2b-9a38-894cde717b47/mystic-trail-smooth-portrait-10.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-10.jpg",
+      "size": 413612,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:28Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4f8aa45a-bde3-4e7d-9c0c-118f6ed1ff69",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4f8aa45a-bde3-4e7d-9c0c-118f6ed1ff69/mystic-trail-smooth-portrait-11.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4f8aa45a-bde3-4e7d-9c0c-118f6ed1ff69/mystic-trail-smooth-portrait-11.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-11.jpg",
+      "size": 407055,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:31Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "3a44650c-42d1-44d8-9595-e568d9227dc1",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/3a44650c-42d1-44d8-9595-e568d9227dc1/mystic-trail-smooth-portrait-12.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/3a44650c-42d1-44d8-9595-e568d9227dc1/mystic-trail-smooth-portrait-12.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-12.jpg",
+      "size": 407397,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:34Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "c4333bfb-df7d-4cf2-bf4e-034af28d5d67",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/c4333bfb-df7d-4cf2-bf4e-034af28d5d67/mystic-trail-smooth-portrait-13.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/c4333bfb-df7d-4cf2-bf4e-034af28d5d67/mystic-trail-smooth-portrait-13.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-13.jpg",
+      "size": 408850,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:37Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d8c577ef-aa71-40ee-8175-8a313ad93903",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d8c577ef-aa71-40ee-8175-8a313ad93903/mystic-trail-smooth-portrait-14.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d8c577ef-aa71-40ee-8175-8a313ad93903/mystic-trail-smooth-portrait-14.jpg",
+      "original_filename": "mystic-trail-smooth-portrait-14.jpg",
+      "size": 409242,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T19:00:41Z"
+    }
+  ]
+}
