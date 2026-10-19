@@ -1,0 +1,108 @@
+{
+  "width": 360,
+  "height": 640,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 144,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "bfc7c5f4-507d-4b1b-bdcf-0eda0222318e",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/bfc7c5f4-507d-4b1b-bdcf-0eda0222318e/mystic-paint-sprite-portrait-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/bfc7c5f4-507d-4b1b-bdcf-0eda0222318e/mystic-paint-sprite-portrait-0.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-0.jpg",
+      "size": 97583,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:27Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "82cb4688-95d7-4f79-9267-ef1fb8664b3f",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/82cb4688-95d7-4f79-9267-ef1fb8664b3f/mystic-paint-sprite-portrait-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/82cb4688-95d7-4f79-9267-ef1fb8664b3f/mystic-paint-sprite-portrait-1.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-1.jpg",
+      "size": 277500,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:30Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "97f525b6-1b44-4a07-b0e6-2479709a2446",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/97f525b6-1b44-4a07-b0e6-2479709a2446/mystic-paint-sprite-portrait-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/97f525b6-1b44-4a07-b0e6-2479709a2446/mystic-paint-sprite-portrait-2.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-2.jpg",
+      "size": 452231,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:33Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "78289992-9373-4a79-9b48-978930301e02",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/78289992-9373-4a79-9b48-978930301e02/mystic-paint-sprite-portrait-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/78289992-9373-4a79-9b48-978930301e02/mystic-paint-sprite-portrait-3.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-3.jpg",
+      "size": 611350,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:35Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "b6911b39-93e6-48e4-b13d-fade76232dae",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/b6911b39-93e6-48e4-b13d-fade76232dae/mystic-paint-sprite-portrait-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/b6911b39-93e6-48e4-b13d-fade76232dae/mystic-paint-sprite-portrait-4.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-4.jpg",
+      "size": 651284,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:38Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4d644ca9-b41f-4b18-be1f-8de101c7cfea",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4d644ca9-b41f-4b18-be1f-8de101c7cfea/mystic-paint-sprite-portrait-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4d644ca9-b41f-4b18-be1f-8de101c7cfea/mystic-paint-sprite-portrait-5.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-5.jpg",
+      "size": 670275,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:40Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "cf7d8fb3-bc60-4071-b48c-652c267c47eb",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/cf7d8fb3-bc60-4071-b48c-652c267c47eb/mystic-paint-sprite-portrait-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/cf7d8fb3-bc60-4071-b48c-652c267c47eb/mystic-paint-sprite-portrait-6.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-6.jpg",
+      "size": 657645,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:43Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "9f99f7c1-a2a0-456e-910d-ea51f3298b29",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/9f99f7c1-a2a0-456e-910d-ea51f3298b29/mystic-paint-sprite-portrait-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/9f99f7c1-a2a0-456e-910d-ea51f3298b29/mystic-paint-sprite-portrait-7.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-7.jpg",
+      "size": 671613,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:45Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "164a7a6e-8b37-4489-8498-7fe969a037a9",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/164a7a6e-8b37-4489-8498-7fe969a037a9/mystic-paint-sprite-portrait-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/164a7a6e-8b37-4489-8498-7fe969a037a9/mystic-paint-sprite-portrait-8.jpg",
+      "original_filename": "mystic-paint-sprite-portrait-8.jpg",
+      "size": 694318,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T21:16:48Z"
+    }
+  ]
+}
