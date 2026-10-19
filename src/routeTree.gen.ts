@@ -15,6 +15,7 @@ import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as Home_002RouteImport } from './routes/home_002'
 import { Route as Home_003RouteImport } from './routes/home_003'
 import { Route as PromptsRouteImport } from './routes/prompts'
+import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 
@@ -48,6 +49,11 @@ const PromptsRoute = PromptsRouteImport.update({
   path: '/prompts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const RelaxRoute = RelaxRouteImport.update({
+  id: '/relax',
+  path: '/relax',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowRoute = ShowRouteImport.update({
   id: '/show',
   path: '/show',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
   '/prompts': typeof PromptsRoute
+  '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
   '/prompts': typeof PromptsRoute
+  '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
   '/prompts': typeof PromptsRoute
+  '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/home_002'
     | '/home_003'
     | '/prompts'
+    | '/relax'
     | '/show'
     | '/social-media'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/home_002'
     | '/home_003'
     | '/prompts'
+    | '/relax'
     | '/show'
     | '/social-media'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/home_002'
     | '/home_003'
     | '/prompts'
+    | '/relax'
     | '/show'
     | '/social-media'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   Home_002Route: typeof Home_002Route
   Home_003Route: typeof Home_003Route
   PromptsRoute: typeof PromptsRoute
+  RelaxRoute: typeof RelaxRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PromptsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/relax': {
+      id: '/relax'
+      path: '/relax'
+      fullPath: '/relax'
+      preLoaderRoute: typeof RelaxRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/show': {
       id: '/show'
       path: '/show'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   Home_002Route: Home_002Route,
   Home_003Route: Home_003Route,
   PromptsRoute: PromptsRoute,
+  RelaxRoute: RelaxRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
 }

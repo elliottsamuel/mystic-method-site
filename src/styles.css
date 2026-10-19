@@ -794,6 +794,19 @@
 .mystic-relax-card button { font-family: "DM Sans", sans-serif; border-radius: 12px 3px 14px 4px / 4px 14px 5px 12px; }
 .mystic-relax-error { margin: 1rem 0 0; font: 400 .85rem "DM Sans", sans-serif; color: oklch(.55 .2 25); }
 
+.relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; }
+.relax-player-wrap { padding: 6rem 1.5rem 2rem; display: flex; justify-content: center; }
+.relax-player-card { width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: oklch(.99 .01 90); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: rotate(.5deg); }
+.relax-player-icon { margin: 0 auto .5rem; color: oklch(.62 .22 350); }
+.relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }
+.relax-player-card p { margin: 0 auto 1.5rem; max-width: 32ch; font: 400 1rem/1.55 "DM Sans", sans-serif; color: oklch(.4 .05 320); }
+.relax-audio { width: 100%; accent-color: oklch(.62 .22 350); }
+.relax-projects { padding-top: 4rem; }
+.relax-lake-card { cursor: default; }
+.relax-lake-card:hover { transform: none; box-shadow: 0 30px 60px -25px oklch(.25 .1 220 / .6); }
+.relax-lake-title { font-family: "Cormorant Infant", serif; font-style: italic; font-size: clamp(1.6rem, 4.5vw, 2rem); max-width: 16ch; }
+.relax-lake-sub { position: relative; z-index: 1; max-width: 28ch; font: 400 .95rem/1.5 "DM Sans", sans-serif; opacity: .92; text-shadow: 0 2px 14px oklch(.1 .05 240 / .8); }
+
 /* Fire homepage */
 .ember-home { position: relative; height: 560vh; background: oklch(0.08 0.01 40); }
 .ember-scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; isolation: isolate; }
