@@ -41,7 +41,7 @@ function RelaxPage() {
   }, []);
   return (
     <main className="relax-page" ref={page}>
-      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={water.url} type="video/webm" /><source src={waterMp4.url} type="video/mp4" /></video></div>
+      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={waterMp4.url} type="video/mp4" /><source src={water.url} type="video/webm" /></video></div>
       <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
