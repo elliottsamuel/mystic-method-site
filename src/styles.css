@@ -805,6 +805,12 @@
 .relax-lake-card { cursor: default; }
 .relax-lake-card:hover { transform: none; box-shadow: 0 30px 60px -25px oklch(.25 .1 220 / .6); }
 .relax-lake-title { font-family: "Cormorant Infant", serif; font-style: italic; font-size: clamp(1.6rem, 4.5vw, 2rem); max-width: 16ch; }
+.relax-lake-title span { display: block; }
+.relax-projects-headline em { margin-top: 0; }
+@supports (animation-timeline: view()) {
+  .mystic-agency { animation: mystic-agency-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+}
+@keyframes mystic-agency-in { from { opacity: 0; transform: translateY(18vh); } to { opacity: 1; transform: none; } }
 .relax-lake-sub { position: relative; z-index: 1; max-width: 28ch; font: 400 .95rem/1.5 "DM Sans", sans-serif; opacity: .92; text-shadow: 0 2px 14px oklch(.1 .05 240 / .8); }
 
 /* Fire homepage */
@@ -815,9 +821,9 @@
 .ember-black { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, oklch(0.05 0 0 / .68), oklch(0.03 0 0)); opacity: var(--fire-dark, 0); }
 .ember-smoke { position: absolute; inset: -10%; mix-blend-mode: screen; filter: grayscale(1) brightness(.75) blur(2px); opacity: calc(.1 + var(--quote, 0) * .32); animation: ember-drift 38s linear infinite alternate; pointer-events: none; }
 @keyframes ember-drift { from { transform: translate3d(-6%, 3%, 0) scale(1.1); } to { transform: translate3d(6%, -4%, 0) scale(1.2); } }
-.ember-opening { position: absolute; inset: 0; display: grid; place-items: center; opacity: var(--logo, 1); }
-.ember-opening h1 { width: min(94vw, 1250px); margin: 0; animation: ember-float 7s ease-in-out infinite; mix-blend-mode: difference; opacity: .95; }
-.ember-opening img { width: 100%; height: auto; display: block; }
+.ember-opening { position: absolute; inset: 0; display: grid; place-items: center; }
+.ember-opening h1 { width: min(94vw, 1250px); margin: 0; animation: ember-float 7s ease-in-out infinite; mix-blend-mode: difference; }
+.ember-opening img { width: 100%; height: auto; display: block; opacity: var(--logo, 1); }
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
 .ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc((1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 26px - var(--quote-out, 0) * 40px)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: calc(var(--quote-drift, 0) * .06em); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
