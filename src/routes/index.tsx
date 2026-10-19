@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import flatLogo from "@/assets/mystic-wordmark-flat.png";
@@ -23,7 +23,7 @@ import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
     { title: "The Mystic Method — Imagine Something New" },
-    { name: "description", content: "A new type of creative agency. Explore imagination, discover Currents, and take five with a guided relaxation." },
+    { name: "description", content: "A new approach to productivity. Explore imagination, discover Currents, and take five with a guided relaxation." },
     { property: "og:title", content: "The Mystic Method — Imagine Something New" },
     { property: "og:description", content: "What is now proved was once only imagined." },
     { property: "og:type", content: "website" },
@@ -172,8 +172,8 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a modern spin on the concept of an ad agency.</h2></section>
-         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> <span className="ember-empower">empower</span>, <span className="ember-equip">equip</span>, and <span className="ember-support">support</span> you in doing your best work.</h2></section>
+         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new approach to productivity.</h2></section>
+         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Blending business best practices and mysticism.</h2></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
@@ -209,7 +209,6 @@ function RelaxationSignup() {
   return (
     <section className="mystic-relax" aria-label="Free guided relaxation">
       <div className="mystic-relax-card">
-        <Sparkles className="mystic-relax-spark" size={26} strokeWidth={1.4} aria-hidden="true" />
         <h2>Take 5.</h2>
         {status === "done" ? (
           <p className="mystic-relax-note">It's on its way. Check your inbox, close your eyes, and breathe.</p>
