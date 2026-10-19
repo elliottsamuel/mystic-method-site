@@ -39,6 +39,9 @@ export function homepageJourney(scroll: number, viewport: number) {
     white: ease((scroll - 3.95) / .75),
     agency: driftingCopy(scroll, 4.65),
     mystical: driftingCopy(scroll, 7.95),
+    trail: ease((scroll - 4.35) / .55) * (1 - ease((scroll - 7.45) / .7)),
+    trailProgress: clamp((scroll - 4.35) / 3.8),
+    paintProgress: clamp((scroll - 7.45) / 1.5),
     rain: ease((scroll - 7.45) / .7) * (1 - ease((scroll - 10.7) / .75)),
     project: featuredProject((scroll - PROJECT_START) * viewport, viewport),
   };
