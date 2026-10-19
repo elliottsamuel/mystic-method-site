@@ -29,7 +29,7 @@ function RelaxPage() {
         </div>
       </section>
       <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
-        <h2 className="mystic-agency-headline relax-projects-headline"><em>Also from the Mystic Method</em></h2>
+        <h2 className="mystic-agency-headline relax-projects-headline"><em><span>Also from</span><span>The Mystic Method</span></em></h2>
         <div className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
           <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
           <span className="mystic-currents-copy relax-lake-title"><span>Take a</span><span>Dip in The Lake</span></span>

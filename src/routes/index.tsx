@@ -22,10 +22,13 @@ export const Route = createFileRoute("/")({
 });
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
+/** Viewport heights the agency section spends rising over the fire (slower than scroll). */
+const OVERLAP = 1.8;
 
 function FireHome() {
   const wrap = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video").forEach((v) => { v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -34,7 +37,10 @@ function FireHome() {
       frame = 0;
       const el = scene.current, w = wrap.current;
       if (!el || !w) return;
-      const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
+      const vh = innerHeight;
+      const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight - OVERLAP * vh));
+      const st = stage.current;
+      if (st) { const t = st.getBoundingClientRect().top; st.style.setProperty("--agency-lag", `${t > 0 ? -t * (1 - 1 / OVERLAP) : 0}px`); }
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
       s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
@@ -65,6 +71,7 @@ function FireHome() {
         </section>
       </div>
     </main>
+    <div className="mystic-agency-stage" ref={stage}>
     <section className="mystic-agency" aria-label="About the Mystic Method">
       <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
       <p className="mystic-agency-sub">Featured project</p>
@@ -74,6 +81,7 @@ function FireHome() {
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
     </section>
+    </div>
     <RelaxationSignup />
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
