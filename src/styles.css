@@ -865,7 +865,10 @@
 .ember-agency-copy em { white-space: nowrap; }
 .ember-agency-copy h2 { width: 100%; min-width: 0; max-width: none; font-size: var(--agency-font-size, 5.2rem); text-shadow: 0 2px 18px var(--homepage-text-shadow); }
 .ember-mystical-copy h2 { font-style: normal; text-shadow: none; }
-.ember-mystical-copy em { color: var(--homepage-pink, oklch(.78 .17 350)); }
+.ember-mystical-copy em { color: inherit; }
+.ember-empower { color: var(--paint-pink); }
+.ember-equip { color: var(--glass-cyan); }
+.ember-support { color: var(--glass-amber); }
 @media (max-width: 640px) { .ember-mystical-copy h2 { font-size: 2.9rem; } }
 @media (prefers-reduced-motion: reduce) { .ember-opening h1 { animation: none; } .ember-agency-copy, .ember-mystical-copy { transform: none; filter: none; } }
 .version-index ol { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }

@@ -38,10 +38,10 @@ export function homepageJourney(scroll: number, viewport: number) {
     opening: fireOpening(scroll),
     quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
-    agency: driftingCopy(scroll, 4.65),
+    agency: driftingCopy(scroll, 4.4),
     mystical: driftingCopy(scroll, 7.95),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
-    trailProgress: clamp((scroll - 4.35) / 3.8) * .75,
+    trailProgress: clamp((scroll - 3.95) / 4.2) * .75,
     // Slow start that accelerates; the frames themselves also speed up near the end.
     paintProgress: Math.pow(clamp((scroll - 7.45) / 2.3), 1.7),
     paintDark: ease((scroll - 9.1) / .6),
