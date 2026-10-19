@@ -22,13 +22,15 @@ export const Route = createFileRoute("/")({
 });
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
-/** Viewport heights the agency section spends rising over the fire (slower than scroll). */
-const OVERLAP = 1.8;
+/** Viewport heights the agency headline stays parked before the featured project rises. */
+const PARK = .6;
+const RISE = 1;
 
 function FireHome() {
   const wrap = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
+  const feature = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video").forEach((v) => { v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -38,17 +40,23 @@ function FireHome() {
       const el = scene.current, w = wrap.current;
       if (!el || !w) return;
       const vh = innerHeight;
-      const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight - OVERLAP * vh));
-      const st = stage.current;
-      if (st) { const t = st.getBoundingClientRect().top; st.style.setProperty("--agency-lag", `${t > 0 ? -t * (1 - 1 / OVERLAP) : 0}px`); }
+      const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
+      const st = stage.current, f = feature.current;
+      if (st && f) {
+        const k = clamp((-st.getBoundingClientRect().top / vh - PARK) / RISE);
+        const e = k * k * (3 - 2 * k);
+        st.style.setProperty("--agency-fade", String(1 - clamp(e / .85)));
+        st.style.setProperty("--feature-rise", `${e * (vh / 2 - (f.offsetTop + f.offsetHeight / 2))}px`);
+      }
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
       s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
       s.setProperty("--logo", String(1 - clamp(p / .22)));
+      s.setProperty("--logo-scale", String(1 + clamp(p / .22) * .7));
       s.setProperty("--cue", String(1 - clamp(p / .05)));
       s.setProperty("--quote", String(clamp((p - .24) / .22)));
-      s.setProperty("--quote-out", String(clamp((p - .88) / .12)));
-      s.setProperty("--quote-drift", String(clamp((p - .24) / .76)));
+      s.setProperty("--quote-out", String(clamp((p - .8) / .16)));
+      s.setProperty("--quote-drift", String(clamp((p - .24) / .56)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -74,12 +82,14 @@ function FireHome() {
     <div className="mystic-agency-stage" ref={stage}>
     <section className="mystic-agency" aria-label="About the Mystic Method">
       <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
+      <div className="mystic-agency-feature" ref={feature}>
       <p className="mystic-agency-sub">Featured project</p>
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
+      </div>
     </section>
     <div className="mystic-agency-hold" aria-hidden="true" />
     </div>

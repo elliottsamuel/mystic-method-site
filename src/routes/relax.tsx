@@ -1,8 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useRef } from "react";
 import { AudioLines } from "lucide-react";
 import track from "@/assets/taste-of-kumara.mp3.asset.json";
 import lake from "@/assets/mystic-lake-loop.webm.asset.json";
 import water from "@/assets/relax-water-bg.webm.asset.json";
+import waterMp4 from "@/assets/relax-water-bg.mp4.asset.json";
 
 export const Route = createFileRoute("/relax")({
   head: () => ({ meta: [
@@ -16,10 +18,30 @@ export const Route = createFileRoute("/relax")({
   component: RelaxPage,
 });
 
+const clamp = (v: number) => Math.max(0, Math.min(1, v));
+
 function RelaxPage() {
+  const page = useRef<HTMLElement>(null);
+  useEffect(() => {
+    page.current?.querySelectorAll("video").forEach((v) => { void v.play().catch(() => {}); });
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const s = page.current?.style, y = scrollY;
+      if (!s) return;
+      s.setProperty("--relax-bg", String(1 - clamp((y - 80) / 340)));
+      s.setProperty("--relax-pink", String(clamp((y - 80) / 340)));
+      s.setProperty("--relax-head", String(clamp((y - 20) / 220)));
+      s.setProperty("--relax-solid", String(1 - clamp((y - 20) / 240)));
+    };
+    const on = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", on, { passive: true });
+    return () => { removeEventListener("scroll", on); cancelAnimationFrame(frame); };
+  }, []);
   return (
-    <main className="relax-page">
-      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={water.url} type="video/webm" /></video></div>
+    <main className="relax-page" ref={page}>
+      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={waterMp4.url} type="video/mp4" /><source src={water.url} type="video/webm" /></video></div>
       <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
