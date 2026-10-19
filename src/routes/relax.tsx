@@ -1,0 +1,41 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { AudioLines } from "lucide-react";
+import track from "@/assets/taste-of-kumara.mp3.asset.json";
+import lake from "@/assets/mystic-lake-loop.webm.asset.json";
+
+export const Route = createFileRoute("/relax")({
+  head: () => ({ meta: [
+    { title: "Take a Dip in The Lake — The Mystic Method" },
+    { name: "description", content: "Listen to a taste of Kumara and discover a guided one-hour experience to help you relax deeply and find a new perspective." },
+    { property: "og:title", content: "Take a Dip in The Lake — The Mystic Method" },
+    { property: "og:description", content: "A guided one-hour experience to help you relax deeply and find a new perspective." },
+    { property: "og:type", content: "website" },
+    { name: "twitter:card", content: "summary_large_image" },
+  ] }),
+  component: RelaxPage,
+});
+
+function RelaxPage() {
+  return (
+    <main className="relax-page">
+      <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
+        <div className="relax-player-card">
+          <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
+          <h1>A Taste of Kumara</h1>
+          <p>Press play, close your eyes, and let the water do the rest.</p>
+          <audio className="relax-audio" controls preload="metadata" src={track.url}>Your browser does not support audio playback.</audio>
+        </div>
+      </section>
+      <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
+        <h2 className="mystic-agency-headline"><span>More from</span> the Mystic Method. <em>Other waters we swim in.</em></h2>
+        <p className="mystic-agency-sub">Projects we're currently working on</p>
+        <div className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
+          <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
+          <span className="mystic-currents-copy relax-lake-title">Take a Dip in The Lake</span>
+          <span className="relax-lake-sub">A guided 1-hour experience to help you relax deeply and find a new perspective.</span>
+        </div>
+      </section>
+      <footer className="mystic-prompts-footer"><Link to="/">Back to the fire</Link></footer>
+    </main>
+  );
+}
