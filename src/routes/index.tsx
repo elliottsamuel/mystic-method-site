@@ -8,7 +8,7 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import { fireOpening, featuredProject } from "@/lib/fire-scroll";
+import { blakeQuote, fireOpening, featuredProject } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -29,10 +29,17 @@ function FireHome() {
   const scene = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
+  const signup = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video").forEach((v) => { v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
     let frame = 0;
+    let travel = 0;
+    const measure = () => {
+      const f = feature.current, el = scene.current;
+      const card = f?.querySelector<HTMLElement>(".mystic-project-card-motion");
+      if (f && el && card) travel = f.offsetTop + card.offsetTop + card.offsetHeight / 2 - el.clientHeight / 2;
+    };
     const update = () => {
       frame = 0;
       const el = scene.current, w = wrap.current;
@@ -41,10 +48,17 @@ function FireHome() {
       const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
       const st = stage.current, f = feature.current;
       if (st && f) {
-        const motion = featuredProject(-st.getBoundingClientRect().top, vh, f.offsetTop + f.offsetHeight / 2 - vh / 2);
+        const motion = featuredProject(-st.getBoundingClientRect().top, vh, travel);
         st.style.setProperty("--agency-fade", String(motion.headline));
         st.style.setProperty("--feature-rise", `${motion.rise}px`);
-        st.style.setProperty("--agency-hold", `${motion.hold}px`);
+        st.style.setProperty("--feature-label", String(motion.label));
+        st.style.setProperty("--feature-opacity", String(motion.cardOpacity));
+        st.style.setProperty("--feature-scale", String(motion.cardScale));
+        st.style.setProperty("--signup-opacity", String(motion.signup));
+        st.style.setProperty("--signup-rise", `${(1 - motion.signup) * vh}px`);
+        st.style.setProperty("--agency-hold", `${motion.duration}px`);
+        if (signup.current) signup.current.inert = motion.signup < .1;
+        f.inert = motion.cardOpacity < .1;
       }
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
@@ -53,15 +67,19 @@ function FireHome() {
       s.setProperty("--logo", String(logo.opacity));
       s.setProperty("--logo-scale", String(logo.scale));
       s.setProperty("--cue", String(1 - clamp(p / .05)));
-      s.setProperty("--quote", String(clamp((p - .18) / .17)));
-      s.setProperty("--quote-out", String(clamp((p - .65) / .13)));
-      s.setProperty("--quote-drift", String(clamp((p - .18) / .47)));
+      const quote = blakeQuote(p);
+      s.setProperty("--quote", String(quote.reveal));
+      s.setProperty("--quote-out", String(quote.exit));
+      s.setProperty("--quote-drift", String(quote.drift));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
-    update();
-    void document.fonts.ready.then(on);
+    const observer = new ResizeObserver(() => { measure(); on(); });
+    if (feature.current) observer.observe(feature.current);
+    if (scene.current) observer.observe(scene.current);
+    measure(); update();
+    void document.fonts.ready.then(() => { measure(); on(); });
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
-    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(frame); };
+    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
@@ -84,16 +102,18 @@ function FireHome() {
       <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
       <div className="mystic-agency-feature" ref={feature}>
       <p className="mystic-agency-sub">Featured project</p>
+      <div className="mystic-project-card-motion">
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
       </div>
+      </div>
+      <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
     </section>
     <div className="mystic-agency-hold" aria-hidden="true" />
     </div>
-    <RelaxationSignup />
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
 }
