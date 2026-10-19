@@ -80,6 +80,7 @@ function FireHome() {
       if (skyVisible && skyVideo.current?.paused) play(skyVideo.current);
       else if (!skyVisible) skyVideo.current?.pause();
       paintPlayer?.update(motion.paintProgress);
+      el.style.setProperty("--paint-dark", String(motion.paintDark));
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(scroll / 2.2) * 1.6));
       s.setProperty("--fire-dark", String(clamp((scroll - .32) / 1.6)));
@@ -218,7 +219,7 @@ function RelaxationSignup() {
             <form onSubmit={submit} noValidate={false}>
               <label className="sr-only" htmlFor="relax-email">Email address</label>
               <input id="relax-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@somewhere.com" autoComplete="email" />
-              <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to me"}</Button>
+              <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to me now, please!"}</Button>
             </form>
             {status === "error" && <p className="mystic-relax-error" role="alert">Something went wrong — please try again.</p>}
           </>

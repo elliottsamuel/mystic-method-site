@@ -60,12 +60,21 @@ describe("continuous homepage journey", () => {
   });
   it("holds the completely painted frame without looping before fading it out", () => {
     expect(homepageJourney(7.45, 1000).paintProgress).toBe(0);
-    expect(homepageJourney(8.2, 1000).paintProgress).toBeCloseTo(.5);
-    expect(homepageJourney(8.95, 1000).paintProgress).toBeCloseTo(1);
+    expect(homepageJourney(8.6, 1000).paintProgress).toBeCloseTo(Math.pow(.5, 1.7));
+    expect(homepageJourney(9.75, 1000).paintProgress).toBeCloseTo(1);
     expect(homepageJourney(10.7, 1000)).toMatchObject({ paintProgress: 1, rain: 1 });
     expect(homepageJourney(11.45, 1000)).toMatchObject({ paintProgress: 1, rain: 0 });
     homepageJourney(11.45, 1000);
-    expect(homepageJourney(8.2, 1000).paintProgress).toBeCloseTo(.5);
+    expect(homepageJourney(8.6, 1000).paintProgress).toBeCloseTo(Math.pow(.5, 1.7));
+  });
+  it("starts the paint slowly and darkens it once filled", () => {
+    expect(homepageJourney(7.9, 1000).paintProgress).toBeLessThan(.1);
+    expect(homepageJourney(8.5, 1000).paintDark).toBe(0);
+    expect(homepageJourney(9.7, 1000).paintDark).toBe(1);
+  });
+  it("keeps the Blake quote until the flames fade", () => {
+    expect(homepageJourney(4, 1000).quote.exit).toBe(0);
+    expect(homepageJourney(4.65, 1000).quote.exit).toBe(1);
   });
 });
 
