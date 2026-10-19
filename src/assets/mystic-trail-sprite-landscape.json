@@ -1,0 +1,75 @@
+{
+  "width": 640,
+  "height": 360,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 96,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "d8d6c7d5-1490-4806-8c5f-60b01ca184be",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d8d6c7d5-1490-4806-8c5f-60b01ca184be/mystic-trail-sprite-landscape-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d8d6c7d5-1490-4806-8c5f-60b01ca184be/mystic-trail-sprite-landscape-0.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-0.jpg",
+      "size": 800486,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:05Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4a179346-fd9a-49c6-a91f-a79ef6c5b850",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4a179346-fd9a-49c6-a91f-a79ef6c5b850/mystic-trail-sprite-landscape-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4a179346-fd9a-49c6-a91f-a79ef6c5b850/mystic-trail-sprite-landscape-1.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-1.jpg",
+      "size": 790450,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:12Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "13add484-bffd-4c0e-a5ed-af6b7cddea5b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/13add484-bffd-4c0e-a5ed-af6b7cddea5b/mystic-trail-sprite-landscape-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/13add484-bffd-4c0e-a5ed-af6b7cddea5b/mystic-trail-sprite-landscape-2.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-2.jpg",
+      "size": 766519,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:18Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a2f113d3-31fd-47b1-8efc-b2c83400cd0a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a2f113d3-31fd-47b1-8efc-b2c83400cd0a/mystic-trail-sprite-landscape-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a2f113d3-31fd-47b1-8efc-b2c83400cd0a/mystic-trail-sprite-landscape-3.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-3.jpg",
+      "size": 731572,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:23Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "ae717888-6f4e-4a3f-b30c-2f2a8047ab09",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/ae717888-6f4e-4a3f-b30c-2f2a8047ab09/mystic-trail-sprite-landscape-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/ae717888-6f4e-4a3f-b30c-2f2a8047ab09/mystic-trail-sprite-landscape-4.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-4.jpg",
+      "size": 720082,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:29Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "2a5ba1f4-03b0-41d2-b587-439174e94402",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/2a5ba1f4-03b0-41d2-b587-439174e94402/mystic-trail-sprite-landscape-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/2a5ba1f4-03b0-41d2-b587-439174e94402/mystic-trail-sprite-landscape-5.jpg",
+      "original_filename": "mystic-trail-sprite-landscape-5.jpg",
+      "size": 701049,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-19T18:44:36Z"
+    }
+  ]
+}
