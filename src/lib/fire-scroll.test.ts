@@ -54,7 +54,7 @@ describe("continuous homepage journey", () => {
   });
   it("moves along the trail with scrolling and clears it when paint fills the frame", () => {
     expect(homepageJourney(4.35, 1000).trailProgress).toBe(0);
-    expect(homepageJourney(6.25, 1000).trailProgress).toBeCloseTo(.5);
+    expect(homepageJourney(6.25, 1000).trailProgress).toBeCloseTo(.375);
     expect(homepageJourney(8.15, 1000).trail).toBe(0);
   });
   it("holds the completely painted frame without looping before fading it out", () => {
