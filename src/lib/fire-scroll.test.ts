@@ -10,22 +10,15 @@ describe("fire opening", () => {
   });
 });
 describe("featured project", () => {
-  it("rises pixel-for-pixel without changing speed", () => {
-    expect(featuredProject(800, 1000).rise - featuredProject(700, 1000).rise).toBe(-100);
+  it("never stands still between arrival and exit", () => {
+    for (let px = 1000; px < 3400; px += 200) expect(featuredProject(px + 100, 1000).rise).toBeLessThan(featuredProject(px, 1000).rise);
   });
-  it("holds for exactly one viewport of scrolling after arrival", () => {
-    expect(featuredProject(1000, 1000).rise).toBe(0);
-    expect(featuredProject(1500, 1000).rise).toBe(0);
-    expect(featuredProject(2000, 1000).rise).toBe(0);
-    expect(featuredProject(2010, 1000).rise).toBeLessThan(0);
-  });
-  it("moves slightly after the hold before the signup arrives", () => {
-    expect(featuredProject(2600, 1000).rise).toBe(-45);
-    expect(featuredProject(2600, 1000).signup).toBe(0);
+  it("lands a little below centre before drifting", () => {
+    expect(featuredProject(1200, 1000).rise).toBeGreaterThan(0);
   });
   it("reveals the label on arrival and fades it on exit", () => {
     expect(featuredProject(550, 1000).label).toBe(0);
-    expect(featuredProject(1000, 1000).label).toBe(1);
+    expect(featuredProject(1300, 1000).label).toBe(1);
     expect(featuredProject(3450, 1000).label).toBe(0);
   });
   it("scales the outgoing card to 70% while the signup arrives", () => {

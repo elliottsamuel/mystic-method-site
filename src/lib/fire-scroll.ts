@@ -5,18 +5,17 @@ export function fireOpening(scroll: number) {
   return { scale: 1 + .7 * ease(scroll / 1.5), opacity: 1 - ease(scroll / 1.35) };
 }
 
-/** Pixel-for-pixel arrival, one viewport of rest, then restrained upward drift. */
+/** Smooth eased arrival slightly below centre, then a constant gentle drift until the signup takes over. */
 export function featuredProject(scrollPx: number, viewport: number) {
   const scroll = scrollPx / viewport;
-  const drift = ease((scroll - 2) / .6);
+  const arrive = 1 - Math.pow(1 - clamp(scroll / 1.2), 3);
   const exit = ease((scroll - 2.6) / .85);
   return {
-    rise: Math.max(0, viewport - scrollPx) - viewport * .045 * drift,
-    label: ease((scroll - .55) / .45) * (1 - exit),
+    rise: viewport * (.08 + .92 * (1 - arrive)) - viewport * .16 * clamp(scroll / 3.45),
+    label: ease((scroll - .7) / .5) * (1 - exit),
     cardOpacity: ease(scroll / .5) * (1 - exit),
     cardScale: 1 - .3 * exit,
     signup: exit,
-    hold: viewport * 2,
   };
 }
 
