@@ -862,7 +862,7 @@
 .ember-agency-copy em { display: block; }
 .ember-agency-copy em { white-space: nowrap; }
 .ember-agency-copy h2 { text-shadow: 0 2px 18px var(--homepage-text-shadow); }
-.ember-mystical-copy h2 { font-style: normal; clip-path: inset(0 0 calc((1 - var(--paint-reveal, 0)) * 100%) 0); }
+.ember-mystical-copy h2 { font-style: normal; text-shadow: 0 2px 8px var(--homepage-text-shadow); clip-path: inset(0 0 calc((1 - var(--paint-reveal, 0)) * 100%) 0); }
 @media (max-width: 640px) { .ember-agency-copy h2, .ember-mystical-copy h2 { font-size: 2.9rem; } }
 @media (max-width: 640px) { .ember-agency-copy h2 { font-size: 2.15rem; max-width: 100%; } }
 @media (max-width: 360px) { .ember-agency-copy h2 { font-size: 1.85rem; } }
