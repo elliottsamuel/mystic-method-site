@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
-import { AudioLines } from "lucide-react";
+import { AudioLines, ArrowUpRight } from "lucide-react";
 import track from "@/assets/taste-of-kumara.mp3.asset.json";
 import lake from "@/assets/mystic-lake-loop.webm.asset.json";
-import water from "@/assets/relax-water-bg.webm.asset.json";
-import waterMp4 from "@/assets/relax-water-bg.mp4.asset.json";
+import water from "@/assets/relax-overhead-pond-loop.mp4.asset.json";
+import waterPoster from "@/assets/relax-overhead-pond-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/relax")({
   head: () => ({ meta: [
@@ -29,36 +29,44 @@ function RelaxPage() {
       frame = 0;
       const s = page.current?.style, y = scrollY;
       if (!s) return;
-      s.setProperty("--relax-bg", String(1 - clamp((y - 80) / 340)));
-      s.setProperty("--relax-pink", String(clamp((y - 80) / 340)));
-      s.setProperty("--relax-head", String(clamp((y - 20) / 220)));
-      s.setProperty("--relax-solid", String(1 - clamp((y - 20) / 240)));
+      const height = page.current?.querySelector(".relax-player-wrap")?.clientHeight || innerHeight;
+      const p = y / height;
+      s.setProperty("--relax-bg", String(1 - clamp((p - .18) / .65)));
+      s.setProperty("--relax-pink", String(clamp((p - .18) / .65)));
+      s.setProperty("--relax-head", String(clamp((p - .12) / .42)));
+      s.setProperty("--relax-solid", String(1 - clamp((p - .12) / .85)));
+      s.setProperty("--relax-lake", String(.35 + .65 * clamp((p - .12) / .85)));
+      s.setProperty("--player-fade", String(1 - clamp((p - .08) / .57)));
+      s.setProperty("--player-drift", `${Math.min(y, height) * .65}px`);
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     addEventListener("scroll", on, { passive: true });
-    return () => { removeEventListener("scroll", on); cancelAnimationFrame(frame); };
+    addEventListener("resize", on);
+    return () => { removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(frame); };
   }, []);
   return (
     <main className="relax-page" ref={page}>
-      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={waterMp4.url} type="video/mp4" /><source src={water.url} type="video/webm" /></video></div>
+      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto" poster={waterPoster.url}><source src={water.url} type="video/mp4" /></video></div>
       <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
           <h1>A Taste of Kumara</h1>
           <p>Just press play and close your eyes.</p>
           <audio className="relax-audio" controls preload="metadata" src={track.url}>Your browser does not support audio playback.</audio>
+          <a className="relax-kumara-link" href="https://whatiskumara.com">What is Kumara? <ArrowUpRight size={14} /></a>
         </div>
       </section>
       <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
         <h2 className="mystic-agency-headline relax-projects-headline"><em><span>Also from</span><span>The Mystic Method</span></em></h2>
-        <div className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
+        <a href="https://www.takeadipinthelake.com" className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
           <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
           <span className="mystic-currents-copy relax-lake-title"><span>Take a</span><span>Dip in The Lake</span></span>
           <span className="relax-lake-sub">A guided 1-hour experience to help you relax deeply and find a new perspective.</span>
-        </div>
+          <span className="mystic-currents-cta">takeadipinthelake.com <ArrowUpRight size={15} /></span>
+        </a>
       </section>
-      <footer className="mystic-prompts-footer"><Link to="/">Back to the fire</Link></footer>
+      <footer className="mystic-prompts-footer"><Link to="/">mysticmethod.com</Link></footer>
     </main>
   );
 }
