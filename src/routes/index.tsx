@@ -8,8 +8,10 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import rain from "@/assets/mystic-paint-loop.mp4.asset.json";
-import rainWebm from "@/assets/mystic-paint-loop.webm.asset.json";
+import paint from "@/assets/mystic-paint-scroll.mp4.asset.json";
+import paintFinal from "@/assets/mystic-paint-final.jpg.asset.json";
+import trail from "@/assets/mystic-trail-scroll.mp4.asset.json";
+import trailPoster from "@/assets/mystic-trail-poster.jpg.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
@@ -31,9 +33,31 @@ function FireHome() {
   const scene = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
   const signup = useRef<HTMLDivElement>(null);
+  const fireVideo = useRef<HTMLVideoElement>(null);
+  const trailVideo = useRef<HTMLVideoElement>(null);
+  const paintVideo = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
-    scene.current?.querySelectorAll("video").forEach((v) => { v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
+    scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
+    // Keep only the latest seek target while a frame is decoding.
+    const scrubbers = [trailVideo.current, paintVideo.current].map((video) => {
+      let progress = 0;
+      const seek = () => {
+        if (!video || video.readyState < 1 || !Number.isFinite(video.duration) || video.seeking) return;
+        const time = progress * Math.max(0, video.duration - .08);
+        if (Math.abs(video.currentTime - time) > .025) video.currentTime = time;
+      };
+      video?.addEventListener("loadedmetadata", seek);
+      video?.addEventListener("seeked", seek);
+      return { set: (value: number) => { progress = reduce.matches ? 1 : value; seek(); }, dispose: () => { video?.removeEventListener("loadedmetadata", seek); video?.removeEventListener("seeked", seek); } };
+    });
+    let fireVisible = true;
+    const resumeFire = () => {
+      const video = fireVideo.current;
+      if (video && fireVisible && !reduce.matches && document.visibilityState === "visible") void video.play().catch(() => {});
+    };
+    document.addEventListener("visibilitychange", resumeFire);
+    addEventListener("pageshow", resumeFire);
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
@@ -42,6 +66,13 @@ function FireHome() {
       if (!el || !w) return;
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
       const motion = homepageJourney(scroll, viewport);
+      const showFire = motion.white < .999;
+      if (showFire && !fireVisible && fireVideo.current) fireVideo.current.currentTime = 0;
+      fireVisible = showFire;
+      if (showFire) { if (fireVideo.current?.paused) resumeFire(); }
+      else fireVideo.current?.pause();
+      scrubbers[0]?.set(motion.trailProgress);
+      scrubbers[1]?.set(motion.paintProgress);
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(scroll / 2.2) * 1.6));
       s.setProperty("--fire-dark", String(clamp((scroll - .32) / 1.6)));
@@ -50,6 +81,8 @@ function FireHome() {
       s.setProperty("--cue", String(1 - clamp(scroll / .2)));
       s.setProperty("--white", String(motion.white));
       s.setProperty("--rain", String(motion.rain));
+      s.setProperty("--trail", String(motion.trail));
+      s.setProperty("--paint-reveal", String(motion.paintProgress));
       for (const [prefix, copy] of [["quote", motion.quote], ["agency", motion.agency], ["mystical", motion.mystical]] as const) {
         s.setProperty(`--${prefix}`, String(copy.reveal));
         s.setProperty(`--${prefix}-out`, String(copy.exit));
@@ -74,13 +107,13 @@ function FireHome() {
     if (scene.current) observer.observe(scene.current);
     measure(); update();
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); cancelAnimationFrame(frame); };
+    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); scrubbers.forEach((scrubber) => scrubber.dispose()); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
     <main className="ember-home" ref={wrap}>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
+        <div className="ember-fire" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
         <div className="ember-black" aria-hidden="true" />
         <div className="ember-smoke" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={smoke.url} type="video/webm" /></video></div>
         <section className="ember-opening" aria-label="The Mystic Method">
@@ -91,9 +124,10 @@ function FireHome() {
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
         <div className="ember-white" aria-hidden="true" />
-        <div className="ember-rain" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={rainWebm.url} type="video/webm" /><source src={rain.url} type="video/mp4" /></video></div>
-        <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>Mystic Method</em> is a new type of creative agency.</h2></section>
-        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we empower you<br />to do your best work.</h2></section>
+        <div className="ember-trail" aria-hidden="true"><video ref={trailVideo} muted playsInline preload="auto" poster={trailPoster.url}><source src={trail.url} type="video/mp4" /></video></div>
+        <div className="ember-rain" aria-hidden="true"><video ref={paintVideo} muted playsInline preload="auto" poster={paintFinal.url}><source src={paint.url} type="video/mp4" /></video></div>
+        <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new type of creative agency.</h2></section>
+        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> empower <em>you</em><br />to do your best work.</h2></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
