@@ -775,7 +775,7 @@
 .mystic-agency-hold { height: var(--agency-hold, 220vh); }
 .mystic-agency-stage > .mystic-agency { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; justify-content: flex-start; }
 .mystic-agency-stage .mystic-agency-headline { opacity: var(--agency-fade, 1); }
-.mystic-agency-feature { display: flex; flex-direction: column; align-items: center; width: 100%; transform: translateY(var(--feature-rise, 0px)); will-change: transform; }
+.mystic-agency-feature { display: flex; flex-direction: column; align-items: center; width: 100%; margin-top: max(0px, calc(50svh - 500px)); transform: translateY(var(--feature-rise, 0px)); will-change: transform; }
 .mystic-agency-stage .mystic-agency-sub { opacity: var(--feature-label, 0); }
 .mystic-project-card-motion { width: min(var(--homepage-card-width), 100%); opacity: var(--feature-opacity, 1); transform: scale(var(--feature-scale, 1)); will-change: transform, opacity; }
 .mystic-agency-stage .mystic-currents-card { width: 100%; border-radius: var(--homepage-card-radius); transition: box-shadow .35s ease; }
