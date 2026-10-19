@@ -12,7 +12,7 @@ export function featuredProject(scrollPx: number, viewport: number) {
   const exit = ease((scroll - 2.6) / .85);
   return {
     rise: viewport * (.08 + .92 * (1 - arrive)) - viewport * .16 * clamp(scroll / 3.45),
-    label: ease((scroll - .7) / .5) * (1 - exit),
+    label: ease((scroll - .7) / .5) * (1 - ease((scroll - 1.5) / .7)),
     cardOpacity: ease(scroll / .5) * (1 - exit),
     cardScale: 1 - .3 * exit,
     signup: exit,

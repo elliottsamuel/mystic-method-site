@@ -871,6 +871,9 @@
 
 .mystic-agency-stage .mystic-agency-sub { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 5.2rem; line-height: 1.05; text-transform: none; letter-spacing: 0; color: oklch(.62 .22 350); width: 100vw; left: 50%; transform: translateX(-50%); }
 @media (max-width: 640px) { .mystic-agency-stage .mystic-agency-sub { font-size: 2.9rem; margin-bottom: 1.25rem; } }
+/* Label stays fixed, centred in the gap above the landed card (card lands 8% below centre). */
+.mystic-agency-stage .mystic-agency-sub { bottom: auto; top: calc((50svh + 8svh - var(--homepage-card-width) * .625) / 2); margin: 0; translate: 0 -50%; z-index: 1; pointer-events: none; }
+.mystic-currents-copy { text-align: center; }
 .mystic-currents-card video { transform: translateZ(0); backface-visibility: hidden; }
 .ember-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: transparent; padding: 1rem; opacity: var(--signup-opacity, 0); pointer-events: none; }
 .ember-footer a { pointer-events: auto; }
