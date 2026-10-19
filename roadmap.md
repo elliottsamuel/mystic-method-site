@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Build standalone /practice Step One journey with full-bleed lake/river imagery, editable answers and personal recap.
-- [ ] Add free October 26 five-day event signup and downloadable recap; defer report emailing and analytics.
-- [ ] Verify complete practice flow, persistence, navigation, signup and phone/desktop layout.
+- [x] Build standalone /practice Step One journey with full-bleed lake/river imagery, editable answers and personal recap.
+- [x] Add free October 26 five-day event signup and downloadable recap; defer report emailing and analytics.
+- [x] Verify complete practice flow, persistence, navigation, signup and phone/desktop layout.
 
 - [x] Set the agency line to "a new approach to productivity", the paint frame to "Blending business best practices and mysticism", drop the Take 5 icon, collapse that card to its contents while keeping it centred, and use a solid pink button.
 - [x] Start trail frames with first visibility, bring agency copy in earlier, and verify forward/reverse motion.
