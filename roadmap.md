@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Replace close-up dirt with a wide mountain-trail drone view from 10–20 feet overhead.
-- [ ] Fit the larger agency name across the screen with side margins and naturally wrapped supporting words.
-- [ ] Replace dense-start paint with a blank-white-to-full-color splatter animation and verify both views.
+- [x] Replace close-up dirt with a wide mountain-trail drone view from 10–20 feet overhead.
+- [x] Fit the larger agency name across the screen with side margins and naturally wrapped supporting words.
+- [x] Replace dense-start paint with a white-start accumulating splatter animation; verify visible playback and held ending on both views.
 
 - [x] Replace macro paint with wide-view animated fine splatters and verify visible playback.
 - [x] Make trail movement visible, keep the agency name on one line, and left-align the Currents text group with a closer URL.
