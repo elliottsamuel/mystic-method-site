@@ -125,6 +125,6 @@ function MagicalHome() {
       <Link to="/5" className="mystic-five-card" aria-label="Open page 5"><span className="mystic-five-numeral" aria-hidden="true">5</span><span className="mystic-five-cta">Enter <ArrowUpRight size={15} /></span></Link>
       <a href="https://whatiskumara.com" className="mystic-five-card mystic-k-card" aria-label="Explore Kumara"><span className="mystic-five-numeral mystic-k-letter" aria-hidden="true">K</span><span className="mystic-five-cta">Kumara <ArrowUpRight size={15} /></span></a>
     </section>
-    <footer className="mystic-prompts-footer"><Link to="/prompts">Prompts</Link></footer>
+    <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
 }
