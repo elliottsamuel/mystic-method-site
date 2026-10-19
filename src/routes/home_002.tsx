@@ -100,7 +100,7 @@ function MagicalHome() {
         <span className="archive002-five-cta">Enter →</span>
       </Link>
     </section>
-    <footer className="archive002-prompts-footer"><Link to="/prompts">Prompts</Link></footer>
+    <footer className="archive002-prompts-footer"><Link to="/prompts">Version history</Link></footer>
     </>
   );
 }
