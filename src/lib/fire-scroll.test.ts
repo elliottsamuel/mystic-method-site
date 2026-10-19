@@ -75,6 +75,7 @@ describe("continuous homepage journey", () => {
   it("keeps the Blake quote until the flames fade", () => {
     expect(homepageJourney(4, 1000).quote.exit).toBe(0);
     expect(homepageJourney(4.65, 1000).quote.exit).toBe(1);
+  });
 });
 
 describe("Blake quote", () => {
