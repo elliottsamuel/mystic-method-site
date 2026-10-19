@@ -860,9 +860,12 @@
 .ember-mystical-copy { color: var(--homepage-rain-copy); opacity: calc(var(--mystical, 0) * (1 - var(--mystical-out, 0))); transform: translate3d(0, calc(18svh + (1 - var(--mystical, 0)) * 30px - var(--mystical-drift, 0) * 32svh - var(--mystical-out, 0) * var(--mystical-out, 0) * 65svh), 0) scale(calc(1 + var(--mystical-drift, 0) * .04)); filter: blur(calc((1 - var(--mystical, 0)) * 10px + var(--mystical-out, 0) * 10px)); }
 .ember-agency-copy h2, .ember-mystical-copy h2 { font-family: var(--font-display); font-weight: 500; font-size: 5.2rem; line-height: 1.05; max-width: 900px; margin: 0; letter-spacing: 0; }
 .ember-agency-copy em { display: block; }
+.ember-agency-copy em { white-space: nowrap; }
 .ember-agency-copy h2 { text-shadow: 0 2px 18px var(--homepage-text-shadow); }
 .ember-mystical-copy h2 { font-style: normal; clip-path: inset(0 0 calc((1 - var(--paint-reveal, 0)) * 100%) 0); }
 @media (max-width: 640px) { .ember-agency-copy h2, .ember-mystical-copy h2 { font-size: 2.9rem; } }
+@media (max-width: 640px) { .ember-agency-copy h2 { font-size: 2.15rem; max-width: 100%; } }
+@media (max-width: 360px) { .ember-agency-copy h2 { font-size: 1.85rem; } }
 @media (prefers-reduced-motion: reduce) { .ember-smoke, .ember-opening h1 { animation: none; } .ember-agency-copy, .ember-mystical-copy { transform: none; filter: none; } }
 @media (prefers-reduced-motion: reduce) { .ember-smoke, .ember-opening h1 { animation: none; } }
 .version-index ol { list-style: none; padding: 0; margin: 1.5rem 0 0; display: grid; gap: .6rem; }
@@ -875,6 +878,9 @@
 /* Label stays fixed, centred in the gap above the landed card (card lands 8% below centre). */
 .mystic-agency-stage .mystic-agency-sub { bottom: auto; top: calc((50svh + 8svh - var(--homepage-card-width) * .625) / 2); margin: 0; translate: 0 -50%; z-index: 1; pointer-events: none; }
 .mystic-currents-copy { text-align: center; }
+.ember-home .mystic-currents-card { align-items: flex-start; padding: 2rem; gap: .65rem; text-align: left; }
+.ember-home .mystic-currents-copy { text-align: left; max-width: 100%; }
+.ember-home .mystic-currents-cta { text-align: left; }
 .mystic-currents-card video { transform: translateZ(0); backface-visibility: hidden; }
 .ember-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: transparent; padding: 1rem; opacity: var(--signup-opacity, 0); pointer-events: none; }
 .ember-footer a { pointer-events: auto; }
