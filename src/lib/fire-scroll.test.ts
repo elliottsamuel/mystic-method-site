@@ -33,9 +33,10 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(PROJECT_START + 3.025, 1000).sky).toBeCloseTo(.5);
     expect(homepageJourney(PROJECT_START + 3.45, 1000).sky).toBe(1);
   });
-  it("fades to white after Blake exits without a sliding section", () => {
-    expect(homepageJourney(3.95, 1000).white).toBe(0);
-    expect(homepageJourney(4.7, 1000).white).toBe(1);
+  it("crossfades fire straight into the trail with white only behind it", () => {
+    expect(homepageJourney(4.7, 1000).trail).toBe(1);
+    expect(homepageJourney(4.7, 1000).white).toBe(0);
+    expect(homepageJourney(4.9, 1000).white).toBe(1);
     expect(homepageJourney(4.7, 1000).quote.exit).toBe(1);
   });
   it("gives agency and mystical copy the same drift speed as Blake", () => {
