@@ -817,7 +817,6 @@
   .relax-projects-headline { animation: relax-head-in linear both; animation-timeline: scroll(root); animation-range: 20px 240px; }
   .relax-projects-headline em { animation: relax-head-pink linear both; animation-timeline: scroll(root); animation-range: 80px 420px; }
 }
-}
 @keyframes relax-card-light { from { opacity: 1; } to { opacity: 0; } }
 @keyframes relax-head-in { from { opacity: 0; transform: translateY(1.5rem); } to { opacity: 1; transform: none; } }
 @keyframes relax-bg-out { 0% { opacity: 1; } 100% { opacity: 0; } }
