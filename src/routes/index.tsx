@@ -7,18 +7,20 @@ import flatLogo from "@/assets/mystic-wordmark-flat.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
-import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import paintPortrait from "@/assets/mystic-thick-covered-portrait.mp4.asset.json";
-import paintLandscape from "@/assets/mystic-thick-covered-landscape.mp4.asset.json";
-import paintPortraitWebm from "@/assets/mystic-thick-covered-portrait.webm.asset.json";
-import paintLandscapeWebm from "@/assets/mystic-thick-covered-landscape.webm.asset.json";
-import paintPortraitPoster from "@/assets/mystic-thick-paint-portrait.jpg.asset.json";
-import paintLandscapePoster from "@/assets/mystic-thick-paint-landscape.jpg.asset.json";
-import trailLandscapeSprite from "@/assets/mystic-trail-sprite-landscape.json";
-import trailPortraitSprite from "@/assets/mystic-trail-sprite-portrait.json";
-import clouds from "@/assets/mystic-clouds-seamless.mp4.asset.json";
-import cloudsWebm from "@/assets/mystic-clouds-seamless.webm.asset.json";
-import cloudsPoster from "@/assets/mystic-final-clouds.jpg.asset.json";
+import paintPortrait from "@/assets/mystic-brush-fill-portrait.mp4.asset.json";
+import paintLandscape from "@/assets/mystic-brush-fill-landscape.mp4.asset.json";
+import paintPortraitWebm from "@/assets/mystic-brush-fill-portrait.webm.asset.json";
+import paintLandscapeWebm from "@/assets/mystic-brush-fill-landscape.webm.asset.json";
+import paintPortraitPoster from "@/assets/mystic-brush-fill-portrait.jpg.asset.json";
+import paintLandscapePoster from "@/assets/mystic-brush-fill-landscape.jpg.asset.json";
+import trailLandscapeSprite from "@/assets/mystic-trail-smooth-landscape.json";
+import trailPortraitSprite from "@/assets/mystic-trail-smooth-portrait.json";
+import skyLandscape from "@/assets/mystic-prairie-loop-landscape.mp4.asset.json";
+import skyPortrait from "@/assets/mystic-prairie-loop-portrait.mp4.asset.json";
+import skyLandscapeWebm from "@/assets/mystic-prairie-loop-landscape.webm.asset.json";
+import skyPortraitWebm from "@/assets/mystic-prairie-loop-portrait.webm.asset.json";
+import skyLandscapePoster from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
+import skyPortraitPoster from "@/assets/mystic-prairie-loop-portrait.jpg.asset.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
@@ -143,6 +145,16 @@ function FireHome() {
         const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
         spritePlayer?.resize(Math.round(canvas.clientWidth * ratio), Math.round(viewport * ratio));
       }
+      const sky = skyVideo.current;
+      if (sky) {
+        const webm = sky.canPlayType('video/webm; codecs="vp9"') !== "";
+        const asset = wide ? (webm ? skyLandscapeWebm : skyLandscape) : (webm ? skyPortraitWebm : skyPortrait);
+        if (sky.getAttribute("src") !== asset.url) {
+          sky.src = asset.url;
+          sky.poster = (wide ? skyLandscapePoster : skyPortraitPoster).url;
+          sky.load();
+        }
+      }
       const video = paintVideo.current;
       if (video) {
         const webm = video.canPlayType('video/webm; codecs="vp9"') !== "";
@@ -170,7 +182,6 @@ function FireHome() {
       <div className="ember-scene" ref={scene}>
         <div className="ember-fire" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
         <div className="ember-black" aria-hidden="true" />
-        <div className="ember-smoke" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={smoke.url} type="video/webm" /></video></div>
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span><img src={flatLogo} alt="" width={1920} height={1088} /></h1>
           <Button variant="quiet" className="ember-scroll" aria-label="Scroll to the quote" onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
@@ -181,7 +192,7 @@ function FireHome() {
         <div className="ember-white" aria-hidden="true" />
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><video ref={paintVideo} muted playsInline preload="auto" poster={paintPortraitPoster.url} /></div>
-        <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={cloudsPoster.url}><source src={cloudsWebm.url} type="video/webm" /><source src={clouds.url} type="video/mp4" /></video></div>
+        <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new type of creative agency.</h2></section>
         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> empower <em>you</em><br />to do your best work.</h2></section>
     <div className="mystic-agency-stage">
