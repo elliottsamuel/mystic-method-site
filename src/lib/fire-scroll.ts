@@ -36,13 +36,15 @@ export const PROJECT_START = 10.4;
 export function homepageJourney(scroll: number, viewport: number) {
   return {
     opening: fireOpening(scroll),
-    quote: blakeQuote(scroll / 4),
+    quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
     agency: driftingCopy(scroll, 4.65),
     mystical: driftingCopy(scroll, 7.95),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 4.35) / 3.8) * .75,
-    paintProgress: clamp((scroll - 7.45) / 1.5),
+    // Slow start that accelerates; the frames themselves also speed up near the end.
+    paintProgress: Math.pow(clamp((scroll - 7.45) / 2.3), 1.7),
+    paintDark: ease((scroll - 9.1) / .6),
     rain: ease((scroll - 7.45) / .7) * (1 - ease((scroll - 10.7) / .75)),
     project: featuredProject((scroll - PROJECT_START) * viewport, viewport),
     sky: ease((scroll - (PROJECT_START + 2.6)) / .85),
