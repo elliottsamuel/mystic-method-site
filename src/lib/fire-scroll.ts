@@ -11,5 +11,6 @@ export function featuredProject(scrollPx: number, viewport: number, travel: numb
   const distance = Math.max(0, travel);
   const parked = viewport * .6;
   const moved = Math.max(0, Math.min(distance, scrollPx - parked));
-  return { rise: -moved, headline: 1 - clamp(moved / Math.max(1, distance * .85)), hold: parked + distance + viewport * 1.2 };
+  const fadeTravel = distance > 0 ? distance * .85 : viewport * .4;
+  return { rise: -moved, headline: 1 - clamp(Math.max(0, scrollPx - parked) / fadeTravel), hold: parked + Math.max(distance, viewport * .4) + viewport * 1.2 };
 }
