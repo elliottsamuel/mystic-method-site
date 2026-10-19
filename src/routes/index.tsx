@@ -39,9 +39,10 @@ function FireHome() {
       s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
       s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
       s.setProperty("--logo", String(1 - clamp(p / .22)));
-      s.setProperty("--quote", String(clamp((p - .32) / .22)));
+      s.setProperty("--cue", String(1 - clamp(p / .05)));
+      s.setProperty("--quote", String(clamp((p - .24) / .22)));
       s.setProperty("--quote-out", String(clamp((p - .88) / .12)));
-      s.setProperty("--quote-drift", String(clamp((p - .32) / .68)));
+      s.setProperty("--quote-drift", String(clamp((p - .24) / .76)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -66,7 +67,7 @@ function FireHome() {
     </main>
     <section className="mystic-agency" aria-label="About the Mystic Method">
       <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
-      <p className="mystic-agency-sub">Featured projects</p>
+      <p className="mystic-agency-sub">Featured project</p>
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
