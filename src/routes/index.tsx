@@ -8,8 +8,8 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import rain from "@/assets/mystic-rain-loop.mp4.asset.json";
-import rainWebm from "@/assets/mystic-rain-loop.webm.asset.json";
+import rain from "@/assets/mystic-paint-loop.mp4.asset.json";
+import rainWebm from "@/assets/mystic-paint-loop.webm.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
@@ -95,9 +95,9 @@ function FireHome() {
         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>Mystic Method</em> is a new type of creative agency.</h2></section>
         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we empower you<br />to do your best work.</h2></section>
     <div className="mystic-agency-stage">
+      <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
       <div className="mystic-project-card-motion">
-      <p className="mystic-agency-sub">Featured project</p>
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>

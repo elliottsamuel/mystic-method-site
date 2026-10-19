@@ -16,10 +16,10 @@ describe("featured project", () => {
   it("lands a little below centre before drifting", () => {
     expect(featuredProject(1200, 1000).rise).toBeGreaterThan(0);
   });
-  it("reveals the label on arrival and fades it on exit", () => {
+  it("reveals the label on arrival and fades it as the card drifts up", () => {
     expect(featuredProject(550, 1000).label).toBe(0);
     expect(featuredProject(1300, 1000).label).toBe(1);
-    expect(featuredProject(3450, 1000).label).toBe(0);
+    expect(featuredProject(2200, 1000).label).toBe(0);
   });
   it("scales the outgoing card to 70% while the signup arrives", () => {
     expect(featuredProject(3450, 1000)).toMatchObject({ cardScale: .7, cardOpacity: 0, signup: 1 });
