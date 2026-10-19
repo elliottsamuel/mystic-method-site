@@ -803,11 +803,11 @@
 .ember-smoke { position: absolute; inset: -10%; mix-blend-mode: screen; filter: grayscale(1) brightness(.75) blur(2px); opacity: calc(.1 + var(--quote, 0) * .32); animation: ember-drift 38s linear infinite alternate; pointer-events: none; }
 @keyframes ember-drift { from { transform: translate3d(-6%, 3%, 0) scale(1.1); } to { transform: translate3d(6%, -4%, 0) scale(1.2); } }
 .ember-opening { position: absolute; inset: 0; display: grid; place-items: center; opacity: var(--logo, 1); }
-.ember-opening h1 { width: min(94vw, 1250px); margin: 0; animation: ember-float 7s ease-in-out infinite; mix-blend-mode: screen; opacity: .92; filter: drop-shadow(0 0 26px oklch(0.72 0.16 55 / .35)); }
+.ember-opening h1 { width: min(94vw, 1250px); margin: 0; animation: ember-float 7s ease-in-out infinite; mix-blend-mode: difference; opacity: .95; }
 .ember-opening img { width: 100%; height: auto; display: block; }
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc((1 - var(--quote, 0)) * 30px - var(--quote-out, 0) * 40px)); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
+.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc((1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 26px - var(--quote-out, 0) * 40px)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: calc(var(--quote-drift, 0) * .06em); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
 .ember-quote p { margin: 0; display: flex; flex-direction: column; font-family: "Cormorant Infant", serif; font-size: clamp(2.4rem, 7vw, 6rem); line-height: 1.02; }
 .ember-quote em { color: oklch(0.82 0.13 65); }
 .ember-quote cite { display: block; margin-top: 1.6rem; font: 500 .85rem "DM Sans", sans-serif; letter-spacing: .35em; text-transform: uppercase; opacity: .7; font-style: normal; }
