@@ -802,6 +802,8 @@
 .relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
 .relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
 .relax-bg video { width: 100%; height: 100%; object-fit: cover; }
+.relax-bg .relax-pond-landscape { display: none; }
+@media (min-aspect-ratio: 4/5) { .relax-bg .relax-pond-portrait { display: none; } .relax-bg .relax-pond-landscape { display: block; } }
 .relax-player-wrap { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 2rem 1.5rem; display: grid; place-items: center; }
 .relax-player-card { --kumara-link-ink: oklch(.4 .05 320); width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: oklch(.99 .01 90); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: translateY(var(--player-drift, 0px)) rotate(.5deg); opacity: var(--player-fade, 1); will-change: transform, opacity; }
 .relax-kumara-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem; font: 400 .85rem "DM Sans", sans-serif; color: var(--kumara-link-ink); text-underline-offset: 4px; }
@@ -809,7 +811,7 @@
 .relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }
 .relax-player-card p { margin: 0 auto 1.5rem; max-width: 32ch; font: 400 1rem/1.55 "DM Sans", sans-serif; color: oklch(.4 .05 320); }
 .relax-audio { width: 100%; accent-color: oklch(.62 .22 350); }
-.relax-projects { position: relative; z-index: 1; margin-top: -250px; padding-top: 2.5rem; background: transparent; view-timeline-name: --relax-projects; }
+.relax-projects { position: relative; z-index: 1; margin-top: -250px; padding-top: 2.5rem; min-height: 115svh; background: transparent; view-timeline-name: --relax-projects; }
 .relax-projects-headline { margin-bottom: 3rem; }
 .relax-projects-headline em span { display: block; }
 .relax-lake-card::before { content: ""; position: absolute; inset: 0; z-index: 2; background: oklch(.86 .07 200); pointer-events: none; opacity: var(--relax-solid, 1); }

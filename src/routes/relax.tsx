@@ -5,6 +5,10 @@ import track from "@/assets/taste-of-kumara.mp3.asset.json";
 import lake from "@/assets/mystic-lake-loop.webm.asset.json";
 import water from "@/assets/relax-overhead-pond-loop.mp4.asset.json";
 import waterPoster from "@/assets/relax-overhead-pond-poster.jpg.asset.json";
+import waterWebm from "@/assets/relax-overhead-pond-loop.webm.asset.json";
+import wideWater from "@/assets/relax-overhead-pond-wide-loop.mp4.asset.json";
+import wideWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
+import widePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json";
 
 export const Route = createFileRoute("/relax")({
   head: () => ({ meta: [
@@ -47,7 +51,10 @@ function RelaxPage() {
   }, []);
   return (
     <main className="relax-page" ref={page}>
-      <div className="relax-bg" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto" poster={waterPoster.url}><source src={water.url} type="video/mp4" /></video></div>
+      <div className="relax-bg" aria-hidden="true">
+        <video className="relax-pond-portrait" muted loop playsInline autoPlay preload="auto" poster={waterPoster.url}><source src={waterWebm.url} type="video/webm" /><source src={water.url} type="video/mp4" /></video>
+        <video className="relax-pond-landscape" muted loop playsInline autoPlay preload="auto" poster={widePoster.url}><source src={wideWebm.url} type="video/webm" /><source src={wideWater.url} type="video/mp4" /></video>
+      </div>
       <section className="relax-player-wrap" aria-label="Listen to a taste of Kumara">
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
