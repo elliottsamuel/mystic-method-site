@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Start trail frames with first visibility, bring agency copy in earlier, and verify forward/reverse motion.
+- [x] Update agency, approach, and Take 5 copy with italic “we” and three distinct verb colors; log the prompt.
+
 - [x] Reduce desktop logo and remove the separate smoke layer.
 - [x] Widen trail framing, increase JPEG frame density, and slow scroll-driven travel.
 - [x] Preserve the paint palette with broad stroked motion and eliminate all final white gaps.

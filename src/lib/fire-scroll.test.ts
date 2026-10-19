@@ -40,8 +40,8 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(4.7, 1000).quote.exit).toBe(1);
   });
   it("gives agency and mystical copy the same drift speed as Blake", () => {
-    expect(homepageJourney(5.65, 1000).agency.drift).toBeCloseTo(blakeQuote((.72 + 1) / 4).drift);
-    expect(homepageJourney(8.95, 1000).mystical.drift).toBeCloseTo(homepageJourney(5.65, 1000).agency.drift);
+    expect(homepageJourney(5.4, 1000).agency.drift).toBeCloseTo(blakeQuote((.72 + 1) / 4).drift);
+    expect(homepageJourney(8.95, 1000).mystical.drift).toBeCloseTo(homepageJourney(5.4, 1000).agency.drift);
   });
   it("shows rain with the mystical line then returns to white for the project", () => {
     expect(homepageJourney(8.7, 1000).rain).toBe(1);
@@ -54,9 +54,19 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(8.9, 725)).toEqual(initial);
   });
   it("moves along the trail with scrolling and clears it when paint fills the frame", () => {
-    expect(homepageJourney(4.35, 1000).trailProgress).toBe(0);
-    expect(homepageJourney(6.25, 1000).trailProgress).toBeCloseTo(.375);
+    expect(homepageJourney(3.95, 1000).trailProgress).toBe(0);
+    expect(homepageJourney(6.05, 1000).trailProgress).toBeCloseTo(.375);
     expect(homepageJourney(8.15, 1000).trail).toBe(0);
+  });
+  it("moves the trail from its first hint of visibility", () => {
+    const first = homepageJourney(3.96, 1000);
+    expect(first.trail).toBeGreaterThan(0);
+    expect(first.trailProgress).toBeGreaterThan(0);
+    expect(homepageJourney(4, 1000).trailProgress).toBeGreaterThan(first.trailProgress);
+  });
+  it("starts the agency entrance earlier during the trail arrival", () => {
+    expect(homepageJourney(4.4, 1000).agency.reveal).toBe(0);
+    expect(homepageJourney(4.5, 1000).agency.reveal).toBeGreaterThan(0);
   });
   it("holds the completely painted frame without looping before fading it out", () => {
     expect(homepageJourney(7.45, 1000).paintProgress).toBe(0);

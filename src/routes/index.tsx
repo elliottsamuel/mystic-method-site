@@ -172,8 +172,8 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-        <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new type of creative agency.</h2></section>
-        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> empower <em>you</em><br />to do your best work.</h2></section>
+         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a modern spin on the concept of an ad agency.</h2></section>
+         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where <em>we</em> <span className="ember-empower">empower</span>, <span className="ember-equip">equip</span>, and <span className="ember-support">support</span> you in doing your best work.</h2></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
@@ -215,7 +215,7 @@ function RelaxationSignup() {
           <p className="mystic-relax-note">It's on its way. Check your inbox, close your eyes, and breathe.</p>
         ) : (
           <>
-            <p className="mystic-relax-note">Leave your email and we'll send you a free 5-minute guided relaxation meditation.</p>
+             <p className="mystic-relax-note">Learn the Mystic Method for free, and get a 5-minute guided relaxation meditation delivered to your inbox.</p>
             <form onSubmit={submit} noValidate={false}>
               <label className="sr-only" htmlFor="relax-email">Email address</label>
               <input id="relax-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@somewhere.com" autoComplete="email" />
