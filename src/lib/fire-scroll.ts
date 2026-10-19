@@ -36,10 +36,10 @@ export function homepageJourney(scroll: number, viewport: number) {
   return {
     opening: fireOpening(scroll),
     quote: blakeQuote(scroll / 4),
-    white: ease((scroll - 3.95) / .75),
+    white: ease((scroll - 4.7) / .2),
     agency: driftingCopy(scroll, 4.65),
     mystical: driftingCopy(scroll, 7.95),
-    trail: ease((scroll - 4.35) / .55) * (1 - ease((scroll - 7.45) / .7)),
+    trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 4.35) / 3.8) * .75,
     paintProgress: clamp((scroll - 7.45) / 1.5),
     rain: ease((scroll - 7.45) / .7) * (1 - ease((scroll - 10.7) / .75)),
