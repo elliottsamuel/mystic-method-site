@@ -770,7 +770,8 @@
 .mystic-prompts-footer a { color: var(--portal-ink); }
 @media (max-width: 640px) { .mystic-five-numeral { font-size: 280px; } }
 
-.mystic-agency { background: var(--portal-paper, oklch(.97 .025 310)); padding: 7rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mystic-agency { position: relative; background: var(--portal-paper, oklch(.97 .025 310)); padding: 4rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.mystic-agency::before { content: ""; position: absolute; left: 0; right: 0; top: -7vh; height: 7vh; background: var(--portal-paper, oklch(.97 .025 310)); }
 .mystic-agency-headline { margin: 0; max-width: 900px; font-family: "Cormorant Infant", serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.05; color: oklch(.25 .075 320); }
 .mystic-agency-headline span { font-style: italic; }
 .mystic-agency-headline em { display: block; margin-top: 1.75rem; font-style: italic; color: oklch(.62 .22 350); }
@@ -794,23 +795,33 @@
 .mystic-relax-card button { font-family: "DM Sans", sans-serif; border-radius: 12px 3px 14px 4px / 4px 14px 5px 12px; }
 .mystic-relax-error { margin: 1rem 0 0; font: 400 .85rem "DM Sans", sans-serif; color: oklch(.55 .2 25); }
 
-.relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; }
-.relax-player-wrap { padding: 6rem 1.5rem 2rem; display: flex; justify-content: center; }
+.relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
+.relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.relax-bg video { width: 100%; height: 100%; object-fit: cover; }
+.relax-player-wrap { position: relative; z-index: 1; min-height: calc(100svh - 130px); padding: 3rem 1.5rem 2rem; display: grid; place-items: center; }
 .relax-player-card { width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: oklch(.99 .01 90); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: rotate(.5deg); }
 .relax-player-icon { margin: 0 auto .5rem; color: oklch(.62 .22 350); }
 .relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }
 .relax-player-card p { margin: 0 auto 1.5rem; max-width: 32ch; font: 400 1rem/1.55 "DM Sans", sans-serif; color: oklch(.4 .05 320); }
 .relax-audio { width: 100%; accent-color: oklch(.62 .22 350); }
-.relax-projects { padding-top: 4rem; }
+.relax-projects { position: relative; z-index: 1; padding-top: 2.5rem; view-timeline-name: --relax-projects; }
+.relax-projects-headline { margin-bottom: 3rem; }
+.relax-projects-headline em { color: oklch(.98 .01 90); text-shadow: 0 2px 18px oklch(.2 .08 240 / .55); }
+@supports (animation-timeline: view()) {
+  .relax-bg { animation: relax-bg-out linear both; animation-timeline: --relax-projects; animation-range: entry 0% entry 55%; }
+  .relax-projects-headline em { animation: relax-head-pink linear both; animation-timeline: --relax-projects; animation-range: entry 0% entry 55%; }
+}
+@keyframes relax-bg-out { 0%, 45% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes relax-head-pink { 0%, 45% { color: oklch(.98 .01 90); text-shadow: 0 2px 18px oklch(.2 .08 240 / .55); } 100% { color: oklch(.62 .22 350); text-shadow: none; } }
 .relax-lake-card { cursor: default; }
 .relax-lake-card:hover { transform: none; box-shadow: 0 30px 60px -25px oklch(.25 .1 220 / .6); }
 .relax-lake-title { font-family: "Cormorant Infant", serif; font-style: italic; font-size: clamp(1.6rem, 4.5vw, 2rem); max-width: 16ch; }
 .relax-lake-title span { display: block; }
 .relax-projects-headline em { margin-top: 0; }
 @supports (animation-timeline: view()) {
-  .mystic-agency { animation: mystic-agency-in linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+  .mystic-agency { animation: mystic-agency-in linear both; animation-timeline: view(); animation-range: entry 0% entry 50%; }
 }
-@keyframes mystic-agency-in { from { opacity: 0; transform: translateY(18vh); } to { opacity: 1; transform: none; } }
+@keyframes mystic-agency-in { from { transform: translateY(6vh); } to { transform: none; } }
 .relax-lake-sub { position: relative; z-index: 1; max-width: 28ch; font: 400 .95rem/1.5 "DM Sans", sans-serif; opacity: .92; text-shadow: 0 2px 14px oklch(.1 .05 240 / .8); }
 
 /* Fire homepage */
@@ -826,7 +837,8 @@
 .ember-opening img { width: 100%; height: auto; display: block; opacity: var(--logo, 1); }
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
-.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc((1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 26px - var(--quote-out, 0) * 40px)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: calc(var(--quote-drift, 0) * .06em); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
+.ember-scroll { opacity: var(--cue, 1); transition: opacity .2s linear; }
+.ember-quote { position: absolute; inset: 0; display: grid; place-items: center; padding: 6vw; text-align: center; opacity: calc(var(--quote, 0) * (1 - var(--quote-out, 0))); transform: translateY(calc(6vh + (1 - var(--quote, 0)) * 30px - var(--quote-drift, 0) * 26px - var(--quote-out, 0) * 40px)) scale(calc(1 + var(--quote-drift, 0) * .04)); letter-spacing: calc(var(--quote-drift, 0) * .06em); filter: blur(calc((1 - var(--quote, 0)) * 10px + var(--quote-out, 0) * 10px)); color: oklch(0.96 0.02 80); pointer-events: none; }
 .ember-quote p { margin: 0; display: flex; flex-direction: column; font-family: "Cormorant Infant", serif; font-size: clamp(2.4rem, 7vw, 6rem); line-height: 1.02; }
 .ember-quote em { color: oklch(0.82 0.13 65); }
 .ember-quote cite { display: block; margin-top: 1.6rem; font: 500 .85rem "DM Sans", sans-serif; letter-spacing: .35em; text-transform: uppercase; opacity: .7; font-style: normal; }
