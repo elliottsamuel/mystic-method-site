@@ -8,7 +8,7 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import rain from "@/assets/mystic-rain.mp4.asset.json";
+import rain from "@/assets/mystic-rain-loop.mp4.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
