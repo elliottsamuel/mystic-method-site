@@ -66,7 +66,7 @@ function FireHome() {
     </main>
     <section className="mystic-agency" aria-label="About the Mystic Method">
       <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
-      <p className="mystic-agency-sub">Projects we're currently working on</p>
+      <p className="mystic-agency-sub">Featured projects</p>
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
