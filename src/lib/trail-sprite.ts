@@ -27,7 +27,7 @@ export function createTrailSprite(canvas: HTMLCanvasElement, sprite: TrailSprite
     const width = sprite.width * scale, height = sprite.height * scale;
     context.drawImage(image, local % sprite.columns * sprite.width, Math.floor(local / sprite.columns) * sprite.height,
       sprite.width, sprite.height, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
-    canvas.dataset.frame = String(current);
+    canvas.dataset['frame'] = String(current);
     drawn = current;
   };
   images.forEach((image, index) => {
