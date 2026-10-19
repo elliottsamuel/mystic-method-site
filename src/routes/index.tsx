@@ -8,15 +8,18 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import paintPortrait from "@/assets/mystic-dense-splats-portrait.mp4.asset.json";
-import paintLandscape from "@/assets/mystic-dense-splats-landscape.mp4.asset.json";
-import paintPortraitWebm from "@/assets/mystic-dense-portrait.webm.asset.json";
-import paintLandscapeWebm from "@/assets/mystic-dense-landscape.webm.asset.json";
-import paintPortraitPoster from "@/assets/mystic-dense-portrait.jpg.asset.json";
-import paintLandscapePoster from "@/assets/mystic-dense-landscape.jpg.asset.json";
-import trail from "@/assets/mystic-trail-scroll.mp4.asset.json";
-import trailWebm from "@/assets/mystic-trail-scroll.webm.asset.json";
-import trailPoster from "@/assets/mystic-trail-poster.jpg.asset.json";
+import paintPortrait from "@/assets/mystic-white-paint-portrait.mp4.asset.json";
+import paintLandscape from "@/assets/mystic-white-paint-landscape.mp4.asset.json";
+import paintPortraitWebm from "@/assets/mystic-white-paint-portrait.webm.asset.json";
+import paintLandscapeWebm from "@/assets/mystic-white-paint-landscape.webm.asset.json";
+import paintPortraitPoster from "@/assets/mystic-white-paint-portrait.jpg.asset.json";
+import paintLandscapePoster from "@/assets/mystic-white-paint-landscape.jpg.asset.json";
+import trail from "@/assets/mystic-aerial-mountain-trail.mp4.asset.json";
+import trailWebm from "@/assets/mystic-aerial-mountain-trail.webm.asset.json";
+import trailPoster from "@/assets/mystic-aerial-mountain-trail.jpg.asset.json";
+import trailPortrait from "@/assets/mystic-aerial-mountain-trail-portrait.mp4.asset.json";
+import trailPortraitWebm from "@/assets/mystic-aerial-mountain-trail-portrait.webm.asset.json";
+import trailPortraitPoster from "@/assets/mystic-aerial-mountain-trail-portrait.jpg.asset.json";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
@@ -118,11 +121,33 @@ function FireHome() {
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const fitAgency = () => {
+      const heading = scene.current?.querySelector<HTMLElement>(".ember-agency-copy h2");
+      const name = heading?.querySelector("em");
+      if (!heading || !name) return;
+      const context = document.createElement("canvas").getContext("2d");
+      if (!context) return;
+      const font = getComputedStyle(name);
+      context.font = `${font.fontStyle} ${font.fontWeight} 144px ${font.fontFamily}`;
+      const width = context.measureText(name.textContent || "").width;
+      if (width > 0) heading.style.setProperty("--agency-font-size", `${144 * heading.clientWidth / (width * 1.04)}px`);
+    };
     const measure = () => {
       viewport = scene.current?.clientHeight || window.innerHeight;
+      fitAgency();
+      const wide = window.innerWidth / viewport >= .8;
+      const hiking = trailVideo.current;
+      if (hiking) {
+        const webm = hiking.canPlayType('video/webm; codecs="vp9"') !== "";
+        const asset = wide ? (webm ? trailWebm : trail) : (webm ? trailPortraitWebm : trailPortrait);
+        if (hiking.getAttribute("src") !== asset.url) {
+          hiking.src = asset.url;
+          hiking.poster = (wide ? trailPoster : trailPortraitPoster).url;
+          hiking.load();
+        }
+      }
       const video = paintVideo.current;
       if (video) {
-        const wide = window.innerWidth / viewport >= .8;
         const webm = video.canPlayType('video/webm; codecs="vp9"') !== "";
         const asset = wide ? (webm ? paintLandscapeWebm : paintLandscape) : (webm ? paintPortraitWebm : paintPortrait);
         if (video.getAttribute("src") !== asset.url) {
@@ -138,6 +163,7 @@ function FireHome() {
     const observer = new ResizeObserver(measure);
     if (scene.current) observer.observe(scene.current);
     measure(); update();
+    void document.fonts.ready.then(() => { if (scene.current) fitAgency(); });
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
     return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); paintVideo.current?.removeEventListener("timeupdate", revealPaint); paintVideo.current?.removeEventListener("ended", finishPaint); cancelAnimationFrame(frame); };
   }, []);
