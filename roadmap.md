@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Fade fire to white, drift agency copy into a full-screen rain interlude, and return to white.
+- [x] Smooth the featured card rise, hold for one scroll then drift, and vertically center Take Five.
+- [x] Verify the revised journey forward/backward on phone and desktop and log the exact prompt.
+
 - [x] Replace all workshop visuals with an immersive long-grass prairie.
 - [x] Turn the five choices into subtly varied dark leaf forms layered among moving grass.
 - [x] Add a full-screen leaf zoom transition while preserving each choice’s behavior.

@@ -8,13 +8,15 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
-import { blakeQuote, fireOpening, featuredProject } from "@/lib/fire-scroll";
+import rain from "@/assets/mystic-rain-loop.mp4.asset.json";
+import rainWebm from "@/assets/mystic-rain-loop.webm.asset.json";
+import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
-    { title: "The Mystic Method — Glass and Fire" },
-    { name: "description", content: "A glass Mystic Method logo floats in firelight before William Blake's words on imagination." },
-    { property: "og:title", content: "The Mystic Method — Glass and Fire" },
+    { title: "The Mystic Method — Imagine Something New" },
+    { name: "description", content: "A new type of creative agency. Explore imagination, discover Currents, and take five with a guided relaxation." },
+    { property: "og:title", content: "The Mystic Method — Imagine Something New" },
     { property: "og:description", content: "What is now proved was once only imagined." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -27,59 +29,52 @@ const clamp = (v: number) => Math.max(0, Math.min(1, v));
 function FireHome() {
   const wrap = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
-  const stage = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
   const signup = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video").forEach((v) => { v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
     let frame = 0;
-    let travel = 0;
-    const measure = () => {
-      const f = feature.current, el = scene.current;
-      const card = f?.querySelector<HTMLElement>(".mystic-project-card-motion");
-      if (f && el && card) travel = f.offsetTop + card.offsetTop + card.offsetHeight / 2 - el.clientHeight / 2;
-    };
+    let viewport = window.innerHeight;
     const update = () => {
       frame = 0;
       const el = scene.current, w = wrap.current;
       if (!el || !w) return;
-      const vh = el.clientHeight;
-      const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
-      const st = stage.current, f = feature.current;
-      if (st && f) {
-        const motion = featuredProject(-st.getBoundingClientRect().top, vh, travel);
-        st.style.setProperty("--agency-fade", String(motion.headline));
-        st.style.setProperty("--feature-rise", `${motion.rise}px`);
-        st.style.setProperty("--feature-label", String(motion.label));
-        st.style.setProperty("--feature-opacity", String(motion.cardOpacity));
-        st.style.setProperty("--feature-scale", String(motion.cardScale));
-        st.style.setProperty("--signup-opacity", String(motion.signup));
-        st.style.setProperty("--signup-rise", `${(1 - motion.signup) * vh}px`);
-        st.style.setProperty("--agency-hold", `${motion.duration}px`);
-        if (signup.current) signup.current.inert = motion.signup < .1;
-        f.inert = motion.cardOpacity < .1;
-      }
+      const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
+      const motion = homepageJourney(scroll, viewport);
       const s = el.style;
-      s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
-      s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
-      const logo = fireOpening(Math.max(0, -w.getBoundingClientRect().top / vh));
-      s.setProperty("--logo", String(logo.opacity));
-      s.setProperty("--logo-scale", String(logo.scale));
-      s.setProperty("--cue", String(1 - clamp(p / .05)));
-      const quote = blakeQuote(p);
-      s.setProperty("--quote", String(quote.reveal));
-      s.setProperty("--quote-out", String(quote.exit));
-      s.setProperty("--quote-drift", String(quote.drift));
+      s.setProperty("--fire-scale", String(1 + clamp(scroll / 2.2) * 1.6));
+      s.setProperty("--fire-dark", String(clamp((scroll - .32) / 1.6)));
+      s.setProperty("--logo", String(motion.opening.opacity));
+      s.setProperty("--logo-scale", String(motion.opening.scale));
+      s.setProperty("--cue", String(1 - clamp(scroll / .2)));
+      s.setProperty("--white", String(motion.white));
+      s.setProperty("--rain", String(motion.rain));
+      for (const [prefix, copy] of [["quote", motion.quote], ["agency", motion.agency], ["mystical", motion.mystical]] as const) {
+        s.setProperty(`--${prefix}`, String(copy.reveal));
+        s.setProperty(`--${prefix}-out`, String(copy.exit));
+        s.setProperty(`--${prefix}-drift`, String(copy.drift));
+      }
+      s.setProperty("--feature-rise", `${motion.project.rise}px`);
+      s.setProperty("--feature-label", String(motion.project.label));
+      s.setProperty("--feature-opacity", String(motion.project.cardOpacity));
+      s.setProperty("--feature-scale", String(motion.project.cardScale));
+      s.setProperty("--signup-opacity", String(motion.project.signup));
+      s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
+      if (signup.current) signup.current.inert = motion.project.signup < .1;
+      if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
-    const observer = new ResizeObserver(() => { measure(); on(); });
-    if (feature.current) observer.observe(feature.current);
+    const measure = () => {
+      viewport = scene.current?.clientHeight || window.innerHeight;
+      wrap.current?.style.setProperty("--journey-height", `${(HOMEPAGE_SCROLL_LENGTH + 1) * viewport}px`);
+      on();
+    };
+    const observer = new ResizeObserver(measure);
     if (scene.current) observer.observe(scene.current);
     measure(); update();
-    void document.fonts.ready.then(() => { measure(); on(); });
-    addEventListener("scroll", on, { passive: true }); addEventListener("resize", on);
-    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", on); cancelAnimationFrame(frame); };
+    addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
+    return () => { observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
@@ -95,14 +90,14 @@ function FireHome() {
         <section className="ember-quote" aria-label="Inspiration">
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
-      </div>
-    </main>
-    <div className="mystic-agency-stage" ref={stage}>
-    <section className="mystic-agency" aria-label="About the Mystic Method">
-      <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
+        <div className="ember-white" aria-hidden="true" />
+        <div className="ember-rain" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={rainWebm.url} type="video/webm" /><source src={rain.url} type="video/mp4" /></video></div>
+        <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>Mystic Method</em> is a new type of creative agency.</h2></section>
+        <section className="ember-mystical-copy" aria-label="Our approach"><h2>Where we get<br />mystical.</h2></section>
+    <div className="mystic-agency-stage">
       <div className="mystic-agency-feature" ref={feature}>
-      <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-project-card-motion">
+      <p className="mystic-agency-sub">Featured project</p>
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
         <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
         <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
@@ -111,9 +106,9 @@ function FireHome() {
       </div>
       </div>
       <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
-    </section>
-    <div className="mystic-agency-hold" aria-hidden="true" />
     </div>
+      </div>
+    </main>
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
 }
