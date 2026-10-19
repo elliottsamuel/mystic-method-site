@@ -50,6 +50,7 @@ function FireHome() {
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
+    for (const v of [paintVideo.current, skyVideo.current, fireVideo.current]) if (v) { v.muted = true; v.setAttribute("muted", ""); v.setAttribute("playsinline", ""); }
     let spritePlayer: ReturnType<typeof createTrailSprite> | undefined;
     let spriteWide: boolean | undefined;
     let skyVisible = false;
@@ -147,7 +148,7 @@ function FireHome() {
       }
       const sky = skyVideo.current;
       if (sky) {
-        const webm = sky.canPlayType('video/webm; codecs="vp9"') !== "";
+        const webm = sky.canPlayType('video/mp4; codecs="avc1.640028"') === "";
         const asset = wide ? (webm ? skyLandscapeWebm : skyLandscape) : (webm ? skyPortraitWebm : skyPortrait);
         if (sky.getAttribute("src") !== asset.url) {
           sky.src = asset.url;
@@ -157,7 +158,7 @@ function FireHome() {
       }
       const video = paintVideo.current;
       if (video) {
-        const webm = video.canPlayType('video/webm; codecs="vp9"') !== "";
+        const webm = video.canPlayType('video/mp4; codecs="avc1.640028"') === "";
         const asset = wide ? (webm ? paintLandscapeWebm : paintLandscape) : (webm ? paintPortraitWebm : paintPortrait);
         if (video.getAttribute("src") !== asset.url) {
           video.src = asset.url;
