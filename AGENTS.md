@@ -21,6 +21,7 @@
 - Keep `/show` breathwork synchronized to three selectable patterns: a 5-count four-sided box, a 5/5/10 triangle, and a 5/5 horizontal line, with the live phase count centered.
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
 - Keep unavailable-choice rocks dark enough for white DM Sans copy, and style their signup forms with the homepage's tactile paper aesthetic without automatic field focus.
-- Drive the entire fire, white, rain, copy, project, and signup journey through one pure viewport-based fire-scroll timeline in one sticky scene; update scene duration only on resize, never during scrolling, to avoid layout feedback and preserve reverse motion.
+- Drive the fire, trail, paint, copy, project, and signup journey through one pure viewport-based timeline in one sticky scene; measure duration only on resize to preserve deterministic reverse motion without layout feedback.
+- Scrub trail and paint video time from the homepage timeline with coalesced seeks, hold the paint's final frame, and restart fire when it re-enters; this keeps media synchronized during forward and backward navigation.
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.

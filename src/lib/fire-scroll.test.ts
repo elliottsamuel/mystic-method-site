@@ -47,6 +47,20 @@ describe("continuous homepage journey", () => {
     homepageJourney(14.5, 725);
     expect(homepageJourney(8.9, 725)).toEqual(initial);
   });
+  it("moves along the trail with scrolling and clears it when paint fills the frame", () => {
+    expect(homepageJourney(4.35, 1000).trailProgress).toBe(0);
+    expect(homepageJourney(6.25, 1000).trailProgress).toBeCloseTo(.5);
+    expect(homepageJourney(8.15, 1000).trail).toBe(0);
+  });
+  it("holds the completely painted frame without looping before fading it out", () => {
+    expect(homepageJourney(7.45, 1000).paintProgress).toBe(0);
+    expect(homepageJourney(8.2, 1000).paintProgress).toBeCloseTo(.5);
+    expect(homepageJourney(8.95, 1000).paintProgress).toBeCloseTo(1);
+    expect(homepageJourney(10.7, 1000)).toMatchObject({ paintProgress: 1, rain: 1 });
+    expect(homepageJourney(11.45, 1000)).toMatchObject({ paintProgress: 1, rain: 0 });
+    homepageJourney(11.45, 1000);
+    expect(homepageJourney(8.2, 1000).paintProgress).toBeCloseTo(.5);
+  });
 });
 
 describe("Blake quote", () => {

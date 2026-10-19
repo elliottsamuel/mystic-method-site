@@ -1,5 +1,10 @@
 # Roadmap
 
+- [x] Confirm and retain the original centered Currents text formatting from its first appearance.
+- [x] Replace faded looping paint with full-frame saturated paint, white selectively italic copy, and a held final frame.
+- [x] Add a scroll-driven overhead trail behind the revised agency statement and restart fire on return.
+- [x] Verify forward/backward playback and presentation on phone and desktop; record this prompt.
+
 - [x] Fade fire to white, drift agency copy into a full-screen rain interlude, and return to white.
 - [x] Smooth the featured card rise, hold for one scroll then drift, and vertically center Take Five.
 - [x] Verify the revised journey forward/backward on phone and desktop and log the exact prompt.
