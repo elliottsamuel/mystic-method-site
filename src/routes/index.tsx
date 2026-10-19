@@ -41,6 +41,7 @@ function FireHome() {
       s.setProperty("--logo", String(1 - clamp(p / .22)));
       s.setProperty("--quote", String(clamp((p - .32) / .22)));
       s.setProperty("--quote-out", String(clamp((p - .88) / .12)));
+      s.setProperty("--quote-drift", String(clamp((p - .32) / .68)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
