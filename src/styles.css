@@ -773,7 +773,7 @@
 .mystic-agency { background: var(--portal-paper, oklch(.97 .025 310)); padding: 7rem 1.5rem 5rem; display: flex; flex-direction: column; align-items: center; text-align: center; }
 .mystic-agency-headline { margin: 0; max-width: 900px; font-family: "Cormorant Infant", serif; font-weight: 500; font-size: clamp(2.6rem, 7vw, 5.2rem); line-height: 1.05; color: oklch(.25 .075 320); }
 .mystic-agency-headline span { font-style: italic; }
-.mystic-agency-headline em { display: block; font-style: italic; color: oklch(.55 .16 340); }
+.mystic-agency-headline em { display: block; margin-top: 1.75rem; font-style: italic; color: oklch(.62 .22 350); }
 .mystic-agency-sub { margin: 3.5rem 0 1.75rem; font: 500 .8rem "DM Sans", sans-serif; letter-spacing: .32em; text-transform: uppercase; color: oklch(.45 .08 320); }
 .mystic-currents-card { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; width: min(420px, 100%); aspect-ratio: 4 / 5; border-radius: 28px; overflow: hidden; text-decoration: none; color: oklch(.98 .01 90); box-shadow: 0 30px 60px -25px oklch(.25 .1 220 / .6); transition: transform .35s ease, box-shadow .35s ease; }
 .mystic-currents-card:hover { transform: translateY(-6px) rotate(-1deg); box-shadow: 0 40px 80px -25px oklch(.25 .1 220 / .75); }
