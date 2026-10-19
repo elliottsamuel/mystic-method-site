@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 import flatLogo from "@/assets/mystic-wordmark-flat.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
@@ -35,10 +36,11 @@ function FireHome() {
       if (!el || !w) return;
       const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
       const s = el.style;
-      s.setProperty("--fire-scale", String(1 + clamp(p / .7) * 1.6));
-      s.setProperty("--fire-dark", String(clamp((p - .1) / .55)));
-      s.setProperty("--logo", String(1 - clamp(p / .35)));
-      s.setProperty("--quote", String(clamp((p - .5) / .35)));
+      s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
+      s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
+      s.setProperty("--logo", String(1 - clamp(p / .22)));
+      s.setProperty("--quote", String(clamp((p - .32) / .22)));
+      s.setProperty("--quote-out", String(clamp((p - .88) / .12)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -70,6 +72,43 @@ function FireHome() {
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
     </section>
+    <RelaxationSignup />
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
+}
+
+function RelaxationSignup() {
+  const [email, setEmail] = useState("");
+  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    if (!email.trim()) return;
+    setStatus("sending");
+    const { error } = await supabase.from("waitlist_signups").upsert(
+      { email: email.trim().toLowerCase(), interest: "guided-relaxation" },
+      { onConflict: "email,interest", ignoreDuplicates: true },
+    );
+    setStatus(error ? "error" : "done");
+  };
+  return (
+    <section className="mystic-relax" aria-label="Free guided relaxation">
+      <div className="mystic-relax-card">
+        <Sparkles className="mystic-relax-spark" size={26} strokeWidth={1.4} aria-hidden="true" />
+        <h2>Take five.</h2>
+        {status === "done" ? (
+          <p className="mystic-relax-note">It's on its way. Check your inbox, close your eyes, and breathe.</p>
+        ) : (
+          <>
+            <p className="mystic-relax-note">Leave your email and we'll send you a free five-minute guided relaxation.</p>
+            <form onSubmit={submit} noValidate={false}>
+              <label className="sr-only" htmlFor="relax-email">Email address</label>
+              <input id="relax-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@somewhere.com" autoComplete="email" />
+              <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to me"}</Button>
+            </form>
+            {status === "error" && <p className="mystic-relax-error" role="alert">Something went wrong — please try again.</p>}
+          </>
+        )}
+      </div>
+    </section>
+  );
 }
