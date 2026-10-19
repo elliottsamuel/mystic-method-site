@@ -2,7 +2,8 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import glassLogo from "@/assets/mystic-wordmark-glass.png";
+import flatLogo from "@/assets/mystic-wordmark-flat.png";
+import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
 import smoke from "@/assets/mystic-calm-smoke.webm.asset.json";
@@ -52,7 +53,7 @@ function FireHome() {
         <div className="ember-black" aria-hidden="true" />
         <div className="ember-smoke" aria-hidden="true"><video muted loop playsInline autoPlay preload="auto"><source src={smoke.url} type="video/webm" /></video></div>
         <section className="ember-opening" aria-label="The Mystic Method">
-          <h1><span className="sr-only">The Mystic Method</span><img src={glassLogo} alt="" width={1280} height={853} /></h1>
+          <h1><span className="sr-only">The Mystic Method</span><img src={flatLogo} alt="" width={1920} height={1088} /></h1>
           <Button variant="quiet" className="ember-scroll" aria-label="Scroll to the quote" onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
         </section>
         <section className="ember-quote" aria-label="Inspiration">
@@ -60,9 +61,14 @@ function FireHome() {
         </section>
       </div>
     </main>
-    <section className="mystic-five-wrap" aria-label="More from the Mystic Method">
-      <Link to="/5" className="mystic-five-card" aria-label="Open page 5"><span className="mystic-five-numeral" aria-hidden="true">5</span><span className="mystic-five-cta">Enter <ArrowUpRight size={15} /></span></Link>
-      <a href="https://whatiskumara.com" className="mystic-five-card mystic-k-card" aria-label="Explore Kumara"><span className="mystic-five-numeral mystic-k-letter" aria-hidden="true">K</span><span className="mystic-five-cta">Kumara <ArrowUpRight size={15} /></span></a>
+    <section className="mystic-agency" aria-label="About the Mystic Method">
+      <h2 className="mystic-agency-headline"><span>Mystic Method</span> is a new type of creative agency. <em>Where we get mystical.</em></h2>
+      <p className="mystic-agency-sub">Projects we're currently working on</p>
+      <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
+        <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={river.url} type="video/webm" /></video>
+        <span className="mystic-currents-copy">Currents is a productivity app that helps you attain enlightenment.</span>
+        <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
+      </a>
     </section>
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
