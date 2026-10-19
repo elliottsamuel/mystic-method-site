@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
+import { ArrowDown, ArrowUpRight, Sparkles } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { supabase } from "@/integrations/supabase/client";
 import flatLogo from "@/assets/mystic-wordmark-flat.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
@@ -35,10 +36,11 @@ function FireHome() {
       if (!el || !w) return;
       const p = clamp(-w.getBoundingClientRect().top / (w.offsetHeight - el.clientHeight));
       const s = el.style;
-      s.setProperty("--fire-scale", String(1 + clamp(p / .7) * 1.6));
-      s.setProperty("--fire-dark", String(clamp((p - .1) / .55)));
-      s.setProperty("--logo", String(1 - clamp(p / .35)));
-      s.setProperty("--quote", String(clamp((p - .5) / .35)));
+      s.setProperty("--fire-scale", String(1 + clamp(p / .55) * 1.6));
+      s.setProperty("--fire-dark", String(clamp((p - .08) / .4)));
+      s.setProperty("--logo", String(1 - clamp(p / .22)));
+      s.setProperty("--quote", String(clamp((p - .32) / .22)));
+      s.setProperty("--quote-out", String(clamp((p - .88) / .12)));
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -70,6 +72,7 @@ function FireHome() {
         <span className="mystic-currents-cta">catchacurrent.com <ArrowUpRight size={15} /></span>
       </a>
     </section>
+    <RelaxationSignup />
     <footer className="mystic-prompts-footer"><Link to="/prompts">Version history</Link></footer>
   </>;
 }
