@@ -28,6 +28,13 @@ function driftingCopy(scroll: number, start: number) {
   return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75) / .53) };
 }
 
+/** Overshooting pop for the three "That will help increase your" words. */
+function wordPop(scroll: number, start: number) {
+  const t = clamp((scroll - start) / .5);
+  const back = 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
+  return { t, opacity: clamp((scroll - start) / .18), scale: .5 + .5 * back, rise: (1 - t) * 34 };
+}
+
 export const HOMEPAGE_SCROLL_LENGTH = 14.45;
 /** Project card rises over the paint while the mystical line exits (10.7–11.23). */
 export const PROJECT_START = 10.4;
@@ -39,7 +46,7 @@ export function homepageJourney(scroll: number, viewport: number) {
     quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
     agency: driftingCopy(scroll, 4.4),
-    mystical: driftingCopy(scroll, 7.95),
+    mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.7), wordPop(scroll, 9.3), wordPop(scroll, 9.9)] },
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 3.95) / 4.2) * .75,
     // Slow start that accelerates; the frames themselves also speed up near the end.
