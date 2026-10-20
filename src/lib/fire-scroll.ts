@@ -25,7 +25,7 @@ export function blakeQuote(progress: number) {
 
 function driftingCopy(scroll: number, start: number, hold = 0) {
   const elapsed = scroll - start;
-  return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / (3.28 + hold)), exit: clamp((elapsed - 2.75 - hold) / .53) };
+  return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75 - hold) / .53) };
 }
 
 /** Overshooting pop used by both "design thinking methodology" and "creativity, productivity, and impact". */

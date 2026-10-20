@@ -125,3 +125,9 @@ describe("credentials frame", () => {
     expect(homepageJourney(CREDENTIALS_START + 3.3, 1000).credentials.exit).toBe(1);
   });
 });
+
+import { homepageJourney as hj } from "./fire-scroll";
+import { it as it2, expect as ex2 } from "vitest";
+it2("holds the design thinking line on screen longer before it exits", () => {
+  ex2(hj(7.5, 1000).agency.exit).toBe(0);
+});
