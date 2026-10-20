@@ -95,7 +95,6 @@ describe("continuous homepage journey", () => {
     expect(mid[1].scale).toBeGreaterThan(1);
     expect(mid[2].t).toBe(0);
     expect(homepageJourney(10.6, 1000).mystical.increase[2].t).toBe(1);
-    expect(homepageJourney(9.7, 1000).mystical.increase[2]).toEqual(homepageJourney(9.7, 1000).mystical.increase[2]);
   });
 });
 
