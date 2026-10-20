@@ -17,8 +17,7 @@ import skyLandscapeWebm from "@/assets/mystic-prairie-loop-landscape.webm.asset.
 import skyPortraitWebm from "@/assets/mystic-prairie-loop-portrait.webm.asset.json";
 import skyLandscapePoster from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import skyPortraitPoster from "@/assets/mystic-prairie-loop-portrait.jpg.asset.json";
-import gustWebm from "@/assets/mystic-wind-gust.webm.asset.json";
-import gustMp4 from "@/assets/mystic-wind-gust.mp4.asset.json";
+import gustSprite from "@/assets/mystic-gust-sprite.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 import { credentialsAssembly } from "@/lib/credentials-motion";
@@ -48,7 +47,7 @@ function FireHome() {
   const trailCanvas = useRef<HTMLCanvasElement>(null);
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
-  const gustVideo = useRef<HTMLVideoElement>(null);
+  const gustCanvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -57,6 +56,7 @@ function FireHome() {
     let spriteWide: boolean | undefined;
     let skyVisible = false;
     let paintPlayer: ReturnType<typeof createTrailSprite> | undefined;
+    let gustPlayer: ReturnType<typeof createTrailSprite> | undefined;
     const play = (video: HTMLVideoElement | null) => {
       if (video && !reduce.matches && document.visibilityState === "visible") void video.play().catch(() => {});
     };
@@ -68,8 +68,6 @@ function FireHome() {
     };
     document.addEventListener("visibilitychange", resumeFire);
     addEventListener("pageshow", resumeFire);
-    let gustArmed = true;
-    let gustStarted = 0;
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
@@ -122,21 +120,9 @@ function FireHome() {
       s.setProperty("--signup-opacity", String(motion.project.signup));
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       if (signup.current) signup.current.inert = motion.project.signup < .1;
-      const gust = gustVideo.current;
-      let assembly = 0;
-      if (gust) {
-        if (motion.credentials.reveal > .02 && motion.credentials.exit < 1) {
-          if (gustArmed) { gustArmed = false; gustStarted = performance.now(); gust.currentTime = 0; if (!reduce.matches) void gust.play().catch(() => {}); }
-          const elapsed = (performance.now() - gustStarted) / 1000;
-          const duration = Number.isFinite(gust.duration) && gust.duration > 0 ? gust.duration : 8;
-          const playback = gust.currentTime > 0 || !gust.paused ? gust.currentTime : elapsed;
-          assembly = credentialsAssembly(playback, duration, reduce.matches);
-          if (reduce.matches) gust.pause();
-          if (assembly < 1) frame = requestAnimationFrame(update);
-        } else { gustArmed = true; gust.pause(); }
-      }
-      s.setProperty("--cred-assembly", String(assembly));
-      if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
+      gustPlayer?.update(motion.gustProgress);
+      s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
+      if (credBadge.current) { const hide = (motion.agency.increase[1]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -176,11 +162,14 @@ function FireHome() {
           spritePlayer = createTrailSprite(canvas, wide ? trailLandscapeSprite : trailPortraitSprite);
           paintPlayer?.destroy();
           if (paintCanvas.current) paintPlayer = createTrailSprite(paintCanvas.current, wide ? paintLandscapeSprite : paintPortraitSprite);
+          gustPlayer?.destroy();
+          if (gustCanvas.current) gustPlayer = createTrailSprite(gustCanvas.current, gustSprite);
           spriteWide = wide;
         }
         const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
         spritePlayer?.resize(Math.round(canvas.clientWidth * ratio), Math.round(viewport * ratio));
         paintPlayer?.resize(Math.round(canvas.clientWidth * ratio), Math.round(viewport * ratio));
+        gustPlayer?.resize(Math.round(canvas.clientWidth * ratio), Math.round(viewport * ratio));
       }
       const sky = skyVideo.current;
       if (sky) {
@@ -201,7 +190,7 @@ function FireHome() {
     void document.fonts.ready.then(() => { if (scene.current) measure(); });
     reduce.addEventListener("change", measure);
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { spritePlayer?.destroy(); paintPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
+    return () => { spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
@@ -222,7 +211,7 @@ function FireHome() {
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
-         <div className="ember-gust" aria-hidden="true"><video ref={gustVideo} muted playsInline preload="auto"><source src={gustWebm.url} type="video/webm" /><source src={gustMp4.url} type="video/mp4" /></video></div>
+         <div className="ember-gust" aria-hidden="true"><canvas ref={gustCanvas} /></div>
          <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><h2 className="ember-cred-poster" aria-label={CRED_TEXT}><WindWords /></h2></section>
          <Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</Button>
     <div className="mystic-agency-stage">

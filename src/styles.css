@@ -901,7 +901,7 @@
 .mystic-relax-card button[type="submit"]:hover { background: oklch(.54 .22 350); }
 .ember-mystical-copy .ember-tied-and { opacity: var(--w3, 0); }
 .ember-gust { position: absolute; inset: 0; pointer-events: none; opacity: calc(min(1, var(--cred, 0) * 2.5) * (1 - var(--cred-out, 0)) * (1 - clamp(0, (var(--cred-assembly, 0) - .95) * 20, 1))); }
-.ember-gust video { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
+.ember-gust canvas { width: 100%; height: 100%; display: block; mix-blend-mode: multiply; }
 /* Poster palette stays scoped to the current homepage. */
 .ember-cred-copy {
   --poster-ink: oklch(.2 .03 290); --poster-red: oklch(.6 .22 25);
@@ -916,6 +916,7 @@
 .ember-poster-row { display: flex; align-items: baseline; justify-content: center; gap: .14em; width: max-content; font-size: var(--row-size, 24px); line-height: .8; white-space: nowrap;
   transform: translate3d(calc((var(--cred-drift, 0) - .35) * var(--dir, 1) * 1.6%), calc(var(--cred-drift, 0) * var(--dir, 1) * -.04em), 0); }
 .ember-poster-row:nth-child(2) { margin-top: -.06em; }
+.ember-poster-row:nth-child(3) { margin-top: .16em; }
 .cp-roman { font-style: normal; }
 .cp-heavy { font-family: var(--font-condensed); font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; }
 .cp-serif { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
@@ -927,7 +928,7 @@
   --in: clamp(0, calc((var(--cred-assembly, 0) - var(--k) * .7) / .3), 1);
   --out: clamp(0, calc((var(--cred-out, 0) - (1 - var(--k)) * .45) / .55), 1);
   opacity: calc(var(--in) * 4 * (1 - var(--out)));
-  transform: translate3d(calc((1 - var(--in)) * (1 - var(--in)) * -70vw + var(--out) * var(--out) * 80vw), calc((1 - var(--in)) * (1 - var(--in)) * -40svh + (1 - var(--in)) * -18px * var(--wob) + var(--out) * -40px * var(--wob)), 0) rotate(calc((1 - var(--in)) * -24deg * var(--wob) + var(--out) * 28deg * var(--wob)));
+  transform: translate3d(calc((1 - var(--in)) * (1 - var(--in)) * -95vw + var(--out) * var(--out) * 80vw), calc((1 - var(--in)) * (1 - var(--in)) * -55svh + (1 - var(--in)) * -18px * var(--wob) + var(--out) * -40px * var(--wob)), 0) rotate(calc((1 - var(--in)) * -24deg * var(--wob) + var(--out) * 28deg * var(--wob)));
   filter: blur(calc((1 - var(--in)) * 4px + var(--out) * 6px)); }
 .ember-def-badge { --badge-pink: oklch(.58 .26 350); --badge-paper: oklch(1 0 0 / .92); pointer-events: auto; position: absolute; z-index: 5; left: 0; right: 0; margin-inline: auto; width: fit-content; translate: none; bottom: max(1.75rem, env(safe-area-inset-bottom)); height: auto; padding: .3rem .75rem; border-radius: 999px; border: 0; background: oklch(1 0 0); color: var(--badge-pink); font: 500 .7rem var(--font-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer; opacity: 1; transform: translateY(calc(100% + 3rem)); transition: transform .45s cubic-bezier(.5,0,.75,0), background .2s; }
 .ember-def-badge[data-shown="true"] { transform: none; transition: transform .55s cubic-bezier(.2,1.5,.4,1), background .2s; }
