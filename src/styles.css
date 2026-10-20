@@ -946,7 +946,7 @@
 @keyframes ember-def-fade { from { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
   .ember-gust { display: none; }
-  .ember-cred-copy, .ember-wind { transform: none; filter: none; }
+  .ember-cred-copy, .ember-wind, .ember-poster-row { transform: none; filter: none; }
   .ember-wind { opacity: calc(1 - var(--cred-out, 0)); }
   .ember-pop-word { transform: none; }
   .ember-def-card, .ember-def-backdrop { animation: ember-def-fade .12s linear both; transition: none; }
