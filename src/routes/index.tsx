@@ -1,8 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { supabase } from "@/integrations/supabase/client";
+import { PracticeInvitation } from "@/components/practice-invitation";
 import flatLogo from "@/assets/mystic-wordmark-flat.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
@@ -225,7 +225,7 @@ function FireHome() {
       </a>
       </div>
       </div>
-      <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
+       <div className="mystic-signup-motion" ref={signup} inert><PracticeInvitation /></div>
     </div>
         {defOpen && <DefinitionCard onClose={() => setDefOpen(false)} />}
         <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
@@ -308,37 +308,3 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
   </div>;
 }
 
-function RelaxationSignup() {
-  const [email, setEmail] = useState("");
-  const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
-  const submit = async (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault();
-    if (!email.trim()) return;
-    setStatus("sending");
-    const { error } = await supabase.from("waitlist_signups").upsert(
-      { email: email.trim().toLowerCase(), interest: "guided-relaxation" },
-      { onConflict: "email,interest", ignoreDuplicates: true },
-    );
-    setStatus(error ? "error" : "done");
-  };
-  return (
-    <section className="mystic-relax" aria-label="Free guided relaxation">
-      <div className="mystic-relax-card">
-        <h2>Take 5.</h2>
-        {status === "done" ? (
-          <p className="mystic-relax-note">It's on its way. Check your inbox, close your eyes, and breathe.</p>
-        ) : (
-          <>
-             <p className="mystic-relax-note">Learn the Mystic Method for free, and get a 5-minute guided relaxation meditation delivered to your inbox.</p>
-            <form onSubmit={submit} noValidate={false}>
-              <label className="sr-only" htmlFor="relax-email">Email address</label>
-              <input id="relax-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} placeholder="you@somewhere.com" autoComplete="email" />
-              <Button type="submit" disabled={status === "sending"}>{status === "sending" ? "Sending…" : "Send it to me now, please!"}</Button>
-            </form>
-            {status === "error" && <p className="mystic-relax-error" role="alert">Something went wrong — please try again.</p>}
-          </>
-        )}
-      </div>
-    </section>
-  );
-}

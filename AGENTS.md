@@ -31,3 +31,4 @@
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.
 - Keep the standalone practice journey in its own route and scoped stylesheet, with session-only answers and direct verbatim recap; reuse the existing general waitlist for signup without transmitting journal answers, so private reflections stay on-device until report delivery is explicitly added.
+- Share practice-area definitions between the homepage invitation and validated practice search parameters; scope session reflections by area so each selection opens its matching journey without mixing answers.
