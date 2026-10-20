@@ -182,7 +182,7 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan">design</span> <span className="ember-word-coral">thinking</span> <span className="ember-word-pink">methodology</span></h2></section>
+         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>That will help increase your:</h2><ul className="ember-increase-words" aria-label="What it increases"><li>Creativity</li><li>Productivity</li><li>&amp; Impact</li></ul></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
