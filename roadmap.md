@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Replace the final homepage signup with five goal-area choices, contextual feedback and selection-gated Continue; tailor the practice opening and verify the journey.
+- [x] Replace the final homepage signup with five goal-area choices, contextual feedback and selection-gated Continue; tailor the practice opening and verify the journey.
 
 - [x] Refresh the alpine trail imagery without changing scroll timing or frame density; soften the badge entrance and verify both layouts.
 
