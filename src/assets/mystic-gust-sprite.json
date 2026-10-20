@@ -1,0 +1,75 @@
+{
+  "width": 640,
+  "height": 360,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 96,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "d4d57b99-4280-4282-a72c-99858451615f",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d4d57b99-4280-4282-a72c-99858451615f/mystic-gust-sprite-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d4d57b99-4280-4282-a72c-99858451615f/mystic-gust-sprite-0.jpg",
+      "original_filename": "mystic-gust-sprite-0.jpg",
+      "size": 62425,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:02Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "78633f9e-1b11-406f-b094-e8bb6d8a12ea",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/78633f9e-1b11-406f-b094-e8bb6d8a12ea/mystic-gust-sprite-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/78633f9e-1b11-406f-b094-e8bb6d8a12ea/mystic-gust-sprite-1.jpg",
+      "original_filename": "mystic-gust-sprite-1.jpg",
+      "size": 162444,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:06Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "7b6c2055-c22d-4788-84a6-8fc14519ddc9",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/7b6c2055-c22d-4788-84a6-8fc14519ddc9/mystic-gust-sprite-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/7b6c2055-c22d-4788-84a6-8fc14519ddc9/mystic-gust-sprite-2.jpg",
+      "original_filename": "mystic-gust-sprite-2.jpg",
+      "size": 248909,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:10Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "13717a21-7547-41ad-ae39-621117c47f8c",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/13717a21-7547-41ad-ae39-621117c47f8c/mystic-gust-sprite-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/13717a21-7547-41ad-ae39-621117c47f8c/mystic-gust-sprite-3.jpg",
+      "original_filename": "mystic-gust-sprite-3.jpg",
+      "size": 247946,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:14Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "5ca0f905-1521-487f-92d3-da8cb7648f21",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/5ca0f905-1521-487f-92d3-da8cb7648f21/mystic-gust-sprite-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/5ca0f905-1521-487f-92d3-da8cb7648f21/mystic-gust-sprite-4.jpg",
+      "original_filename": "mystic-gust-sprite-4.jpg",
+      "size": 132587,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:17Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "84c59e9c-8b23-4c07-acbe-6dc47737e574",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/84c59e9c-8b23-4c07-acbe-6dc47737e574/mystic-gust-sprite-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/84c59e9c-8b23-4c07-acbe-6dc47737e574/mystic-gust-sprite-5.jpg",
+      "original_filename": "mystic-gust-sprite-5.jpg",
+      "size": 74195,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:05:21Z"
+    }
+  ]
+}
