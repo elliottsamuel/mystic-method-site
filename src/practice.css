@@ -108,3 +108,5 @@
 .practice-event-facts { list-style: none; padding: 0; margin: 0 0 22px; display: grid; gap: 10px; }
 .practice-event-facts li { position: relative; padding-left: 22px; font-size: 15px; line-height: 1.5; }
 .practice-event-facts li::before { content: '✦'; position: absolute; left: 0; color: var(--practice-pink); }
+
+.practice-loading { display: grid; place-items: center; min-height: 40vh; color: var(--practice-white); }

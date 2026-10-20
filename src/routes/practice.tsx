@@ -1,10 +1,10 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, goalPhrase, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, PROGRAM_START_LABEL, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, PROGRAM_START_LABEL, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { getPracticeArea, practiceStorageKey } from "@/lib/practice-areas";
 import practiceCss from "@/practice.css?url";
@@ -44,14 +44,16 @@ function PracticePage() {
   const [editing, setEditing] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [summary, setSummary] = useState<{ for: string; text: string }>();
+  const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string }>();
   const [reflection, setReflection] = useState<{ headline: string; sentence: string } | null>();
-  const phrase = summary && summary.for === answers.goal.trim() ? summary.text : goalPhrase(answers.goal);
+  const phraseReady = !!summary && summary.for === answers.goal.trim();
+  const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
+  const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
   const baseStep = practiceSteps[step];
   const current = !baseStep ? undefined
     : step === 0 ? (area ? { ...baseStep, title: area.title, placeholder: area.placeholder } : baseStep)
-    : step === 1 ? { ...baseStep, title: `How would it feel to ${phrase} right now?` }
-    : { ...baseStep, title: `Where are you right now with ${phrase}?` };
+    : step === 1 ? { ...baseStep, title: `How would it feel to ${verb} right now?` }
+    : { ...baseStep, title: `Where are you right now with ${gerund}?` };
   const landscape: string = current?.landscape ?? "lake";
 
   useEffect(() => {
@@ -106,7 +108,7 @@ function PracticePage() {
     const goal = answers.goal.trim();
     if (ready !== storageKey || step === 0 || !goal || summary?.for === goal) return;
     let live = true;
-    void summarizeGoal({ data: { goal } }).then(r => { if (live && r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {});
+    void summarizeGoal({ data: { goal } }).then(r => { if (live) setSummary(r.ok ? { for: goal, ok: true, verb: r.verb, gerund: r.gerund } : { for: goal, ok: false }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
     return () => { live = false; };
   }, [ready, storageKey, step]);
 
@@ -146,18 +148,21 @@ function PracticePage() {
     </div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" className="practice-home" aria-label="Back to the home page"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {current ? <div className="practice-page" key={step}>
+      {current && step > 0 && !phraseReady ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Loading your next question</span></div>
+      : current ? <div className="practice-page" key={step}>
         <h1 tabIndex={-1} ref={heading}>{current.title}</h1>
         <form className="practice-form" onSubmit={advance}>
           <label htmlFor="practice-answer" className="sr-only">{current.prompt}</label>
           <div className="practice-field"><textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : undefined} aria-invalid={!!error} rows={4} />
           <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
-          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : step === practiceSteps.length - 1 ? "See my reflection" : "Continue"}<ArrowRight size={17} /></Button></div>
+          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></div>
         </form>
       </div> : <div className="practice-page practice-final">
-        <h1 tabIndex={-1} ref={heading} aria-busy={reflection === undefined}>{reflection?.headline ?? (reflection === undefined ? "Reflecting…" : "You can see it now. That’s where it starts.")}</h1>
-        <p className="practice-guidance">{reflection?.sentence ?? (reflection === undefined ? "\u00a0" : `You know where you are, where you’re going, and how it will feel to ${phrase}.`)}</p>
+        {reflection === undefined ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Writing your reflection</span></div> : <>
+          <h1 tabIndex={-1} ref={heading}>{reflection?.headline ?? "Every big change starts with a single step."}</h1>
+          <p className="practice-guidance">{reflection?.sentence ?? "In the workshop, you’ll get clear on what you want and find a natural way to move toward it."}</p>
+        </>}
         <section className="practice-event" aria-labelledby="event-title">
           <p className="practice-date">Free · Live · Starts {PROGRAM_START_LABEL}</p>
           <h2 id="event-title">Join the next Mystic Method workshop.</h2>
