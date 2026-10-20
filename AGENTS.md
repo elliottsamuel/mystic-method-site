@@ -27,6 +27,7 @@
 - Fade the looping cloud video behind signup from the same project exit timeline and pause it offscreen to avoid unnecessary decoding.
 - Choose portrait or landscape trail and paint footage by scene aspect ratio; preserve the aerial framing on mobile and hold the completed painting without looping. Keep paint copy opaque during its scene, with only scroll-driven drift and exit, so contrast against the footage reveals the words naturally.
 - Fit the agency headline using measured font metrics after fonts load and on resize, so the single-line name uses the available width without clipping or scroll-time layout changes.
+- Fit credentials poster rows using font metrics on resize/font readiness; synchronize their entrance to native gust playback, with a timed fallback and static reduced-motion treatment, while keeping their exit scroll-driven.
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.
 - Keep the standalone practice journey in its own route and scoped stylesheet, with session-only answers and direct verbatim recap; reuse the existing general waitlist for signup without transmitting journal answers, so private reflections stay on-device until report delivery is explicitly added.
