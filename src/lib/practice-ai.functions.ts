@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { parseGoalPhrases } from "./practice-phrases";
 
 async function ask(instructions: string, input: string, format?: object): Promise<string | undefined> {
   const key = process.env["LOVABLE_API_KEY"];
@@ -16,24 +17,19 @@ async function ask(instructions: string, input: string, format?: object): Promis
   } catch { return undefined; }
 }
 
-const phraseSchema = z.object({ makesSense: z.boolean(), verbPhrase: z.string(), gerundPhrase: z.string() });
-
 /**
- * Turns a goal into two grammatical fragments: a verb phrase for "How would it feel to … right now?"
- * and a gerund phrase for "Where are you right now with …?". Returns null fields for gibberish.
+ * Express the achieved outcome first, with grammatical forms for each question and recap.
  */
 export const summarizeGoal = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ goal: z.string().trim().min(1).max(4000) }).parse(input))
   .handler(async ({ data }) => {
     const text = await ask(
-      "The user wrote a goal. Decide whether it is a meaningful goal (makesSense=false for gibberish, random keys or nonsense). If meaningful, write: verbPhrase — a short second-person verb phrase (max 10 words, lowercase start unless proper noun, no time frame, no ending punctuation) that grammatically completes 'How would it feel to … right now?', e.g. 'get five private clients'; gerundPhrase — the same idea as a gerund phrase completing 'Where are you right now with …?', e.g. 'getting five private clients'. Keep the user's own wording where possible. If not meaningful, return empty strings.",
+      "The user wrote a goal. Return makesSense=false for gibberish, random keys, nonsense, instructions, or anything you cannot express naturally in ALL three forms. Otherwise give three short fragments (max 12 words each, lowercase start unless proper noun, no timeframe or ending punctuation): verbPhrase completes 'when you …', hypotheticalPhrase completes 'If you … today, how would you feel?' using the achieved state in the hypothetical past, and gerundPhrase names the desired outcome and completes both 'in relationship to …' and 'your intuitive path towards …'. For 'land five private clients': verbPhrase='land five private clients', hypotheticalPhrase='had five private clients', gerundPhrase='having five private clients'. For 'run a marathon': 'run a marathon', 'could run a marathon', 'running a marathon'. For 'feel connected to my spirituality': 'feel connected to your spirituality', 'felt connected to your spirituality', 'feeling connected to your spirituality'. Preserve meaning and quantities; never invent details. If any form cannot be grammatical, return makesSense=false and all empty strings.",
       data.goal,
-      { type: "json_schema", name: "goal_phrases", strict: true, schema: { type: "object", additionalProperties: false, required: ["makesSense", "verbPhrase", "gerundPhrase"], properties: { makesSense: { type: "boolean" }, verbPhrase: { type: "string" }, gerundPhrase: { type: "string" } } } },
+      { type: "json_schema", name: "goal_phrases", strict: true, schema: { type: "object", additionalProperties: false, required: ["makesSense", "verbPhrase", "gerundPhrase", "hypotheticalPhrase"], properties: { makesSense: { type: "boolean" }, verbPhrase: { type: "string" }, gerundPhrase: { type: "string" }, hypotheticalPhrase: { type: "string" } } } },
     );
     try {
-      const r = phraseSchema.parse(JSON.parse(text ?? ""));
-      const clean = (v: string) => v.trim().replace(/[?.!]+$/, "").replace(/^to\s+/i, "");
-      return r.makesSense && r.verbPhrase && r.gerundPhrase ? { ok: true as const, verb: clean(r.verbPhrase), gerund: clean(r.gerundPhrase) } : { ok: false as const };
+      return parseGoalPhrases(JSON.parse(text ?? ""));
     } catch { return { ok: false as const }; }
   });
 

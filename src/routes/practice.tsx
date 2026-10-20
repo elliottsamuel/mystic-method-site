@@ -44,7 +44,7 @@ function PracticePage() {
   const [editing, setEditing] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string }>();
+  const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
   const [reflection, setReflection] = useState<{ feeling: string } | null>();
   const phraseReady = !!summary && summary.for === answers.goal.trim();
   const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
@@ -52,8 +52,8 @@ function PracticePage() {
   const baseStep = practiceSteps[step];
   const current = !baseStep ? undefined
     : step === 0 ? (area ? { ...baseStep, title: area.title, placeholder: area.placeholder } : baseStep)
-    : step === 1 ? { ...baseStep, title: `How would it feel to ${verb} right now?` }
-    : { ...baseStep, title: `Where are you right now with ${gerund}?` };
+    : step === 1 ? { ...baseStep, title: summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
+    : { ...baseStep, title: summary?.ok ? `Describe where you are right now in relationship to ${gerund}.` : "Describe where you are right now in relationship to what you’d like to change." };
   const landscape: string = current?.landscape ?? "lake";
 
   useEffect(() => {
@@ -108,7 +108,7 @@ function PracticePage() {
     const goal = answers.goal.trim();
     if (ready !== storageKey || step === 0 || !goal || summary?.for === goal) return;
     let live = true;
-    void summarizeGoal({ data: { goal } }).then(r => { if (live) setSummary(r.ok ? { for: goal, ok: true, verb: r.verb, gerund: r.gerund } : { for: goal, ok: false }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
+    void summarizeGoal({ data: { goal } }).then(r => { if (live) setSummary(r.ok ? { for: goal, ok: true, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: goal, ok: false }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
     return () => { live = false; };
   }, [ready, storageKey, step]);
 
@@ -162,7 +162,7 @@ function PracticePage() {
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Writing your reflection</span></div> : <>
           <h1 tabIndex={-1} ref={heading}>{reflection && summary?.ok ? `We’ll also feel ${reflection.feeling} when you ${verb}. And we want to help you get there.` : summary?.ok ? `We can’t wait to see you ${verb}. And we want to help you get there.` : "Every big change starts with a single step. We want to help you take it."}</h1>
-          <p className="practice-guidance">{answers.present.trim() ? "Being clear on where you are now is the first step to getting there." : "Getting clear on what you want is the first step to getting there."}</p>
+          <p className="practice-guidance">You just completed step one of The Mystic Method. The next 4 steps will help you find your own intuitive path towards {summary?.ok ? gerund : "the outcome you want"}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
           <p className="practice-date">Free · Live · Starts {PROGRAM_START_LABEL}</p>

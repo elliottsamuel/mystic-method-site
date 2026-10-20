@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Extend the badge through credentials, brighten impact, remove the idle scroll-watch timeout and pointer-focus repositioning, and prevent nested scene scrolling.
+- [x] Replace wellbeing with spirituality; personalize outcome-first questions and step-one copy with validated generic fallbacks.
+- [x] Verify desktop/mobile first-touch selection, badge, scrolling, spirituality navigation, real AI client-goal flow and gibberish fallback; run targeted tests and record the prompt. Real-device Safari remains unverified.
+
 - [x] Recover failed practice module downloads; simulated blocked downloads, bounded automatic refresh, manual retry, and complete practice questions verified.
 
 - [x] Fix microphone dialog overflow and Safari speech startup; simulated live capture/retry and 320/402px/desktop dialogs verified. Real iPhone recognition remains unverified.

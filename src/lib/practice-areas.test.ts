@@ -3,9 +3,11 @@ import { canStartPractice, getPracticeArea, practiceAreas, practiceStorageKey } 
 
 describe("practice area selection", () => {
   it("offers five distinct areas", () => {
-    expect(practiceAreas.map(area => area.id)).toEqual(["personal", "business", "relationship", "career", "wellbeing"]);
+    expect(practiceAreas.map(area => area.id)).toEqual(["personal", "business", "relationship", "career", "spirituality"]);
   });
   it("requires a valid selection before continuing", () => {
+    expect(canStartPractice("spirituality")).toBe(true);
+    expect(canStartPractice("wellbeing")).toBe(false);
     expect(canStartPractice(undefined)).toBe(false);
     expect(canStartPractice("unknown")).toBe(false);
     for (const area of practiceAreas) expect(canStartPractice(area.id)).toBe(true);
