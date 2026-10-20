@@ -1,5 +1,6 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
+import type React from "react";
 import { ArrowLeft, ArrowRight, Check, Download, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -12,6 +13,7 @@ import lakePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json"
 import lakeMp4 from "@/assets/relax-overhead-pond-wide-loop.mp4.asset.json";
 import lakeWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
+import tornEdge from "@/assets/practice-torn-edge.png";
 import { DictationButton } from "@/components/dictation-button";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 
@@ -125,7 +127,7 @@ function PracticePage() {
         {landscape === "lake" ? <><source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" /></> : <source src={river.url} type="video/webm" />}
       </video>}
     </div>
-    <header className="practice-top"><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
+    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
       {step > 0 && <nav className="practice-progress" aria-label="Your practice progress">
         {practiceSteps.map((item, index) => <Button key={item.key} variant="quiet" className="practice-dot" disabled={index > step && !answers[item.key].trim()} aria-label={`Go to ${item.label}`} aria-current={index === step ? "step" : undefined} title={item.label} onClick={() => { setEditing(step === practiceSteps.length); go(index); }}>{index < step ? <Check size={12} /> : index + 1}</Button>)}
