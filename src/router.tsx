@@ -8,7 +8,8 @@ export const getRouter = () => {
   const router = createRouter({
     routeTree,
     context: { queryClient },
-    scrollRestoration: true,
+    // The homepage is one long scroll timeline: restoring/resetting its scroll during hydration yanked early scrollers back to the flames.
+    scrollRestoration: ({ location }) => location.pathname !== "/",
     defaultPreloadStaleTime: 0,
   });
 
