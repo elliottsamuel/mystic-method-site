@@ -231,10 +231,10 @@ function FireHome() {
 }
 
 const CRED_PHRASES: [string, string][] = [
-  ["The", "p-the"], ["Mystic", "p-mystic"], ["Method", "p-method"],
-  ["was created by a former", "p-small p-s1"], ["Tesla", "p-tesla"], ["designer", "p-designer"],
-  ["(turned Mystic),", "p-hand"], ["creative leader of over", "p-small p-s2"], ["25", "p-25"], ["years,", "p-years"],
-  ["and has been taught at the", "p-small p-s3"], ["Stanford", "p-stanford"], ["d.school.", "p-dschool"],
+  ["The", "cp-the"], ["Mystic", "cp-mystic"], ["Method", "cp-method"],
+  ["was created by a former", "cp-small cp-s1"], ["Tesla", "cp-tesla"], ["designer", "cp-designer"],
+  ["(turned Mystic),", "cp-hand"], ["creative leader of over", "cp-small cp-s2"], ["25", "cp-25"], ["years,", "cp-years"],
+  ["and has been taught at the", "cp-small cp-s3"], ["Stanford", "cp-stanford"], ["d.school.", "cp-dschool"],
 ];
 const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
 
@@ -243,11 +243,11 @@ function WindWords() {
   const count = CRED_PHRASES.reduce((sum, [text]) => sum + text.split(" ").length, 0);
   let index = 0;
   return <>
-    <span className="p-meta p-meta-l" aria-hidden="true">A brief origin story</span>
-    <span className="p-meta p-meta-r" aria-hidden="true">Nº 01</span>
-    <span className="p-rule p-rule-1" aria-hidden="true" /><span className="p-rule p-rule-2" aria-hidden="true" /><span className="p-rule p-rule-3" aria-hidden="true" />
-    <svg className="p-scribble" viewBox="0 0 200 30" aria-hidden="true"><path d="M4 20 C 40 8, 80 26, 120 14 S 180 10, 196 18" /></svg>
-    <svg className="p-loop" viewBox="0 0 200 160" aria-hidden="true"><path d="M150 22 C 90 -4, 14 20, 12 80 C 10 140, 120 156, 170 118 C 204 92, 190 30, 128 18" /></svg>
+    <span className="cp-meta cp-meta-l" aria-hidden="true">A brief origin story</span>
+    <span className="cp-meta cp-meta-r" aria-hidden="true">Nº 01</span>
+    <span className="cp-rule cp-rule-1" aria-hidden="true" /><span className="cp-rule cp-rule-2" aria-hidden="true" /><span className="cp-rule cp-rule-3" aria-hidden="true" />
+    <svg className="cp-scribble" viewBox="0 0 200 30" aria-hidden="true"><path d="M4 20 C 40 8, 80 26, 120 14 S 180 10, 196 18" /></svg>
+    <svg className="cp-loop" viewBox="0 0 200 160" aria-hidden="true"><path d="M150 22 C 90 -4, 14 20, 12 80 C 10 140, 120 156, 170 118 C 204 92, 190 30, 128 18" /></svg>
     {CRED_PHRASES.map(([text, cls]) => <span key={text} className={`ember-poster-row ${cls}`} aria-hidden="true">{text.split(" ").map((word, i, all) => {
       const k = index++;
       const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
