@@ -208,16 +208,21 @@ function FireHome() {
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); document.getElementById("try-mystic-method")?.focus({ preventScroll: true }); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
-        <h2 id="described-title">The story of this page, described</h2>
-        <p>This page is a scroll-driven film. Here is what sighted visitors see, in order.</p>
-        <p>A glowing glass logo reading The Mystic Method floats inside a crackling fireplace. As you scroll, the flames swell and fade to darkness.</p>
-        <blockquote><p>“What is now proved was once only imagined.” — William Blake</p></blockquote>
-        <p>The darkness gives way to a drone’s view gliding over a sunlit alpine trail, wildflowers on either side.</p>
-        <p>Over it, one word at a time: The Mystic Method is a design thinking methodology.</p>
-        <p>Thick, joyful brushstrokes of color sweep in until the whole screen is painted.</p>
-        <p>That will help increase your creativity, productivity, and impact.</p>
-        <p>A strong gust of wind blows across a white page, carrying words that land like a typographic poster: {CRED_TEXT}</p>
-        <p>The scene settles on a blue prairie sky with drifting clouds, a featured project, and an invitation to try the method yourself.</p>
+        <h2 id="described-title">Welcome. Close your eyes for a moment.</h2>
+        <p>This site is full of visual wizardry, and we didn’t want you to miss any of it. So I’m going to do my best to paint it for you, and you’ll do the rest. The Mystic Method is all about tapping into your imagination, so this is a perfect place to start. Ready? Picture this.</p>
+        <h3>Scene one: the fire</h3>
+        <p>It’s dark, and you’re sitting in front of a fireplace. Orange flames crackle and lick upward. Floating in the middle of the fire is our name, The Mystic Method, cut from glass, with the firelight glowing through each letter. As you move forward, the fire swells and grows until it fills everything around you… and then slowly fades into a soft, quiet black.</p>
+        <h3>Scene two: a whisper in the dark</h3>
+        <p>Out of that darkness, words drift up like smoke: “What is now proved was once only imagined.” The poet William Blake wrote that. Let it float there for a breath.</p>
+        <h3>Scene three: the trail</h3>
+        <p>Now you’re flying. Imagine you’re a bird gliding just above a mountain trail on a bright summer morning. Wildflowers sway on both sides, the peaks shine in the distance, and the path winds ahead of you. Over the view, one word at a time, a sentence appears: The Mystic Method is a design thinking methodology.</p>
+        <h3>Scene four: the paint</h3>
+        <p>Suddenly, giant paintbrushes sweep across your view. Thick, joyful strokes of pink, teal, coral and gold, faster and faster, until every inch is covered in color. Over the paint, more words pop in: That will help increase your creativity… your productivity… and your impact.</p>
+        <h3>Scene five: the gust</h3>
+        <p>The paint is swept away and you’re looking at a clean white page. Then, like the tornado in The Wizard of Oz, a huge gust of wind rushes through from left to right, carrying words that tumble and spin and land, one by one, into a bold poster: {CRED_TEXT}</p>
+        <h3>Scene six: the open sky</h3>
+        <p>Finally, everything opens up into a wide blue sky over a golden prairie, with clouds drifting slowly by. It’s calm. It’s spacious. This is where we invite you in.</p>
+        <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
         <div className="ember-fire" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
