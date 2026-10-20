@@ -14,7 +14,7 @@ import lakeWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 
 export const Route = createFileRoute("/practice")({
-  validateSearch: (search: Record<string, unknown>) => ({ area: getPracticeArea(search.area)?.id }),
+  validateSearch: (search: Record<string, unknown>) => ({ area: getPracticeArea(search["area"])?.id }),
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
     { title: "Practice — Clarify Your Destination | The Mystic Method" },
     { name: "description", content: "Practice Step One of The Mystic Method. Explore your goal, ideal outcome, inner destination, starting point, and the barriers in between." },
@@ -32,7 +32,7 @@ function PracticePage() {
   const storageKey = practiceStorageKey(areaId);
   const [answers, setAnswers] = useState<PracticeAnswers>(emptyPracticeAnswers);
   const [step, setStep] = useState(0);
-  const [ready, setReady] = useState(false);
+  const [ready, setReady] = useState<string>();
   const [error, setError] = useState("");
   const [email, setEmail] = useState("");
   const [signup, setSignup] = useState<"idle" | "sending" | "done">("idle");
@@ -44,7 +44,7 @@ function PracticePage() {
   const landscape = current?.landscape ?? "lake";
 
   useEffect(() => {
-    setReady(false);
+    setReady(undefined);
     setAnswers(emptyPracticeAnswers);
     setStep(0);
     setEditing(false);
@@ -61,11 +61,11 @@ function PracticePage() {
         if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => practiceAnswerSchema.safeParse(restored[item.key]).success)) setStep(parsed.step);
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
-    setReady(true);
+    setReady(storageKey);
   }, [storageKey]);
 
   useEffect(() => {
-    if (!ready) return;
+    if (ready !== storageKey) return;
     try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step })); } catch { /* Keep answers in memory if storage is unavailable. */ }
   }, [answers, step, ready, storageKey]);
 
