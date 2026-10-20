@@ -875,8 +875,8 @@
 .ember-mystical-copy .ember-word-cyan { --word: var(--w1, 0); --word-rise: var(--w1-rise, 34px); --word-scale: var(--w1-scale, .5); }
 .ember-mystical-copy .ember-word-coral { --word: var(--w2, 0); --word-rise: var(--w2-rise, 34px); --word-scale: var(--w2-scale, .5); }
 .ember-mystical-copy .ember-word-pink { --word: var(--w3, 0); --word-rise: var(--w3-rise, 34px); --word-scale: var(--w3-scale, .5); }
-.ember-agency-copy .ember-final-period { opacity: var(--aw3, 0); }
-.ember-mystical-copy .ember-final-period { opacity: var(--w3, 0); }
+.ember-agency-copy .ember-final-period { opacity: calc((var(--aw3, 0) - .97) * 34); }
+.ember-mystical-copy .ember-final-period { opacity: calc((var(--w3, 0) - .97) * 34); }
 .ember-mystical-copy h2 { max-width: 1080px; }
 @media (max-width: 640px) { .ember-mystical-copy h2 { font-size: 2.35rem; } }
 @media (prefers-reduced-motion: reduce) { .ember-opening h1 { animation: none; } .ember-agency-copy, .ember-mystical-copy { transform: none; filter: none; } }
@@ -900,13 +900,22 @@
 .mystic-relax-card button[type="submit"] { background: oklch(.6 .22 350); color: oklch(1 0 0); border: none; box-shadow: none; }
 .mystic-relax-card button[type="submit"]:hover { background: oklch(.54 .22 350); }
 .ember-mystical-copy .ember-tied-and { opacity: var(--w3, 0); }
-.ember-cred-copy { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.5rem; text-align: center; pointer-events: none; color: var(--homepage-copy); opacity: calc(var(--cred, 0) * (1 - var(--cred-out, 0))); transform: translate3d(0, calc(12svh + (1 - var(--cred, 0)) * 30px - var(--cred-drift, 0) * 26svh - var(--cred-out, 0) * var(--cred-out, 0) * 65svh), 0); filter: blur(calc((1 - var(--cred, 0)) * 10px + var(--cred-out, 0) * 10px)); }
-.ember-cred-copy h2 { font-family: var(--font-display); font-weight: 500; font-size: 3.4rem; line-height: 1.12; max-width: 980px; margin: 0 auto; color: oklch(0.2 0.03 290); }
+.ember-cred-copy { position: absolute; inset: 0; display: grid; place-items: center; padding: 1.25rem; text-align: center; pointer-events: none; overflow: hidden; opacity: calc(var(--cred, 0) * 8); transform: translate3d(0, calc(4svh - var(--cred-drift, 0) * 10svh), 0); }
+.ember-cred-copy h2 { font-family: var(--font-display); font-weight: 500; font-size: clamp(2.3rem, 5.4vw, 5.6rem); line-height: 1.06; max-width: 1280px; margin: 0 auto; color: oklch(0.2 0.03 290); letter-spacing: -.01em; }
 .ember-cred-copy h2 em { font-style: italic; }
-.ember-def-badge { pointer-events: auto; margin-top: 1.75rem; padding: .6rem 1.2rem; border-radius: 999px; border: 1.5px solid oklch(0.62 0.24 350); background: oklch(0.97 0.03 350); color: oklch(0.45 0.2 350); font: 600 .95rem var(--font-body, inherit); letter-spacing: .02em; cursor: pointer; transition: transform .2s, background .2s; }
+.ember-wind { display: inline-block; --in: clamp(0, calc((var(--cred, 0) - var(--k) * .5) / .5), 1); --out: clamp(0, calc((var(--cred-out, 0) - (1 - var(--k)) * .45) / .55), 1); opacity: calc(var(--in) - var(--out)); transform: translate3d(calc((1 - var(--in)) * (1 - var(--in)) * -70vw + var(--out) * var(--out) * 80vw), calc((1 - var(--in)) * -18px * var(--wob) + var(--out) * -40px * var(--wob)), 0) rotate(calc((1 - var(--in)) * -24deg * var(--wob) + var(--out) * 28deg * var(--wob))); filter: blur(calc((1 - var(--in)) * 6px + var(--out) * 6px)); }
+.ember-cred-tesla { color: oklch(0.6 0.22 25); font-weight: 700; }
+.ember-cred-mystic { color: oklch(0.58 0.26 350); font-style: italic; }
+.ember-cred-years { color: oklch(0.62 0.17 200); font-weight: 700; }
+.ember-cred-stanford { color: oklch(0.55 0.22 290); font-weight: 700; }
+.ember-def-badge { pointer-events: auto; margin-top: 1.4rem; padding: .35rem .8rem; border-radius: 999px; border: 1.5px solid oklch(0.62 0.24 350); background: oklch(0.97 0.03 350); color: oklch(0.45 0.2 350); font: 600 .78rem var(--font-body, inherit); letter-spacing: .03em; cursor: pointer; transition: transform .2s, background .2s; }
 .ember-def-badge:hover { transform: translateY(-2px) rotate(-1.5deg); background: oklch(0.93 0.07 350); }
 .ember-def-backdrop { position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1.25rem; background: oklch(0.15 0.03 290 / 0.35); backdrop-filter: blur(6px); animation: ember-def-fade .3s ease both; }
-.ember-def-card { position: relative; max-width: 520px; padding: 2.4rem 2rem 2rem; border-radius: 22px; background: linear-gradient(135deg, oklch(0.98 0.03 200), oklch(0.97 0.04 350) 55%, oklch(0.97 0.05 80)); color: oklch(0.2 0.03 290); box-shadow: 10px 10px 0 oklch(0.62 0.24 350), 0 30px 60px oklch(0.2 0.05 290 / 0.3); animation: ember-def-in .6s cubic-bezier(.2,1.4,.4,1) both; text-align: left; }
+.ember-def-card { position: relative; max-width: 520px; padding: 2.4rem 2rem 2rem; border-radius: 22px; background: linear-gradient(135deg, oklch(0.98 0.03 200), oklch(0.97 0.04 350) 55%, oklch(0.97 0.05 80)); color: oklch(0.2 0.03 290); box-shadow: 10px 10px 0 oklch(0.62 0.24 350), 0 30px 60px oklch(0.2 0.05 290 / 0.3); animation: ember-def-in .6s cubic-bezier(.2,1.4,.4,1) both; text-align: left; touch-action: none; cursor: grab; user-select: none; }
+.ember-def-card.is-dragging { animation: none; cursor: grabbing; }
+.ember-def-card.is-flung { animation: none; transition: transform .35s ease-in, opacity .35s; opacity: 0; }
+.ember-def-card.is-closing { animation: ember-def-in .45s cubic-bezier(.6,0,.8,-.4) reverse both; }
+.ember-def-backdrop.is-closing { animation: ember-def-fade .45s ease reverse both; }
 .ember-def-kicker { margin: 0 0 .4rem; font-style: italic; letter-spacing: .08em; color: oklch(0.55 0.15 200); }
 .ember-def-card h3 { margin: 0 0 .8rem; font-family: var(--font-display); font-size: 2rem; line-height: 1.1; }
 .ember-def-card p { margin: 0; line-height: 1.55; }
@@ -914,5 +923,5 @@
 .ember-def-close { position: absolute; top: .75rem; right: .75rem; width: 40px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 999px; background: oklch(0.2 0.03 290 / 0.08); color: inherit; cursor: pointer; }
 @keyframes ember-def-in { from { opacity: 0; transform: translate3d(0, 60vh, 0) rotate(-14deg) scale(.7); } to { opacity: 1; transform: none; } }
 @keyframes ember-def-fade { from { opacity: 0; } }
-@media (max-width: 640px) { .ember-cred-copy h2 { font-size: 1.9rem; } }
-@media (prefers-reduced-motion: reduce) { .ember-cred-copy { transform: none; filter: none; } .ember-def-card { animation: none; } }
+@media (max-width: 640px) { .ember-cred-copy h2 { font-size: 2.3rem; } }
+@media (prefers-reduced-motion: reduce) { .ember-cred-copy, .ember-wind { transform: none; filter: none; } .ember-def-card { animation: none; } }
