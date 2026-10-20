@@ -87,7 +87,7 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(4.65, 1000).quote.exit).toBe(1);
   });
   it("pops the three increase words in sequence while the paint continues", () => {
-    expect(homepageJourney(8.6, 1000).mystical.increase[0].t).toBe(0);
+    expect(homepageJourney(8.6, 1000).mystical.increase[0]!.t).toBe(0);
     const mid = homepageJourney(9.75, 1000).mystical.increase;
     expect(mid[0]!.t).toBe(1);
     expect(mid[1]!.t).toBeGreaterThan(0);
