@@ -1,7 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { emptyPracticeAnswers, goalPhrase, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, PROGRAM_START_LABEL, type PracticeAnswers } from "@/lib/practice";
@@ -95,6 +95,14 @@ function PracticePage() {
     return () => { media.pause(); document.removeEventListener("visibilitychange", update); reduced.removeEventListener("change", update); };
   }, [landscape]);
 
+  useEffect(() => {
+    if (ready !== storageKey || step !== practiceSteps.length || reflection !== undefined) return;
+    let live = true;
+    void reflectPractice({ data: answers }).then(r => { if (live) setReflection(r); }).catch(() => { if (live) setReflection(null); });
+    if (!summary && answers.goal.trim()) { const goal = answers.goal.trim(); void summarizeGoal({ data: { goal } }).then(r => { if (live && r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {}); }
+    return () => { live = false; };
+  }, [ready, storageKey, step, reflection]);
+
   const go = (next: number) => {
     setError(""); setStep(next);
     window.scrollTo({ top: 0, behavior: "instant" });
@@ -110,11 +118,7 @@ function PracticePage() {
       const goal = result.data;
       void summarizeGoal({ data: { goal } }).then(r => { if (r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {});
     }
-    if (step === practiceSteps.length - 1 || editing) {
-      setReflection(undefined);
-      const next = { ...answers, [current.key]: result.data };
-      void reflectPractice({ data: next }).then(r => setReflection(r)).catch(() => setReflection(null));
-    }
+    if (step === practiceSteps.length - 1 || editing) setReflection(undefined);
     if (editing) { setEditing(false); go(practiceSteps.length); }
     else go(step + 1);
   };
