@@ -32,3 +32,4 @@
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.
 - Keep the standalone practice journey in its own route and scoped stylesheet, with session-only answers and direct verbatim recap; reuse the existing general waitlist for signup without transmitting journal answers, so private reflections stay on-device until report delivery is explicitly added.
 - Share practice-area definitions between the homepage invitation and validated practice search parameters; scope session reflections by area so each selection opens its matching journey without mixing answers.
+- Keep browser dictation lifecycle in a testable session controller; wait for final results and recognition end before tidying, ignore stale session callbacks, and preserve edits made during pending cleanup to prevent truncated or overwritten answers.

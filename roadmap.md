@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Fix truncated live dictation and final-word capture; verify stop/restart regressions with simulated browser recognition (real-device speech remains unverified).
+- [x] Add the elemental screen-reader narration and log the homepage prompt.
+
 - [x] Replace the final homepage signup with five goal-area choices, contextual feedback and selection-gated Continue; tailor the practice opening and verify the journey.
 
 - [x] Refresh the alpine trail imagery without changing scroll timing or frame density; soften the badge entrance and verify both layouts.

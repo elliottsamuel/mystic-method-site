@@ -3,10 +3,9 @@ import { Mic, Square, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { tidyDictation } from "@/lib/tidy-dictation.functions";
+import { createDictationSession, type SpeechRecognitionHandle } from "@/lib/dictation-session";
 
-type Result = { 0: { transcript: string }; isFinal: boolean };
-type Recognition = { continuous: boolean; interimResults: boolean; lang: string; start(): void; stop(): void; abort(): void; onresult: ((e: { results: ArrayLike<Result> }) => void) | null; onend: (() => void) | null; onerror: ((e: { error: string }) => void) | null };
-type Ctor = new () => Recognition;
+type Ctor = new () => SpeechRecognitionHandle;
 const getCtor = () => { const w = window as unknown as { SpeechRecognition?: Ctor; webkitSpeechRecognition?: Ctor }; return w.SpeechRecognition || w.webkitSpeechRecognition; };
 
 /** Asks the browser for microphone access (shows the native prompt when possible). */
@@ -25,73 +24,68 @@ function micHelp() {
 
 /**
  * Live speech-to-text into a field via browser speech recognition, then an AI tidy pass.
- * Each session's text is rebuilt from its full result list; sessions that end on their own restart while listening.
+ * Keep listening across browser pauses, and drain final recognition results before tidying.
  */
 export function DictationButton({ value, onChange }: { value: string; onChange: (text: string) => void }) {
   const [supported, setSupported] = useState(false);
-  const [state, setState] = useState<"idle" | "asking" | "listening" | "tidying">("idle");
+  const [state, setState] = useState<"idle" | "asking" | "listening" | "finishing" | "tidying">("idle");
   const [blocked, setBlocked] = useState<false | "denied" | "unavailable">(false);
   const [showHow, setShowHow] = useState(false);
-  const rec = useRef<Recognition | null>(null);
-  const listening = useRef(false);
+  const rec = useRef<ReturnType<typeof createDictationSession> | null>(null);
+  const generation = useRef(0);
   const micGranted = useRef(false);
-  const committed = useRef("");
-  const session = useRef("");
+  const latest = useRef(value); latest.current = value;
   const emit = useRef(onChange); emit.current = onChange;
 
-  useEffect(() => { setSupported(!!getCtor()); return () => { listening.current = false; rec.current?.abort(); }; }, []);
-
-  const join = (a: string, b: string) => [a.trim(), b.trim()].filter(Boolean).join(" ");
-
-  const open = () => {
-    const C = getCtor(); if (!C) return;
-    const r = new C();
-    r.continuous = true; r.interimResults = true; r.lang = navigator.language || "en-US";
-    session.current = "";
-    r.onresult = (e) => {
-      let text = "";
-      for (let i = 0; i < e.results.length; i++) text += e.results[i]![0].transcript;
-      session.current = text;
-      emit.current(join(committed.current, text).slice(0, 4000));
-    };
-    r.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") { listening.current = false; rec.current = null; setState("idle"); setShowHow(false); setBlocked(micGranted.current ? "unavailable" : "denied"); }
-    };
-    r.onend = () => {
-      committed.current = join(committed.current, session.current); session.current = "";
-      if (listening.current && rec.current === r) { try { open(); } catch { listening.current = false; setState("idle"); } }
-    };
-    rec.current = r;
-    r.start();
-  };
+  useEffect(() => { setSupported(!!getCtor()); return () => { generation.current++; rec.current?.abort(); }; }, []);
 
   const start = async () => {
+    const id = ++generation.current;
     setState("asking"); setShowHow(false);
     micGranted.current = await requestMic();
+    if (generation.current !== id) return;
     if (!micGranted.current) { setState("idle"); setBlocked("denied"); return; }
     setBlocked(false);
-    committed.current = value; listening.current = true;
-    try { open(); setState("listening"); } catch { listening.current = false; setState("idle"); setBlocked("unavailable"); }
+    const C = getCtor();
+    if (!C) { setState("idle"); setBlocked("unavailable"); return; }
+    rec.current = createDictationSession({
+      create: () => new C(), language: navigator.language || "en-US", initial: latest.current,
+      onText: text => { if (generation.current === id) { latest.current = text; emit.current(text); } },
+      onError: error => {
+        if (generation.current !== id) return;
+        generation.current++;
+        setState("idle"); setShowHow(false);
+        setBlocked(error === "not-allowed" && !micGranted.current ? "denied" : "unavailable");
+      },
+    });
+    try { rec.current.start(); setState("listening"); } catch { rec.current.abort(); setState("idle"); setBlocked("unavailable"); }
   };
 
   const finish = async () => {
-    listening.current = false;
-    const r = rec.current; rec.current = null;
-    try { r?.stop(); } catch { /* already stopped */ }
-    const spoken = join(committed.current, session.current); committed.current = spoken; session.current = "";
+    const r = rec.current;
+    if (!r) return;
+    const id = generation.current;
+    setState("finishing");
+    const spoken = await r.stop();
+    if (generation.current !== id) return;
+    rec.current = null;
+    latest.current = spoken;
     emit.current(spoken);
     if (!spoken) { setState("idle"); return; }
     setState("tidying");
-    try { const { text } = await tidyDictation({ data: { text: spoken.slice(0, 4000) } }); emit.current(text); } catch { /* keep raw text */ }
-    setState("idle");
+    try {
+      const { text } = await tidyDictation({ data: { text: spoken.slice(0, 4000) } });
+      if (generation.current === id && latest.current === spoken) emit.current(text);
+    } catch { /* keep raw text */ }
+    if (generation.current === id) setState("idle");
   };
 
   if (!supported) return null;
   return <>
-    <Button variant="quiet" type="button" className={`practice-mic${state === "listening" ? " is-listening" : ""}`} disabled={state === "tidying" || state === "asking"} aria-pressed={state === "listening"} onClick={() => state === "listening" ? void finish() : void start()}>
-      {state === "listening" ? <><Square size={13} /> Done speaking</> : state === "tidying" ? <><Loader2 size={14} className="animate-spin" /> Tidying up…</> : <><Mic size={15} /> Speak your answer</>}
+    <Button variant="quiet" type="button" className={`practice-mic${state === "listening" ? " is-listening" : ""}`} disabled={state === "tidying" || state === "asking" || state === "finishing"} aria-pressed={state === "listening"} onClick={() => state === "listening" ? void finish() : void start()}>
+      {state === "listening" ? <><Square size={13} /> Done speaking</> : state === "finishing" ? <><Loader2 size={14} className="animate-spin" /> Finishing…</> : state === "tidying" ? <><Loader2 size={14} className="animate-spin" /> Tidying up…</> : <><Mic size={15} /> Speak your answer</>}
     </Button>
-    <span className="sr-only" aria-live="polite">{state === "listening" ? "Listening. Your words will appear in the answer field." : state === "tidying" ? "Tidying up your answer." : ""}</span>
+    <span className="sr-only" aria-live="polite">{state === "listening" ? "Listening. Your words will appear in the answer field." : state === "finishing" ? "Finishing your last words." : state === "tidying" ? "Tidying up your answer." : ""}</span>
     <Dialog open={!!blocked} onOpenChange={o => { if (!o) setBlocked(false); }}>
       <DialogContent className="practice-mic-dialog">
         <DialogHeader>
