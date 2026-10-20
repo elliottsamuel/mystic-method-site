@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -217,7 +217,7 @@ const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
 function WindWords() {
   const words = CRED_PHRASES.flatMap(([text, cls]) => text.split(" ").map((w) => [w, cls] as const));
   return <span aria-hidden="true">{words.map(([w, cls], i) => {
-    const style = { "--k": i / (words.length - 1), "--wob": ((i * 37) % 7) / 3 - 1 } as React.CSSProperties;
+    const style = { "--k": i / (words.length - 1), "--wob": ((i * 37) % 7) / 3 - 1 } as CSSProperties;
     const word = cls === "em" ? <em>{w}</em> : w;
     return <span key={i}><span className={`ember-wind ${cls && cls !== "em" ? cls : ""}`} style={style}>{word}</span>{i < words.length - 1 ? " " : ""}</span>;
   })}</span>;
@@ -233,13 +233,13 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
     addEventListener("keydown", key); return () => removeEventListener("keydown", key);
   }, []);
   const move = (dx: number, dy: number) => { if (card.current) card.current.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${dx / 18}deg)`; };
-  const down = (e: React.PointerEvent) => {
+  const down = (e: import("react").PointerEvent) => {
     if ((e.target as HTMLElement).closest("button")) return;
     card.current?.setPointerCapture(e.pointerId);
     drag.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now() };
     setMode("dragging");
   };
-  const pmove = (e: React.PointerEvent) => {
+  const pmove = (e: import("react").PointerEvent) => {
     const d = drag.current; if (!d) return;
     d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; move(d.dx, d.dy);
   };
