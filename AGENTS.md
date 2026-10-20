@@ -30,6 +30,7 @@
 - Fit credentials poster rows using font metrics on resize/font readiness; synchronize their entrance to native gust playback, with a timed fallback and static reduced-motion treatment, while keeping their exit scroll-driven.
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.
-- Keep the standalone practice journey in its own route and scoped stylesheet, with session-only answers and direct verbatim recap; reuse the existing general waitlist for signup without transmitting journal answers, so private reflections stay on-device until report delivery is explicitly added.
+- Scope practice styles and session answers to its journey; reuse the general waitlist without sending journal answers to signup.
 - Share practice-area definitions between the homepage invitation and validated practice search parameters; scope session reflections by area so each selection opens its matching journey without mixing answers.
 - Keep dictation in a testable controller: start synchronously from the tap without a competing mic stream, detect silent startup, drain final results before tidying, ignore stale callbacks, and preserve edits during cleanup.
+- Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
