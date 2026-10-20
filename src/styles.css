@@ -910,7 +910,7 @@
   --poster-badge-paper: oklch(.97 .03 350); --poster-scrim: oklch(.15 .03 290 / .35);
   position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
   padding: 2svh 3vw; text-align: center; pointer-events: none;
-  opacity: calc(var(--cred, 0) * 8); transform: translateY(calc(var(--cred-out, 0) * -3svh));
+  opacity: calc(var(--cred, 0) * 8); transform: translateY(calc(3svh - var(--cred-drift, 0) * 6svh - var(--cred-out, 0) * 3svh));
 }
 .ember-cred-copy h2 { width: min(100%, 40rem, calc(96svh * .8)); height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--row-gap, 4px); margin: 0; color: var(--poster-ink); letter-spacing: 0; }
 .ember-poster-row { display: flex; align-items: baseline; justify-content: center; gap: .14em; width: max-content; font-size: var(--row-size, 24px); line-height: .8; white-space: nowrap;
