@@ -46,7 +46,7 @@ export function homepageJourney(scroll: number, viewport: number) {
     quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
     agency: driftingCopy(scroll, 4.4),
-    mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.85), wordPop(scroll, 9.5), wordPop(scroll, 10.15)] },
+    mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.7), wordPop(scroll, 9.3), wordPop(scroll, 9.9)] },
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 3.95) / 4.2) * .75,
     // Slow start that accelerates; the frames themselves also speed up near the end.
