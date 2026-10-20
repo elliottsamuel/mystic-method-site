@@ -71,7 +71,7 @@ function PracticePage() {
           if (typeof parsed.answers?.[item.key] === "string") restored[item.key] = parsed.answers[item.key].slice(0, 4000);
         }
         setAnswers(restored);
-        if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => practiceAnswerSchema.safeParse(restored[item.key]).success)) setStep(parsed.step);
+        if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => (item.key === "present" || practiceAnswerSchema.safeParse(restored[item.key]).success))) setStep(parsed.step);
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
     setReady(storageKey);
