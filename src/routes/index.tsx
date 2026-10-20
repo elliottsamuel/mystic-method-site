@@ -21,6 +21,7 @@ import gustWebm from "@/assets/mystic-wind-gust.webm.asset.json";
 import gustMp4 from "@/assets/mystic-wind-gust.mp4.asset.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
+import { credentialsAssembly } from "@/lib/credentials-motion";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -68,6 +69,7 @@ function FireHome() {
     document.addEventListener("visibilitychange", resumeFire);
     addEventListener("pageshow", resumeFire);
     let gustArmed = true;
+    let gustStarted = 0;
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
@@ -120,12 +122,21 @@ function FireHome() {
       s.setProperty("--signup-opacity", String(motion.project.signup));
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       if (signup.current) signup.current.inert = motion.project.signup < .1;
-      if (credBadge.current) credBadge.current.inert = motion.credentials.reveal < .5 || motion.credentials.exit > .5;
       const gust = gustVideo.current;
+      let assembly = 0;
       if (gust) {
-        if (motion.credentials.reveal > .02 && motion.credentials.exit < 1) { if (gustArmed && !reduce.matches) { gustArmed = false; gust.currentTime = 0; void gust.play().catch(() => {}); } }
-        else { gustArmed = true; gust.pause(); }
+        if (motion.credentials.reveal > .02 && motion.credentials.exit < 1) {
+          if (gustArmed) { gustArmed = false; gustStarted = performance.now(); gust.currentTime = 0; if (!reduce.matches) void gust.play().catch(() => {}); }
+          const elapsed = (performance.now() - gustStarted) / 1000;
+          const duration = Number.isFinite(gust.duration) && gust.duration > 0 ? gust.duration : 8;
+          const playback = gust.currentTime > 0 || !gust.paused ? gust.currentTime : elapsed;
+          assembly = credentialsAssembly(playback, duration, reduce.matches);
+          if (reduce.matches) gust.pause();
+          if (assembly < 1) frame = requestAnimationFrame(update);
+        } else { gustArmed = true; gust.pause(); }
       }
+      s.setProperty("--cred-assembly", String(assembly));
+      if (credBadge.current) credBadge.current.inert = assembly < .99 || motion.credentials.exit > .5;
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -143,6 +154,18 @@ function FireHome() {
     const measure = () => {
       viewport = scene.current?.clientHeight || window.innerHeight;
       fitAgency();
+      const poster = scene.current?.querySelector<HTMLElement>(".ember-cred-poster");
+      const context = document.createElement("canvas").getContext("2d");
+      if (poster && context) {
+        const rows = Array.from(poster.querySelectorAll<HTMLElement>(".ember-poster-row"));
+        const sizes = rows.map((row) => {
+          const font = getComputedStyle(row);
+          context.font = `${font.fontStyle} ${font.fontWeight} 100px ${font.fontFamily}`;
+          return 100 * poster.clientWidth * Number(row.dataset['width'] || 1) / (context.measureText(row.textContent || "").width * 1.05);
+        });
+        const scale = Math.min(1, poster.clientHeight / (sizes.reduce((sum, size) => sum + size * 1.1, 0)));
+        rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
+      }
       const wide = window.innerWidth / viewport >= .8;
       const canvas = trailCanvas.current;
       if (canvas) {
@@ -173,9 +196,10 @@ function FireHome() {
     const observer = new ResizeObserver(measure);
     if (scene.current) observer.observe(scene.current);
     measure(); update();
-    void document.fonts.ready.then(() => { if (scene.current) fitAgency(); });
+    void document.fonts.ready.then(() => { if (scene.current) measure(); });
+    reduce.addEventListener("change", measure);
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { spritePlayer?.destroy(); paintPlayer?.destroy(); observer.disconnect(); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
+    return () => { spritePlayer?.destroy(); paintPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
@@ -197,7 +221,7 @@ function FireHome() {
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
          <div className="ember-gust" aria-hidden="true"><video ref={gustVideo} muted playsInline preload="auto"><source src={gustWebm.url} type="video/webm" /><source src={gustMp4.url} type="video/mp4" /></video></div>
-         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><div><h2 aria-label={CRED_TEXT}><WindWords /></h2><button ref={credBadge} type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</button></div></section>
+         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><h2 className="ember-cred-poster" aria-label={CRED_TEXT}><WindWords /></h2><Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</Button></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
@@ -218,19 +242,23 @@ function FireHome() {
   </>;
 }
 
-const CRED_PHRASES: [string, string?][] = [
-  ["The Mystic Method", "em"], ["was developed by a"], ["former Tesla designer", "ember-cred-tesla"], ["(turned Mystic),", "ember-cred-mystic"],
-  ["creative leader of"], ["over 25 years,", "ember-cred-years"], ["and has been taught at the"], ["Stanford d.school.", "ember-cred-stanford"],
+const CRED_PHRASES: [string, string, number][] = [
+  ["The Mystic Method", "ember-poster-name", 1], ["was developed by a", "ember-poster-link", .72],
+  ["former Tesla", "ember-cred-tesla", .94], ["designer", "ember-cred-tesla ember-poster-designer", .87],
+  ["(turned Mystic),", "ember-cred-mystic", .72], ["creative leader of", "ember-poster-link", .78],
+  ["over 25 years,", "ember-cred-years", .94], ["and has been taught at the", "ember-poster-link", .91],
+  ["Stanford d.school.", "ember-cred-stanford", 1],
 ];
 const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
 
 function WindWords() {
-  const words = CRED_PHRASES.flatMap(([text, cls]) => text.split(" ").map((w) => [w, cls] as const));
-  return <span aria-hidden="true">{words.map(([w, cls], i) => {
-    const style = { "--k": i / (words.length - 1), "--wob": ((i * 37) % 7) / 3 - 1 } as CSSProperties;
-    const word = cls === "em" ? <em>{w}</em> : w;
-    return <span key={i}><span className={`ember-wind ${cls && cls !== "em" ? cls : ""}`} style={style}>{word}</span>{i < words.length - 1 ? " " : ""}</span>;
-  })}</span>;
+  const count = CRED_PHRASES.reduce((sum, [text]) => sum + text.split(" ").length, 0);
+  let index = 0;
+  return CRED_PHRASES.map(([text, cls, width]) => <span key={text} className={`ember-poster-row ${cls}`} data-width={width} aria-hidden="true">{text.split(" ").map((word, i) => {
+    const k = index++;
+    const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
+    return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < text.split(" ").length - 1 ? " " : ""}</span>;
+  })}</span>);
 }
 
 function DefinitionCard({ onClose }: { onClose: () => void }) {
@@ -238,8 +266,9 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
   const drag = useRef<{ x: number; y: number; dx: number; dy: number; t: number } | null>(null);
   const [mode, setMode] = useState<"open" | "dragging" | "flung" | "closing">("open");
   const closed = useRef(false);
+  const reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const finish = () => { if (!closed.current) { closed.current = true; onClose(); } };
-  const close = () => { setMode("closing"); setTimeout(finish, 480); };
+  const close = () => { setMode("closing"); setTimeout(finish, reducedMotion() ? 140 : 480); };
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     addEventListener("keydown", key); return () => removeEventListener("keydown", key);
@@ -253,29 +282,31 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
   };
   const pmove = (e: import("react").PointerEvent) => {
     const d = drag.current; if (!d) return;
-    d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; move(d.dx, d.dy);
+    d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; if (!reducedMotion()) move(d.dx, d.dy);
   };
   const up = () => {
     const d = drag.current; drag.current = null; if (!d) return;
     const dist = Math.hypot(d.dx, d.dy), speed = dist / Math.max(1, performance.now() - d.t);
     if (dist > 110 || (dist > 30 && speed > .6)) {
+      if (reducedMotion()) { if (card.current) card.current.style.transform = ""; close(); return; }
       const k = Math.max(innerWidth, innerHeight) * 1.4 / Math.max(dist, 1);
       setMode("flung");
       requestAnimationFrame(() => move(d.dx * k, d.dy * k));
       setTimeout(finish, 380);
     } else {
-      if (card.current) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
+      if (card.current && !reducedMotion()) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
       setMode("open");
     }
   };
   const closing = mode === "closing";
   return <div className={`ember-def-backdrop${closing || mode === "flung" ? " is-closing" : ""}`} onClick={close}>
     <div ref={card} className={`ember-def-card${mode === "dragging" ? " is-dragging" : ""}${mode === "flung" ? " is-flung" : ""}${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="def-title" onClick={(e) => e.stopPropagation()} onPointerDown={down} onPointerMove={pmove} onPointerUp={up} onPointerCancel={up}>
-      <button type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={close}><X size={22} /></button>
+      <Button variant="quiet" type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={close}><X size={22} /></Button>
       <p className="ember-def-kicker">de·sign think·ing</p>
       <h3 id="def-title">The skill nobody taught you in school.</h3>
-      <p>Designers use it to invent things that didn't exist yet, but it works on anything you want to change: your career, your health, a relationship, a dream you keep putting off. You get <strong>clear</strong> on what you really want, <strong>understand</strong> what's actually in the way, <strong>imagine</strong> lots of possible paths, then <strong>try</strong> small steps and <strong>learn</strong> as you go. Less guessing, less stuck. More moving toward the life you have in mind.</p>
-      <p className="ember-def-hint">Drag me away when you're done.</p>
+      <p>Designers use it to invent things that didn't exist yet, but it works on anything you want to change: your career, your health, a relationship, your dreams.</p>
+      <p>You get <strong>clear</strong> on what you really want, <strong>understand</strong> what's actually in the way, <strong>imagine</strong> lots of possible paths, then <strong>try</strong> small steps and <strong>learn</strong> as you go.</p>
+      <p>Your creativity is your greatest asset for solving your biggest problems.</p>
     </div>
   </div>;
 }
