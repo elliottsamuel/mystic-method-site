@@ -1,4 +1,4 @@
-import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowLeft, ArrowRight, Check, Download, Pencil } from "lucide-react";
@@ -33,7 +33,6 @@ export const Route = createFileRoute("/practice")({
 function PracticePage() {
   const { area: areaId } = Route.useSearch();
   const area = getPracticeArea(areaId);
-  const navigate = useNavigate();
   const storageKey = practiceStorageKey(areaId);
   const [answers, setAnswers] = useState<PracticeAnswers>(emptyPracticeAnswers);
   const [step, setStep] = useState(0);
@@ -127,7 +126,7 @@ function PracticePage() {
         {landscape === "lake" ? <><source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" /></> : <source src={river.url} type="video/webm" />}
       </video>}
     </div>
-    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
+    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" className="practice-home" aria-label="Back to the home page"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
       {step > 0 && <nav className="practice-progress" aria-label="Your practice progress">
         {practiceSteps.map((item, index) => <Button key={item.key} variant="quiet" className="practice-dot" disabled={index > step && !answers[item.key].trim()} aria-label={`Go to ${item.label}`} aria-current={index === step ? "step" : undefined} title={item.label} onClick={() => { setEditing(step === practiceSteps.length); go(index); }}>{index < step ? <Check size={12} /> : index + 1}</Button>)}
@@ -144,7 +143,7 @@ function PracticePage() {
           <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {step > 0 && <p id="practice-note" className="practice-field-note">Take your time. There’s no right answer.</p>}
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
-          <div className="practice-actions"><Button variant="quiet" className="practice-back" type="button" onClick={() => { if (step === 0) window.history.length > 1 ? window.history.back() : void navigate({ to: "/" }); else go(step - 1); }}><ArrowLeft size={16} /> Back</Button><Button className="practice-next" type="submit">{editing ? "Save changes" : step === 4 ? "See my reflection" : "Continue"}<ArrowRight size={17} /></Button></div>
+          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : step === 4 ? "See my reflection" : "Continue"}<ArrowRight size={17} /></Button></div>
         </form>
       </div> : <div className="practice-page">
         <p className="practice-eyebrow">A little more clarity</p>

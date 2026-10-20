@@ -11,7 +11,7 @@ export function PracticeInvitation() {
   return <section className="mystic-relax" id="try-mystic-method" tabIndex={-1} aria-labelledby="try-title">
     <div className="mystic-relax-card mystic-practice-invitation">
       <h2 id="try-title">Try The<br />Mystic Method.</h2>
-      <p className="mystic-try-question" id="practice-area-question">What would you like to apply The Mystic Method to?</p>
+      <p className="mystic-try-question" id="practice-area-question">What would you like to apply<br />The Mystic Method to?</p>
       <div className="mystic-try-choices" role="group" aria-labelledby="practice-area-question">
         {practiceAreas.map(choice => <Button key={choice.id} variant="quiet" type="button" className="mystic-try-pill" aria-pressed={selected === choice.id} onClick={() => setSelected(choice.id)}><span className="mystic-try-check" aria-hidden="true"><Check size={14} /></span>{choice.label}</Button>)}
       </div>
