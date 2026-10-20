@@ -912,10 +912,10 @@
   padding: 2.5svh 4vw 4.5rem; text-align: center; pointer-events: none;
   opacity: calc(var(--cred, 0) * 8); transform: translateY(calc(var(--cred-out, 0) * -3svh));
 }
-.ember-cred-copy h2 { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; gap: 0; margin: 0; color: var(--poster-ink); letter-spacing: 0; }
-.ember-poster-row { display: block; flex: 0 0 auto; font-size: var(--row-size, 24px); line-height: 1.1; white-space: nowrap; font-family: var(--font-display); font-weight: 600; letter-spacing: 0; }
+.ember-cred-copy h2 { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: var(--row-gap, 6px); margin: 0; color: var(--poster-ink); letter-spacing: 0; }
+.ember-poster-row { display: block; width: max-content; flex: 0 0 auto; font-size: var(--row-size, 24px); line-height: .86; white-space: nowrap; font-family: var(--font-display); font-weight: 600; letter-spacing: -.02em; }
 .ember-poster-name { font-style: italic; }
-.ember-poster-link { font-family: var(--font-sans); font-weight: 500; }
+.ember-poster-caps { font-family: var(--font-sans); font-weight: 700; text-transform: uppercase; letter-spacing: .14em; margin-right: -.14em; line-height: 1; }
 .ember-poster-designer { font-style: italic; }
 .ember-wind { display: inline-block; padding: .15em .06em; margin: -.15em -.06em;
   --in: clamp(0, calc((var(--cred-assembly, 0) - var(--k) * .7) / .3), 1);
@@ -925,8 +925,9 @@
   filter: blur(calc((1 - var(--in)) * 4px + var(--out) * 6px)); }
 .ember-cred-tesla { color: var(--poster-red); font-weight: 700; }
 .ember-cred-mystic { color: var(--poster-pink); font-style: italic; }
-.ember-cred-years { color: var(--poster-teal); font-family: var(--font-sans); font-weight: 700; }
+.ember-cred-years { color: var(--poster-teal); font-weight: 700; }
 .ember-cred-stanford { color: var(--poster-violet); font-weight: 700; }
+.ember-poster-caps.ember-cred-stanford { letter-spacing: .06em; margin-right: -.06em; }
 .ember-def-badge { pointer-events: auto; position: absolute; left: 50%; bottom: max(1.75rem, env(safe-area-inset-bottom)); translate: -50% 0; height: auto; padding: .25rem .65rem; border-radius: 999px; border: 1px solid var(--poster-pink); background: var(--poster-white); color: var(--poster-pink); font: 600 .68rem var(--font-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer; opacity: clamp(0, calc((var(--cred-assembly, 0) - .97) * 34 - var(--cred-out, 0) * 4), 1); transition: background .2s; }
 .ember-def-badge:hover { background: var(--poster-badge-paper); }
 .ember-def-backdrop { --definition-ink: oklch(.2 .03 290); --definition-pink: oklch(.5 .22 350); --definition-kicker: oklch(.55 .15 200); --definition-close: oklch(.2 .03 290 / .08); --definition-paper: linear-gradient(135deg, oklch(.98 .03 200), oklch(.97 .04 350) 55%, oklch(.97 .05 80)); --definition-shadow: 10px 10px 0 oklch(.62 .24 350), 0 30px 60px oklch(.2 .05 290 / .3); position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1.25rem; background: oklch(.15 .03 290 / .35); backdrop-filter: blur(6px); animation: ember-def-fade .3s ease both; }

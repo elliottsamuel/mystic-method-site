@@ -156,14 +156,17 @@ function FireHome() {
       fitAgency();
       const poster = scene.current?.querySelector<HTMLElement>(".ember-cred-poster");
       const context = document.createElement("canvas").getContext("2d");
-      if (poster && context) {
+      if (poster) {
+        // Measure real rendered width (caps + tracking included) so every row spans the same block width.
         const rows = Array.from(poster.querySelectorAll<HTMLElement>(".ember-poster-row"));
-        const sizes = rows.map((row) => {
-          const font = getComputedStyle(row);
-          context.font = `${font.fontStyle} ${font.fontWeight} 100px ${font.fontFamily}`;
-          return 100 * poster.clientWidth * Number(row.dataset['width'] || 1) / (context.measureText(row.textContent || "").width * 1.05);
-        });
-        const scale = Math.min(1, poster.clientHeight / (sizes.reduce((sum, size) => sum + size * 1.1, 0)));
+        rows.forEach((row) => row.style.setProperty("--row-size", "100px"));
+        const W = poster.clientWidth, H = poster.clientHeight;
+        const sizes = rows.map((row) => 100 * W / Math.max(1, row.getBoundingClientRect().width));
+        const lineHeights = rows.map((row) => parseFloat(getComputedStyle(row).lineHeight) / 100 || 1);
+        const gapRatio = .018;
+        const total = sizes.reduce((sum, size, i) => sum + size * (lineHeights[i] || 1), 0) + W * gapRatio * (rows.length - 1);
+        const scale = Math.min(1, H / total);
+        poster.style.setProperty("--row-gap", `${W * gapRatio * scale}px`);
         rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
       }
       const wide = window.innerWidth / viewport >= .8;
@@ -243,11 +246,11 @@ function FireHome() {
 }
 
 const CRED_PHRASES: [string, string, number][] = [
-  ["The Mystic Method", "ember-poster-name", 1], ["was developed by a", "ember-poster-link", .72],
-  ["former Tesla", "ember-cred-tesla", .94], ["designer", "ember-cred-tesla ember-poster-designer", .87],
-  ["(turned Mystic),", "ember-cred-mystic", .72], ["creative leader of", "ember-poster-link", .78],
-  ["over 25 years,", "ember-cred-years", .94], ["and has been taught at the", "ember-poster-link", .91],
-  ["Stanford d.school.", "ember-cred-stanford", 1],
+  ["The Mystic Method", "ember-poster-name", 1], ["was created by a former", "ember-poster-caps", 1],
+  ["Tesla designer", "ember-cred-tesla", 1], ["(turned Mystic),", "ember-cred-mystic", 1],
+  ["creative leader of over", "ember-poster-caps", 1], ["25 years,", "ember-cred-years", 1],
+  ["and has been taught at the", "ember-poster-caps", 1], ["Stanford", "ember-cred-stanford", 1],
+  ["d.school.", "ember-poster-caps ember-cred-stanford", 1],
 ];
 const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
 
