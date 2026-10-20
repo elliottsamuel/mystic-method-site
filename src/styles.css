@@ -990,3 +990,4 @@
 
 .mystic-skip { position: fixed; top: .75rem; left: .75rem; z-index: 200; padding: .6rem 1rem; border-radius: 999px; background: var(--background); color: var(--foreground); transform: translateY(-200%); transition: transform .2s; }
 .mystic-skip:focus-visible { transform: none; outline: 3px solid var(--ring); }
+#try-mystic-method:focus { outline: none; }
