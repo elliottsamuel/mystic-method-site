@@ -123,7 +123,16 @@ function FireHome() {
       s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
       if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.dataset["shown"] = String(!hide); }
     };
-    const on = () => { if (!frame) frame = requestAnimationFrame(update); };
+    // Follow the page position frame-by-frame while it is moving, so missed or coalesced scroll events
+    // (momentum scrolling, in-app browsers, a non-window scroller) can never leave the scene frozen.
+    let lastTop = NaN, still = 0;
+    const tick = () => {
+      const top = wrap.current?.getBoundingClientRect().top ?? 0;
+      if (top !== lastTop) { lastTop = top; still = 0; try { update(); } catch (error) { console.error(error); frame = 0; } }
+      else still++;
+      frame = still < 45 ? requestAnimationFrame(tick) : 0;
+    };
+    const on = () => { still = 0; if (!frame) frame = requestAnimationFrame(tick); };
     const fitAgency = () => {
       const heading = scene.current?.querySelector<HTMLElement>(".ember-agency-copy h2");
       const name = heading?.querySelector("em");
@@ -180,7 +189,7 @@ function FireHome() {
         }
       }
       wrap.current?.style.setProperty("--journey-height", `${(HOMEPAGE_SCROLL_LENGTH + 1) * viewport}px`);
-      on();
+      lastTop = NaN; on();
     };
     // Keyboard and screen-reader focus moves the journey to where the focused control is fully visible.
     const reveal = (test: (m: ReturnType<typeof homepageJourney>) => boolean) => {
@@ -200,8 +209,8 @@ function FireHome() {
     measure(); update();
     void document.fonts.ready.then(() => { if (scene.current) measure(); });
     reduce.addEventListener("change", measure);
-    addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { scene.current?.removeEventListener("focusin", onFocus); spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
+    document.addEventListener("scroll", on, { passive: true, capture: true }); addEventListener("touchmove", on, { passive: true }); addEventListener("wheel", on, { passive: true }); addEventListener("resize", measure);
+    return () => { scene.current?.removeEventListener("focusin", onFocus); spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); document.removeEventListener("scroll", on, { capture: true }); removeEventListener("touchmove", on); removeEventListener("wheel", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
   }, []);
 
   return <>

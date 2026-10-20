@@ -101,10 +101,10 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
             : "Your browser blocked microphone access, so we can’t hear your answer yet. You can allow it in your settings and try again."}</DialogDescription>
         </DialogHeader>
         {showHow ? <ol>{(blocked === "unavailable" ? ["Copy this page’s address or tap the share icon.", "Open it in Safari or Chrome.", "Tap Speak your answer and allow the microphone."] : micHelp()).map(step => <li key={step}>{step}</li>)}</ol>
-          : <Button variant="outline" type="button" onClick={() => setShowHow(true)}>Tap here to learn how to do it manually</Button>}
+          : <Button variant="quiet" className="practice-mic-secondary" type="button" onClick={() => setShowHow(true)}>Tap here to learn how to do it manually</Button>}
         <div className="grid gap-2 sm:grid-cols-2">
-          <Button type="button" onClick={() => void start()}>Try again</Button>
-          <Button variant="ghost" type="button" onClick={() => setBlocked(false)}>I’ll type instead</Button>
+          <Button className="practice-mic-primary" type="button" onClick={() => void start()}>Try again</Button>
+          <Button variant="quiet" className="practice-mic-secondary" type="button" onClick={() => setBlocked(false)}>I’ll type instead</Button>
         </div>
       </DialogContent>
     </Dialog>
