@@ -23,9 +23,9 @@ export function blakeQuote(progress: number) {
   return { reveal: clamp((progress - .18) / .17), drift: clamp((progress - .18) / .82), exit: clamp((progress - .87) / .13) };
 }
 
-function driftingCopy(scroll: number, start: number) {
+function driftingCopy(scroll: number, start: number, hold = 0) {
   const elapsed = scroll - start;
-  return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75) / .53) };
+  return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75 - hold) / .53) };
 }
 
 /** Overshooting pop used by both "design thinking methodology" and "creativity, productivity, and impact". */
@@ -47,7 +47,7 @@ export function homepageJourney(scroll: number, viewport: number) {
     opening: fireOpening(scroll),
     quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
-    agency: { ...driftingCopy(scroll, 4.4), increase: [wordPop(scroll, 5.1), wordPop(scroll, 5.7), wordPop(scroll, 6.3)] },
+    agency: { ...driftingCopy(scroll, 4.4, .45), increase: [wordPop(scroll, 5.1), wordPop(scroll, 5.7), wordPop(scroll, 6.3)] },
     mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.7), wordPop(scroll, 9.3), wordPop(scroll, 9.9)] },
     credentials: driftingCopy(scroll, CREDENTIALS_START),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),

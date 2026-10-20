@@ -916,7 +916,7 @@
 .ember-poster-row { display: flex; align-items: baseline; justify-content: center; gap: .14em; width: max-content; font-size: var(--row-size, 24px); line-height: .8; white-space: nowrap;
   transform: translate3d(calc((var(--cred-drift, 0) - .35) * var(--dir, 1) * 1.6%), calc(var(--cred-drift, 0) * var(--dir, 1) * -.04em), 0); }
 .ember-poster-row:nth-child(2) { margin-top: -.06em; }
-.ember-poster-row:nth-child(7) { padding-bottom: .14em; }
+.cp-roman { font-style: normal; }
 .cp-heavy { font-family: var(--font-condensed); font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; }
 .cp-serif { font-family: var(--font-display); font-style: italic; font-weight: 700; letter-spacing: -.02em; }
 .cp-caps { font-family: var(--font-condensed); font-weight: 600; text-transform: uppercase; letter-spacing: .09em; margin-right: -.09em; }
@@ -928,7 +928,9 @@
   opacity: calc(var(--in) * 4 * (1 - var(--out)));
   transform: translate3d(calc((1 - var(--in)) * (1 - var(--in)) * -70vw + var(--out) * var(--out) * 80vw), calc((1 - var(--in)) * (1 - var(--in)) * -40svh + (1 - var(--in)) * -18px * var(--wob) + var(--out) * -40px * var(--wob)), 0) rotate(calc((1 - var(--in)) * -24deg * var(--wob) + var(--out) * 28deg * var(--wob)));
   filter: blur(calc((1 - var(--in)) * 4px + var(--out) * 6px)); }
-.ember-def-badge { --badge-pink: oklch(.58 .26 350); --badge-paper: oklch(1 0 0 / .92); pointer-events: auto; position: absolute; z-index: 5; left: 50%; bottom: max(1.75rem, env(safe-area-inset-bottom)); translate: -50% 0; height: auto; padding: .25rem .65rem; border-radius: 999px; border: 1px solid var(--badge-pink); background: var(--badge-paper); color: var(--badge-pink); font: 600 .68rem var(--font-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer; opacity: clamp(0, calc(var(--agency, 0) * 2 - var(--agency-out, 0) * 3), 1); transition: background .2s; }
+.ember-def-badge { --badge-pink: oklch(.58 .26 350); --badge-paper: oklch(1 0 0 / .92); pointer-events: auto; position: absolute; z-index: 5; left: 50%; bottom: max(1.75rem, env(safe-area-inset-bottom)); translate: -50% 0; height: auto; padding: .25rem .65rem; border-radius: 999px; border: 1px solid oklch(.58 .26 350 / .45); background: oklch(1 0 0 / .7); color: var(--badge-pink); font: 500 .62rem var(--font-sans); letter-spacing: 0; white-space: nowrap; cursor: pointer; opacity: .85; transform: translateY(calc(100% + 3rem)); transition: transform .45s cubic-bezier(.5,0,.75,0), background .2s; }
+.ember-def-badge[data-shown="true"] { transform: none; transition: transform .55s cubic-bezier(.2,1.5,.4,1), background .2s; }
+@media (prefers-reduced-motion: reduce) { .ember-def-badge { transform: none; opacity: 0; transition: opacity .2s; } .ember-def-badge[data-shown="true"] { opacity: .85; } }
 .ember-def-badge:hover { background: oklch(.97 .03 350); }
 .ember-def-backdrop { --definition-ink: oklch(.2 .03 290); --definition-pink: oklch(.5 .22 350); --definition-kicker: oklch(.55 .15 200); --definition-close: oklch(.2 .03 290 / .08); --definition-paper: linear-gradient(135deg, oklch(.98 .03 200), oklch(.97 .04 350) 55%, oklch(.97 .05 80)); --definition-shadow: 10px 10px 0 oklch(.62 .24 350), 0 30px 60px oklch(.2 .05 290 / .3); position: fixed; inset: 0; z-index: 60; display: grid; place-items: center; padding: 1.25rem; background: oklch(.15 .03 290 / .35); backdrop-filter: blur(6px); animation: ember-def-fade .3s ease both; }
 .ember-def-card { position: relative; max-width: 520px; max-height: calc(100svh - 3rem); overflow-y: auto; padding: 2.4rem 2rem 2rem; border-radius: 22px; background: var(--definition-paper); color: var(--definition-ink); box-shadow: var(--definition-shadow); animation: ember-def-in .6s cubic-bezier(.2,1.4,.4,1) both; text-align: left; touch-action: none; cursor: grab; user-select: none; }

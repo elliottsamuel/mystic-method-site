@@ -136,7 +136,7 @@ function FireHome() {
         } else { gustArmed = true; gust.pause(); }
       }
       s.setProperty("--cred-assembly", String(assembly));
-      if (credBadge.current) credBadge.current.inert = motion.agency.reveal < .5 || motion.agency.exit > .3;
+      if (credBadge.current) { const hide = motion.agency.reveal < .5 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -248,12 +248,12 @@ function FireHome() {
 /** Poster rows: each row is justified to the full block width; segments mix faces within a row. */
 const CRED_ROWS: [string, string][][] = [
   [["The Mystic", "cp-heavy"]],
-  [["Method", "cp-serif cp-pink"]],
+  [["Method", "cp-serif cp-roman cp-pink"]],
   [["was created by a former", "cp-caps"]],
   [["Tesla", "cp-heavy cp-red"], ["designer", "cp-serif cp-red"]],
   [["(turned Mystic),", "cp-hand cp-pink"]],
   [["creative leader of over", "cp-caps"]],
-  [["25", "cp-heavy cp-teal"], ["years,", "cp-serif cp-teal"]],
+  [["25", "cp-heavy cp-teal"], ["years,", "cp-heavy cp-teal"]],
   [["and has been taught at the", "cp-caps"]],
   [["Stanford", "cp-heavy cp-violet"], ["d.school.", "cp-serif cp-violet"]],
 ];
@@ -312,9 +312,8 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
       <Button variant="quiet" type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={close}><X size={22} /></Button>
       <p className="ember-def-kicker">de·sign think·ing</p>
       <h3 id="def-title">The skill nobody taught you in school.</h3>
-      <p>Designers use it to invent things that didn't exist yet, but it works on anything you want to change: your career, your health, a relationship, your dreams.</p>
-      <p>You get <strong>clear</strong> on what you really want, <strong>understand</strong> what's actually in the way, <strong>imagine</strong> lots of possible paths, then <strong>try</strong> small steps and <strong>learn</strong> as you go.</p>
-      <p>Your creativity is your greatest asset for solving your biggest problems.</p>
+      <p>Designers use it to invent things that don't exist yet, but it works on anything you want to change: your career, your health, a relationship, your dreams.</p>
+      <p>You get <strong>clear</strong> on what you really want, <strong>understand</strong> what's actually in the way, <strong>imagine</strong> creative solutions, then <strong>try</strong> small steps and <strong>learn</strong> as you go.</p>
     </div>
   </div>;
 }
