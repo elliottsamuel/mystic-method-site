@@ -136,7 +136,7 @@ function FireHome() {
         } else { gustArmed = true; gust.pause(); }
       }
       s.setProperty("--cred-assembly", String(assembly));
-      if (credBadge.current) credBadge.current.inert = assembly < .99 || motion.credentials.exit > .5;
+      if (credBadge.current) credBadge.current.inert = motion.agency.reveal < .5 || motion.agency.exit > .3;
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -223,7 +223,8 @@ function FireHome() {
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
          <div className="ember-gust" aria-hidden="true"><video ref={gustVideo} muted playsInline preload="auto"><source src={gustWebm.url} type="video/webm" /><source src={gustMp4.url} type="video/mp4" /></video></div>
-         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><h2 className="ember-cred-poster" aria-label={CRED_TEXT}><WindWords /></h2><Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</Button></section>
+         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><h2 className="ember-cred-poster" aria-label={CRED_TEXT}><WindWords /></h2></section>
+         <Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</Button>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
