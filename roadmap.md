@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Refresh the alpine trail imagery without changing scroll timing or frame density; soften the badge entrance and verify both layouts.
+
 - [x] Synchronize the credentials gust and puzzle-like poster assembly, fit varied serif/sans phrases to the frame, and verify both screen sizes.
 - [x] Support reduced-motion word/gust/card behavior and update the definition paragraphs; log the prompt.
 
