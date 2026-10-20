@@ -136,7 +136,7 @@ function FireHome() {
         } else { gustArmed = true; gust.pause(); }
       }
       s.setProperty("--cred-assembly", String(assembly));
-      if (credBadge.current) { const hide = motion.agency.reveal < .5 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset.shown = String(!hide); }
+      if (credBadge.current) { const hide = motion.agency.reveal < .5 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
