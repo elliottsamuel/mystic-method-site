@@ -925,3 +925,4 @@
 @keyframes ember-def-fade { from { opacity: 0; } }
 @media (max-width: 640px) { .ember-cred-copy h2 { font-size: 2.3rem; } }
 @media (prefers-reduced-motion: reduce) { .ember-cred-copy, .ember-wind { transform: none; filter: none; } .ember-def-card { animation: none; } }
+.ember-def-hint { margin-top: 1rem !important; font-size: .8rem; opacity: .55; font-style: italic; }

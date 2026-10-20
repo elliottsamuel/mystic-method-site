@@ -187,7 +187,7 @@ function FireHome() {
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
-         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><div><h2><em>The Mystic Method</em> was developed by a former Tesla designer (turned Mystic), creative leader of over 25 years, and has been taught at the Stanford d.school.</h2><button ref={credBadge} type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</button></div></section>
+         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><div><h2 aria-label={CRED_TEXT}><WindWords /></h2><button ref={credBadge} type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</button></div></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
@@ -201,18 +201,71 @@ function FireHome() {
       </div>
       <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
     </div>
-        {defOpen && <div className="ember-def-backdrop" onClick={() => setDefOpen(false)} onKeyDown={e => e.key === "Escape" && setDefOpen(false)}>
-          <div className="ember-def-card" role="dialog" aria-modal="true" aria-labelledby="def-title" onClick={e => e.stopPropagation()}>
-            <button type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={() => setDefOpen(false)}><X size={22} /></button>
-            <p className="ember-def-kicker">de·sign think·ing</p>
-            <h3 id="def-title">A human-centered way to solve problems.</h3>
-            <p>Instead of guessing, you start with people: <strong>empathize</strong> with what they feel, <strong>define</strong> what truly matters, <strong>imagine</strong> boldly, <strong>prototype</strong> fast, and <strong>test</strong> to learn. It turns uncertainty into momentum — and ideas into things that work.</p>
-          </div>
-        </div>}
+        {defOpen && <DefinitionCard onClose={() => setDefOpen(false)} />}
         <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
       </div>
     </main>
   </>;
+}
+
+const CRED_PHRASES: [string, string?][] = [
+  ["The Mystic Method", "em"], ["was developed by a"], ["former Tesla designer", "ember-cred-tesla"], ["(turned Mystic),", "ember-cred-mystic"],
+  ["creative leader of"], ["over 25 years,", "ember-cred-years"], ["and has been taught at the"], ["Stanford d.school.", "ember-cred-stanford"],
+];
+const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
+
+function WindWords() {
+  const words = CRED_PHRASES.flatMap(([text, cls]) => text.split(" ").map((w) => [w, cls] as const));
+  return <span aria-hidden="true">{words.map(([w, cls], i) => {
+    const style = { "--k": i / (words.length - 1), "--wob": ((i * 37) % 7) / 3 - 1 } as React.CSSProperties;
+    const word = cls === "em" ? <em>{w}</em> : w;
+    return <span key={i}><span className={`ember-wind ${cls && cls !== "em" ? cls : ""}`} style={style}>{word}</span>{i < words.length - 1 ? " " : ""}</span>;
+  })}</span>;
+}
+
+function DefinitionCard({ onClose }: { onClose: () => void }) {
+  const card = useRef<HTMLDivElement>(null);
+  const drag = useRef<{ x: number; y: number; dx: number; dy: number; t: number } | null>(null);
+  const [mode, setMode] = useState<"open" | "dragging" | "flung" | "closing">("open");
+  const close = () => setMode("closing");
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
+    addEventListener("keydown", key); return () => removeEventListener("keydown", key);
+  }, []);
+  const move = (dx: number, dy: number) => { if (card.current) card.current.style.transform = `translate3d(${dx}px, ${dy}px, 0) rotate(${dx / 18}deg)`; };
+  const down = (e: React.PointerEvent) => {
+    if ((e.target as HTMLElement).closest("button")) return;
+    card.current?.setPointerCapture(e.pointerId);
+    drag.current = { x: e.clientX, y: e.clientY, dx: 0, dy: 0, t: performance.now() };
+    setMode("dragging");
+  };
+  const pmove = (e: React.PointerEvent) => {
+    const d = drag.current; if (!d) return;
+    d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; move(d.dx, d.dy);
+  };
+  const up = () => {
+    const d = drag.current; drag.current = null; if (!d) return;
+    const dist = Math.hypot(d.dx, d.dy), speed = dist / Math.max(1, performance.now() - d.t);
+    if (dist > 110 || (dist > 30 && speed > .6)) {
+      const k = Math.max(innerWidth, innerHeight) * 1.4 / Math.max(dist, 1);
+      setMode("flung");
+      requestAnimationFrame(() => move(d.dx * k, d.dy * k));
+      setTimeout(onClose, 340);
+    } else {
+      if (card.current) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
+      setMode("open");
+    }
+  };
+  const closing = mode === "closing";
+  return <div className={`ember-def-backdrop${closing || mode === "flung" ? " is-closing" : ""}`} onClick={close} onAnimationEnd={(e) => { if (closing && e.target === e.currentTarget) onClose(); }}>
+    <div ref={card} className={`ember-def-card${mode === "dragging" ? " is-dragging" : ""}${mode === "flung" ? " is-flung" : ""}${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="def-title" onClick={(e) => e.stopPropagation()} onPointerDown={down} onPointerMove={pmove} onPointerUp={up} onPointerCancel={up}>
+      <button type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={close}><X size={22} /></button>
+      <p className="ember-def-kicker">de·sign think·ing</p>
+      <h3 id="def-title">The skill nobody taught you in school.</h3>
+      <p>Designers use it to invent things that didn't exist yet, but it works on anything you want to change: your career, your health, a relationship, a dream you keep putting off. You get <strong>clear</strong> on what you really want, <strong>understand</strong> what's actually in the way, <strong>imagine</strong> lots of possible paths, then <strong>try</strong> small steps and <strong>learn</strong> as you go. Less guessing, less stuck. More moving toward the life you have in mind.</p>
+      <p className="ember-def-hint">Drag me away when you're done.</p>
+    </div>
+  </div>;
 }
 
 function RelaxationSignup() {
