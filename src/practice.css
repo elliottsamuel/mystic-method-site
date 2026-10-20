@@ -15,8 +15,8 @@
 .practice-landscape img, .practice-landscape video { width: 100%; height: 100%; object-fit: cover; }
 .practice-landscape video { position: absolute; inset: 0; }
 .practice-landscape::after { content: ''; position: absolute; inset: 0; background: var(--practice-veil); }
-.practice-top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 28px 5%; border-bottom: 1px solid var(--practice-line); }
-.practice-brand { font-family: var(--font-display); font-size: 28px; line-height: 1; color: inherit; text-decoration: none; }
+.practice-top { display: flex; justify-content: center; align-items: center; gap: 16px; padding: 28px 5%; border-bottom: 1px solid var(--practice-line); }
+.practice-brand { font-family: var(--font-display); font-size: 30px; letter-spacing: -.01em; text-align: center; line-height: 1; color: inherit; text-decoration: none; }
 .practice-top > span { font-size: 12px; color: var(--practice-soft); }
 .practice-main { width: min(780px, 90%); margin: auto; padding: 54px 0 38px; }
 .practice-progress { display: flex; align-items: center; gap: 12px; margin-bottom: 42px; }
@@ -62,8 +62,8 @@
 @keyframes practice-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 @media (min-width: 1000px) { .practice-main { padding-top: 64px; } .practice-form textarea { min-height: 190px; } }
 @media (max-width: 600px) {
-  .practice-top { padding: 22px 5%; align-items: start; }
-  .practice-brand { font-size: 24px; max-width: 180px; }
+  .practice-top { padding: 22px 5%; }
+  .practice-brand { font-size: 26px; }
   .practice-top > span { font-size: 10px; max-width: 100px; text-align: right; }
   .practice-main { padding-top: 28px; }
   .practice-progress { margin-bottom: 28px; gap: 8px; }
@@ -77,3 +77,4 @@
   .practice-footer { font-size: 10px; }
 }
 @media (prefers-reduced-motion: reduce) { .practice-page { animation: none; } }
+.practice-brand > span { font-style: italic; opacity: .75; }
