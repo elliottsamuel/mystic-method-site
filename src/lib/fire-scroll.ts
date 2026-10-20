@@ -28,7 +28,7 @@ function driftingCopy(scroll: number, start: number) {
   return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75) / .53) };
 }
 
-/** Overshooting pop for the three "That will help increase your" words. */
+/** Overshooting pop for "design thinking methodology" and the three "That will help increase your" words. */
 function wordPop(scroll: number, start: number) {
   const t = clamp((scroll - start) / .5);
   const back = 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
@@ -45,7 +45,7 @@ export function homepageJourney(scroll: number, viewport: number) {
     opening: fireOpening(scroll),
     quote: { reveal: blakeQuote(scroll / 4).reveal, drift: clamp((scroll - .72) / 3.88), exit: clamp((scroll - 4.05) / .6) },
     white: ease((scroll - 4.7) / .2),
-    agency: driftingCopy(scroll, 4.4),
+    agency: { ...driftingCopy(scroll, 4.4), increase: [wordPop(scroll, 5.1), wordPop(scroll, 5.7), wordPop(scroll, 6.3)] },
     mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.7), wordPop(scroll, 9.3), wordPop(scroll, 9.9)] },
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 3.95) / 4.2) * .75,

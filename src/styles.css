@@ -865,10 +865,11 @@
 .ember-agency-copy h2 { width: 100%; min-width: 0; max-width: none; font-size: var(--agency-font-size, 5.2rem); text-shadow: 0 2px 18px var(--homepage-text-shadow); }
 .ember-mystical-copy h2 { font-style: normal; text-shadow: none; }
 .ember-mystical-copy em { color: inherit; }
-.ember-agency-copy .ember-word-cyan { color: oklch(.84 .14 197); }
-.ember-agency-copy .ember-word-coral { color: oklch(.79 .2 30); }
-.ember-agency-copy .ember-word-pink { color: oklch(.72 .22 350); }
-.ember-increase-words { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: .45rem; font-family: var(--font-display); font-weight: 600; font-size: 6.2rem; line-height: 1.04; }
+.ember-agency-copy .ember-pop-word { display: inline-block; font-weight: 700; opacity: var(--aword, 0); transform: translate3d(0, var(--aword-rise, 34px), 0) scale(var(--aword-scale, .5)); will-change: transform, opacity; }
+.ember-agency-copy .ember-word-cyan { color: oklch(.84 .14 197); --aword: var(--aw1, 0); --aword-rise: var(--aw1-rise, 34px); --aword-scale: var(--aw1-scale, .5); }
+.ember-agency-copy .ember-word-coral { color: oklch(.79 .2 30); --aword: var(--aw2, 0); --aword-rise: var(--aw2-rise, 34px); --aword-scale: var(--aw2-scale, .5); }
+.ember-agency-copy .ember-word-pink { color: oklch(.72 .22 350); --aword: var(--aw3, 0); --aword-rise: var(--aw3-rise, 34px); --aword-scale: var(--aw3-scale, .5); }
+.ember-increase-words { list-style: none; margin: .35rem 0 0; padding: 0; display: grid; gap: .25rem; font-family: var(--font-display); font-weight: 600; font-size: 6.2rem; line-height: 1.04; }
 .ember-increase-words li { opacity: var(--word, 0); transform: translate3d(0, var(--word-rise, 34px), 0) scale(var(--word-scale, .5)); will-change: transform, opacity; }
 .ember-increase-words li:nth-child(1) { --word: var(--w1, 0); --word-rise: var(--w1-rise, 34px); --word-scale: var(--w1-scale, .5); }
 .ember-increase-words li:nth-child(2) { --word: var(--w2, 0); --word-rise: var(--w2-rise, 34px); --word-scale: var(--w2-scale, .5); }

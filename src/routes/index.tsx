@@ -97,6 +97,11 @@ function FireHome() {
         s.setProperty(`--${prefix}-out`, String(copy.exit));
         s.setProperty(`--${prefix}-drift`, String(copy.drift));
       }
+      motion.agency.increase.forEach((word, i) => {
+        s.setProperty(`--aw${i + 1}`, String(word.t));
+        s.setProperty(`--aw${i + 1}-scale`, String(word.scale));
+        s.setProperty(`--aw${i + 1}-rise`, `${word.rise}px`);
+      });
       motion.mystical.increase.forEach((word, i) => {
         s.setProperty(`--w${i + 1}`, String(word.t));
         s.setProperty(`--w${i + 1}-scale`, String(word.scale));
