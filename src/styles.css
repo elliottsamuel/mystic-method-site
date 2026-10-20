@@ -920,6 +920,7 @@
 .cp-heavy { font-family: var(--font-condensed); font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; }
 .cp-serif { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
 .cp-caps { font-family: var(--font-condensed); font-weight: 600; text-transform: uppercase; letter-spacing: .09em; margin-right: -.09em; }
+.cp-caps .cp-lower { text-transform: none; }
 .cp-hand { font-family: var(--font-hand); font-weight: 400; line-height: 1; }
 .cp-pink { color: var(--poster-pink); } .cp-red { color: var(--poster-red); } .cp-teal { color: var(--poster-teal); } .cp-violet { color: var(--poster-violet); }
 .ember-wind { display: inline-block; padding: .15em .16em; margin: -.15em -.16em;
