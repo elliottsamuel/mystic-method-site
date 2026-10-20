@@ -110,6 +110,14 @@
   --water-ink: oklch(0.2 0.055 198);
   --berry: oklch(0.31 0.048 94);
   --paper: oklch(0.96 0.024 102);
+  --invitation-paper: oklch(.99 .01 90);
+  --invitation-ink: oklch(.25 .075 320);
+  --invitation-muted: oklch(.4 .05 320);
+  --invitation-border: oklch(.25 .075 320 / .2);
+  --invitation-accent: oklch(.6 .22 350);
+  --invitation-accent-hover: oklch(.54 .22 350);
+  --invitation-choice: oklch(.95 .025 350);
+  --invitation-light: oklch(1 0 0);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -805,6 +813,19 @@
 .mystic-relax-card input:focus { border-style: solid; border-color: oklch(.62 .22 350); }
 .mystic-relax-card button { font-family: "DM Sans", sans-serif; border-radius: 12px 3px 14px 4px / 4px 14px 5px 12px; }
 .mystic-relax-error { margin: 1rem 0 0; font: 400 .85rem "DM Sans", sans-serif; color: oklch(.55 .2 25); }
+
+.mystic-signup-motion .mystic-practice-invitation { width: min(480px, calc(100% - 2.5rem)); padding: 1.75rem 1.5rem; background: var(--invitation-paper); color: var(--invitation-ink); }
+.mystic-try-kicker { margin: 0 0 .65rem; font: 500 .75rem/1.4 var(--font-sans); color: var(--invitation-muted); }
+.mystic-practice-invitation h2 { font-size: 2.65rem; line-height: .98; color: var(--invitation-ink); margin-bottom: 1.1rem; }
+.mystic-try-question { margin: 0 0 .75rem; font: 500 .95rem/1.4 var(--font-sans); }
+.mystic-try-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; }
+.mystic-practice-invitation .mystic-try-pill { border-radius: 999px; height: 36px; padding: .4rem .85rem; font-size: .8rem; font-weight: 500; color: var(--invitation-ink); background: var(--invitation-paper); border: 1px solid var(--invitation-border); }
+.mystic-practice-invitation .mystic-try-pill:hover { background: var(--invitation-choice); }
+.mystic-practice-invitation .mystic-try-pill[aria-pressed="true"] { background: var(--invitation-ink); color: var(--invitation-light); border-color: var(--invitation-ink); }
+.mystic-try-feedback { min-height: 7.5em; margin: 1rem 0; font: 400 .9rem/1.5 var(--font-sans); color: var(--invitation-muted); }
+.mystic-practice-invitation .mystic-try-continue { background: var(--invitation-accent); color: var(--invitation-light); border-radius: 8px; width: 100%; min-height: 44px; }
+.mystic-practice-invitation .mystic-try-continue:hover { background: var(--invitation-accent-hover); }
+@media (max-height: 650px) { .mystic-signup-motion .mystic-practice-invitation { padding: 1rem 1.25rem; } .mystic-practice-invitation h2 { font-size: 2.2rem; margin-bottom: .6rem; } .mystic-try-feedback { margin: .65rem 0; font-size: .85rem; min-height: 6em; } }
 
 .relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
 .relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }

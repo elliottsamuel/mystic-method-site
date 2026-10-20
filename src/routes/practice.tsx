@@ -4,6 +4,7 @@ import { ArrowLeft, ArrowRight, Check, Download, Pencil } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceReport, practiceSteps, type PracticeAnswers } from "@/lib/practice";
+import { getPracticeArea, practiceStorageKey } from "@/lib/practice-areas";
 import practiceCss from "@/practice.css?url";
 import trail from "@/assets/mystic-aerial-mountain-trail.jpg.asset.json";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
@@ -13,6 +14,7 @@ import lakeWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 
 export const Route = createFileRoute("/practice")({
+  validateSearch: (search: Record<string, unknown>) => ({ area: getPracticeArea(search.area)?.id }),
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
     { title: "Practice — Clarify Your Destination | The Mystic Method" },
     { name: "description", content: "Practice Step One of The Mystic Method. Explore your goal, ideal outcome, inner destination, starting point, and the barriers in between." },
@@ -24,9 +26,10 @@ export const Route = createFileRoute("/practice")({
   component: PracticePage,
 });
 
-const STORAGE_KEY = "mystic-practice-step-one";
-
 function PracticePage() {
+  const { area: areaId } = Route.useSearch();
+  const area = getPracticeArea(areaId);
+  const storageKey = practiceStorageKey(areaId);
   const [answers, setAnswers] = useState<PracticeAnswers>(emptyPracticeAnswers);
   const [step, setStep] = useState(0);
   const [ready, setReady] = useState(false);
@@ -36,12 +39,18 @@ function PracticePage() {
   const [editing, setEditing] = useState(false);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const current = practiceSteps[step];
+  const baseStep = practiceSteps[step];
+  const current = step === 0 && baseStep && area ? { ...baseStep, title: area.title, guidance: area.guidance, prompt: area.prompt, placeholder: area.placeholder } : baseStep;
   const landscape = current?.landscape ?? "lake";
 
   useEffect(() => {
+    setReady(false);
+    setAnswers(emptyPracticeAnswers);
+    setStep(0);
+    setEditing(false);
+    setError("");
     try {
-      const stored = sessionStorage.getItem(STORAGE_KEY);
+      const stored = sessionStorage.getItem(storageKey);
       if (stored) {
         const parsed = JSON.parse(stored);
         const restored = { ...emptyPracticeAnswers };
@@ -53,12 +62,12 @@ function PracticePage() {
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
     setReady(true);
-  }, []);
+  }, [storageKey]);
 
   useEffect(() => {
     if (!ready) return;
-    try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify({ answers, step })); } catch { /* Keep answers in memory if storage is unavailable. */ }
-  }, [answers, step, ready]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step })); } catch { /* Keep answers in memory if storage is unavailable. */ }
+  }, [answers, step, ready, storageKey]);
 
   useEffect(() => {
     const media = video.current;
