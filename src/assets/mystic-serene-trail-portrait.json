@@ -1,0 +1,174 @@
+{
+  "width": 360,
+  "height": 640,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 240,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "89a7aa60-7f1d-4e4e-9460-7784aec04dce",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/89a7aa60-7f1d-4e4e-9460-7784aec04dce/mystic-serene-trail-portrait-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/89a7aa60-7f1d-4e4e-9460-7784aec04dce/mystic-serene-trail-portrait-0.jpg",
+      "original_filename": "mystic-serene-trail-portrait-0.jpg",
+      "size": 749220,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:52:53Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "21971ea7-bfd0-4479-96f5-51d6f24cf55a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/21971ea7-bfd0-4479-96f5-51d6f24cf55a/mystic-serene-trail-portrait-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/21971ea7-bfd0-4479-96f5-51d6f24cf55a/mystic-serene-trail-portrait-1.jpg",
+      "original_filename": "mystic-serene-trail-portrait-1.jpg",
+      "size": 430449,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:52:56Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "1d866702-31ac-4c0c-965c-e407c7397ed4",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/1d866702-31ac-4c0c-965c-e407c7397ed4/mystic-serene-trail-portrait-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/1d866702-31ac-4c0c-965c-e407c7397ed4/mystic-serene-trail-portrait-2.jpg",
+      "original_filename": "mystic-serene-trail-portrait-2.jpg",
+      "size": 424798,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:00Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a11f0ae7-ab54-4908-8f2e-a3ce1809c257",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a11f0ae7-ab54-4908-8f2e-a3ce1809c257/mystic-serene-trail-portrait-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a11f0ae7-ab54-4908-8f2e-a3ce1809c257/mystic-serene-trail-portrait-3.jpg",
+      "original_filename": "mystic-serene-trail-portrait-3.jpg",
+      "size": 419947,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:03Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6fbc26b4-d283-4bff-9bf7-87b88d1cb886",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6fbc26b4-d283-4bff-9bf7-87b88d1cb886/mystic-serene-trail-portrait-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6fbc26b4-d283-4bff-9bf7-87b88d1cb886/mystic-serene-trail-portrait-4.jpg",
+      "original_filename": "mystic-serene-trail-portrait-4.jpg",
+      "size": 413896,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:07Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a283cf7a-aca0-48bc-bb27-672946ecddbb",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a283cf7a-aca0-48bc-bb27-672946ecddbb/mystic-serene-trail-portrait-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a283cf7a-aca0-48bc-bb27-672946ecddbb/mystic-serene-trail-portrait-5.jpg",
+      "original_filename": "mystic-serene-trail-portrait-5.jpg",
+      "size": 410790,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:14Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "9d3bff8a-8f78-4214-bbf1-881dacf3e800",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/9d3bff8a-8f78-4214-bbf1-881dacf3e800/mystic-serene-trail-portrait-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/9d3bff8a-8f78-4214-bbf1-881dacf3e800/mystic-serene-trail-portrait-6.jpg",
+      "original_filename": "mystic-serene-trail-portrait-6.jpg",
+      "size": 411849,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:19Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "eef99b92-252d-4c5b-a1e6-1a4dd962ccc5",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/eef99b92-252d-4c5b-a1e6-1a4dd962ccc5/mystic-serene-trail-portrait-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/eef99b92-252d-4c5b-a1e6-1a4dd962ccc5/mystic-serene-trail-portrait-7.jpg",
+      "original_filename": "mystic-serene-trail-portrait-7.jpg",
+      "size": 407506,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:23Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "19072d46-e01e-4cfc-abbb-5e1465dcd71a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/19072d46-e01e-4cfc-abbb-5e1465dcd71a/mystic-serene-trail-portrait-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/19072d46-e01e-4cfc-abbb-5e1465dcd71a/mystic-serene-trail-portrait-8.jpg",
+      "original_filename": "mystic-serene-trail-portrait-8.jpg",
+      "size": 414839,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:28Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e0fc3889-891a-4d4f-a7ad-6f8ef3d03596",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e0fc3889-891a-4d4f-a7ad-6f8ef3d03596/mystic-serene-trail-portrait-9.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e0fc3889-891a-4d4f-a7ad-6f8ef3d03596/mystic-serene-trail-portrait-9.jpg",
+      "original_filename": "mystic-serene-trail-portrait-9.jpg",
+      "size": 401845,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:31Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e9a12c34-2c7b-42b2-b53d-f0fb16402d4c",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e9a12c34-2c7b-42b2-b53d-f0fb16402d4c/mystic-serene-trail-portrait-10.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e9a12c34-2c7b-42b2-b53d-f0fb16402d4c/mystic-serene-trail-portrait-10.jpg",
+      "original_filename": "mystic-serene-trail-portrait-10.jpg",
+      "size": 391684,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:35Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "06ba8a45-addf-488b-b4df-0ade0d0a20d1",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/06ba8a45-addf-488b-b4df-0ade0d0a20d1/mystic-serene-trail-portrait-11.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/06ba8a45-addf-488b-b4df-0ade0d0a20d1/mystic-serene-trail-portrait-11.jpg",
+      "original_filename": "mystic-serene-trail-portrait-11.jpg",
+      "size": 387499,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:38Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "5c55684e-e385-4754-96b0-179f43b0c7f7",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/5c55684e-e385-4754-96b0-179f43b0c7f7/mystic-serene-trail-portrait-12.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/5c55684e-e385-4754-96b0-179f43b0c7f7/mystic-serene-trail-portrait-12.jpg",
+      "original_filename": "mystic-serene-trail-portrait-12.jpg",
+      "size": 376454,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:42Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "3f18f577-2f2c-4e63-aa62-92d7a2b56fc1",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/3f18f577-2f2c-4e63-aa62-92d7a2b56fc1/mystic-serene-trail-portrait-13.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/3f18f577-2f2c-4e63-aa62-92d7a2b56fc1/mystic-serene-trail-portrait-13.jpg",
+      "original_filename": "mystic-serene-trail-portrait-13.jpg",
+      "size": 361667,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:45Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "cee8fc5d-b88b-4052-a4fc-8d9b0f70c2a9",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/cee8fc5d-b88b-4052-a4fc-8d9b0f70c2a9/mystic-serene-trail-portrait-14.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/cee8fc5d-b88b-4052-a4fc-8d9b0f70c2a9/mystic-serene-trail-portrait-14.jpg",
+      "original_filename": "mystic-serene-trail-portrait-14.jpg",
+      "size": 345022,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-20T19:53:48Z"
+    }
+  ]
+}
