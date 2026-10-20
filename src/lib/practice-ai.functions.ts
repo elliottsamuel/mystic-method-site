@@ -1,0 +1,42 @@
+import { createServerFn } from "@tanstack/react-start";
+import { z } from "zod";
+
+async function ask(instructions: string, input: string, format?: object): Promise<string | undefined> {
+  const key = process.env["LOVABLE_API_KEY"];
+  if (!key) return undefined;
+  try {
+    const res = await fetch("https://ai.gateway.lovable.dev/v1/responses", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ model: "openai/gpt-6-astra", reasoning: { effort: "low" }, instructions, input, ...(format ? { text: { format } } : {}) }),
+    });
+    if (!res.ok) return undefined;
+    const json = await res.json() as { output?: { type: string; content?: { type: string; text?: string }[] }[] };
+    return json.output?.flatMap(o => o.type === "message" ? o.content ?? [] : []).filter(c => c.type === "output_text").map(c => c.text ?? "").join("").trim() || undefined;
+  } catch { return undefined; }
+}
+
+/** Turns a goal into a short verb phrase that completes "How would it feel to …?" */
+export const summarizeGoal = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => z.object({ goal: z.string().trim().min(1).max(4000) }).parse(input))
+  .handler(async ({ data }) => {
+    const text = await ask(
+      "Rewrite the user's goal as a short second-person verb phrase (max 12 words, no ending punctuation) that completes the sentence 'How would it feel to …?'. Example: 'land three new clients this month'. Return only the phrase.",
+      data.goal,
+    );
+    return { summary: text?.replace(/[?.!]+$/, "").replace(/^to\s+/i, "") };
+  });
+
+const reflectionSchema = z.object({ headline: z.string(), sentence: z.string() });
+
+/** A short, inspiring reflection built only from the user's own answers. */
+export const reflectPractice = createServerFn({ method: "POST" })
+  .inputValidator((input: unknown) => z.object({ goal: z.string().max(4000), feeling: z.string().max(4000), present: z.string().max(4000) }).parse(input))
+  .handler(async ({ data }) => {
+    const text = await ask(
+      "You are a warm, grounded guide for The Mystic Method. Using only the user's answers, write an inspiring reflection: a headline (max 9 words) and one sentence (max 30 words) connecting where they are now to the goal and the feeling they want. Speak to them as 'you'. No clichés, no invented facts.",
+      `Goal: ${data.goal}\nHow it would feel: ${data.feeling}\nWhere they are now: ${data.present}`,
+      { type: "json_schema", name: "reflection", strict: true, schema: { type: "object", additionalProperties: false, required: ["headline", "sentence"], properties: { headline: { type: "string" }, sentence: { type: "string" } } } },
+    );
+    try { return reflectionSchema.parse(JSON.parse(text ?? "")); } catch { return null; }
+  });
