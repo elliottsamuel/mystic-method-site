@@ -1,5 +1,9 @@
 # Roadmap
 
+- [ ] Extend the design-thinking badge through credentials and brighten impact; investigate initial scroll and first-tap behavior.
+- [ ] Replace wellbeing with spirituality and update personalized practice questions and final step-one copy with safe generic fallbacks.
+- [ ] Verify homepage and practice flows, run targeted tests, and record the prompt.
+
 - [x] Recover failed practice module downloads; simulated blocked downloads, bounded automatic refresh, manual retry, and complete practice questions verified.
 
 - [x] Fix microphone dialog overflow and Safari speech startup; simulated live capture/retry and 320/402px/desktop dialogs verified. Real iPhone recognition remains unverified.
