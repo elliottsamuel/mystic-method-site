@@ -89,7 +89,7 @@ function FireHome() {
       el.style.setProperty("--paint-dark", String(motion.paintDark));
       const s = el.style;
       s.setProperty("--fire-scale", String(1 + clamp(scroll / 2.2) * 1.6));
-      s.setProperty("--fire-dark", String(clamp((scroll - .32) / 1.6)));
+      s.setProperty("--fire-dark", String(clamp((scroll - .05) / 1.6)));
       s.setProperty("--logo", String(motion.opening.opacity));
       s.setProperty("--logo-scale", String(motion.opening.scale));
       s.setProperty("--cue", String(1 - clamp(scroll / .2)));
@@ -122,7 +122,7 @@ function FireHome() {
       if (signup.current) signup.current.inert = motion.project.signup < .1;
       gustPlayer?.update(motion.gustProgress);
       s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
-      if (credBadge.current) { const hide = (motion.agency.increase[1]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
+      if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -244,7 +244,7 @@ const CRED_ROWS: [string, string][][] = [
   [["creative leader of over", "cp-caps"]],
   [["25", "cp-heavy cp-teal"], ["years", "cp-heavy cp-teal"]],
   [["and has been taught at the", "cp-caps"]],
-  [["Stanford", "cp-heavy cp-violet"], ["d.school.", "cp-serif cp-violet"]],
+  [["Stanford", "cp-heavy cp-violet"], ["d.school", "cp-serif cp-violet"]],
 ];
 const CRED_TEXT = CRED_ROWS.flat().map(([t]) => t).join(" ");
 

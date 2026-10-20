@@ -2,7 +2,11 @@ const clamp = (value: number) => Math.max(0, Math.min(1, value));
 const ease = (value: number) => { const t = clamp(value); return t * t * (3 - 2 * t); };
 
 export function fireOpening(scroll: number) {
-  return { scale: 1 + .7 * ease(scroll / 1.5), opacity: 1 - ease(scroll / 1.35) };
+  // Blend a linear component in so the very first scroll pixels visibly move the fire;
+  // a pure smoothstep has zero slope at 0 and reads as "stuck" while the scrollbar moves.
+  const t = clamp(scroll / 1.35);
+  const s = clamp(scroll / 1.5);
+  return { scale: 1 + .7 * (s * .55 + ease(s) * .45), opacity: 1 - (t * .55 + ease(t) * .45) };
 }
 
 /** Smooth eased arrival slightly below centre, then a constant gentle drift until the signup takes over. */

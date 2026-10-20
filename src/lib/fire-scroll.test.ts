@@ -2,9 +2,10 @@ import { describe, expect, it } from "vitest";
 import { blakeQuote, fireOpening, featuredProject, homepageJourney, PROJECT_START } from "./fire-scroll";
 
 describe("fire opening", () => {
-  it("scales continuously on the first scroll", () => {
+  it("responds immediately to the first scroll pixels", () => {
     expect(fireOpening(0).scale).toBe(1);
-    expect(fireOpening(.01).scale).toBeLessThan(1.001);
+    expect(fireOpening(.1).scale).toBeGreaterThan(1.02);
+    expect(fireOpening(.1).opacity).toBeLessThan(.96);
     expect(fireOpening(.75).scale).toBeCloseTo(1.35);
     expect(fireOpening(1.5).scale).toBeCloseTo(1.7);
   });
