@@ -925,13 +925,13 @@
 .cp-s1 { top: 68cqw; } .cp-s2 { top: 111cqw; } .cp-s3 { top: 128cqw; }
 .cp-tesla { left: 33cqw; top: 66cqw; font: 900 27.5cqw/.8 var(--font-condensed); text-transform: uppercase; color: var(--poster-red); letter-spacing: -.01em; }
 .cp-designer { right: 6cqw; top: 91cqw; font: italic 600 11cqw var(--font-display); color: var(--poster-red); }
-.cp-hand { left: 4cqw; top: 87cqw; font: 400 6.4cqw/1 var(--font-hand); color: var(--poster-pink); transform: rotate(-8deg); }
+.cp-hand { left: 4cqw; top: 88.5cqw; font: 400 6.4cqw/1 var(--font-hand); color: var(--poster-pink); transform: rotate(-8deg); }
 .cp-scribble { position: absolute; left: 6cqw; top: 97cqw; width: 30cqw; fill: none; stroke: var(--poster-pink); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: calc(220 - 220 * clamp(0, (var(--cred-assembly, 0) - .7) * 3.4, 1)); opacity: calc(1 - var(--cred-out, 0)); }
-.cp-25 { left: 33cqw; top: 104cqw; font: 900 40cqw/.8 var(--font-condensed); color: var(--poster-teal); letter-spacing: -.03em; }
-.cp-loop { position: absolute; left: 28cqw; top: 101cqw; width: 42cqw; fill: none; stroke: var(--poster-pink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 560; stroke-dashoffset: calc(560 - 560 * clamp(0, (var(--cred-assembly, 0) - .75) * 4, 1)); opacity: calc(1 - var(--cred-out, 0)); }
-.cp-years { left: 70cqw; top: 110cqw; font: italic 600 13cqw var(--font-display); color: var(--poster-teal); }
-.cp-stanford { left: 33cqw; top: 129cqw; font: 700 12cqw var(--font-display); color: var(--poster-violet); }
-.cp-dschool { left: 33.6cqw; top: 141.5cqw; font: 800 7cqw/1 var(--font-condensed); color: var(--poster-violet); text-transform: uppercase; letter-spacing: .04em; }
+.cp-25 { left: 33cqw; top: 105cqw; font: 900 34cqw/.8 var(--font-condensed); color: var(--poster-teal); letter-spacing: -.03em; }
+.cp-loop { position: absolute; left: 28cqw; top: 102cqw; width: 36cqw; fill: none; stroke: var(--poster-pink); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 560; stroke-dashoffset: calc(560 - 560 * clamp(0, (var(--cred-assembly, 0) - .75) * 4, 1)); opacity: calc(1 - var(--cred-out, 0)); }
+.cp-years { left: 63cqw; top: 110cqw; font: italic 600 13cqw var(--font-display); color: var(--poster-teal); }
+.cp-stanford { left: 33cqw; top: 133cqw; font: 700 12cqw var(--font-display); color: var(--poster-violet); }
+.cp-dschool { left: 33.6cqw; top: 144.5cqw; font: 800 6cqw/1 var(--font-condensed); color: var(--poster-violet); text-transform: uppercase; letter-spacing: .04em; }
 .ember-wind { display: inline-block; padding: .15em .06em; margin: -.15em -.06em;
   --in: clamp(0, calc((var(--cred-assembly, 0) - var(--k) * .7) / .3), 1);
   --out: clamp(0, calc((var(--cred-out, 0) - (1 - var(--k)) * .45) / .55), 1);
