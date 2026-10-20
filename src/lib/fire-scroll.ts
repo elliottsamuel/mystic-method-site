@@ -54,6 +54,8 @@ export function homepageJourney(scroll: number, viewport: number) {
     agency: { ...driftingCopy(scroll, 4.4, .65), increase: [wordPop(scroll, 5.05), wordPop(scroll, 5.5), wordPop(scroll, 5.95)] },
     mystical: { ...driftingCopy(scroll, 7.95, .2), increase: [wordPop(scroll, 8.6), wordPop(scroll, 9.05), wordPop(scroll, 9.5)] },
     credentials: driftingCopy(scroll, CREDENTIALS_START),
+    badgeVisible: scroll > 5.05 && driftingCopy(scroll, CREDENTIALS_START).exit < 1,
+    badgeExit: driftingCopy(scroll, CREDENTIALS_START).exit,
     // The gust sprite and the poster words share this scroll-driven clock.
     gustProgress: clamp((scroll - CREDENTIALS_START) / 1.5),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),

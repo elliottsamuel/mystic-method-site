@@ -29,6 +29,14 @@ describe("featured project", () => {
 });
 
 describe("continuous homepage journey", () => {
+  it("keeps the badge through paint and credentials and exits with the poster", () => {
+    expect(homepageJourney(5, 725).badgeVisible).toBe(false);
+    expect(homepageJourney(5.1, 725).badgeVisible).toBe(true);
+    expect(homepageJourney(9.5, 725).badgeVisible).toBe(true);
+    expect(homepageJourney(13.5, 725).badgeVisible).toBe(true);
+    expect(homepageJourney(14, 725).badgeExit).toBe(homepageJourney(14, 725).credentials.exit);
+    expect(homepageJourney(14.3, 725).badgeVisible).toBe(false);
+  });
   it("fades clouds in only during the final Take Five transition", () => {
     expect(homepageJourney(PROJECT_START + 2.6, 1000).sky).toBe(0);
     expect(homepageJourney(PROJECT_START + 3.025, 1000).sky).toBeCloseTo(.5);

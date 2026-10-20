@@ -71,7 +71,6 @@ function FireHome() {
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
-      frame = 0;
       const el = scene.current, w = wrap.current;
       if (!el || !w) return;
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
@@ -121,18 +120,20 @@ function FireHome() {
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       gustPlayer?.update(motion.gustProgress);
       s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
-      if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.dataset["shown"] = String(!hide); }
+      if (credBadge.current) {
+        credBadge.current.dataset["shown"] = String(motion.badgeVisible);
+        s.setProperty("--badge-exit", String(motion.badgeExit));
+      }
     };
     // Follow the page position frame-by-frame while it is moving, so missed or coalesced scroll events
     // (momentum scrolling, in-app browsers, a non-window scroller) can never leave the scene frozen.
-    let lastTop = NaN, still = 0;
+    let lastTop = NaN;
     const tick = () => {
       const top = wrap.current?.getBoundingClientRect().top ?? 0;
-      if (top !== lastTop) { lastTop = top; still = 0; try { update(); } catch (error) { console.error(error); frame = 0; } }
-      else still++;
-      frame = still < 45 ? requestAnimationFrame(tick) : 0;
+      if (top !== lastTop) { lastTop = top; try { update(); } catch (error) { console.error(error); } }
+      frame = requestAnimationFrame(tick);
     };
-    const on = () => { still = 0; if (!frame) frame = requestAnimationFrame(tick); };
+    const on = () => { if (!frame) frame = requestAnimationFrame(tick); };
     const fitAgency = () => {
       const heading = scene.current?.querySelector<HTMLElement>(".ember-agency-copy h2");
       const name = heading?.querySelector("em");
@@ -198,11 +199,19 @@ function FireHome() {
     };
     const onFocus = (e: FocusEvent) => {
       const el = e.target as Node;
-      requestAnimationFrame(() => { if (scene.current) { scene.current.scrollTop = 0; scene.current.scrollLeft = 0; } for (const n of [feature.current, signup.current]) if (n) { n.scrollTop = 0; n.parentElement && (n.parentElement.scrollTop = 0); } });
-      if (signup.current?.contains(el)) reveal(m => m.project.signup >= .999);
-      else if (feature.current?.contains(el)) reveal(m => m.project.cardOpacity >= .95 && m.project.signup < .05);
-      else if (credBadge.current?.contains(el)) reveal(m => (m.agency.increase[0]?.t ?? 0) >= 1 && m.agency.exit < .05);
+      // Pointer focus must never move a button between touch-down and click.
+      // Keyboard/assistive focus only reveals controls that are actually offscreen.
+      if (pointerFocus) return;
+      const current = homepageJourney(Math.max(0, -(wrap.current?.getBoundingClientRect().top ?? 0) / viewport), viewport);
+      if (signup.current?.contains(el) && current.project.signup < .95) reveal(m => m.project.signup >= .999);
+      else if (feature.current?.contains(el) && current.project.cardOpacity < .95) reveal(m => m.project.cardOpacity >= .95 && m.project.signup < .05);
+      else if (credBadge.current?.contains(el) && !current.badgeVisible) reveal(m => m.badgeVisible);
     };
+    let pointerFocus = false;
+    const pointerDown = () => { pointerFocus = true; };
+    const keyboard = () => { pointerFocus = false; };
+    document.addEventListener("pointerdown", pointerDown, true);
+    document.addEventListener("keydown", keyboard, true);
     scene.current?.addEventListener("focusin", onFocus);
     const observer = new ResizeObserver(measure);
     if (scene.current) observer.observe(scene.current);
@@ -210,7 +219,7 @@ function FireHome() {
     void document.fonts.ready.then(() => { if (scene.current) measure(); });
     reduce.addEventListener("change", measure);
     document.addEventListener("scroll", on, { passive: true, capture: true }); addEventListener("touchmove", on, { passive: true }); addEventListener("wheel", on, { passive: true }); addEventListener("resize", measure);
-    return () => { scene.current?.removeEventListener("focusin", onFocus); spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); document.removeEventListener("scroll", on, { capture: true }); removeEventListener("touchmove", on); removeEventListener("wheel", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
+    return () => { document.removeEventListener("pointerdown", pointerDown, true); document.removeEventListener("keydown", keyboard, true); scene.current?.removeEventListener("focusin", onFocus); spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); document.removeEventListener("scroll", on, { capture: true }); removeEventListener("touchmove", on); removeEventListener("wheel", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
@@ -251,7 +260,7 @@ function FireHome() {
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
          <section className="ember-agency-copy" aria-hidden="true"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
-         <section className="ember-mystical-copy" aria-hidden="true"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-mystical-copy" aria-hidden="true"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-yellow ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
          <div className="ember-gust" aria-hidden="true"><canvas ref={gustCanvas} /></div>
          <section className="ember-cred-copy" aria-hidden="true"><h2 className="ember-cred-poster"><WindWords /></h2></section>
          <Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)}>What is design thinking?</Button>
