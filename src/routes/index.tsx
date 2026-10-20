@@ -253,7 +253,7 @@ const CRED_ROWS: [string, string][][] = [
   [["Tesla", "cp-heavy cp-red"], ["designer", "cp-serif cp-red"]],
   [["(turned Mystic),", "cp-hand cp-pink"]],
   [["creative leader of over", "cp-caps"]],
-  [["25", "cp-heavy cp-teal"], ["years,", "cp-heavy cp-teal"]],
+  [["25", "cp-heavy cp-teal"], ["years", "cp-heavy cp-teal"]],
   [["and has been taught at the", "cp-caps"]],
   [["Stanford", "cp-heavy cp-violet"], ["d.school.", "cp-serif cp-violet"]],
 ];
@@ -265,7 +265,8 @@ function WindWords() {
   return CRED_ROWS.map((row, r) => <span key={r} className="ember-poster-row" style={{ "--dir": r % 2 ? -1 : 1 } as CSSProperties} aria-hidden="true">{row.map(([text, cls], s) => <span key={s} className={`cp-seg ${cls}`}>{text.split(" ").map((word, i, all) => {
     const k = index++;
     const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
-    return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < all.length - 1 ? " " : ""}</span>;
+    const lower = cls.includes("cp-caps") && ["by", "a", "of"].includes(word);
+    return <span key={i}><span className={`ember-wind${lower ? " cp-lower" : ""}`} style={style}>{word}</span>{i < all.length - 1 ? " " : ""}</span>;
   })}</span>)}</span>);
 }
 
