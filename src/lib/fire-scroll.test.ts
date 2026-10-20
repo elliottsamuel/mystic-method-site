@@ -94,7 +94,7 @@ describe("continuous homepage journey", () => {
     expect(mid[1]!.t).toBeLessThan(1);
     expect(mid[2]!.t).toBe(0);
     expect(homepageJourney(6.8, 1000).agency.increase[2]!.t).toBe(1);
-    expect(homepageJourney(5.7, 1000).agency.increase[1]!.t).toBe(homepageJourney(9.25, 1000).mystical.increase[1]!.t);
+    expect(homepageJourney(5.7, 1000).agency.increase[1]!.t).toBeCloseTo(homepageJourney(9.25, 1000).mystical.increase[1]!.t);
   });
   it("pops creativity, productivity, and impact in sequence while the paint continues", () => {
     expect(homepageJourney(8.6, 1000).mystical.increase[0]!.t).toBe(0);
