@@ -45,7 +45,7 @@ function PracticePage() {
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string }>();
-  const [reflection, setReflection] = useState<{ headline: string; sentence: string } | null>();
+  const [reflection, setReflection] = useState<{ feeling: string } | null>();
   const phraseReady = !!summary && summary.for === answers.goal.trim();
   const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
   const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
@@ -71,7 +71,7 @@ function PracticePage() {
           if (typeof parsed.answers?.[item.key] === "string") restored[item.key] = parsed.answers[item.key].slice(0, 4000);
         }
         setAnswers(restored);
-        if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => practiceAnswerSchema.safeParse(restored[item.key]).success)) setStep(parsed.step);
+        if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => (item.key === "present" || practiceAnswerSchema.safeParse(restored[item.key]).success))) setStep(parsed.step);
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
     setReady(storageKey);
@@ -120,7 +120,8 @@ function PracticePage() {
   const advance = (event: FormEvent) => {
     event.preventDefault();
     if (!current) return;
-    const result = practiceAnswerSchema.safeParse(answers[current.key]);
+    const skipping = current.key === "present" && !answers.present.trim();
+    const result = skipping ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
     if (step === practiceSteps.length - 1 || editing) setReflection(undefined);
@@ -156,12 +157,12 @@ function PracticePage() {
           <div className="practice-field"><textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : undefined} aria-invalid={!!error} rows={4} />
           <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
-          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></div>
+          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : current.key === "present" && !answers.present.trim() ? "Skip" : "Continue"}<ArrowRight size={17} /></Button></div>
         </form>
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Writing your reflection</span></div> : <>
-          <h1 tabIndex={-1} ref={heading}>{reflection?.headline ?? "Every big change starts with a single step."}</h1>
-          <p className="practice-guidance">{reflection?.sentence ?? "In the workshop, you’ll get clear on what you want and find a natural way to move toward it."}</p>
+          <h1 tabIndex={-1} ref={heading}>{reflection && summary?.ok ? `We’ll also feel ${reflection.feeling} when you ${verb}. And we want to help you get there.` : summary?.ok ? `We can’t wait to see you ${verb}. And we want to help you get there.` : "Every big change starts with a single step. We want to help you take it."}</h1>
+          <p className="practice-guidance">{answers.present.trim() ? "Being clear on where you are now is the first step to getting there." : "Getting clear on what you want is the first step to getting there."}</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
           <p className="practice-date">Free · Live · Starts {PROGRAM_START_LABEL}</p>
