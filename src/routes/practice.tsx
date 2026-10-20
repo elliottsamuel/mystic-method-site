@@ -11,6 +11,8 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import lakePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json";
 import lakeMp4 from "@/assets/relax-overhead-pond-wide-loop.mp4.asset.json";
 import lakeWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
+import logo from "@/assets/mystic-wordmark.png";
+import { DictationButton } from "@/components/dictation-button";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 
 export const Route = createFileRoute("/practice")({
@@ -123,7 +125,7 @@ function PracticePage() {
         {landscape === "lake" ? <><source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" /></> : <source src={river.url} type="video/webm" />}
       </video>}
     </div>
-    <header className="practice-top"><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><span>The</span> Mystic Method</Link></header>
+    <header className="practice-top"><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
       {step > 0 && <nav className="practice-progress" aria-label="Your practice progress">
         {practiceSteps.map((item, index) => <Button key={item.key} variant="quiet" className="practice-dot" disabled={index > step && !answers[item.key].trim()} aria-label={`Go to ${item.label}`} aria-current={index === step ? "step" : undefined} title={item.label} onClick={() => { setEditing(step === practiceSteps.length); go(index); }}>{index < step ? <Check size={12} /> : index + 1}</Button>)}
@@ -137,6 +139,7 @@ function PracticePage() {
         <form className="practice-form" onSubmit={advance}>
           <label htmlFor="practice-answer" className={step === 0 ? "sr-only" : undefined}>{current.prompt}</label>
           <textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : step > 0 ? "practice-note" : undefined} aria-invalid={!!error} rows={step === 0 ? 3 : 5} />
+          <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} />
           {step > 0 && <p id="practice-note" className="practice-field-note">Take your time. There’s no right answer.</p>}
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
           <div className="practice-actions"><Button variant="quiet" className="practice-back" type="button" onClick={() => { if (step === 0) window.history.length > 1 ? window.history.back() : void navigate({ to: "/" }); else go(step - 1); }}><ArrowLeft size={16} /> Back</Button><Button className="practice-next" type="submit">{editing ? "Save changes" : step === 4 ? "See my reflection" : "Continue"}<ArrowRight size={17} /></Button></div>
