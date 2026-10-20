@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Fix microphone dialog overflow and Safari speech startup; verify simulated capture and phone-sized dialog.
+- [x] Fix microphone dialog overflow and Safari speech startup; simulated live capture/retry and 320/402px/desktop dialogs verified. Real iPhone recognition remains unverified.
 
 - [x] Fix truncated live dictation and final-word capture; verify stop/restart regressions with simulated browser recognition (real-device speech remains unverified).
 - [x] Add the elemental screen-reader narration and log the homepage prompt.
