@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import flatLogo from "@/assets/mystic-wordmark-flat.png";
@@ -39,6 +39,8 @@ function FireHome() {
   const scene = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
   const signup = useRef<HTMLDivElement>(null);
+  const credBadge = useRef<HTMLButtonElement>(null);
+  const [defOpen, setDefOpen] = useState(false);
   const fireVideo = useRef<HTMLVideoElement>(null);
   const trailCanvas = useRef<HTMLCanvasElement>(null);
   const skyVideo = useRef<HTMLVideoElement>(null);
@@ -92,7 +94,7 @@ function FireHome() {
       s.setProperty("--trail", String(motion.trail));
       s.setProperty("--sky", String(motion.sky));
       s.setProperty("--paint-copy-visible", scroll >= 7.95 && motion.mystical.exit < 1 ? "visible" : "hidden");
-      for (const [prefix, copy] of [["quote", motion.quote], ["agency", motion.agency], ["mystical", motion.mystical]] as const) {
+      for (const [prefix, copy] of [["quote", motion.quote], ["agency", motion.agency], ["mystical", motion.mystical], ["cred", motion.credentials]] as const) {
         s.setProperty(`--${prefix}`, String(copy.reveal));
         s.setProperty(`--${prefix}-out`, String(copy.exit));
         s.setProperty(`--${prefix}-drift`, String(copy.drift));
@@ -114,6 +116,7 @@ function FireHome() {
       s.setProperty("--signup-opacity", String(motion.project.signup));
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       if (signup.current) signup.current.inert = motion.project.signup < .1;
+      if (credBadge.current) credBadge.current.inert = motion.credentials.reveal < .5 || motion.credentials.exit > .5;
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -183,7 +186,8 @@ function FireHome() {
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
-         <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity</span>, <span className="ember-word-coral ember-pop-word">productivity</span>, and <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><div><h2><em>The Mystic Method</em> was developed by a former Tesla designer (turned Mystic), creative leader of over 25 years, and has been taught at the Stanford d.school.</h2><button ref={credBadge} type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</button></div></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
@@ -197,6 +201,14 @@ function FireHome() {
       </div>
       <div className="mystic-signup-motion" ref={signup} inert><RelaxationSignup /></div>
     </div>
+        {defOpen && <div className="ember-def-backdrop" onClick={() => setDefOpen(false)} onKeyDown={e => e.key === "Escape" && setDefOpen(false)}>
+          <div className="ember-def-card" role="dialog" aria-modal="true" aria-labelledby="def-title" onClick={e => e.stopPropagation()}>
+            <button type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={() => setDefOpen(false)}><X size={22} /></button>
+            <p className="ember-def-kicker">de·sign think·ing</p>
+            <h3 id="def-title">A human-centered way to solve problems.</h3>
+            <p>Instead of guessing, you start with people: <strong>empathize</strong> with what they feel, <strong>define</strong> what truly matters, <strong>imagine</strong> boldly, <strong>prototype</strong> fast, and <strong>test</strong> to learn. It turns uncertainty into momentum — and ideas into things that work.</p>
+          </div>
+        </div>}
         <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
       </div>
     </main>

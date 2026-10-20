@@ -50,7 +50,7 @@ describe("continuous homepage journey", () => {
   });
   it("returns identical states after scrolling backwards", () => {
     const initial = homepageJourney(8.9, 725);
-    homepageJourney(14.5, 725);
+    homepageJourney(17.5, 725);
     expect(homepageJourney(8.9, 725)).toEqual(initial);
   });
   it("moves along the trail with scrolling and clears it when paint fills the frame", () => {
@@ -115,5 +115,13 @@ describe("Blake quote", () => {
     expect(blakeQuote(.87).exit).toBe(0);
     expect(blakeQuote(.9).drift).toBeGreaterThan(blakeQuote(.65).drift);
     expect(blakeQuote(1).exit).toBe(1);
+  });
+});import { CREDENTIALS_START } from "./fire-scroll";
+describe("credentials frame", () => {
+  it("appears after paint clears and leaves as the project arrives", () => {
+    expect(homepageJourney(CREDENTIALS_START, 1000).credentials.reveal).toBe(0);
+    expect(homepageJourney(CREDENTIALS_START + 1, 1000).credentials.reveal).toBe(1);
+    expect(homepageJourney(11.45, 1000).rain).toBe(0);
+    expect(homepageJourney(CREDENTIALS_START + 3.3, 1000).credentials.exit).toBe(1);
   });
 });
