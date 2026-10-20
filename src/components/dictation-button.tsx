@@ -8,22 +8,42 @@ type Recognition = { continuous: boolean; interimResults: boolean; lang: string;
 type Ctor = new () => Recognition;
 const getCtor = () => { const w = window as unknown as { SpeechRecognition?: Ctor; webkitSpeechRecognition?: Ctor }; return w.SpeechRecognition || w.webkitSpeechRecognition; };
 
+/** Asks the browser for microphone access (shows the native prompt when possible). */
+async function requestMic(): Promise<boolean> {
+  if (!navigator.mediaDevices?.getUserMedia) return true; // let speech recognition prompt instead
+  try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); stream.getTracks().forEach(t => t.stop()); return true; }
+  catch { return false; }
+}
+
+function micHelp() {
+  const ua = navigator.userAgent;
+  if (/iPhone|iPad|iPod/.test(ua)) return ["Open the Settings app and scroll to Safari (or the browser you’re using).", "Tap Microphone and choose Allow, or tap “aA” in the address bar → Website Settings → Microphone → Allow.", "Come back here and tap Try again."];
+  if (/Android/.test(ua)) return ["Tap the icon to the left of the web address.", "Tap Permissions → Microphone → Allow.", "Come back here and tap Try again."];
+  return ["Click the icon to the left of the web address in your browser.", "Set Microphone to Allow for this site.", "Come back here and choose Try again."];
+}
+
 /**
- * Live speech-to-text into a field via browser speech recognition. Each recognition session's text is
- * rebuilt from its full result list (robust to iOS re-sending results); sessions that end on their own
- * restart while listening. "Done" finalizes immediately rather than waiting for the engine's end event.
+ * Live speech-to-text into a field via browser speech recognition, then an AI tidy pass.
+ * Each session's text is rebuilt from its full result list; sessions that end on their own restart while listening.
  */
 export function DictationButton({ value, onChange }: { value: string; onChange: (text: string) => void }) {
   const [supported, setSupported] = useState(false);
-  const [state, setState] = useState<"idle" | "listening" | "tidying">("idle");
-  const [problem, setProblem] = useState("");
+  const [state, setState] = useState<"idle" | "asking" | "listening" | "tidying">("idle");
+  const [blocked, setBlocked] = useState(false);
   const rec = useRef<Recognition | null>(null);
   const listening = useRef(false);
-  const committed = useRef(""); // field text before speaking + text of finished sessions
+  const committed = useRef("");
   const session = useRef("");
   const emit = useRef(onChange); emit.current = onChange;
+  const modalHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { setSupported(!!getCtor()); return () => { listening.current = false; rec.current?.abort(); }; }, []);
+  useEffect(() => {
+    if (!blocked) return;
+    modalHeading.current?.focus();
+    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setBlocked(false); };
+    addEventListener("keydown", key); return () => removeEventListener("keydown", key);
+  }, [blocked]);
 
   const join = (a: string, b: string) => [a.trim(), b.trim()].filter(Boolean).join(" ");
 
@@ -39,7 +59,7 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
       emit.current(join(committed.current, text).slice(0, 4000));
     };
     r.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") { listening.current = false; setProblem("Microphone access is blocked. Allow it in your browser settings to speak your answer."); setState("idle"); }
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { listening.current = false; rec.current = null; setState("idle"); setBlocked(true); }
     };
     r.onend = () => {
       committed.current = join(committed.current, session.current); session.current = "";
@@ -49,10 +69,12 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
     r.start();
   };
 
-  const start = () => {
-    setProblem("");
+  const start = async () => {
+    setState("asking");
+    if (!(await requestMic())) { setState("idle"); setBlocked(true); return; }
+    setBlocked(false);
     committed.current = value; listening.current = true;
-    try { open(); setState("listening"); } catch { listening.current = false; setProblem("Speech input isn’t available right now."); }
+    try { open(); setState("listening"); } catch { listening.current = false; setState("idle"); setBlocked(true); }
   };
 
   const finish = async () => {
@@ -61,7 +83,7 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
     try { r?.stop(); } catch { /* already stopped */ }
     const spoken = join(committed.current, session.current); committed.current = spoken; session.current = "";
     emit.current(spoken);
-    if (!spoken || spoken === value.trim() && !spoken) { setState("idle"); return; }
+    if (!spoken) { setState("idle"); return; }
     setState("tidying");
     try { const { text } = await tidyDictation({ data: { text: spoken.slice(0, 4000) } }); emit.current(text); } catch { /* keep raw text */ }
     setState("idle");
@@ -69,9 +91,18 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
 
   if (!supported) return null;
   return <>
-    <Button variant="quiet" type="button" className={`practice-mic${state === "listening" ? " is-listening" : ""}`} disabled={state === "tidying"} aria-pressed={state === "listening"} onClick={() => state === "listening" ? void finish() : start()}>
+    <Button variant="quiet" type="button" className={`practice-mic${state === "listening" ? " is-listening" : ""}`} disabled={state === "tidying" || state === "asking"} aria-pressed={state === "listening"} onClick={() => state === "listening" ? void finish() : void start()}>
       {state === "listening" ? <><Square size={13} /> Done speaking</> : state === "tidying" ? <><Loader2 size={14} className="animate-spin" /> Tidying up…</> : <><Mic size={15} /> Speak your answer</>}
     </Button>
-    {problem && <p className="practice-error" role="alert">{problem}</p>}
+    <span className="sr-only" aria-live="polite">{state === "listening" ? "Listening. Your words will appear in the answer field." : state === "tidying" ? "Tidying up your answer." : ""}</span>
+    {blocked && <div className="practice-mic-modal" role="dialog" aria-modal="true" aria-labelledby="mic-title" aria-describedby="mic-desc">
+      <div>
+        <h2 id="mic-title" tabIndex={-1} ref={modalHeading}>Let’s turn on your microphone.</h2>
+        <p id="mic-desc">To speak your answer, this page needs permission to use your microphone. It looks like access is currently blocked.</p>
+        <ol>{micHelp().map(step => <li key={step}>{step}</li>)}</ol>
+        <Button className="practice-next" type="button" onClick={() => void start()}>Try again</Button>
+        <Button variant="quiet" className="practice-back" type="button" onClick={() => setBlocked(false)} style={{ width: "100%", marginTop: 8 }}>I’ll type instead</Button>
+      </div>
+    </div>}
   </>;
 }

@@ -119,11 +119,9 @@ function FireHome() {
       s.setProperty("--feature-scale", String(motion.project.cardScale));
       s.setProperty("--signup-opacity", String(motion.project.signup));
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
-      if (signup.current) signup.current.inert = motion.project.signup < .1;
       gustPlayer?.update(motion.gustProgress);
       s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
-      if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.inert = hide; credBadge.current.dataset["shown"] = String(!hide); }
-      if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
+      if (credBadge.current) { const hide = (motion.agency.increase[0]?.t ?? 0) <= 0 || motion.agency.exit > .3; credBadge.current.dataset["shown"] = String(!hide); }
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     const fitAgency = () => {
@@ -184,38 +182,64 @@ function FireHome() {
       wrap.current?.style.setProperty("--journey-height", `${(HOMEPAGE_SCROLL_LENGTH + 1) * viewport}px`);
       on();
     };
+    // Keyboard and screen-reader focus moves the journey to where the focused control is fully visible.
+    const reveal = (test: (m: ReturnType<typeof homepageJourney>) => boolean) => {
+      const w = wrap.current; if (!w) return;
+      for (let t = 0; t <= HOMEPAGE_SCROLL_LENGTH; t += .05) if (test(homepageJourney(t, viewport))) { window.scrollTo({ top: w.offsetTop + t * viewport, behavior: "instant" }); return; }
+    };
+    const onFocus = (e: FocusEvent) => {
+      const el = e.target as Node;
+      requestAnimationFrame(() => { if (scene.current) { scene.current.scrollTop = 0; scene.current.scrollLeft = 0; } for (const n of [feature.current, signup.current]) if (n) { n.scrollTop = 0; n.parentElement && (n.parentElement.scrollTop = 0); } });
+      if (signup.current?.contains(el)) reveal(m => m.project.signup >= .999);
+      else if (feature.current?.contains(el)) reveal(m => m.project.cardOpacity >= .95 && m.project.signup < .05);
+      else if (credBadge.current?.contains(el)) reveal(m => (m.agency.increase[0]?.t ?? 0) >= 1 && m.agency.exit < .05);
+    };
+    scene.current?.addEventListener("focusin", onFocus);
     const observer = new ResizeObserver(measure);
     if (scene.current) observer.observe(scene.current);
     measure(); update();
     void document.fonts.ready.then(() => { if (scene.current) measure(); });
     reduce.addEventListener("change", measure);
     addEventListener("scroll", on, { passive: true }); addEventListener("resize", measure);
-    return () => { spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
+    return () => { scene.current?.removeEventListener("focusin", onFocus); spritePlayer?.destroy(); paintPlayer?.destroy(); gustPlayer?.destroy(); observer.disconnect(); reduce.removeEventListener("change", measure); removeEventListener("scroll", on); removeEventListener("resize", measure); document.removeEventListener("visibilitychange", resumeFire); removeEventListener("pageshow", resumeFire); cancelAnimationFrame(frame); };
   }, []);
 
   return <>
     <main className="ember-home" ref={wrap}>
+      <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); document.getElementById("try-mystic-method")?.focus({ preventScroll: true }); }}>Skip to Try The Mystic Method</a>
+      <section className="sr-only" aria-labelledby="described-title">
+        <h2 id="described-title">The story of this page, described</h2>
+        <p>This page is a scroll-driven film. Here is what sighted visitors see, in order.</p>
+        <p>A glowing glass logo reading The Mystic Method floats inside a crackling fireplace. As you scroll, the flames swell and fade to darkness.</p>
+        <blockquote><p>“What is now proved was once only imagined.” — William Blake</p></blockquote>
+        <p>The darkness gives way to a drone’s view gliding over a sunlit alpine trail, wildflowers on either side.</p>
+        <p>Over it, one word at a time: The Mystic Method is a design thinking methodology.</p>
+        <p>Thick, joyful brushstrokes of color sweep in until the whole screen is painted.</p>
+        <p>That will help increase your creativity, productivity, and impact.</p>
+        <p>A strong gust of wind blows across a white page, carrying words that land like a typographic poster: {CRED_TEXT}</p>
+        <p>The scene settles on a blue prairie sky with drifting clouds, a featured project, and an invitation to try the method yourself.</p>
+      </section>
       <div className="ember-scene" ref={scene}>
         <div className="ember-fire" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span><img src={flatLogo} alt="" width={1920} height={1088} /></h1>
-          <Button variant="quiet" className="ember-scroll" aria-label="Scroll to the quote" onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
+          <Button variant="quiet" className="ember-scroll" aria-hidden="true" tabIndex={-1} onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
         </section>
-        <section className="ember-quote" aria-label="Inspiration">
+        <section className="ember-quote" aria-hidden="true">
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
         <div className="ember-white" aria-hidden="true" />
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
-         <section className="ember-mystical-copy" aria-label="Our approach"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-agency-copy" aria-hidden="true"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-mystical-copy" aria-hidden="true"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
          <div className="ember-gust" aria-hidden="true"><canvas ref={gustCanvas} /></div>
-         <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><h2 className="ember-cred-poster" aria-label={CRED_TEXT}><WindWords /></h2></section>
-         <Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</Button>
+         <section className="ember-cred-copy" aria-hidden="true"><h2 className="ember-cred-poster"><WindWords /></h2></section>
+         <Button ref={credBadge} variant="quiet" type="button" className="ember-def-badge" onClick={() => setDefOpen(true)}>What is design thinking?</Button>
     <div className="mystic-agency-stage">
-      <p className="mystic-agency-sub">Featured project</p>
+      <h2 className="mystic-agency-sub">Featured project</h2>
       <div className="mystic-agency-feature" ref={feature}>
       <div className="mystic-project-card-motion">
       <a href="https://catchacurrent.com" className="mystic-currents-card" aria-label="Currents — a productivity app that helps you attain enlightenment">
@@ -225,7 +249,7 @@ function FireHome() {
       </a>
       </div>
       </div>
-       <div className="mystic-signup-motion" ref={signup} inert><PracticeInvitation /></div>
+       <div className="mystic-signup-motion" ref={signup}><PracticeInvitation /></div>
     </div>
         {defOpen && <DefinitionCard onClose={() => setDefOpen(false)} />}
         <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
