@@ -161,7 +161,7 @@ function FireHome() {
         const sizes = rows.map((row) => {
           const font = getComputedStyle(row);
           context.font = `${font.fontStyle} ${font.fontWeight} 100px ${font.fontFamily}`;
-          return 100 * poster.clientWidth * Number(row.dataset.width || 1) / (context.measureText(row.textContent || "").width * 1.05);
+          return 100 * poster.clientWidth * Number(row.dataset['width'] || 1) / (context.measureText(row.textContent || "").width * 1.05);
         });
         const scale = Math.min(1, poster.clientHeight / (sizes.reduce((sum, size) => sum + size * 1.1, 0)));
         rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
@@ -282,7 +282,7 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
   };
   const pmove = (e: import("react").PointerEvent) => {
     const d = drag.current; if (!d) return;
-    d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; move(d.dx, d.dy);
+    d.dx = e.clientX - d.x; d.dy = e.clientY - d.y; if (!reducedMotion()) move(d.dx, d.dy);
   };
   const up = () => {
     const d = drag.current; drag.current = null; if (!d) return;
@@ -294,7 +294,7 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
       requestAnimationFrame(() => move(d.dx * k, d.dy * k));
       setTimeout(finish, 380);
     } else {
-      if (card.current) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
+      if (card.current && !reducedMotion()) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
       setMode("open");
     }
   };
