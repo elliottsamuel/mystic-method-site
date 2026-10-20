@@ -205,7 +205,7 @@ function FireHome() {
 
   return <>
     <main className="ember-home" ref={wrap}>
-      <a className="mystic-skip" href="#try-mystic-method">Skip to Try The Mystic Method</a>
+      <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); document.getElementById("try-mystic-method")?.focus({ preventScroll: true }); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
         <h2 id="described-title">The story of this page, described</h2>
         <p>This page is a scroll-driven film. Here is what sighted visitors see, in order.</p>
