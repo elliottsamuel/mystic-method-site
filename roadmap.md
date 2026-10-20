@@ -1,7 +1,7 @@
 # Roadmap
 
-- [ ] Synchronize the credentials gust and puzzle-like poster assembly, fit varied serif/sans phrases to the frame, and verify both screen sizes.
-- [ ] Support reduced-motion word/gust/card behavior and update the definition paragraphs; log the prompt.
+- [x] Synchronize the credentials gust and puzzle-like poster assembly, fit varied serif/sans phrases to the frame, and verify both screen sizes.
+- [x] Support reduced-motion word/gust/card behavior and update the definition paragraphs; log the prompt.
 
 - [x] Build standalone /practice Step One journey with full-bleed lake/river imagery, editable answers and personal recap.
 - [x] Add free October 26 five-day event signup and downloadable recap; defer report emailing and analytics.
