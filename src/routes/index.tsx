@@ -219,18 +219,21 @@ function FireHome() {
       <section className="sr-only" aria-labelledby="described-title">
         <h2 id="described-title">Welcome. Close your eyes for a moment.</h2>
         <p>This site is full of visual wizardry, and we didn’t want you to miss any of it. So I’m going to do my best to paint it for you, and you’ll do the rest. The Mystic Method is all about tapping into your imagination, so this is a perfect place to start. Ready? Picture this.</p>
+        <p>There’s a little secret woven into this journey: the four elements. Fire, earth, wind, and water. Visitors taking it in with their eyes might never notice that thread. But here, we get to follow it together. Keep those elements tucked into your imagination as we go.</p>
         <h3>Scene one: the fire</h3>
         <p>It’s dark, and you’re sitting in front of a fireplace. Orange flames crackle and lick upward. Floating in the middle of the fire is our name, The Mystic Method, cut from glass, with the firelight glowing through each letter. As you move forward, the fire swells and grows until it fills everything around you… and then slowly fades into a soft, quiet black.</p>
         <h3>Scene two: a whisper in the dark</h3>
         <p>Out of that darkness, words drift up like smoke: “What is now proved was once only imagined.” The poet William Blake wrote that. Let it float there for a breath.</p>
         <h3>Scene three: the trail</h3>
-        <p>Now you’re flying. Imagine you’re a bird gliding just above a mountain trail on a bright summer morning. Wildflowers sway on both sides, the peaks shine in the distance, and the path winds ahead of you. Over the view, one word at a time, a sentence appears: The Mystic Method is a design thinking methodology.</p>
+        <p>Now you’re flying. Imagine you’re a bird gliding just above a mountain trail on a bright summer morning. Wildflowers sway on both sides, the peaks shine in the distance, and the path winds ahead of you. This is earth: something solid beneath your imagination, a place to begin. Over the view, one word at a time, a sentence appears: The Mystic Method is a design thinking methodology.</p>
         <h3>Scene four: the paint</h3>
         <p>Suddenly, giant paintbrushes sweep across your view. Thick, joyful strokes of pink, teal, coral and gold, faster and faster, until every inch is covered in color. Over the paint, more words pop in: That will help increase your creativity… your productivity… and your impact.</p>
+        <p>And here’s our fifth element: creativity. Not something you have to find outside yourself, but the spark you bring. Imagine it turning all these colors into something that didn’t exist a moment ago. That’s the spirit of The Mystic Method: making room for what you can imagine, then bringing it to life.</p>
         <h3>Scene five: the gust</h3>
         <p>The paint is swept away and you’re looking at a clean white page. Then, like the tornado in The Wizard of Oz, a huge gust of wind rushes through from left to right, carrying words that tumble and spin and land, one by one, into a bold poster: {CRED_TEXT}</p>
         <h3>Scene six: the open sky</h3>
         <p>Finally, everything opens up into a wide blue sky over a golden prairie, with clouds drifting slowly by. It’s calm. It’s spacious. This is where we invite you in.</p>
+        <p>And water? It’s flowing through our featured project, Currents: a river seen from above, moving steadily through the frame. Fire sparks, earth grounds, wind carries, water flows. And creativity lets you imagine where you might go next.</p>
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
