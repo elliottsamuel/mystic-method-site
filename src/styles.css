@@ -908,7 +908,7 @@
   --poster-pink: oklch(.58 .26 350); --poster-teal: oklch(.56 .14 200);
   --poster-violet: oklch(.55 .22 290); --poster-white: oklch(1 0 0);
   --poster-badge-paper: oklch(.97 .03 350); --poster-scrim: oklch(.15 .03 290 / .35);
-  position: absolute; inset: 0; display: grid; place-items: center;
+  position: absolute; inset: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center;
   padding: 2.5svh 4vw 4.5rem; text-align: center; pointer-events: none;
   opacity: calc(var(--cred, 0) * 8); transform: translateY(calc(var(--cred-out, 0) * -3svh));
 }
