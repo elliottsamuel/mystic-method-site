@@ -28,7 +28,7 @@ function driftingCopy(scroll: number, start: number) {
   return { reveal: clamp(elapsed / .68), drift: clamp(elapsed / 3.28), exit: clamp((elapsed - 2.75) / .53) };
 }
 
-/** Overshooting pop for "design thinking methodology" and the three "That will help increase your" words. */
+/** Overshooting pop used by both "design thinking methodology" and "creativity, productivity, and impact". */
 function wordPop(scroll: number, start: number) {
   const t = clamp((scroll - start) / .5);
   const back = 1 + 2.70158 * Math.pow(t - 1, 3) + 1.70158 * Math.pow(t - 1, 2);
