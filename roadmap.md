@@ -1,6 +1,6 @@
 # Roadmap
 
-- [ ] Recover failed practice module downloads and verify navigation plus retry behavior.
+- [x] Recover failed practice module downloads; simulated blocked downloads, bounded automatic refresh, manual retry, and complete practice questions verified.
 
 - [x] Fix microphone dialog overflow and Safari speech startup; simulated live capture/retry and 320/402px/desktop dialogs verified. Real iPhone recognition remains unverified.
 
