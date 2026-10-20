@@ -189,6 +189,7 @@ function FireHome() {
     };
     const onFocus = (e: FocusEvent) => {
       const el = e.target as Node;
+      requestAnimationFrame(() => { if (scene.current) { scene.current.scrollTop = 0; scene.current.scrollLeft = 0; } for (const n of [feature.current, signup.current]) if (n) { n.scrollTop = 0; n.parentElement && (n.parentElement.scrollTop = 0); } });
       if (signup.current?.contains(el)) reveal(m => m.project.signup >= .999);
       else if (feature.current?.contains(el)) reveal(m => m.project.cardOpacity >= .95 && m.project.signup < .05);
       else if (credBadge.current?.contains(el)) reveal(m => (m.agency.increase[0]?.t ?? 0) >= 1 && m.agency.exit < .05);
