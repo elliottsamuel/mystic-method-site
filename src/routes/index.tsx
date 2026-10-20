@@ -154,21 +154,6 @@ function FireHome() {
     const measure = () => {
       viewport = scene.current?.clientHeight || window.innerHeight;
       fitAgency();
-      const poster = scene.current?.querySelector<HTMLElement>(".ember-cred-poster");
-      const context = document.createElement("canvas").getContext("2d");
-      if (poster) {
-        // Measure real rendered width (caps + tracking included) so every row spans the same block width.
-        const rows = Array.from(poster.querySelectorAll<HTMLElement>(".ember-poster-row"));
-        rows.forEach((row) => row.style.setProperty("--row-size", "100px"));
-        const W = poster.clientWidth, H = poster.clientHeight;
-        const sizes = rows.map((row) => 100 * W / Math.max(1, row.getBoundingClientRect().width));
-        const lineHeights = rows.map((row) => parseFloat(getComputedStyle(row).lineHeight) / 100 || 1);
-        const gapRatio = .018;
-        const total = sizes.reduce((sum, size, i) => sum + size * (lineHeights[i] || 1), 0) + W * gapRatio * (rows.length - 1);
-        const scale = Math.min(1, H / total);
-        poster.style.setProperty("--row-gap", `${W * gapRatio * scale}px`);
-        rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
-      }
       const wide = window.innerWidth / viewport >= .8;
       const canvas = trailCanvas.current;
       if (canvas) {
@@ -245,23 +230,30 @@ function FireHome() {
   </>;
 }
 
-const CRED_PHRASES: [string, string, number][] = [
-  ["The Mystic Method", "ember-poster-name", 1], ["was created by a former", "ember-poster-caps", 1],
-  ["Tesla designer", "ember-cred-tesla", 1], ["(turned Mystic),", "ember-cred-mystic", 1],
-  ["creative leader of over", "ember-poster-caps", 1], ["25 years,", "ember-cred-years", 1],
-  ["and has been taught at the", "ember-poster-caps", 1], ["Stanford", "ember-cred-stanford", 1],
-  ["d.school.", "ember-poster-caps ember-cred-stanford", 1],
+const CRED_PHRASES: [string, string][] = [
+  ["The", "p-the"], ["Mystic", "p-mystic"], ["Method", "p-method"],
+  ["was created by a former", "p-small p-s1"], ["Tesla", "p-tesla"], ["designer", "p-designer"],
+  ["(turned Mystic),", "p-hand"], ["creative leader of over", "p-small p-s2"], ["25", "p-25"], ["years,", "p-years"],
+  ["and has been taught at the", "p-small p-s3"], ["Stanford", "p-stanford"], ["d.school.", "p-dschool"],
 ];
 const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
 
+/** Swiss-grid poster: fixed 2:3 sheet, every element placed in container units so it composes identically at any size. */
 function WindWords() {
   const count = CRED_PHRASES.reduce((sum, [text]) => sum + text.split(" ").length, 0);
   let index = 0;
-  return CRED_PHRASES.map(([text, cls, width]) => <span key={text} className={`ember-poster-row ${cls}`} data-width={width} aria-hidden="true">{text.split(" ").map((word, i) => {
-    const k = index++;
-    const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
-    return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < text.split(" ").length - 1 ? " " : ""}</span>;
-  })}</span>);
+  return <>
+    <span className="p-meta p-meta-l" aria-hidden="true">A brief origin story</span>
+    <span className="p-meta p-meta-r" aria-hidden="true">Nº 01</span>
+    <span className="p-rule p-rule-1" aria-hidden="true" /><span className="p-rule p-rule-2" aria-hidden="true" /><span className="p-rule p-rule-3" aria-hidden="true" />
+    <svg className="p-scribble" viewBox="0 0 200 30" aria-hidden="true"><path d="M4 20 C 40 8, 80 26, 120 14 S 180 10, 196 18" /></svg>
+    <svg className="p-loop" viewBox="0 0 200 160" aria-hidden="true"><path d="M150 22 C 90 -4, 14 20, 12 80 C 10 140, 120 156, 170 118 C 204 92, 190 30, 128 18" /></svg>
+    {CRED_PHRASES.map(([text, cls]) => <span key={text} className={`ember-poster-row ${cls}`} aria-hidden="true">{text.split(" ").map((word, i, all) => {
+      const k = index++;
+      const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
+      return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < all.length - 1 ? " " : ""}</span>;
+    })}</span>)}
+  </>;
 }
 
 function DefinitionCard({ onClose }: { onClose: () => void }) {
