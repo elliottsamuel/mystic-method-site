@@ -52,7 +52,7 @@ function PracticePage() {
     : step === 0 ? (area ? { ...baseStep, title: area.title, placeholder: area.placeholder } : baseStep)
     : step === 1 ? { ...baseStep, title: `How would it feel to ${phrase} right now?` }
     : { ...baseStep, title: `Where are you right now with ${phrase}?` };
-  const landscape = current?.landscape ?? "lake";
+  const landscape: string = current?.landscape ?? "lake";
 
   useEffect(() => {
     setReady(undefined);
@@ -99,9 +99,16 @@ function PracticePage() {
     if (ready !== storageKey || step !== practiceSteps.length || reflection !== undefined) return;
     let live = true;
     void reflectPractice({ data: answers }).then(r => { if (live) setReflection(r); }).catch(() => { if (live) setReflection(null); });
-    if (!summary && answers.goal.trim()) { const goal = answers.goal.trim(); void summarizeGoal({ data: { goal } }).then(r => { if (live && r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {}); }
     return () => { live = false; };
   }, [ready, storageKey, step, reflection]);
+
+  useEffect(() => {
+    const goal = answers.goal.trim();
+    if (ready !== storageKey || step === 0 || !goal || summary?.for === goal) return;
+    let live = true;
+    void summarizeGoal({ data: { goal } }).then(r => { if (live && r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {});
+    return () => { live = false; };
+  }, [ready, storageKey, step]);
 
   const go = (next: number) => {
     setError(""); setStep(next);
@@ -114,10 +121,6 @@ function PracticePage() {
     const result = practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
-    if (current.key === "goal" && summary?.for !== result.data) {
-      const goal = result.data;
-      void summarizeGoal({ data: { goal } }).then(r => { if (r.summary) setSummary({ for: goal, text: r.summary }); }).catch(() => {});
-    }
     if (step === practiceSteps.length - 1 || editing) setReflection(undefined);
     if (editing) { setEditing(false); go(practiceSteps.length); }
     else go(step + 1);
