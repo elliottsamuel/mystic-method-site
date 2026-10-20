@@ -15,10 +15,10 @@
 .practice-landscape img, .practice-landscape video { width: 100%; height: 100%; object-fit: cover; }
 .practice-landscape video { position: absolute; inset: 0; }
 .practice-landscape::after { content: ''; position: absolute; inset: 0; background: var(--practice-veil); }
-.practice-top { position: relative; display: flex; justify-content: center; align-items: center; padding: 14px 5% 26px; background: var(--practice-paper); box-shadow: var(--practice-shadow);
-  --torn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 12' preserveAspectRatio='none'%3E%3Cpath d='M0 0H120V6L116 9 111 5 106 10 101 6 97 11 92 5 87 8 82 4 78 10 73 6 68 9 63 5 58 11 54 6 49 9 44 4 39 10 35 6 30 9 25 5 20 11 16 6 11 9 6 5 2 10 0 7Z'/%3E%3C/svg%3E");
-  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, var(--torn) bottom / 100% 14px no-repeat; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 12px) no-repeat, var(--torn) bottom / 100% 14px no-repeat; }
-.practice-top::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5; mix-blend-mode: multiply; background: repeating-radial-gradient(circle at 30% 40%, oklch(.85 .02 90 / .35) 0 1px, transparent 1px 3px), repeating-linear-gradient(97deg, oklch(.8 .02 90 / .18) 0 2px, transparent 2px 7px); }
+.practice-top { position: relative; display: flex; justify-content: center; align-items: center; padding: 14px 5% 26px; background: oklch(.95 .035 88); filter: drop-shadow(0 4px 6px oklch(.1 .02 150 / .35));
+  --torn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 16' preserveAspectRatio='none'%3E%3Cpath d='M0 0H200V9L197 12 194 8 191 13 187 10 184 15 180 9 177 12 173 7 170 13 166 10 163 16 159 11 156 13 152 8 149 14 145 10 142 12 138 7 135 13 131 11 128 15 124 9 121 12 117 8 114 14 110 10 107 13 103 7 100 12 96 10 93 15 89 9 86 12 82 8 79 14 75 11 72 13 68 7 65 12 61 9 58 15 54 10 51 12 47 8 44 14 40 9 37 13 33 7 30 12 26 10 23 15 19 9 16 12 12 8 9 14 5 10 2 13 0 9Z'/%3E%3C/svg%3E");
+  -webkit-mask: linear-gradient(#000 0 0) top / 100% calc(100% - 15px) no-repeat, var(--torn) bottom / 100% 16px no-repeat; mask: linear-gradient(#000 0 0) top / 100% calc(100% - 15px) no-repeat, var(--torn) bottom / 100% 16px no-repeat; }
+.practice-top::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 20% 30%, oklch(.93 .04 85 / .7), transparent 60%), radial-gradient(ellipse at 80% 70%, oklch(.88 .05 75 / .55), transparent 55%), radial-gradient(circle at 60% 20%, oklch(.85 .06 70 / .35), transparent 35%), url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .35 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
 .practice-brand { position: relative; display: block; text-align: center; line-height: 1; color: inherit; text-decoration: none; }
 .practice-top > span { font-size: 12px; color: var(--practice-soft); }
 .practice-main { width: min(780px, 90%); margin: auto; padding: 54px 0 38px; }
@@ -30,14 +30,15 @@
 .practice-page { animation: practice-arrive .65s ease both; }
 .practice-eyebrow { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0; display: flex; align-items: center; gap: 10px; }
 .practice-eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
-.practice-page h1 { font-family: var(--font-display); font-size: 68px; line-height: 1.02; font-weight: 400; margin: 0 0 22px; max-width: 720px; }
+.practice-page h1 { font-family: var(--font-display); font-size: 54px; line-height: 1.05; font-weight: 400; margin: 0 0 22px; max-width: 720px; }
 .practice-guidance { font-size: 17px; line-height: 1.6; max-width: 640px; margin: 0 0 26px; color: var(--practice-soft); }
 .practice-reflection { border-left: 2px solid var(--practice-pink); margin: 0 0 26px; padding: 0 0 0 18px; max-width: 640px; }
 .practice-reflection span { font-size: 12px; color: var(--practice-soft); }
 .practice-reflection p { margin: 6px 0 0; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 110px; overflow-y: auto; }
 .practice-form label { display: block; font-size: 15px; line-height: 1.5; margin-bottom: 12px; }
-.practice-form textarea, .practice-signup input { width: 100%; border: 0; border-radius: 6px; padding: 22px; color: var(--practice-ink); background: var(--practice-paper); box-shadow: var(--practice-shadow); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
-.practice-form textarea { min-height: 170px; resize: vertical; display: block; }
+.practice-form textarea, .practice-signup input { width: 100%; border: 0; border-radius: 6px; padding: 22px; color: var(--practice-ink); background: oklch(.95 .035 88); filter: drop-shadow(0 4px 6px oklch(.1 .02 150 / .35)); font-family: var(--font-sans); font-size: 16px; line-height: 1.6; }
+.practice-field { position: relative; }
+.practice-form textarea { min-height: 220px; resize: vertical; display: block; padding-bottom: 64px !important; }
 .practice-form textarea::placeholder, .practice-signup input::placeholder { color: color-mix(in oklch, var(--practice-ink) 60%, transparent); }
 .practice-form textarea:focus-visible, .practice-signup input:focus-visible { outline: 3px solid var(--practice-pink); outline-offset: 3px; }
 .practice-field-note { margin: 10px 0 26px; font-size: 12px; color: var(--practice-soft); }
@@ -63,7 +64,7 @@
 .practice-small { font-size: 12px; color: var(--practice-soft); }
 .practice-error { font-size: 14px; margin: 12px 0; }
 @keyframes practice-arrive { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
-@media (min-width: 1000px) { .practice-main { padding-top: 64px; } .practice-form textarea { min-height: 190px; } }
+@media (min-width: 1000px) { .practice-main { padding-top: 64px; } .practice-form textarea { min-height: 240px; } }
 @media (max-width: 600px) {
   .practice-top { padding: 10px 5% 22px; }
   .practice-brand img { width: 128px; }
@@ -71,9 +72,9 @@
   .practice-main { padding-top: 28px; }
   .practice-progress { margin-bottom: 28px; gap: 8px; }
   .practice-progress > span { font-size: 10px; }
-  .practice-page h1 { font-size: 46px; margin-bottom: 18px; }
+  .practice-page h1 { font-size: 36px; margin-bottom: 18px; }
   .practice-guidance { font-size: 15px; margin-bottom: 22px; }
-  .practice-form textarea { padding: 18px; min-height: 150px; }
+  .practice-form textarea { padding: 18px; min-height: 210px; }
   .practice-summary { grid-template-columns: 1fr; }
   .practice-event h2 { font-size: 36px; }
   .practice-signup { flex-direction: column; }
@@ -81,7 +82,7 @@
 }
 @media (prefers-reduced-motion: reduce) { .practice-page { animation: none; } }
 .practice-brand img { display: block; width: 170px; height: auto; }
-.practice-form .practice-mic { margin-top: 14px; display: inline-flex; gap: 8px; align-items: center; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--practice-line); background: oklch(1 0 0 / .12); color: var(--practice-white); font-size: 14px; }
-.practice-form .practice-mic.is-listening { background: var(--practice-pink); border-color: var(--practice-pink); animation: practice-pulse 1.4s ease-in-out infinite; }
+.practice-form .practice-mic { position: absolute; left: 12px; bottom: 12px; height: auto; display: inline-flex; gap: 8px; align-items: center; padding: 9px 14px; border-radius: 999px; border: 1px solid color-mix(in oklch, var(--practice-ink) 22%, transparent); background: oklch(1 0 0 / .75); color: var(--practice-ink); font-size: 13px; }
+.practice-form .practice-mic.is-listening { background: var(--practice-pink); border-color: var(--practice-pink); color: var(--practice-white); animation: practice-pulse 1.4s ease-in-out infinite; }
 @keyframes practice-pulse { 50% { box-shadow: 0 0 0 8px oklch(.65 .24 352 / .25); } }
 @media (prefers-reduced-motion: reduce) { .practice-form .practice-mic.is-listening { animation: none; } }

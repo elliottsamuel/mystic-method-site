@@ -138,8 +138,8 @@ function PracticePage() {
         {step > 0 && <div className="practice-reflection"><span>{step === 1 ? "The intention you’re exploring" : "The outcome you’re moving toward"}</span><p>{step === 1 ? answers.goal : answers.outcome}</p></div>}
         <form className="practice-form" onSubmit={advance}>
           <label htmlFor="practice-answer" className={step === 0 ? "sr-only" : undefined}>{current.prompt}</label>
-          <textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : step > 0 ? "practice-note" : undefined} aria-invalid={!!error} rows={step === 0 ? 3 : 5} />
-          <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} />
+          <div className="practice-field"><textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : step > 0 ? "practice-note" : undefined} aria-invalid={!!error} rows={step === 0 ? 3 : 5} />
+          <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {step > 0 && <p id="practice-note" className="practice-field-note">Take your time. There’s no right answer.</p>}
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
           <div className="practice-actions"><Button variant="quiet" className="practice-back" type="button" onClick={() => { if (step === 0) window.history.length > 1 ? window.history.back() : void navigate({ to: "/" }); else go(step - 1); }}><ArrowLeft size={16} /> Back</Button><Button className="practice-next" type="submit">{editing ? "Save changes" : step === 4 ? "See my reflection" : "Continue"}<ArrowRight size={17} /></Button></div>
