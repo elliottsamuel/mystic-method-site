@@ -65,7 +65,7 @@
 @media (min-width: 1000px) { .practice-main { padding-top: 110px; } .practice-form textarea { min-height: 240px; } }
 @media (max-width: 600px) {
   .practice-top { padding: 8px 5% 0; }
-  .practice-brand img { width: 128px; }
+  .practice-top .practice-brand img { width: 128px; }
   .practice-top > span { font-size: 10px; max-width: 100px; text-align: right; }
   .practice-main { padding-top: 52px; }
   .practice-progress { margin-bottom: 28px; gap: 8px; }

@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Mic, Square, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { tidyDictation } from "@/lib/tidy-dictation.functions";
 
 type Result = { 0: { transcript: string }; isFinal: boolean };
@@ -29,21 +30,16 @@ function micHelp() {
 export function DictationButton({ value, onChange }: { value: string; onChange: (text: string) => void }) {
   const [supported, setSupported] = useState(false);
   const [state, setState] = useState<"idle" | "asking" | "listening" | "tidying">("idle");
-  const [blocked, setBlocked] = useState(false);
+  const [blocked, setBlocked] = useState<false | "denied" | "unavailable">(false);
+  const [showHow, setShowHow] = useState(false);
   const rec = useRef<Recognition | null>(null);
   const listening = useRef(false);
+  const micGranted = useRef(false);
   const committed = useRef("");
   const session = useRef("");
   const emit = useRef(onChange); emit.current = onChange;
-  const modalHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => { setSupported(!!getCtor()); return () => { listening.current = false; rec.current?.abort(); }; }, []);
-  useEffect(() => {
-    if (!blocked) return;
-    modalHeading.current?.focus();
-    const key = (e: KeyboardEvent) => { if (e.key === "Escape") setBlocked(false); };
-    addEventListener("keydown", key); return () => removeEventListener("keydown", key);
-  }, [blocked]);
 
   const join = (a: string, b: string) => [a.trim(), b.trim()].filter(Boolean).join(" ");
 
@@ -59,7 +55,7 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
       emit.current(join(committed.current, text).slice(0, 4000));
     };
     r.onerror = (e) => {
-      if (e.error === "not-allowed" || e.error === "service-not-allowed") { listening.current = false; rec.current = null; setState("idle"); setBlocked(true); }
+      if (e.error === "not-allowed" || e.error === "service-not-allowed") { listening.current = false; rec.current = null; setState("idle"); setShowHow(false); setBlocked(micGranted.current ? "unavailable" : "denied"); }
     };
     r.onend = () => {
       committed.current = join(committed.current, session.current); session.current = "";
@@ -70,11 +66,12 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
   };
 
   const start = async () => {
-    setState("asking");
-    if (!(await requestMic())) { setState("idle"); setBlocked(true); return; }
+    setState("asking"); setShowHow(false);
+    micGranted.current = await requestMic();
+    if (!micGranted.current) { setState("idle"); setBlocked("denied"); return; }
     setBlocked(false);
     committed.current = value; listening.current = true;
-    try { open(); setState("listening"); } catch { listening.current = false; setState("idle"); setBlocked(true); }
+    try { open(); setState("listening"); } catch { listening.current = false; setState("idle"); setBlocked("unavailable"); }
   };
 
   const finish = async () => {
@@ -95,14 +92,21 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
       {state === "listening" ? <><Square size={13} /> Done speaking</> : state === "tidying" ? <><Loader2 size={14} className="animate-spin" /> Tidying up…</> : <><Mic size={15} /> Speak your answer</>}
     </Button>
     <span className="sr-only" aria-live="polite">{state === "listening" ? "Listening. Your words will appear in the answer field." : state === "tidying" ? "Tidying up your answer." : ""}</span>
-    {blocked && <div className="practice-mic-modal" role="dialog" aria-modal="true" aria-labelledby="mic-title" aria-describedby="mic-desc">
-      <div>
-        <h2 id="mic-title" tabIndex={-1} ref={modalHeading}>Let’s turn on your microphone.</h2>
-        <p id="mic-desc">To speak your answer, this page needs permission to use your microphone. It looks like access is currently blocked.</p>
-        <ol>{micHelp().map(step => <li key={step}>{step}</li>)}</ol>
-        <Button className="practice-next" type="button" onClick={() => void start()}>Try again</Button>
-        <Button variant="quiet" className="practice-back" type="button" onClick={() => setBlocked(false)} style={{ width: "100%", marginTop: 8 }}>I’ll type instead</Button>
-      </div>
-    </div>}
+    <Dialog open={!!blocked} onOpenChange={o => { if (!o) setBlocked(false); }}>
+      <DialogContent className="practice-mic-dialog">
+        <DialogHeader>
+          <DialogTitle>{blocked === "unavailable" ? "We couldn’t start voice input." : "We couldn’t turn on your microphone."}</DialogTitle>
+          <DialogDescription>{blocked === "unavailable"
+            ? "Your microphone is allowed, but this browser window wouldn’t let us start listening. This often happens inside an app’s built-in browser or preview. Opening the page in Safari or Chrome usually fixes it."
+            : "Your browser blocked microphone access, so we can’t hear your answer yet. You can allow it in your settings and try again."}</DialogDescription>
+        </DialogHeader>
+        {showHow ? <ol>{(blocked === "unavailable" ? ["Copy this page’s address or tap the share icon.", "Open it in Safari or Chrome.", "Tap Speak your answer and allow the microphone."] : micHelp()).map(step => <li key={step}>{step}</li>)}</ol>
+          : <Button variant="outline" type="button" onClick={() => setShowHow(true)}>Tap here to learn how to do it manually</Button>}
+        <div className="grid gap-2 sm:grid-cols-2">
+          <Button type="button" onClick={() => void start()}>Try again</Button>
+          <Button variant="ghost" type="button" onClick={() => setBlocked(false)}>I’ll type instead</Button>
+        </div>
+      </DialogContent>
+    </Dialog>
   </>;
 }
