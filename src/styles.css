@@ -875,6 +875,8 @@
 .ember-mystical-copy .ember-word-cyan { --word: var(--w1, 0); --word-rise: var(--w1-rise, 34px); --word-scale: var(--w1-scale, .5); }
 .ember-mystical-copy .ember-word-coral { --word: var(--w2, 0); --word-rise: var(--w2-rise, 34px); --word-scale: var(--w2-scale, .5); }
 .ember-mystical-copy .ember-word-pink { --word: var(--w3, 0); --word-rise: var(--w3-rise, 34px); --word-scale: var(--w3-scale, .5); }
+.ember-agency-copy .ember-final-period { opacity: var(--aw3, 0); }
+.ember-mystical-copy .ember-final-period { opacity: var(--w3, 0); }
 .ember-mystical-copy h2 { max-width: 1080px; }
 @media (max-width: 640px) { .ember-mystical-copy h2 { font-size: 2.35rem; } }
 @media (prefers-reduced-motion: reduce) { .ember-opening h1 { animation: none; } .ember-agency-copy, .ember-mystical-copy { transform: none; filter: none; } }

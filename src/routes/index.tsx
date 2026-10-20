@@ -182,8 +182,8 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span>.</h2></section>
-         <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity</span>, <span className="ember-word-coral ember-pop-word">productivity</span>, and <span className="ember-word-pink ember-pop-word">impact</span>.</h2></section>
+         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity</span>, <span className="ember-word-coral ember-pop-word">productivity</span>, and <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
