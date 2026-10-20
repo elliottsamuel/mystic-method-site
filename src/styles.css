@@ -900,7 +900,7 @@
 .mystic-relax-card button[type="submit"] { background: oklch(.6 .22 350); color: oklch(1 0 0); border: none; box-shadow: none; }
 .mystic-relax-card button[type="submit"]:hover { background: oklch(.54 .22 350); }
 .ember-mystical-copy .ember-tied-and { opacity: var(--w3, 0); }
-.ember-gust { position: absolute; inset: 0; pointer-events: none; opacity: calc(min(1, var(--cred, 0) * 30) * (1 - var(--cred-out, 0))); }
+.ember-gust { position: absolute; inset: 0; pointer-events: none; opacity: calc(min(1, var(--cred, 0) * 30) * (1 - var(--cred-out, 0)) * (1 - clamp(0, (var(--cred-assembly, 0) - .95) * 20, 1))); }
 .ember-gust video { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: multiply; }
 /* Poster palette stays scoped to the current homepage. */
 .ember-cred-copy {
