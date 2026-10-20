@@ -249,11 +249,11 @@ function FireHome() {
 const CRED_ROWS: [string, string][][] = [
   [["The Mystic", "cp-heavy"]],
   [["Method", "cp-serif cp-roman cp-pink"]],
-  [["was created by a former", "cp-caps"]],
+  [["was created by a former", "cp-caps cp-lower-a"]],
   [["Tesla", "cp-heavy cp-red"], ["designer", "cp-serif cp-red"]],
   [["(turned Mystic),", "cp-hand cp-pink"]],
   [["creative leader of over", "cp-caps"]],
-  [["25", "cp-heavy cp-teal"], ["years,", "cp-heavy cp-teal"]],
+  [["25", "cp-heavy cp-teal"], ["years", "cp-heavy cp-teal"]],
   [["and has been taught at the", "cp-caps"]],
   [["Stanford", "cp-heavy cp-violet"], ["d.school.", "cp-serif cp-violet"]],
 ];
