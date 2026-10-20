@@ -17,6 +17,8 @@ import skyLandscapeWebm from "@/assets/mystic-prairie-loop-landscape.webm.asset.
 import skyPortraitWebm from "@/assets/mystic-prairie-loop-portrait.webm.asset.json";
 import skyLandscapePoster from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import skyPortraitPoster from "@/assets/mystic-prairie-loop-portrait.jpg.asset.json";
+import gustWebm from "@/assets/mystic-wind-gust.webm.asset.json";
+import gustMp4 from "@/assets/mystic-wind-gust.mp4.asset.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 
@@ -45,6 +47,7 @@ function FireHome() {
   const trailCanvas = useRef<HTMLCanvasElement>(null);
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
+  const gustVideo = useRef<HTMLVideoElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -64,6 +67,7 @@ function FireHome() {
     };
     document.addEventListener("visibilitychange", resumeFire);
     addEventListener("pageshow", resumeFire);
+    let gustArmed = true;
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
@@ -117,6 +121,11 @@ function FireHome() {
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       if (signup.current) signup.current.inert = motion.project.signup < .1;
       if (credBadge.current) credBadge.current.inert = motion.credentials.reveal < .5 || motion.credentials.exit > .5;
+      const gust = gustVideo.current;
+      if (gust) {
+        if (motion.credentials.reveal > .02 && motion.credentials.exit < 1) { if (gustArmed && !reduce.matches) { gustArmed = false; gust.currentTime = 0; void gust.play().catch(() => {}); } }
+        else { gustArmed = true; gust.pause(); }
+      }
       if (feature.current) feature.current.inert = motion.project.cardOpacity < .1;
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -187,6 +196,7 @@ function FireHome() {
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
          <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-label="Our approach"><h2>It will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-pink ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
+         <div className="ember-gust" aria-hidden="true"><video ref={gustVideo} muted playsInline preload="auto"><source src={gustWebm.url} type="video/webm" /><source src={gustMp4.url} type="video/mp4" /></video></div>
          <section className="ember-cred-copy" aria-label="Who developed the Mystic Method"><div><h2 aria-label={CRED_TEXT}><WindWords /></h2><button ref={credBadge} type="button" className="ember-def-badge" onClick={() => setDefOpen(true)} inert>What is design thinking?</button></div></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
@@ -227,7 +237,9 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
   const card = useRef<HTMLDivElement>(null);
   const drag = useRef<{ x: number; y: number; dx: number; dy: number; t: number } | null>(null);
   const [mode, setMode] = useState<"open" | "dragging" | "flung" | "closing">("open");
-  const close = () => setMode("closing");
+  const closed = useRef(false);
+  const finish = () => { if (!closed.current) { closed.current = true; onClose(); } };
+  const close = () => { setMode("closing"); setTimeout(finish, 480); };
   useEffect(() => {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     addEventListener("keydown", key); return () => removeEventListener("keydown", key);
@@ -250,14 +262,14 @@ function DefinitionCard({ onClose }: { onClose: () => void }) {
       const k = Math.max(innerWidth, innerHeight) * 1.4 / Math.max(dist, 1);
       setMode("flung");
       requestAnimationFrame(() => move(d.dx * k, d.dy * k));
-      setTimeout(onClose, 340);
+      setTimeout(finish, 380);
     } else {
       if (card.current) { card.current.style.transition = "transform .35s cubic-bezier(.2,1.4,.4,1)"; move(0, 0); setTimeout(() => { if (card.current) { card.current.style.transition = ""; card.current.style.transform = ""; } }, 360); }
       setMode("open");
     }
   };
   const closing = mode === "closing";
-  return <div className={`ember-def-backdrop${closing || mode === "flung" ? " is-closing" : ""}`} onClick={close} onAnimationEnd={(e) => { if (closing && e.target === e.currentTarget) onClose(); }}>
+  return <div className={`ember-def-backdrop${closing || mode === "flung" ? " is-closing" : ""}`} onClick={close}>
     <div ref={card} className={`ember-def-card${mode === "dragging" ? " is-dragging" : ""}${mode === "flung" ? " is-flung" : ""}${closing ? " is-closing" : ""}`} role="dialog" aria-modal="true" aria-labelledby="def-title" onClick={(e) => e.stopPropagation()} onPointerDown={down} onPointerMove={pmove} onPointerUp={up} onPointerCancel={up}>
       <button type="button" className="ember-def-close" aria-label="Close" autoFocus onClick={close}><X size={22} /></button>
       <p className="ember-def-kicker">de·sign think·ing</p>
