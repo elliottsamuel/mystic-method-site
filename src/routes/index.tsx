@@ -17,8 +17,7 @@ import skyLandscapeWebm from "@/assets/mystic-prairie-loop-landscape.webm.asset.
 import skyPortraitWebm from "@/assets/mystic-prairie-loop-portrait.webm.asset.json";
 import skyLandscapePoster from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import skyPortraitPoster from "@/assets/mystic-prairie-loop-portrait.jpg.asset.json";
-import gustWebm from "@/assets/mystic-wind-gust.webm.asset.json";
-import gustMp4 from "@/assets/mystic-wind-gust.mp4.asset.json";
+import gustSprite from "@/assets/mystic-gust-sprite.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 import { credentialsAssembly } from "@/lib/credentials-motion";
@@ -48,7 +47,7 @@ function FireHome() {
   const trailCanvas = useRef<HTMLCanvasElement>(null);
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
-  const gustVideo = useRef<HTMLVideoElement>(null);
+  const gustCanvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -57,6 +56,7 @@ function FireHome() {
     let spriteWide: boolean | undefined;
     let skyVisible = false;
     let paintPlayer: ReturnType<typeof createTrailSprite> | undefined;
+    let gustPlayer: ReturnType<typeof createTrailSprite> | undefined;
     const play = (video: HTMLVideoElement | null) => {
       if (video && !reduce.matches && document.visibilityState === "visible") void video.play().catch(() => {});
     };
@@ -68,8 +68,6 @@ function FireHome() {
     };
     document.addEventListener("visibilitychange", resumeFire);
     addEventListener("pageshow", resumeFire);
-    let gustArmed = true;
-    let gustStarted = 0;
     let frame = 0;
     let viewport = window.innerHeight;
     const update = () => {
