@@ -17,6 +17,25 @@ function setup() {
 
 afterEach(() => vi.useRealTimers());
 describe("dictation finalization", () => {
+  it("ends a silent Safari session instead of pretending to capture indefinitely", () => {
+    vi.useFakeTimers();
+    const { recognizers, onError, onText } = setup();
+    vi.advanceTimersByTime(15000);
+    expect(onError).toHaveBeenCalledExactlyOnceWith("no-results");
+    expect(recognizers[0]?.abort).toHaveBeenCalledOnce();
+    recognizers[0]?.onresult?.({ results: [{ 0: { transcript: "late words" }, isFinal: false }] });
+    expect(onText).not.toHaveBeenCalled();
+  });
+  it("keeps capturing once Safari delivers words, even beyond the startup timeout", () => {
+    vi.useFakeTimers();
+    const { session, emit, onText, onError } = setup();
+    emit(0, ["I want"]);
+    vi.advanceTimersByTime(15000);
+    emit(0, ["I want to land five clients"]);
+    expect(onError).not.toHaveBeenCalled();
+    expect(onText).toHaveBeenLastCalledWith("I want to land five clients");
+    session.abort();
+  });
   it("waits for the full phrase delivered after stop before finishing", async () => {
     const { session, recognizers, emit, onText } = setup();
     emit(0, ["I"]);

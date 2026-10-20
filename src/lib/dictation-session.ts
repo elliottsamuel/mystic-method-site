@@ -26,9 +26,12 @@ export function createDictationSession(options: {
   let stopPromise: Promise<string> | undefined;
   let timeout: ReturnType<typeof setTimeout> | undefined;
   let restart: ReturnType<typeof setTimeout> | undefined;
+  let waitingForWords: ReturnType<typeof setTimeout> | undefined;
   const text = () => join(committed, partial).slice(0, 4000);
   const settle = () => {
     if (timeout) clearTimeout(timeout);
+    if (waitingForWords) clearTimeout(waitingForWords);
+    if (restart) clearTimeout(restart);
     active = false;
     current = null;
     resolveStop?.(text());
@@ -49,6 +52,7 @@ export function createDictationSession(options: {
         if (result) parts.push(result[0].transcript);
       }
       partial = parts.map(part => part.trim()).filter(Boolean).join(" ");
+      if (partial && waitingForWords) { clearTimeout(waitingForWords); waitingForWords = undefined; }
       options.onText(text());
     };
     recognition.onerror = event => {
@@ -71,10 +75,21 @@ export function createDictationSession(options: {
     recognition.start();
   };
   return {
-    start: open,
+    start: () => {
+      open();
+      // Some Safari sessions start without ever delivering speech or an error.
+      waitingForWords = setTimeout(() => {
+        if (!active || stopping) return;
+        const recognition = current;
+        settle();
+        try { recognition?.abort(); } catch { /* already ended */ }
+        options.onError("no-results");
+      }, 15000);
+    },
     stop: () => {
       if (stopPromise) return stopPromise;
       stopping = true;
+      if (waitingForWords) clearTimeout(waitingForWords);
       if (restart) clearTimeout(restart);
       stopPromise = new Promise<string>(resolve => { resolveStop = resolve; });
       const recognition = current;

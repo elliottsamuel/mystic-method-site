@@ -8,13 +8,6 @@ import { createDictationSession, type SpeechRecognitionHandle } from "@/lib/dict
 type Ctor = new () => SpeechRecognitionHandle;
 const getCtor = () => { const w = window as unknown as { SpeechRecognition?: Ctor; webkitSpeechRecognition?: Ctor }; return w.SpeechRecognition || w.webkitSpeechRecognition; };
 
-/** Asks the browser for microphone access (shows the native prompt when possible). */
-async function requestMic(): Promise<boolean> {
-  if (!navigator.mediaDevices?.getUserMedia) return true; // let speech recognition prompt instead
-  try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); stream.getTracks().forEach(t => t.stop()); return true; }
-  catch { return false; }
-}
-
 function micHelp() {
   const ua = navigator.userAgent;
   if (/iPhone|iPad|iPod/.test(ua)) return ["Open the Settings app and scroll to Safari (or the browser you’re using).", "Tap Microphone and choose Allow, or tap “aA” in the address bar → Website Settings → Microphone → Allow.", "Come back here and tap Try again."];
@@ -29,22 +22,18 @@ function micHelp() {
 export function DictationButton({ value, onChange }: { value: string; onChange: (text: string) => void }) {
   const [supported, setSupported] = useState(false);
   const [state, setState] = useState<"idle" | "asking" | "listening" | "finishing" | "tidying">("idle");
-  const [blocked, setBlocked] = useState<false | "denied" | "unavailable">(false);
+  const [blocked, setBlocked] = useState<false | "denied" | "unavailable" | "silent">(false);
   const [showHow, setShowHow] = useState(false);
   const rec = useRef<ReturnType<typeof createDictationSession> | null>(null);
   const generation = useRef(0);
-  const micGranted = useRef(false);
   const latest = useRef(value); latest.current = value;
   const emit = useRef(onChange); emit.current = onChange;
 
   useEffect(() => { setSupported(!!getCtor()); return () => { generation.current++; rec.current?.abort(); }; }, []);
 
-  const start = async () => {
+  const start = () => {
     const id = ++generation.current;
-    setState("asking"); setShowHow(false);
-    micGranted.current = await requestMic();
-    if (generation.current !== id) return;
-    if (!micGranted.current) { setState("idle"); setBlocked("denied"); return; }
+    setShowHow(false);
     setBlocked(false);
     const C = getCtor();
     if (!C) { setState("idle"); setBlocked("unavailable"); return; }
@@ -55,10 +44,12 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
         if (generation.current !== id) return;
         generation.current++;
         setState("idle"); setShowHow(false);
-        setBlocked(error === "not-allowed" && !micGranted.current ? "denied" : "unavailable");
+        rec.current = null;
+        setBlocked(error === "not-allowed" || error === "service-not-allowed" ? "denied" : error === "no-results" ? "silent" : "unavailable");
       },
     });
-    try { rec.current.start(); setState("listening"); } catch { rec.current.abort(); setState("idle"); setBlocked("unavailable"); }
+    // Safari needs start() within the tap, with no awaited getUserMedia call or competing audio stream.
+    try { rec.current.start(); setState("listening"); } catch { rec.current?.abort(); setState("idle"); setBlocked("unavailable"); }
   };
 
   const finish = async () => {
@@ -89,12 +80,14 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
     <Dialog open={!!blocked} onOpenChange={o => { if (!o) setBlocked(false); }}>
       <DialogContent className="practice-mic-dialog">
         <DialogHeader>
-          <DialogTitle>{blocked === "unavailable" ? "We couldn’t start voice input." : "We couldn’t turn on your microphone."}</DialogTitle>
-          <DialogDescription>{blocked === "unavailable"
+          <DialogTitle>{blocked === "silent" ? "No words came through." : blocked === "unavailable" ? "We couldn’t start voice input." : "We couldn’t turn on your microphone."}</DialogTitle>
+          <DialogDescription>{blocked === "silent"
+            ? "Your browser started voice input but didn’t send any words. Microphone permission alone doesn’t guarantee Safari’s speech recognition is available. Check that Siri and Dictation are enabled on your iPhone, and that you have an internet connection."
+            : blocked === "unavailable"
             ? "Your microphone is allowed, but this browser window wouldn’t let us start listening. This often happens inside an app’s built-in browser or preview. Opening the page in Safari or Chrome usually fixes it."
             : "Your browser blocked microphone access, so we can’t hear your answer yet. You can allow it in your settings and try again."}</DialogDescription>
         </DialogHeader>
-        {showHow ? <ol>{(blocked === "unavailable" ? ["Copy this page’s address or tap the share icon.", "Open it in Safari or Chrome.", "Tap Speak your answer and allow the microphone."] : micHelp()).map(step => <li key={step}>{step}</li>)}</ol>
+        {showHow ? <ol>{(blocked === "silent" ? ["On iPhone, open Settings → General → Keyboard and turn on Enable Dictation. Check Siri is enabled in Settings too.", "Open this page directly in Safari with an internet connection, rather than inside another app.", "Tap Try again and speak a short sentence. You can also use the microphone on your keyboard to dictate into the answer field."] : blocked === "unavailable" ? ["Copy this page’s address or tap the share icon.", "Open it in Safari or Chrome.", "Tap Speak your answer and allow the microphone."] : micHelp()).map(step => <li key={step}>{step}</li>)}</ol>
           : <Button variant="quiet" className="practice-mic-secondary" type="button" onClick={() => setShowHow(true)}>Tap here to learn how to do it manually</Button>}
         <div className="grid gap-2 sm:grid-cols-2">
           <Button className="practice-mic-primary" type="button" onClick={() => void start()}>Try again</Button>
