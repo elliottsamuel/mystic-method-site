@@ -35,9 +35,11 @@ function wordPop(scroll: number, start: number) {
   return { t, opacity: clamp((scroll - start) / .18), scale: .5 + .5 * back, rise: (1 - t) * 34 };
 }
 
-export const HOMEPAGE_SCROLL_LENGTH = 14.45;
-/** Project card rises over the paint while the mystical line exits (10.7–11.23). */
-export const PROJECT_START = 10.4;
+export const HOMEPAGE_SCROLL_LENGTH = 17.75;
+/** Credentials frame drifts on plain white after the paint (starts 10.95). */
+export const CREDENTIALS_START = 10.95;
+/** Project card rises while the credentials line exits. */
+export const PROJECT_START = 13.7;
 
 /** All layers share this immutable timeline; no layout reads or duration feedback. */
 export function homepageJourney(scroll: number, viewport: number) {
@@ -47,6 +49,7 @@ export function homepageJourney(scroll: number, viewport: number) {
     white: ease((scroll - 4.7) / .2),
     agency: { ...driftingCopy(scroll, 4.4), increase: [wordPop(scroll, 5.1), wordPop(scroll, 5.7), wordPop(scroll, 6.3)] },
     mystical: { ...driftingCopy(scroll, 7.95), increase: [wordPop(scroll, 8.7), wordPop(scroll, 9.3), wordPop(scroll, 9.9)] },
+    credentials: driftingCopy(scroll, CREDENTIALS_START),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
     trailProgress: clamp((scroll - 3.95) / 4.2) * .75,
     // Slow start that accelerates; the frames themselves also speed up near the end.
