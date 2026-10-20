@@ -97,6 +97,11 @@ function FireHome() {
         s.setProperty(`--${prefix}-out`, String(copy.exit));
         s.setProperty(`--${prefix}-drift`, String(copy.drift));
       }
+      motion.mystical.increase.forEach((word, i) => {
+        s.setProperty(`--w${i + 1}`, String(word.t));
+        s.setProperty(`--w${i + 1}-scale`, String(word.scale));
+        s.setProperty(`--w${i + 1}-rise`, `${word.rise}px`);
+      });
       s.setProperty("--feature-rise", `${motion.project.rise}px`);
       s.setProperty("--feature-label", String(motion.project.label));
       s.setProperty("--feature-opacity", String(motion.project.cardOpacity));
@@ -172,8 +177,8 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a new approach to productivity.</h2></section>
-         <section className="ember-mystical-copy" aria-label="Our approach"><h2>Blending business best practices and mysticism.</h2></section>
+         <section className="ember-agency-copy" aria-label="About the Mystic Method"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan">design</span> <span className="ember-word-coral">thinking</span> <span className="ember-word-pink">methodology</span></h2></section>
+         <section className="ember-mystical-copy" aria-label="Our approach"><h2>That will help increase your:</h2><ul className="ember-increase-words" aria-label="What it increases"><li>Creativity</li><li>Productivity</li><li>&amp; Impact</li></ul></section>
     <div className="mystic-agency-stage">
       <p className="mystic-agency-sub">Featured project</p>
       <div className="mystic-agency-feature" ref={feature}>
