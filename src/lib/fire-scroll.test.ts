@@ -86,7 +86,7 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(4, 1000).quote.exit).toBe(0);
     expect(homepageJourney(4.65, 1000).quote.exit).toBe(1);
   });
-  it("pops design thinking methodology in one at a time on the same rhythm as the increase words", () => {
+  it("pops design thinking methodology in one at a time on the same rhythm as creativity, productivity, and impact", () => {
     expect(homepageJourney(5.0, 1000).agency.increase[0]!.t).toBe(0);
     const mid = homepageJourney(5.95, 1000).agency.increase;
     expect(mid[0]!.t).toBe(1);
@@ -96,7 +96,7 @@ describe("continuous homepage journey", () => {
     expect(homepageJourney(6.8, 1000).agency.increase[2]!.t).toBe(1);
     expect(homepageJourney(5.95, 1000).agency.increase[1]!.t).toBe(homepageJourney(9.55, 1000).mystical.increase[1]!.t);
   });
-  it("pops the three increase words in sequence while the paint continues", () => {
+  it("pops creativity, productivity, and impact in sequence while the paint continues", () => {
     expect(homepageJourney(8.6, 1000).mystical.increase[0]!.t).toBe(0);
     const mid = homepageJourney(9.75, 1000).mystical.increase;
     expect(mid[0]!.t).toBe(1);
