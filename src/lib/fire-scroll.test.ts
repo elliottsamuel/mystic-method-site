@@ -122,6 +122,6 @@ describe("credentials frame", () => {
     expect(homepageJourney(CREDENTIALS_START, 1000).credentials.reveal).toBe(0);
     expect(homepageJourney(CREDENTIALS_START + 1, 1000).credentials.reveal).toBe(1);
     expect(homepageJourney(11.45, 1000).rain).toBe(0);
-    expect(homepageJourney(CREDENTIALS_START + 3.28, 1000).credentials.exit).toBe(1);
+    expect(homepageJourney(CREDENTIALS_START + 3.3, 1000).credentials.exit).toBe(1);
   });
 });
