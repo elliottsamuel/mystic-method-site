@@ -154,6 +154,20 @@ function FireHome() {
     const measure = () => {
       viewport = scene.current?.clientHeight || window.innerHeight;
       fitAgency();
+      const poster = scene.current?.querySelector<HTMLElement>(".ember-cred-poster");
+      if (poster) {
+        // Justify every row to the same measured width (caps, tracking and mixed faces included) so the words lock into one block.
+        const rows = Array.from(poster.querySelectorAll<HTMLElement>(".ember-poster-row"));
+        rows.forEach((row) => row.style.setProperty("--row-size", "100px"));
+        const W = poster.clientWidth, H = poster.clientHeight;
+        const sizes = rows.map((row) => 100 * W / Math.max(1, row.getBoundingClientRect().width));
+        const heights = rows.map((row) => row.getBoundingClientRect().height / 100);
+        const gap = W * .012;
+        const total = sizes.reduce((sum, size, i) => sum + size * (heights[i] || 1), 0) + gap * (rows.length - 1);
+        const scale = Math.min(1, (H - gap * (rows.length - 1)) / (total - gap * (rows.length - 1)));
+        poster.style.setProperty("--row-gap", `${gap}px`);
+        rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
+      }
       const wide = window.innerWidth / viewport >= .8;
       const canvas = trailCanvas.current;
       if (canvas) {
@@ -230,30 +244,28 @@ function FireHome() {
   </>;
 }
 
-const CRED_PHRASES: [string, string][] = [
-  ["The", "cp-the"], ["Mystic", "cp-mystic"], ["Method", "cp-method"],
-  ["was created by a former", "cp-small cp-s1"], ["Tesla", "cp-tesla"], ["designer", "cp-designer"],
-  ["(turned Mystic),", "cp-hand"], ["creative leader of over", "cp-small cp-s2"], ["25", "cp-25"], ["years,", "cp-years"],
-  ["and has been taught at the", "cp-small cp-s3"], ["Stanford", "cp-stanford"], ["d.school.", "cp-dschool"],
+/** Poster rows: each row is justified to the full block width; segments mix faces within a row. */
+const CRED_ROWS: [string, string][][] = [
+  [["The Mystic", "cp-heavy"]],
+  [["Method", "cp-serif cp-pink"]],
+  [["was created by a former", "cp-caps"]],
+  [["Tesla", "cp-heavy cp-red"], ["designer", "cp-serif cp-red"]],
+  [["(turned Mystic),", "cp-hand cp-pink"]],
+  [["creative leader of over", "cp-caps"]],
+  [["25", "cp-heavy cp-teal"], ["years,", "cp-serif cp-teal"]],
+  [["and has been taught at the", "cp-caps"]],
+  [["Stanford", "cp-heavy cp-violet"], ["d.school.", "cp-serif cp-violet"]],
 ];
-const CRED_TEXT = CRED_PHRASES.map(([t]) => t).join(" ");
+const CRED_TEXT = CRED_ROWS.flat().map(([t]) => t).join(" ");
 
-/** Swiss-grid poster: fixed 2:3 sheet, every element placed in container units so it composes identically at any size. */
 function WindWords() {
-  const count = CRED_PHRASES.reduce((sum, [text]) => sum + text.split(" ").length, 0);
+  const count = CRED_ROWS.flat().reduce((sum, [text]) => sum + text.split(" ").length, 0);
   let index = 0;
-  return <>
-    <span className="cp-meta cp-meta-l" aria-hidden="true">A brief origin story</span>
-    <span className="cp-meta cp-meta-r" aria-hidden="true">Nº 01</span>
-    <span className="cp-rule cp-rule-1" aria-hidden="true" /><span className="cp-rule cp-rule-2" aria-hidden="true" /><span className="cp-rule cp-rule-3" aria-hidden="true" />
-    <svg className="cp-scribble" viewBox="0 0 200 30" aria-hidden="true"><path d="M4 20 C 40 8, 80 26, 120 14 S 180 10, 196 18" /></svg>
-    <svg className="cp-loop" viewBox="0 0 200 160" aria-hidden="true"><path d="M150 22 C 90 -4, 14 20, 12 80 C 10 140, 120 156, 170 118 C 204 92, 190 30, 128 18" /></svg>
-    {CRED_PHRASES.map(([text, cls]) => <span key={text} className={`ember-poster-row ${cls}`} aria-hidden="true">{text.split(" ").map((word, i, all) => {
-      const k = index++;
-      const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
-      return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < all.length - 1 ? " " : ""}</span>;
-    })}</span>)}
-  </>;
+  return CRED_ROWS.map((row, r) => <span key={r} className="ember-poster-row" style={{ "--dir": r % 2 ? -1 : 1 } as CSSProperties} aria-hidden="true">{row.map(([text, cls], s) => <span key={s} className={`cp-seg ${cls}`}>{text.split(" ").map((word, i, all) => {
+    const k = index++;
+    const style = { "--k": k / (count - 1), "--wob": ((k * 37) % 7) / 3 - 1 } as CSSProperties;
+    return <span key={i}><span className="ember-wind" style={style}>{word}</span>{i < all.length - 1 ? " " : ""}</span>;
+  })}</span>)}</span>);
 }
 
 function DefinitionCard({ onClose }: { onClose: () => void }) {
