@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { relationshipChoices, relationshipReady, relationshipSubject } from "@/lib/practice-relationship";
-import { feelingFragment } from "@/lib/practice-copy";
+import { feelingFragment, progressReflection } from "@/lib/practice-copy";
 import { PracticeLoading } from "@/components/practice-loading";
 import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/lib/practice-journey";
 import { Button } from "@/components/ui/button";
@@ -58,12 +58,13 @@ function PracticePage() {
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
-  const [reflection, setReflection] = useState<{ feeling: string; progress?: string } | null>();
+  const [reflection, setReflection] = useState<{ feeling: string; meaningfulProgress?: boolean; progress?: string } | null>();
   const phraseReady = !answers.goal.trim() || (!!summary && summary.for === answers.goal.trim());
   const verb = phraseReady && summary?.ok ? summary.verb : "reach your goal";
   const gerund = phraseReady && summary?.ok ? summary.gerund : "your goal";
   const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
   const feeling = feelingFragment(reflection?.feeling);
+  const progress = progressReflection(answers.present, skipped.includes("present"), reflection);
   const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary?.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
@@ -133,7 +134,7 @@ function PracticePage() {
     let live = true;
     void reflectPractice({ data: answers }).then(r => { if (live) setReflection(r); }).catch(() => { if (live) setReflection(null); });
     return () => { live = false; };
-  }, [ready, storageKey, step, reflection, answers.feeling]);
+  }, [ready, storageKey, step, reflection, answers.feeling, answers.present]);
 
   useEffect(() => {
     const goal = answers.goal.trim();
@@ -221,6 +222,7 @@ function PracticePage() {
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
+          {progress && <p className="practice-guidance">{progress}</p>}
           <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
