@@ -158,3 +158,8 @@
 .practice-world .practice-next { white-space: normal; height: auto; min-height: 50px; padding-block: 12px; }
 .practice-mic-dialog .practice-mic-primary { background: var(--brand-pink); }
 @media (prefers-reduced-motion: reduce) { .practice-bloom, .practice-petal { animation: none; } .practice-petal { transform: rotate(var(--petal-angle)); } }
+.practice-final .practice-guidance + .practice-event { padding-top: 4px; }
+.practice-final .practice-guidance + .practice-event h2 { margin-top: 0; }
+.practice-progress-note { font-style: italic; }
+.practice-loading .practice-art { width: 240px; height: 240px; animation: none; }
+.practice-harmonograph { width: 240px; height: 240px; display: block; filter: drop-shadow(0 0 14px oklch(1 0 0 / .18)); }

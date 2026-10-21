@@ -55,12 +55,14 @@ function PracticePage() {
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
-  const [reflection, setReflection] = useState<{ feeling: string } | null>();
+  const [reflection, setReflection] = useState<{ feeling: string; progress?: string } | null>();
   const phraseReady = !!summary && summary.for === answers.goal.trim();
   const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
   const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
   const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
   const feeling = feelingFragment(reflection?.feeling);
+  const progressNote = reflection?.progress || "The only place you can reach your goal from is where you are today—and today is a perfect place to begin.";
+  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
@@ -151,7 +153,7 @@ function PracticePage() {
     const result = skipping ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
-    if (current.key === "feeling") setReflection(undefined);
+    if (current.key === "feeling" || current.key === "present") setReflection(undefined);
     if (editing) { setEditing(false); go(practiceFrames.length); }
     else go(step + 1);
   };
@@ -190,7 +192,7 @@ function PracticePage() {
         <div className="practice-actions"><span /><Button className="practice-next" disabled={!relationshipReady(relationship, otherRelationship)} onClick={() => { setLeaving(true); transitionTimer.current = setTimeout(() => { setRelationshipChosen(true); setLeaving(false); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }, 220); }}>Continue<ArrowRight size={17} /></Button></div>
       </div> : frameKey === "embody" ? <div className="practice-page" key="embody">
         <h1 tabIndex={-1} ref={heading}>What you want to feel is available to you right now.</h1>
-        <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : "You don’t have to wait until you achieve your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward achieving your goal.</p>
+        <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : phraseReady && summary.ok ? `You don’t have to wait until you ${verb}` : "You don’t have to wait until you reach your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward your goal.</p>
         <div className="practice-actions"><Button variant="quiet" className="practice-back" onClick={() => go(1)}><ArrowLeft size={16} />Back</Button><Button className="practice-next" onClick={() => go(3)}>Continue<ArrowRight size={17} /></Button></div>
       </div> : current ? <div className="practice-page" key={step}>
         <h1 tabIndex={-1} ref={heading}>{current.title}</h1>
@@ -204,17 +206,18 @@ function PracticePage() {
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
+          <p className="practice-guidance practice-progress-note">{progressNote}</p>
           <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
-          <h2 id="event-title">Join the next Mystic Method workshop, Monday Oct 26 for free</h2>
+          <h2 id="event-title">Join the next Mystic Method workshop, Monday Oct 26, for free</h2>
           <ul className="practice-event-facts">
-            <li>Instructions arrive in your inbox every day.</li>
+            <li>Instructions arrive in your inbox every morning.</li>
             <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
             <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
             <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
           </ul>
-          <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : "Save my spot"}<ArrowRight size={17} /></Button></form>
+          <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : `${ctaGoal} with The Mystic Method`}<ArrowRight size={17} /></Button></form>
           {error && <p role="alert" className="practice-error">{error}</p>}
         </section>
       </div>}
