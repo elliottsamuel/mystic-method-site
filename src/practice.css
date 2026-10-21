@@ -161,3 +161,5 @@
 .practice-final .practice-guidance + .practice-event { padding-top: 4px; }
 .practice-final .practice-guidance + .practice-event h2 { margin-top: 0; }
 .practice-progress-note { font-style: italic; }
+.practice-loading .practice-art { width: 240px; height: 240px; animation: none; }
+.practice-harmonograph { width: 240px; height: 240px; display: block; filter: drop-shadow(0 0 14px oklch(1 0 0 / .18)); }
