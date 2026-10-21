@@ -62,7 +62,7 @@ function PracticePage() {
   const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
   const feeling = feelingFragment(reflection?.feeling);
   const progressNote = reflection?.progress || "The only place you can reach your goal from is where you are today—and today is a perfect place to begin.";
-  const ctaGoal = person ? `Grow your relationship with ${person}` : phraseReady && summary.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
+  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
@@ -153,7 +153,7 @@ function PracticePage() {
     const result = skipping ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
-    if (current.key === "feeling") setReflection(undefined);
+    if (current.key === "feeling" || current.key === "present") setReflection(undefined);
     if (editing) { setEditing(false); go(practiceFrames.length); }
     else go(step + 1);
   };
