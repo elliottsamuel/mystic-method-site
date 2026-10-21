@@ -8,6 +8,7 @@ import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { PROGRAM_CALL_TIME } from "@/lib/practice";
 import { confirmationDestination } from "@/lib/practice-journey";
+import { PracticeLoading } from "@/components/practice-loading";
 
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
@@ -24,18 +25,20 @@ export const Route = createFileRoute("/practice_/confirmed")({
 
 function ConfirmedPage() {
   const [goal, setGoal] = useState<{ verb: string; gerund: string }>({ verb: "", gerund: "" });
+  const [ready, setReady] = useState(false);
   useEffect(() => {
     try {
       const p = JSON.parse(sessionStorage.getItem("practice-confirmed") ?? "{}");
       if (typeof p.verb === "string" && typeof p.gerund === "string") setGoal({ verb: p.verb.slice(0, 180), gerund: p.gerund.slice(0, 180) });
     } catch { /* generic copy */ }
+    setReady(true);
   }, []);
   const toward = confirmationDestination(goal.gerund);
   return <div className="practice-world">
     <div className="practice-landscape" aria-hidden="true"><img src={sky.url} alt="" /></div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      <div className="practice-page practice-final">
+      {!ready ? <PracticeLoading label="Preparing your congratulations" /> : <div className="practice-page practice-final">
         <h1>Congratulations. You’re already on your way toward {toward}.</h1>
         <p className="practice-guidance">Naming where you want to go is the first real step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {toward} than you realized was possible in a single week.</p>
         <section className="practice-event" aria-labelledby="plan-title">
@@ -48,7 +51,7 @@ function ConfirmedPage() {
           </ul>
           <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>
         </section>
-      </div>
+      </div>}
     </main>
   </div>;
 }

@@ -50,17 +50,22 @@ function FireHome() {
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
   const gustCanvas = useRef<HTMLCanvasElement>(null);
-  const jumpToInvitation = () => {
+  const jumpToInvitation = (animate = false) => {
     const viewport = scene.current?.clientHeight || window.innerHeight;
     window.scrollTo({ top: (wrap.current?.offsetTop || 0) + HOMEPAGE_SCROLL_LENGTH * viewport, behavior: "instant" });
     tryTab.current?.setAttribute("hidden", "");
     document.getElementById("try-mystic-method")?.focus({ preventScroll: true });
+    if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      signup.current?.getAnimations().forEach(animation => animation.cancel());
+      signup.current?.animate([{ opacity: 0, transform: "translate3d(0, 75vh, 0)" }, { opacity: 1, transform: "translate3d(0, 0, 0)" }], { duration: 1150, delay: 120, easing: "cubic-bezier(.16,1,.3,1)", fill: "backwards" });
+      scene.current?.querySelector(".ember-sky")?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 950, easing: "ease-out" });
+    }
   };
   useEffect(() => {
     let returning = false;
     try { returning = sessionStorage.getItem("mystic-return-to-invitation") === "yes"; sessionStorage.removeItem("mystic-return-to-invitation"); } catch { /* Hash navigation still works. */ }
     if (hash === "try-mystic-method" || returning) {
-      const frame = requestAnimationFrame(jumpToInvitation);
+      const frame = requestAnimationFrame(() => jumpToInvitation());
       return () => cancelAnimationFrame(frame);
     }
     return undefined;
@@ -241,7 +246,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={jumpToInvitation}>Try The Mystic Method now <ArrowDown size={14} /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}>Try The Mystic Method now <ArrowDown size={14} /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">

@@ -43,7 +43,7 @@ function RelaxPage() {
       s.setProperty("--relax-solid", String(1 - clamp((p - .12) / .85)));
       s.setProperty("--relax-lake", String(.35 + .65 * clamp((p - .12) / .85)));
       s.setProperty("--player-fade", String(1 - clamp((p - .08) / .57)));
-      s.setProperty("--player-drift", `${Math.min(y, height) * .65}px`);
+      s.setProperty("--player-drift", `${-Math.min(y, height) * .25}px`);
     };
     const on = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -63,10 +63,11 @@ function RelaxPage() {
           <h1>A Taste of Kumara</h1>
           <p>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</p>
           <audio className="relax-audio" controls preload="metadata" src={track.url}>Your browser does not support audio playback.</audio>
-          <a className="relax-kumara-link" href="https://whatiskumara.com">What is Kumara? <ArrowUpRight size={14} /></a>
+          <a className="relax-kumara-link" href="https://whatiskumara.com" target="_blank" rel="noopener noreferrer">What is Kumara? <ArrowUpRight size={14} /></a>
         </div>
       </section>
       <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
+        <div className="relax-project-stage">
         <h2 className="mystic-agency-headline relax-projects-headline"><em><span>Also from</span><span>The Mystic Method</span></em></h2>
         <a href="https://www.takeadipinthelake.com" className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
           <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
@@ -74,6 +75,7 @@ function RelaxPage() {
           <span className="relax-lake-sub">A guided 1-hour experience to help you relax deeply and find a new perspective.</span>
           <span className="mystic-currents-cta">takeadipinthelake.com <ArrowUpRight size={15} /></span>
         </a>
+        </div>
       </section>
       <footer className="mystic-prompts-footer"><Link to="/">mysticmethod.com</Link></footer>
     </main>
