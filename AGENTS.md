@@ -33,4 +33,4 @@
 - Isolate practice answers/choices by area, gate personalized frames, adapt feeling fragments centrally, and carry relationship context to session-only congratulations; exclude journal data from signup.
 - Keep dictation in a testable controller: start synchronously from the tap without a competing mic stream, detect silent startup, drain final results before tidying, ignore stale callbacks, and preserve edits during cleanup.
 - Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
-- Keep scroll sampling alive, clip the sticky scene, and never reposition pointer-focused controls before clicks; timeline-based invitation jumps and practice return markers land instantly.
+- Keep scroll sampling alive and pointer-focused controls stationary; invitation jumps land instantly. Bridge hydration with native scroll-linked opening motion and full journey height until the JS timeline paints, so early input responds.
