@@ -65,8 +65,8 @@ function PracticePage() {
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
     : step === 0 ? (area ? { ...baseStep, title: areaId === "relationship" && relationshipSubject(relationship, otherRelationship) ? `What is a change you’d be excited to see in your relationship with ${relationshipSubject(relationship, otherRelationship)} over the next month?` : area.title, placeholder: area.placeholder } : baseStep)
-    : step === 1 ? { ...baseStep, title: summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
-    : { ...baseStep, title: summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
+    : step === 1 ? { ...baseStep, title: person ? `If the change you want in your relationship with ${person} were a reality today, how would you feel?` : summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
+    : { ...baseStep, title: person ? `What progress have you already made toward your goal for your relationship with ${person}, and where are you right now?` : summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
   const landscape: string = current?.landscape ?? "lake";
   const showRelationship = areaId === "relationship" && !relationshipChosen;
   const textReady = ready === storageKey && (step === 0 || phraseReady) && (step < 2 || reflection !== undefined);
@@ -204,7 +204,7 @@ function PracticePage() {
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
-          <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {summary?.ok ? gerund : "the outcome you want"}{person ? ` in your relationship with ${person}` : ""}, so that you feel {feeling}.</p>
+          <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `your goal for your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
           <h2 id="event-title">Join the next Mystic Method workshop, Monday Oct 26 for free</h2>
