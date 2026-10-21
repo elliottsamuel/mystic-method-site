@@ -1,7 +1,7 @@
 # Roadmap
 
 - [x] Increase Kumara card transparency and add a subtle shadow under its audio player.
-- [ ] Investigate intermittent first homepage scroll and verify the targeted fix.
+- [x] Bridge early homepage loading with native scroll-linked opening motion; verify first scroll during delayed loading and reverse motion at 702px/393px, with 23 timeline tests passing.
 
 - [x] Clean and resize intro logo; refine tab blending, word color, poster spacing and project label.
 - [x] Improve relationship-aware practice grammar, remove Other checkbox, enrich loader and update workshop wording.
