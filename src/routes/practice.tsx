@@ -237,7 +237,7 @@ function PracticePage() {
       </div>}
     </main>
     <AlertDialog open={skipPending !== null} onOpenChange={open => { if (!open) setSkipPending(null); }}>
-      <AlertDialogContent className="max-w-[calc(100vw-2rem)] sm:max-w-md">
+      <AlertDialogContent className="practice-skip-dialog max-w-[calc(100vw-2rem)] sm:max-w-md">
         <AlertDialogTitle>Are you sure you want to skip this?</AlertDialogTitle>
         <AlertDialogDescription>You’ll be more likely to achieve your goal if you take a moment to write even a short response.</AlertDialogDescription>
         <AlertDialogFooter>

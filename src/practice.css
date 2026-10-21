@@ -163,3 +163,7 @@
 .practice-progress-note { font-style: italic; }
 .practice-loading .practice-art { width: 240px; height: 240px; animation: none; }
 .practice-harmonograph { width: 240px; height: 240px; display: block; filter: drop-shadow(0 0 14px oklch(1 0 0 / .18)); }
+.practice-skip-dialog { --skip-paper: oklch(.98 .008 105); --skip-ink: oklch(.22 .045 156); background: var(--skip-paper); color: var(--skip-ink); border-radius: 8px; }
+.practice-skip-dialog p { color: var(--skip-ink); line-height: 1.6; }
+.practice-skip-dialog button { background: var(--skip-paper); color: var(--skip-ink); }
+.practice-skip-dialog button:last-child { background: var(--brand-pink); color: var(--skip-paper); }
