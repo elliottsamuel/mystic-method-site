@@ -60,11 +60,11 @@ function PracticePage() {
   const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
   const [reflection, setReflection] = useState<{ feeling: string; progress?: string } | null>();
   const phraseReady = !answers.goal.trim() || (!!summary && summary.for === answers.goal.trim());
-  const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
-  const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
+  const verb = phraseReady && summary?.ok ? summary.verb : "reach your goal";
+  const gerund = phraseReady && summary?.ok ? summary.gerund : "your goal";
   const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
   const feeling = feelingFragment(reflection?.feeling);
-  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
+  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary?.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
