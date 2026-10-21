@@ -54,8 +54,7 @@ function FireHome() {
     const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (animate && !reduce && !document.documentElement.dataset.mysticJumping) {
       const veil = document.createElement("div");
-      veil.style.cssText = "position:fixed;inset:0;z-index:60;pointer-events:none;background:var(--background, #000);opacity:0;mix-blend-mode:normal";
-      const dark = getComputedStyle(scene.current?.querySelector(".ember-fire, .ember-trail") || document.body).opacity;
+      veil.style.cssText = "position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0";
       veil.style.background = "oklch(0.12 0.01 60)";
       document.documentElement.dataset.mysticJumping = "1";
       document.body.appendChild(veil);
@@ -63,7 +62,6 @@ function FireHome() {
         jumpToInvitation(true);
         veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: "ease-out", fill: "forwards" }).finished.then(() => { veil.remove(); delete document.documentElement.dataset.mysticJumping; });
       });
-      void dark;
       return;
     }
     const viewport = scene.current?.clientHeight || window.innerHeight;
