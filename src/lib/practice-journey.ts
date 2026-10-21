@@ -6,3 +6,6 @@ export function completedAnswerKeys(frame: number) {
 export function confirmationDestination(gerund: string) {
   return gerund.trim() || "your goal";
 }
+export function needsSkipConfirmation(answer: string) {
+  return answer.trim().length === 0;
+}

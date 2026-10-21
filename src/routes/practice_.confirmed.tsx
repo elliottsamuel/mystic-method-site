@@ -40,7 +40,7 @@ function ConfirmedPage() {
     <main className="practice-main">
       {!ready ? <PracticeLoading label="Preparing your congratulations" /> : <div className="practice-page practice-final">
         <h1>Congratulations. You’re already on your way toward {goal.person ? `the relationship you want with ${goal.person}` : toward}.</h1>
-        <p className="practice-guidance">Naming where you want to go is the first step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {goal.person ? `your goal for your relationship with ${goal.person}` : toward} than you realized was possible in a single week.</p>
+        <p className="practice-guidance">Naming where you want to go is the first step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {goal.person ? `your goal for your relationship with ${goal.person}` : toward} than you thought possible in a single week.</p>
         <section className="practice-event" aria-labelledby="plan-title">
           <h2 id="plan-title">Block out one hour every day.</h2>
           <ul className="practice-event-facts">

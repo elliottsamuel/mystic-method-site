@@ -5,8 +5,9 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { relationshipChoices, relationshipReady, relationshipSubject } from "@/lib/practice-relationship";
 import { feelingFragment } from "@/lib/practice-copy";
 import { PracticeLoading } from "@/components/practice-loading";
-import { completedAnswerKeys, practiceFrames } from "@/lib/practice-journey";
+import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/lib/practice-journey";
 import { Button } from "@/components/ui/button";
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
@@ -51,18 +52,19 @@ function PracticePage() {
   const [otherRelationship, setOtherRelationship] = useState("");
   const [relationshipChosen, setRelationshipChosen] = useState(false);
   const [leaving, setLeaving] = useState(false);
+  const [skipPending, setSkipPending] = useState<"answer" | "relationship" | null>(null);
+  const [skipped, setSkipped] = useState<string[]>([]);
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
   const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
   const [reflection, setReflection] = useState<{ feeling: string; progress?: string } | null>();
-  const phraseReady = !!summary && summary.for === answers.goal.trim();
-  const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
-  const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
+  const phraseReady = !answers.goal.trim() || (!!summary && summary.for === answers.goal.trim());
+  const verb = phraseReady && summary?.ok ? summary.verb : "reach your goal";
+  const gerund = phraseReady && summary?.ok ? summary.gerund : "your goal";
   const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
   const feeling = feelingFragment(reflection?.feeling);
-  const progressNote = reflection?.progress || "The only place you can reach your goal from is where you are today—and today is a perfect place to begin.";
-  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
+  const ctaGoal = person ? `Grow closer to ${person}` : phraseReady && summary?.ok && summary.verb ? summary.verb.charAt(0).toUpperCase() + summary.verb.slice(1) : "Reach your goal";
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
@@ -82,6 +84,7 @@ function PracticePage() {
     setError("");
     setSummary(undefined);
     setReflection(undefined);
+    setSkipped([]); setSkipPending(null);
     setRelationship(""); setOtherRelationship(""); setRelationshipChosen(false);
     try {
       const stored = sessionStorage.getItem(storageKey);
@@ -95,8 +98,11 @@ function PracticePage() {
           if (typeof parsed.answers?.[item.key] === "string") restored[item.key] = parsed.answers[item.key].slice(0, 4000);
         }
         setAnswers(restored);
+        const restoredSkipped: string[] = Array.isArray(parsed.skipped) ? parsed.skipped.filter((key: unknown) => typeof key === "string") : [];
+        setSkipped(restoredSkipped);
         const restoredStep = parsed.journeyVersion === 2 ? parsed.step : parsed.step >= 2 ? parsed.step + 1 : parsed.step;
-        if (Number.isInteger(restoredStep) && restoredStep >= 0 && restoredStep <= practiceFrames.length && completedAnswerKeys(restoredStep).every(key => practiceAnswerSchema.safeParse(restored[key]).success)) setStep(restoredStep);
+        if (Number.isInteger(restoredStep) && restoredStep >= 0 && restoredStep <= practiceFrames.length && completedAnswerKeys(restoredStep).every(key => restoredSkipped.includes(key) || practiceAnswerSchema.safeParse(restored[key]).success)) setStep(restoredStep);
+        if (restoredSkipped.includes("relationship")) setRelationshipChosen(true);
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
     setReady(storageKey);
@@ -104,8 +110,8 @@ function PracticePage() {
 
   useEffect(() => {
     if (ready !== storageKey) return;
-    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, journeyVersion: 2, relationship, otherRelationship, relationshipChosen })); } catch { /* Keep answers in memory if storage is unavailable. */ }
-  }, [answers, step, ready, storageKey, relationship, otherRelationship, relationshipChosen]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, journeyVersion: 2, relationship, otherRelationship, relationshipChosen, skipped })); } catch { /* Keep answers in memory if storage is unavailable. */ }
+  }, [answers, step, ready, storageKey, relationship, otherRelationship, relationshipChosen, skipped]);
 
   useEffect(() => {
     const media = video.current;
@@ -146,16 +152,25 @@ function PracticePage() {
       requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
     }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
   };
-  const advance = (event: FormEvent) => {
-    event.preventDefault();
+  const finishAnswer = (skip = false) => {
     if (!current) return;
-    const skipping = current.key === "present" && !answers.present.trim();
-    const result = skipping ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
+    const result = skip ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
+    setSkipped(prev => skip ? [...new Set([...prev, current.key])] : prev.filter(key => key !== current.key));
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
     if (current.key === "feeling" || current.key === "present") setReflection(undefined);
     if (editing) { setEditing(false); go(practiceFrames.length); }
     else go(step + 1);
+  };
+  const advance = (event: FormEvent) => {
+    event.preventDefault();
+    if (!current || leaving) return;
+    if (needsSkipConfirmation(answers[current.key])) { setSkipPending("answer"); return; }
+    finishAnswer();
+  };
+  const finishRelationship = () => {
+    setLeaving(true);
+    transitionTimer.current = setTimeout(() => { setRelationshipChosen(true); setLeaving(false); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }, 220);
   };
   const join = async (event: FormEvent) => {
     event.preventDefault();
@@ -189,10 +204,10 @@ function PracticePage() {
           <label htmlFor="practice-other">Who would you like to focus on?</label>
           <div className="practice-other-field"><input id="practice-other" maxLength={80} value={otherRelationship} placeholder="Your relationship…" onChange={e => { setOtherRelationship(e.target.value); }} /></div>
         </div>}
-        <div className="practice-actions"><span /><Button className="practice-next" disabled={!relationshipReady(relationship, otherRelationship)} onClick={() => { setLeaving(true); transitionTimer.current = setTimeout(() => { setRelationshipChosen(true); setLeaving(false); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }, 220); }}>Continue<ArrowRight size={17} /></Button></div>
+        <div className="practice-actions"><span /><Button className="practice-next" disabled={leaving} onClick={() => { if (!relationshipReady(relationship, otherRelationship)) setSkipPending("relationship"); else finishRelationship(); }}>Continue<ArrowRight size={17} /></Button></div>
       </div> : frameKey === "embody" ? <div className="practice-page" key="embody">
         <h1 tabIndex={-1} ref={heading}>What you want to feel is available to you right now.</h1>
-        <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : phraseReady && summary.ok ? `You don’t have to wait until you ${verb}` : "You don’t have to wait until you reach your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward your goal.</p>
+        <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : phraseReady && summary?.ok ? `You don’t have to wait until you ${verb}` : "You don’t have to wait until you reach your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward your goal.</p>
         <div className="practice-actions"><Button variant="quiet" className="practice-back" onClick={() => go(1)}><ArrowLeft size={16} />Back</Button><Button className="practice-next" onClick={() => go(3)}>Continue<ArrowRight size={17} /></Button></div>
       </div> : current ? <div className="practice-page" key={step}>
         <h1 tabIndex={-1} ref={heading}>{current.title}</h1>
@@ -206,7 +221,6 @@ function PracticePage() {
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
-          <p className="practice-guidance practice-progress-note">{progressNote}</p>
           <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
@@ -222,5 +236,15 @@ function PracticePage() {
         </section>
       </div>}
     </main>
+    <AlertDialog open={skipPending !== null} onOpenChange={open => { if (!open) setSkipPending(null); }}>
+      <AlertDialogContent className="practice-skip-dialog max-w-[calc(100vw-2rem)] sm:max-w-md">
+        <AlertDialogTitle>Are you sure you want to skip this?</AlertDialogTitle>
+        <AlertDialogDescription>You’ll be more likely to achieve your goal if you take a moment to write even a short response.</AlertDialogDescription>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Write a response</AlertDialogCancel>
+          <AlertDialogAction onClick={() => { const pending = skipPending; setSkipPending(null); if (pending === "answer") finishAnswer(true); else if (pending === "relationship") { setSkipped(prev => [...new Set([...prev, "relationship"])]); finishRelationship(); } }}>Skip this question</AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
   </div>;
 }

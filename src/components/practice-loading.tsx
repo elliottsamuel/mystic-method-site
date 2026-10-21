@@ -1,48 +1,47 @@
 import { useEffect, useRef } from "react";
 
-/**
- * A slowly self-drawing harmonograph: three decaying pendulum traces printed in
- * translucent inks with slight misregistration, like a risograph of Chladni-style
- * resonance. Each figure draws, rests, dissolves, and returns with new ratios.
- */
+/** A continuous ink line wanders between softly rounded random destinations. */
 export function PracticeLoading({ label }: { label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
     if (!el || !ctx) return;
-    const styles = getComputedStyle(el);
-    const inks = ["--practice-pink", "--practice-cyan", "--brand-yellow"].map(v => styles.getPropertyValue(v).trim() || "#fff");
-    const dpr = Math.min(devicePixelRatio || 1, 2);
     const size = 240;
+    const dpr = Math.min(devicePixelRatio || 1, 2);
     el.width = size * dpr; el.height = size * dpr;
     ctx.scale(dpr, dpr);
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const ratios = [[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 6]];
-    let figure = 0, t = 0, frame = 0, params = make(0);
-    function make(n: number) {
-      const [a = 2, b = 3] = ratios[n % ratios.length] ?? [];
-      return inks.map((_, i) => ({ a: a + i * 0.004, b: b - i * 0.003, p1: n + i * 0.5, p2: n * 1.3 + i, dx: (i - 1) * 1.6, dy: (1 - i) * 1.2 }));
+    const styles = getComputedStyle(el);
+    ctx.strokeStyle = styles.getPropertyValue("--brand-yellow").trim();
+    ctx.lineWidth = 1.6;
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+    let x = 120, y = 120, angle = Math.random() * Math.PI * 2;
+    let target = { x: 30 + Math.random() * 180, y: 30 + Math.random() * 180 };
+    let frame = 0, previous = 0;
+    const draw = (distance: number) => {
+      const desired = Math.atan2(target.y - y, target.x - x);
+      const difference = Math.atan2(Math.sin(desired - angle), Math.cos(desired - angle));
+      angle += Math.max(-.055, Math.min(.055, difference));
+      const nx = x + Math.cos(angle) * distance, ny = y + Math.sin(angle) * distance;
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.globalAlpha = .004;
+      ctx.fillRect(0, 0, size, size);
+      ctx.globalCompositeOperation = "source-over";
+      ctx.globalAlpha = .9;
+      ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(nx, ny); ctx.stroke();
+      x = nx; y = ny;
+      if (Math.hypot(target.x - x, target.y - y) < 24) target = { x: 30 + Math.random() * 180, y: 30 + Math.random() * 180 };
+      if (x < 14 || x > 226 || y < 14 || y > 226) { target = { x: 120, y: 120 }; angle = Math.atan2(120 - y, 120 - x); }
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      for (let i = 0; i < 240; i++) draw(1.5);
+      return;
     }
-    const point = (q: (typeof params)[number], s: number) => {
-      const d = Math.exp(-s * 0.012);
-      return [size / 2 + q.dx + 92 * d * Math.sin(q.a * s + q.p1) * Math.cos(s * 0.007), size / 2 + q.dy + 92 * d * Math.sin(q.b * s + q.p2)];
-    };
-    const draw = (from: number, to: number) => {
-      ctx.globalCompositeOperation = "screen";
-      ctx.lineWidth = 0.9;
-      params.forEach((q, i) => {
-        ctx.strokeStyle = inks[i]!; ctx.globalAlpha = 0.5;
-        ctx.beginPath();
-        for (let s = from; s <= to; s += 0.02) { const [x, y] = point(q, s); s === from ? ctx.moveTo(x!, y!) : ctx.lineTo(x!, y!); }
-        ctx.stroke();
-      });
-    };
-    if (reduced) { draw(0, 90); return; }
-    const tick = () => {
-      if (t < 140) { const next = t + 0.9; draw(t, next); t = next; }
-      else if (t < 190) { ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = 0.06; ctx.fillRect(0, 0, size, size); t += 1; }
-      else { ctx.clearRect(0, 0, size, size); figure += 1; params = make(figure); t = 0; }
+    const tick = (now: number) => {
+      const elapsed = previous ? Math.min(now - previous, 40) : 16;
+      previous = now;
+      if (!document.hidden) draw(elapsed * .075);
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
