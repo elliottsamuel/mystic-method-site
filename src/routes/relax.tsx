@@ -75,9 +75,9 @@ function RelaxPage() {
           <span className="relax-lake-sub">A guided 1-hour experience to help you relax deeply and find a new perspective.</span>
           <span className="mystic-currents-cta">takeadipinthelake.com <ArrowUpRight size={15} /></span>
         </a>
+        <footer className="mystic-prompts-footer relax-stage-footer"><Link to="/">mysticmethod.com</Link></footer>
         </div>
       </section>
-      <footer className="mystic-prompts-footer"><Link to="/">mysticmethod.com</Link></footer>
     </main>
   );
 }

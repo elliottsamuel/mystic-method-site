@@ -1013,3 +1013,5 @@
 .ember-try-tab { --tab-paper: color-mix(in srgb, var(--invitation-paper) 78%, transparent); position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 40; min-height: 38px; height: auto; padding: .6rem 1rem; border-radius: 0 0 8px 8px; background: var(--tab-paper); color: var(--invitation-ink); border: 1px solid var(--invitation-border); border-top: 0; font: 500 12px var(--font-sans); box-shadow: 0 3px 12px var(--invitation-border); backdrop-filter: blur(8px); mix-blend-mode: luminosity; }
 .ember-try-tab[hidden] { display: none; }
 .ember-try-tab:hover { background: var(--invitation-choice); }
+.relax-projects { min-height: 100svh; }
+.relax-stage-footer { position: absolute; left: 0; right: 0; bottom: 0; background: transparent; }
