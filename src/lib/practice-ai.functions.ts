@@ -35,14 +35,14 @@ export const summarizeGoal = createServerFn({ method: "POST" })
 
 const feelingSchema = z.object({ makesSense: z.boolean(), feeling: z.string() });
 
-/** Extracts the feeling as a short phrase that completes "We'll also feel … when you …". */
+/** Extracts a grammatical feeling for the visitor's embodiment and recap. */
 export const reflectPractice = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ goal: z.string().max(4000), feeling: z.string().max(4000), present: z.string().max(4000) }).parse(input))
   .handler(async ({ data }) => {
     const text = await ask(
-      "The user described how they would feel if they reached their goal. Return feeling: a short adjective phrase in their own words (max 6 words, lowercase, no ending punctuation) that grammatically completes 'We’ll also feel … when you reach it', e.g. 'amazing', 'relieved and proud'. makesSense=false (empty feeling) if the answer is gibberish or not a feeling.",
+      "The user described how they would feel if they reached their goal. Return feeling: a short adjective phrase in their own words (max 6 words, lowercase, no ending punctuation) that grammatically completes 'so that you feel …', e.g. 'amazing', 'relieved and proud', 'closer to your partner'. Convert first-person references to second person. makesSense=false (empty feeling) if the answer is gibberish or not a feeling.",
       data.feeling,
       { type: "json_schema", name: "feeling", strict: true, schema: { type: "object", additionalProperties: false, required: ["makesSense", "feeling"], properties: { makesSense: { type: "boolean" }, feeling: { type: "string" } } } },
     );
-    try { const r = feelingSchema.parse(JSON.parse(text ?? "")); return r.makesSense && r.feeling.trim() ? { feeling: r.feeling.trim().replace(/[.!?]+$/, "") } : null; } catch { return null; }
+    try { const r = feelingSchema.parse(JSON.parse(text ?? "")); const feeling = r.feeling.trim().replace(/[.!?]+$/, ""); return r.makesSense && feeling && feeling.length <= 180 && !/[\n\r<>]/.test(feeling) ? { feeling } : null; } catch { return null; }
   });
