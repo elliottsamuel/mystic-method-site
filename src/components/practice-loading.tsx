@@ -21,7 +21,7 @@ export function PracticeLoading({ label }: { label: string }) {
     const ratios = [[2, 3], [3, 4], [3, 5], [4, 5], [2, 5], [5, 6]];
     let figure = 0, t = 0, frame = 0, params = make(0);
     function make(n: number) {
-      const [a, b] = ratios[n % ratios.length]!;
+      const [a = 2, b = 3] = ratios[n % ratios.length] ?? [];
       return inks.map((_, i) => ({ a: a + i * 0.004, b: b - i * 0.003, p1: n + i * 0.5, p2: n * 1.3 + i, dx: (i - 1) * 1.6, dy: (1 - i) * 1.2 }));
     }
     const point = (q: (typeof params)[number], s: number) => {
