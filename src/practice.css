@@ -2,8 +2,8 @@
   --practice-ink: oklch(.22 .045 156);
   --practice-paper: oklch(.98 .008 105);
   --practice-white: oklch(1 0 0);
-  --practice-pink: oklch(.65 .24 352);
-  --practice-pink-dark: oklch(.49 .22 352);
+  --practice-pink: var(--brand-pink);
+  --practice-pink-dark: color-mix(in srgb, var(--brand-pink) 85%, var(--practice-ink));
   --practice-veil: oklch(.16 .025 150 / .57);
   --practice-line: oklch(1 0 0 / .36);
   --practice-soft: oklch(1 0 0 / .78);
@@ -113,3 +113,13 @@
 .practice-event-facts li::before { content: '✦'; position: absolute; left: 0; color: var(--practice-pink); }
 
 .practice-loading { display: grid; place-items: center; min-height: 40vh; color: var(--practice-white); }
+.practice-bloom { position: relative; width: 120px; height: 120px; animation: practice-bloom-turn 14s linear infinite; }
+.practice-petal { position: absolute; width: 36px; height: 64px; left: 42px; top: 0; border: 1px solid var(--practice-line); border-radius: 60% 60% 50% 50%; transform-origin: 50% 60px; background: color-mix(in srgb, var(--practice-pink) 70%, transparent); mix-blend-mode: screen; animation: practice-petal-breathe 3s ease-in-out infinite alternate; }
+.practice-petal:nth-child(even) { background: color-mix(in srgb, var(--brand-yellow) 70%, transparent); }
+.practice-petal-0 { --petal-angle: 0deg; } .practice-petal-1 { --petal-angle: 45deg; } .practice-petal-2 { --petal-angle: 90deg; } .practice-petal-3 { --petal-angle: 135deg; } .practice-petal-4 { --petal-angle: 180deg; } .practice-petal-5 { --petal-angle: 225deg; } .practice-petal-6 { --petal-angle: 270deg; } .practice-petal-7 { --petal-angle: 315deg; }
+.practice-bloom-center { position: absolute; inset: 0; display: grid; place-items: center; font-size: 32px; color: var(--practice-white); }
+@keyframes practice-bloom-turn { to { transform: rotate(360deg); } }
+@keyframes practice-petal-breathe { from { transform: rotate(var(--petal-angle)) scale(.8); opacity: .6; } to { transform: rotate(var(--petal-angle)) scale(1); opacity: 1; } }
+.practice-world .practice-next { white-space: normal; height: auto; min-height: 50px; padding-block: 12px; }
+.practice-mic-dialog .practice-mic-primary { background: var(--brand-pink); }
+@media (prefers-reduced-motion: reduce) { .practice-bloom, .practice-petal { animation: none; } .practice-petal { transform: rotate(var(--petal-angle)); } }

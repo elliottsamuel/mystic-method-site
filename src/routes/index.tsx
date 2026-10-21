@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -37,6 +37,8 @@ export const Route = createFileRoute("/")({
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
 function FireHome() {
+  const { hash } = useLocation();
+  const tryTab = useRef<HTMLButtonElement>(null);
   const wrap = useRef<HTMLElement>(null);
   const scene = useRef<HTMLDivElement>(null);
   const feature = useRef<HTMLDivElement>(null);
@@ -48,6 +50,21 @@ function FireHome() {
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
   const gustCanvas = useRef<HTMLCanvasElement>(null);
+  const jumpToInvitation = () => {
+    const viewport = scene.current?.clientHeight || window.innerHeight;
+    window.scrollTo({ top: (wrap.current?.offsetTop || 0) + HOMEPAGE_SCROLL_LENGTH * viewport, behavior: "instant" });
+    tryTab.current?.setAttribute("hidden", "");
+    document.getElementById("try-mystic-method")?.focus({ preventScroll: true });
+  };
+  useEffect(() => {
+    let returning = false;
+    try { returning = sessionStorage.getItem("mystic-return-to-invitation") === "yes"; sessionStorage.removeItem("mystic-return-to-invitation"); } catch { /* Hash navigation still works. */ }
+    if (hash === "try-mystic-method" || returning) {
+      const frame = requestAnimationFrame(jumpToInvitation);
+      return () => cancelAnimationFrame(frame);
+    }
+    return undefined;
+  }, [hash]);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
     scene.current?.querySelectorAll("video[autoplay]").forEach((v) => { if (!(v instanceof HTMLVideoElement)) return; v.playbackRate = .8; if (reduce.matches) v.pause(); else void v.play().catch(() => {}); });
@@ -75,6 +92,7 @@ function FireHome() {
       if (!el || !w) return;
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
       const motion = homepageJourney(scroll, viewport);
+      if (tryTab.current) tryTab.current.hidden = motion.project.signup >= .95;
       const showFire = motion.white < .999;
       if (showFire && !fireVisible && fireVideo.current) fireVideo.current.currentTime = 0;
       fireVisible = showFire;
@@ -143,7 +161,7 @@ function FireHome() {
       const font = getComputedStyle(name);
       context.font = `${font.fontStyle} ${font.fontWeight} 144px ${font.fontFamily}`;
       const width = context.measureText(name.textContent || "").width;
-      if (width > 0) heading.style.setProperty("--agency-font-size", `${144 * heading.clientWidth / (width * 1.04)}px`);
+      if (width > 0) heading.style.setProperty("--agency-font-size", `${Math.min(72, 144 * heading.clientWidth * .8 / (width * 1.04))}px`);
     };
     const measure = () => {
       viewport = scene.current?.clientHeight || window.innerHeight;
@@ -223,8 +241,9 @@ function FireHome() {
   }, []);
 
   return <>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={jumpToInvitation}>Try The Mystic Method now <ArrowDown size={14} /></Button>
     <main className="ember-home" ref={wrap}>
-      <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); document.getElementById("try-mystic-method")?.focus({ preventScroll: true }); }}>Skip to Try The Mystic Method</a>
+      <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
         <h2 id="described-title">Welcome. Close your eyes for a moment.</h2>
         <p>This site is full of visual wizardry, and we didn’t want you to miss any of it. So I’m going to do my best to paint it for you, and you’ll do the rest. The Mystic Method is all about tapping into your imagination, so this is a perfect place to start. Ready? Picture this.</p>

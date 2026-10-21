@@ -7,6 +7,7 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { PROGRAM_CALL_TIME } from "@/lib/practice";
+import { confirmationDestination } from "@/lib/practice-journey";
 
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
@@ -29,23 +30,23 @@ function ConfirmedPage() {
       if (typeof p.verb === "string" && typeof p.gerund === "string") setGoal({ verb: p.verb.slice(0, 180), gerund: p.gerund.slice(0, 180) });
     } catch { /* generic copy */ }
   }, []);
-  const toward = goal.gerund || "your goal";
+  const toward = confirmationDestination(goal.gerund);
   return <div className="practice-world">
     <div className="practice-landscape" aria-hidden="true"><img src={sky.url} alt="" /></div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
       <div className="practice-page practice-final">
-        <h1>Congratulations. You’re already on your way{goal.verb ? ` to ${goal.verb}` : ""}.</h1>
+        <h1>Congratulations. You’re already on your way toward {toward}.</h1>
         <p className="practice-guidance">Naming where you want to go is the first real step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {toward} than you realized was possible in a single week.</p>
         <section className="practice-event" aria-labelledby="plan-title">
           <h2 id="plan-title">Block out one hour every day.</h2>
           <ul className="practice-event-facts">
-            <li>Set aside an hour each day, October 26–30, to work toward {toward}.</li>
+            <li>Set aside an hour each day, October 26–30, to work toward your goal.</li>
             <li>It starts with a 50-minute live call on Monday at {PROGRAM_CALL_TIME}.</li>
             <li>Can’t make it live? You’ll get the replay.</li>
-            <li>Details about the other calls will arrive in your email.</li>
+            <li>Details about other calls will arrive in your email.</li>
           </ul>
-          <Link to="/relax" className="practice-next inline-flex items-center gap-2 rounded-full px-6 py-3">Get your free 5-minute guided relaxation meditation <ArrowRight size={17} /></Link>
+          <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>
         </section>
       </div>
     </main>
