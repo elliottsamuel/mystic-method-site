@@ -3,11 +3,12 @@ import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { relationshipChoices, relationshipReady, relationshipSubject } from "@/lib/practice-relationship";
+import { feelingFragment } from "@/lib/practice-copy";
 import { PracticeLoading } from "@/components/practice-loading";
 import { completedAnswerKeys, practiceFrames } from "@/lib/practice-journey";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, PROGRAM_START_LABEL, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { getPracticeArea, practiceStorageKey } from "@/lib/practice-areas";
 import practiceCss from "@/practice.css?url";
@@ -48,7 +49,6 @@ function PracticePage() {
   const [editing, setEditing] = useState(false);
   const [relationship, setRelationship] = useState("");
   const [otherRelationship, setOtherRelationship] = useState("");
-  const [otherConfirmed, setOtherConfirmed] = useState(false);
   const [relationshipChosen, setRelationshipChosen] = useState(false);
   const [leaving, setLeaving] = useState(false);
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -59,12 +59,14 @@ function PracticePage() {
   const phraseReady = !!summary && summary.for === answers.goal.trim();
   const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
   const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
+  const person = areaId === "relationship" ? relationshipSubject(relationship, otherRelationship) : "";
+  const feeling = feelingFragment(reflection?.feeling);
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
     : step === 0 ? (area ? { ...baseStep, title: areaId === "relationship" && relationshipSubject(relationship, otherRelationship) ? `What is a change you’d be excited to see in your relationship with ${relationshipSubject(relationship, otherRelationship)} over the next month?` : area.title, placeholder: area.placeholder } : baseStep)
-    : step === 1 ? { ...baseStep, title: summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
-    : { ...baseStep, title: summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
+    : step === 1 ? { ...baseStep, title: person ? `If the change you want in your relationship with ${person} were a reality today, how would you feel?` : summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
+    : { ...baseStep, title: person ? `What progress have you already made toward your goal for your relationship with ${person}, and where are you right now?` : summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
   const landscape: string = current?.landscape ?? "lake";
   const showRelationship = areaId === "relationship" && !relationshipChosen;
   const textReady = ready === storageKey && (step === 0 || phraseReady) && (step < 2 || reflection !== undefined);
@@ -78,13 +80,13 @@ function PracticePage() {
     setError("");
     setSummary(undefined);
     setReflection(undefined);
-    setRelationship(""); setOtherRelationship(""); setOtherConfirmed(false); setRelationshipChosen(false);
+    setRelationship(""); setOtherRelationship(""); setRelationshipChosen(false);
     try {
       const stored = sessionStorage.getItem(storageKey);
       if (stored) {
         const parsed = JSON.parse(stored);
-        if (relationshipReady(parsed.relationship, parsed.otherRelationship || "", parsed.otherConfirmed === true)) {
-          setRelationship(parsed.relationship); setOtherRelationship(parsed.otherRelationship || ""); setOtherConfirmed(parsed.otherConfirmed === true); setRelationshipChosen(parsed.relationshipChosen === true);
+        if (relationshipReady(parsed.relationship, parsed.otherRelationship || "")) {
+          setRelationship(parsed.relationship); setOtherRelationship(parsed.otherRelationship || ""); setRelationshipChosen(parsed.relationshipChosen === true);
         }
         const restored = { ...emptyPracticeAnswers };
         for (const item of practiceSteps) {
@@ -100,8 +102,8 @@ function PracticePage() {
 
   useEffect(() => {
     if (ready !== storageKey) return;
-    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, journeyVersion: 2, relationship, otherRelationship, otherConfirmed, relationshipChosen })); } catch { /* Keep answers in memory if storage is unavailable. */ }
-  }, [answers, step, ready, storageKey, relationship, otherRelationship, otherConfirmed, relationshipChosen]);
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, journeyVersion: 2, relationship, otherRelationship, relationshipChosen })); } catch { /* Keep answers in memory if storage is unavailable. */ }
+  }, [answers, step, ready, storageKey, relationship, otherRelationship, relationshipChosen]);
 
   useEffect(() => {
     const media = video.current;
@@ -161,7 +163,7 @@ function PracticePage() {
     try {
       const { error: signupError } = await supabase.from("waitlist_signups").insert({ email: result.data.toLowerCase(), interest: "general" });
       if (signupError && signupError.code !== "23505") throw signupError;
-      try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "" })); } catch { /* optional */ }
+      try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "", person })); } catch { /* optional */ }
       setLeaving(true);
       transitionTimer.current = setTimeout(() => { void navigate({ to: "/practice/confirmed" }); }, 220);
     } catch { setError("We couldn’t save your signup. Please try again."); setSignup("idle"); }
@@ -183,12 +185,12 @@ function PracticePage() {
         </div>
         {relationship === "Other" && <div className="practice-other-relationship">
           <label htmlFor="practice-other">Who would you like to focus on?</label>
-          <div className="practice-other-field"><input id="practice-other" maxLength={80} value={otherRelationship} placeholder="Your relationship…" onChange={e => { setOtherRelationship(e.target.value); setOtherConfirmed(false); }} /><label className="practice-other-confirm" title="Confirm this relationship"><input type="checkbox" aria-label="Confirm this relationship" checked={otherConfirmed} disabled={!otherRelationship.trim()} onChange={e => setOtherConfirmed(e.target.checked)} /><Check size={17} aria-hidden="true" /></label></div>
+          <div className="practice-other-field"><input id="practice-other" maxLength={80} value={otherRelationship} placeholder="Your relationship…" onChange={e => { setOtherRelationship(e.target.value); }} /></div>
         </div>}
-        <div className="practice-actions"><span /><Button className="practice-next" disabled={!relationshipReady(relationship, otherRelationship, otherConfirmed)} onClick={() => { setLeaving(true); transitionTimer.current = setTimeout(() => { setRelationshipChosen(true); setLeaving(false); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }, 220); }}>Continue<ArrowRight size={17} /></Button></div>
+        <div className="practice-actions"><span /><Button className="practice-next" disabled={!relationshipReady(relationship, otherRelationship)} onClick={() => { setLeaving(true); transitionTimer.current = setTimeout(() => { setRelationshipChosen(true); setLeaving(false); requestAnimationFrame(() => heading.current?.focus({ preventScroll: true })); }, 220); }}>Continue<ArrowRight size={17} /></Button></div>
       </div> : frameKey === "embody" ? <div className="practice-page" key="embody">
         <h1 tabIndex={-1} ref={heading}>What you want to feel is available to you right now.</h1>
-        <p className="practice-guidance">You don’t have to wait {summary?.ok ? `until you ${verb}` : "until your goal is a reality"} to begin feeling {reflection?.feeling || "the way you want to feel"}. At the end of this experience, you’ll receive a guided meditation to help you embody {reflection?.feeling ? `that feeling of being ${reflection.feeling}` : "those feelings"} today, which is the first step towards {summary?.ok ? gerund : "your goal"}.</p>
+        <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : "You don’t have to wait until you achieve your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward achieving your goal.</p>
         <div className="practice-actions"><Button variant="quiet" className="practice-back" onClick={() => go(1)}><ArrowLeft size={16} />Back</Button><Button className="practice-next" onClick={() => go(3)}>Continue<ArrowRight size={17} /></Button></div>
       </div> : current ? <div className="practice-page" key={step}>
         <h1 tabIndex={-1} ref={heading}>{current.title}</h1>
@@ -201,17 +203,16 @@ function PracticePage() {
         </form>
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
-          <h1 tabIndex={-1} ref={heading}>{summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
-          <p className="practice-guidance">You just did step one of The Mystic Method. Steps 2—5 will help you find your own intuitive path towards {summary?.ok ? gerund : "the outcome you want"}, so that you feel {reflection?.feeling || "the way you want to feel"}.</p>
+          <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
+          <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
-          <p className="practice-date">Free · Live · Starts {PROGRAM_START_LABEL}</p>
-          <h2 id="event-title">Join the next Mystic Method workshop.</h2>
+          <h2 id="event-title">Join the next Mystic Method workshop, Monday Oct 26 for free</h2>
           <ul className="practice-event-facts">
             <li>Instructions arrive in your inbox every day.</li>
             <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
             <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
-            <li>Get a free 5-minute guided meditation when you sign up, to help you embody {reflection?.feeling ? `the feeling of being ${reflection.feeling}` : "the feelings you want to experience"} today.</li>
+            <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
           </ul>
           <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : "Save my spot"}<ArrowRight size={17} /></Button></form>
           {error && <p role="alert" className="practice-error">{error}</p>}

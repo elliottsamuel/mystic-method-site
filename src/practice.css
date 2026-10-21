@@ -118,15 +118,19 @@
 .practice-event-facts li::before { content: '✦'; position: absolute; left: 0; color: var(--practice-pink); }
 
 .practice-loading { display: grid; place-items: center; min-height: 40vh; color: var(--practice-white); }
-.practice-art { width: 180px; height: 180px; position: relative; }
+.practice-art { width: 210px; height: 210px; position: relative; animation: practice-art-sway 7s ease-in-out infinite; }
 .practice-organism { width: 100%; height: 100%; overflow: visible; animation: practice-bloom-turn 24s linear infinite; }
 .practice-organic-petal { fill: var(--practice-pink); fill-opacity: .45; stroke: var(--practice-soft); stroke-width: .65; transform-origin: 100px 100px; mix-blend-mode: screen; animation: practice-art-breathe 3.8s ease-in-out infinite alternate; }
 .practice-organic-petal-1 { fill: var(--practice-cyan); animation-delay: -1.2s; }
 .practice-organic-petal-2 { fill: var(--brand-yellow); animation-delay: -2.5s; }
-.practice-art-ring { fill: none; stroke: var(--practice-soft); stroke-width: .6; stroke-dasharray: 1 5; }
+.practice-art-ring { fill: none; stroke: var(--practice-soft); stroke-width: .6; stroke-dasharray: 1 5; animation: practice-ring-pulse 4s ease-in-out infinite alternate; transform-origin: center; }
 .practice-art-seed { fill: var(--practice-white); }
 .practice-art-thread { position: absolute; inset: 18px; border: 1px solid var(--practice-line); border-radius: 47% 53% 66% 34% / 41% 38% 62% 59%; animation: practice-bloom-turn 17s linear infinite reverse; pointer-events: none; }
 @keyframes practice-art-breathe { from { transform: scale(.75) rotate(-9deg); } to { transform: scale(1.08) rotate(9deg); } }
+@keyframes practice-art-sway { 50% { transform: translateY(-12px) rotate(-8deg) scale(1.08); } }
+@keyframes practice-ring-pulse { to { transform: scale(1.8); opacity: .2; } }
+.practice-orbit { fill: none; stroke: var(--practice-cyan); stroke-width: .7; transform-origin: center; animation: practice-bloom-turn 11s linear infinite reverse; }
+.practice-orbit-outer { stroke: var(--brand-yellow); animation-duration: 19s; animation-direction: normal; }
 .practice-relationship-choices { display: flex; flex-wrap: wrap; gap: 10px; padding-top: 8px; }
 .practice-world .practice-relationship-pill { min-height: 44px; height: auto; gap: 0; padding: 10px 17px; border: 1px solid var(--practice-line); border-radius: 999px; background: var(--practice-paper); color: var(--practice-ink); transition: background .25s, color .25s; }
 .practice-relationship-check { display: flex; width: 0; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .3s, margin .3s, opacity .3s, transform .3s cubic-bezier(.3,1.5,.5,1); }
@@ -143,7 +147,7 @@
 .practice-other-confirm svg { pointer-events: none; opacity: 0; }
 .practice-other-confirm input:checked + svg { opacity: 1; }
 .practice-other-field input:focus-visible { outline: 3px solid var(--practice-pink); outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) { .practice-organism, .practice-organic-petal, .practice-art-thread, .practice-landscape { animation: none; } .practice-main, .practice-relationship-check { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .practice-art, .practice-art-ring, .practice-orbit, .practice-organism, .practice-organic-petal, .practice-art-thread, .practice-landscape { animation: none; } .practice-main, .practice-relationship-check { transition: none; } }
 .practice-bloom { position: relative; width: 120px; height: 120px; animation: practice-bloom-turn 14s linear infinite; }
 .practice-petal { position: absolute; width: 36px; height: 64px; left: 42px; top: 0; border: 1px solid var(--practice-line); border-radius: 60% 60% 50% 50%; transform-origin: 50% 60px; background: color-mix(in srgb, var(--practice-pink) 70%, transparent); mix-blend-mode: screen; animation: practice-petal-breathe 3s ease-in-out infinite alternate; }
 .practice-petal:nth-child(even) { background: color-mix(in srgb, var(--brand-yellow) 70%, transparent); }

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
-import flatLogo from "@/assets/mystic-wordmark-flat.png";
+import flatLogo from "@/assets/mystic-wordmark-clean.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-fire-loop.webm.asset.json";
 import firePoster from "@/assets/mystic-fire-poster.jpg";
@@ -283,7 +283,7 @@ function FireHome() {
         <div className="ember-trail" aria-hidden="true"><canvas ref={trailCanvas} /></div>
         <div className="ember-rain" aria-hidden="true"><canvas ref={paintCanvas} /></div>
         <div className="ember-sky" aria-hidden="true"><video ref={skyVideo} muted loop playsInline preload="none" poster={skyPortraitPoster.url} /></div>
-         <section className="ember-agency-copy" aria-hidden="true"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-pink ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
+         <section className="ember-agency-copy" aria-hidden="true"><h2><em>The Mystic Method</em> is a <span className="ember-word-cyan ember-pop-word">design</span> <span className="ember-word-coral ember-pop-word">thinking</span> <span className="ember-word-yellow ember-pop-word">methodology</span><span className="ember-final-period">.</span></h2></section>
          <section className="ember-mystical-copy" aria-hidden="true"><h2>That will help increase your <span className="ember-word-cyan ember-pop-word">creativity,</span> <span className="ember-word-coral ember-pop-word">productivity,</span> <span className="ember-tied-and">and</span> <span className="ember-word-yellow ember-pop-word">impact</span><span className="ember-final-period">.</span></h2></section>
          <div className="ember-gust" aria-hidden="true"><canvas ref={gustCanvas} /></div>
          <section className="ember-cred-copy" aria-hidden="true"><h2 className="ember-cred-poster"><WindWords /></h2></section>

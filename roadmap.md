@@ -1,5 +1,9 @@
 # Roadmap
 
+- [x] Clean and resize intro logo; refine tab blending, word color, poster spacing and project label.
+- [x] Improve relationship-aware practice grammar, remove Other checkbox, enrich loader and update workshop wording.
+- [x] Limit meditation project scrolling, open lake in new window; verify mobile/tablet/desktop layouts, real-AI relationship journey and confirmation display, run 38 tests, and log prompt.
+
 - [x] Fix meditation link and centered project composition; animate instant homepage invitation arrival.
 - [x] Add relationship selection, fully ready personalized frames, artistic loading and graceful practice/signup transitions; desktop/mobile real-AI and existing-test-email submission checks passed, with 41 regression tests.
 

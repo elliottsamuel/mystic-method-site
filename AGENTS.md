@@ -30,7 +30,7 @@
 - Fit credentials poster rows using font metrics on resize/font readiness; synchronize their entrance to native gust playback, with a timed fallback and static reduced-motion treatment, while keeping their exit scroll-driven.
 - Center homepage project and signup cards in the same sticky scene with shared responsive dimension and radius tokens so the outgoing project can recede underneath the incoming signup without a section seam.
 - Keep relaxation foreground animation on one scroll-driven set of CSS variables over a fixed video field, avoiding separate opaque section backgrounds during the transition.
-- Isolate practice answers and relationship choices by area; keep selection/informational frames outside answer indices, gate personalized frames on ready fragments, and exclude journal data from signup.
+- Isolate practice answers/choices by area, gate personalized frames, adapt feeling fragments centrally, and carry relationship context to session-only congratulations; exclude journal data from signup.
 - Keep dictation in a testable controller: start synchronously from the tap without a competing mic stream, detect silent startup, drain final results before tidying, ignore stale callbacks, and preserve edits during cleanup.
 - Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
 - Keep scroll sampling alive, clip the sticky scene, and never reposition pointer-focused controls before clicks; timeline-based invitation jumps and practice return markers land instantly.
