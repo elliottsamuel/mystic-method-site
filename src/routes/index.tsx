@@ -160,6 +160,7 @@ function FireHome() {
         credBadge.current.dataset["shown"] = String(motion.badgeVisible);
         s.setProperty("--badge-exit", String(motion.badgeExit));
       }
+      el.dataset["timelineReady"] = "true";
     };
     // Follow the page position frame-by-frame while it is moving, so missed or coalesced scroll events
     // (momentum scrolling, in-app browsers, a non-window scroller) can never leave the scene frozen.
