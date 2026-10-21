@@ -12,10 +12,12 @@ import widePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json"
 
 export const Route = createFileRoute("/relax")({
   head: () => ({ meta: [
-    { title: "Take a Dip in The Lake — The Mystic Method" },
-    { name: "description", content: "Listen to a taste of Kumara and discover a guided one-hour experience to help you relax deeply and find a new perspective." },
-    { property: "og:title", content: "Take a Dip in The Lake — The Mystic Method" },
-    { property: "og:description", content: "A guided one-hour experience to help you relax deeply and find a new perspective." },
+    { title: "Guided Meditation — Embody Your Desired Feelings | The Mystic Method" },
+    { name: "description", content: "What you want to feel is available right now. Use this five-minute guided meditation daily to embody it, and explore Take a Dip in The Lake." },
+    { property: "og:title", content: "Guided Meditation — The Mystic Method" },
+    { property: "og:description", content: "What you want to feel is available right now. Use this meditation daily to embody it." },
+    { property: "og:image", content: widePoster.url },
+    { name: "twitter:image", content: widePoster.url },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),

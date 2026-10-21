@@ -63,6 +63,7 @@ function FireHome() {
       const frame = requestAnimationFrame(jumpToInvitation);
       return () => cancelAnimationFrame(frame);
     }
+    return undefined;
   }, [hash]);
   useEffect(() => {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");

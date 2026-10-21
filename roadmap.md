@@ -1,8 +1,8 @@
 # Roadmap
 
-- [ ] Refine homepage sizes and accent colors, add instant invitation tab/return navigation, and restore expanding selected pills.
-- [ ] Add the feeling-embodiment frame and enjoyable loading visual; revise practice, confirmation, and meditation wording with grammatical fallbacks.
-- [ ] Verify desktop/mobile jumps, first taps, full practice flow and confirmation; run tests and log the prompt.
+- [x] Refine homepage sizes and accent colors, add instant invitation tab/return navigation, and restore expanding selected pills.
+- [x] Add the feeling-embodiment frame and enjoyable loading visual; revise practice, confirmation, and meditation wording with grammatical fallbacks.
+- [x] Verify desktop/mobile jumps, first taps, real-AI practice flow and confirmation wording; 38 tests passed and prompt logged. Email delivery remains outside this request.
 
 - [x] Extend the badge through credentials, brighten impact, remove the idle scroll-watch timeout and pointer-focus repositioning, and prevent nested scene scrolling.
 - [x] Replace wellbeing with spirituality; personalize outcome-first questions and step-one copy with validated generic fallbacks.

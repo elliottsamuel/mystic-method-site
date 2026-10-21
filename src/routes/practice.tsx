@@ -184,7 +184,7 @@ function PracticePage() {
             <li>Instructions arrive in your inbox every day.</li>
             <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
             <li>You’ll own the method for life, and can apply it to any problem you’re working on.</li>
-            <li>Get a free 5-minute guided meditation when you sign up, to help you embody {reflection?.feeling || "the feelings you want to experience"} today.</li>
+            <li>Get a free 5-minute guided meditation when you sign up, to help you embody {reflection?.feeling ? `the feeling of being ${reflection.feeling}` : "the feelings you want to experience"} today.</li>
           </ul>
           {signup === "done" ? <div role="status"><h2>You’re in.</h2><p>Watch your inbox for day one.</p></div> : <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : "Save my spot"}<ArrowRight size={17} /></Button></form>}
           {error && <p role="alert" className="practice-error">{error}</p>}
