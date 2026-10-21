@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Increase Kumara card transparency and add a subtle shadow under its audio player.
+- [ ] Investigate intermittent first homepage scroll and verify the targeted fix.
+
 - [x] Clean and resize intro logo; refine tab blending, word color, poster spacing and project label.
 - [x] Improve relationship-aware practice grammar, remove Other checkbox, enrich loader and update workshop wording.
 - [x] Limit meditation project scrolling, open lake in new window; verify mobile/tablet/desktop layouts, real-AI relationship journey and confirmation display, run 38 tests, and log prompt.
