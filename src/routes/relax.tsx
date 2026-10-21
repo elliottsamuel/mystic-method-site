@@ -59,7 +59,7 @@ function RelaxPage() {
         <div className="relax-player-card">
           <AudioLines className="relax-player-icon" size={26} strokeWidth={1.4} aria-hidden="true" />
           <h1>A Taste of Kumara</h1>
-          <p>Just press play and close your eyes.</p>
+          <p>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</p>
           <audio className="relax-audio" controls preload="metadata" src={track.url}>Your browser does not support audio playback.</audio>
           <a className="relax-kumara-link" href="https://whatiskumara.com">What is Kumara? <ArrowUpRight size={14} /></a>
         </div>

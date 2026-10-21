@@ -1,7 +1,9 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { PracticeLoading } from "@/components/practice-loading";
+import { completedAnswerKeys, practiceFrames } from "@/lib/practice-journey";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, PROGRAM_START_LABEL, type PracticeAnswers } from "@/lib/practice";
@@ -50,11 +52,12 @@ function PracticePage() {
   const phraseReady = !!summary && summary.for === answers.goal.trim();
   const verb = phraseReady && summary.ok ? summary.verb : "reach your goal";
   const gerund = phraseReady && summary.ok ? summary.gerund : "your goal";
-  const baseStep = practiceSteps[step];
+  const frameKey = practiceFrames[step];
+  const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
     : step === 0 ? (area ? { ...baseStep, title: area.title, placeholder: area.placeholder } : baseStep)
     : step === 1 ? { ...baseStep, title: summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
-    : { ...baseStep, title: summary?.ok ? `Describe where you are right now in relationship to ${gerund}.` : "Describe where you are right now in relationship to what you’d like to change." };
+    : { ...baseStep, title: summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
   const landscape: string = current?.landscape ?? "lake";
 
   useEffect(() => {
@@ -63,6 +66,8 @@ function PracticePage() {
     setStep(0);
     setEditing(false);
     setError("");
+    setSummary(undefined);
+    setReflection(undefined);
     try {
       const stored = sessionStorage.getItem(storageKey);
       if (stored) {
@@ -72,7 +77,8 @@ function PracticePage() {
           if (typeof parsed.answers?.[item.key] === "string") restored[item.key] = parsed.answers[item.key].slice(0, 4000);
         }
         setAnswers(restored);
-        if (Number.isInteger(parsed.step) && parsed.step >= 0 && parsed.step <= practiceSteps.length && practiceSteps.slice(0, parsed.step).every(item => (item.key === "present" || practiceAnswerSchema.safeParse(restored[item.key]).success))) setStep(parsed.step);
+        const restoredStep = parsed.journeyVersion === 2 ? parsed.step : parsed.step >= 2 ? parsed.step + 1 : parsed.step;
+        if (Number.isInteger(restoredStep) && restoredStep >= 0 && restoredStep <= practiceFrames.length && completedAnswerKeys(restoredStep).every(key => practiceAnswerSchema.safeParse(restored[key]).success)) setStep(restoredStep);
       }
     } catch { /* Storage may be unavailable; the journey still works. */ }
     setReady(storageKey);
@@ -80,7 +86,7 @@ function PracticePage() {
 
   useEffect(() => {
     if (ready !== storageKey) return;
-    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step })); } catch { /* Keep answers in memory if storage is unavailable. */ }
+    try { sessionStorage.setItem(storageKey, JSON.stringify({ answers, step, journeyVersion: 2 })); } catch { /* Keep answers in memory if storage is unavailable. */ }
   }, [answers, step, ready, storageKey]);
 
   useEffect(() => {
@@ -99,7 +105,7 @@ function PracticePage() {
   }, [landscape]);
 
   useEffect(() => {
-    if (ready !== storageKey || step !== practiceSteps.length || reflection !== undefined) return;
+    if (ready !== storageKey || step < 2 || reflection !== undefined) return;
     let live = true;
     void reflectPractice({ data: answers }).then(r => { if (live) setReflection(r); }).catch(() => { if (live) setReflection(null); });
     return () => { live = false; };
@@ -125,8 +131,8 @@ function PracticePage() {
     const result = skipping ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
-    if (step === practiceSteps.length - 1 || editing) setReflection(undefined);
-    if (editing) { setEditing(false); go(practiceSteps.length); }
+    if (current.key === "feeling") setReflection(undefined);
+    if (editing) { setEditing(false); go(practiceFrames.length); }
     else go(step + 1);
   };
   const join = async (event: FormEvent) => {
@@ -150,9 +156,13 @@ function PracticePage() {
         {landscape === "lake" ? <><source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" /></> : <source src={river.url} type="video/webm" />}
       </video>}
     </div>
-    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" className="practice-home" aria-label="Back to the home page"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
+    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {current && step > 0 && !phraseReady ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Loading your next question</span></div>
+      {frameKey === "embody" ? <div className="practice-page" key="embody">
+        <h1 tabIndex={-1} ref={heading}>What you want to feel is available to you right now.</h1>
+        <p className="practice-guidance">You don’t have to wait until your goal is a reality to begin feeling {reflection?.feeling || "the way you want to feel"}. At the end of this experience, you’ll receive a guided meditation to help you embody {reflection?.feeling ? `that feeling of being ${reflection.feeling}` : "those feelings"} today.</p>
+        <div className="practice-actions"><Button variant="quiet" className="practice-back" onClick={() => go(1)}><ArrowLeft size={16} />Back</Button><Button className="practice-next" onClick={() => go(3)}>Continue<ArrowRight size={17} /></Button></div>
+      </div> : current && step > 0 && !phraseReady ? <PracticeLoading label="Loading your next question" />
       : current ? <div className="practice-page" key={step}>
         <h1 tabIndex={-1} ref={heading}>{current.title}</h1>
         <form className="practice-form" onSubmit={advance}>
@@ -163,9 +173,9 @@ function PracticePage() {
           <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : <span />}<Button className="practice-next" type="submit">{editing ? "Save changes" : current.key === "present" && !answers.present.trim() ? "Skip" : "Continue"}<ArrowRight size={17} /></Button></div>
         </form>
       </div> : <div className="practice-page practice-final">
-        {reflection === undefined ? <div className="practice-loading" role="status"><Loader2 className="animate-spin" size={28} /><span className="sr-only">Writing your reflection</span></div> : <>
-          <h1 tabIndex={-1} ref={heading}>{reflection && summary?.ok ? `We’ll also feel ${reflection.feeling} when you ${verb}. And we want to help you get there.` : summary?.ok ? `We can’t wait to see you ${verb}. And we want to help you get there.` : "Every big change starts with a single step. We want to help you take it."}</h1>
-          <p className="practice-guidance">You just completed step one of The Mystic Method. The next 4 steps will help you find your own intuitive path towards {summary?.ok ? gerund : "the outcome you want"}.</p>
+        {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
+          <h1 tabIndex={-1} ref={heading}>{summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
+          <p className="practice-guidance">You just did step one of The Mystic Method. Steps 2—5 will help you find your own intuitive path towards {summary?.ok ? gerund : "the outcome you want"}, so that you feel {reflection?.feeling || "the way you want to feel"}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
           <p className="practice-date">Free · Live · Starts {PROGRAM_START_LABEL}</p>
@@ -174,7 +184,7 @@ function PracticePage() {
             <li>Instructions arrive in your inbox every day.</li>
             <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
             <li>You’ll own the method for life, and can apply it to any problem you’re working on.</li>
-            <li>Get a free guided relaxation meditation when you sign up.</li>
+            <li>Get a free 5-minute guided meditation when you sign up, to help you embody {reflection?.feeling || "the feelings you want to experience"} today.</li>
           </ul>
           {signup === "done" ? <div role="status"><h2>You’re in.</h2><p>Watch your inbox for day one.</p></div> : <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : "Save my spot"}<ArrowRight size={17} /></Button></form>}
           {error && <p role="alert" className="practice-error">{error}</p>}
