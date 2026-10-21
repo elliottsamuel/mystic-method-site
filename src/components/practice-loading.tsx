@@ -1,8 +1,12 @@
 export function PracticeLoading({ label }: { label: string }) {
   return <div className="practice-loading" role="status">
-    <div className="practice-bloom" aria-hidden="true">
-      {Array.from({ length: 8 }, (_, i) => <span key={i} className={`practice-petal practice-petal-${i}`} />)}
-      <span className="practice-bloom-center">✦</span>
+    <div className="practice-art" aria-hidden="true">
+      <svg className="practice-organism" viewBox="0 0 200 200">
+        {Array.from({ length: 12 }, (_, i) => <g key={i} transform={`rotate(${i * 30} 100 100)`}><path className={`practice-organic-petal practice-organic-petal-${i % 3}`} d="M100 100 C68 83 67 43 85 28 C105 9 124 43 116 68 C111 83 104 92 100 100Z" /></g>)}
+        <circle className="practice-art-ring" cx="100" cy="100" r="38" />
+        <circle className="practice-art-seed" cx="100" cy="100" r="7" />
+      </svg>
+      <span className="practice-art-thread" />
     </div>
     <span className="sr-only">{label}</span>
   </div>;

@@ -1,5 +1,8 @@
 # Roadmap
 
+- [x] Fix meditation link and centered project composition; animate instant homepage invitation arrival.
+- [x] Add relationship selection, fully ready personalized frames, artistic loading and graceful practice/signup transitions; desktop/mobile real-AI and existing-test-email submission checks passed, with 41 regression tests.
+
 - [x] Refine homepage sizes and accent colors, add instant invitation tab/return navigation, and restore expanding selected pills.
 - [x] Add the feeling-embodiment frame and enjoyable loading visual; revise practice, confirmation, and meditation wording with grammatical fallbacks.
 - [x] Verify desktop/mobile jumps, first taps, real-AI practice flow and confirmation wording; 38 tests passed and prompt logged. Email delivery remains outside this request.

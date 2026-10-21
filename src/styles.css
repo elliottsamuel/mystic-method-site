@@ -819,7 +819,7 @@
 .mystic-signup-motion .mystic-practice-invitation { width: min(480px, calc(100% - 2.5rem)); padding: 1.75rem 1.5rem; background: var(--invitation-paper); color: var(--invitation-ink); }
 .mystic-try-kicker { margin: 0 0 .65rem; font: 500 .75rem/1.4 var(--font-sans); color: var(--invitation-muted); }
 .mystic-practice-invitation h2 { font-size: 2.65rem; line-height: .98; color: var(--invitation-ink); margin-bottom: 1.1rem; }
-.mystic-try-question { margin: 0 0 .75rem; font: 500 .95rem/1.4 var(--font-sans); }
+.mystic-try-question { margin: 0 0 1.1rem; font: 500 .95rem/1.4 var(--font-sans); }
 .mystic-try-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.25rem; }
 .mystic-try-check { display: inline-flex; width: 0; flex: 0 0 auto; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .28s ease, margin .28s ease, opacity .2s ease, transform .28s cubic-bezier(.3,1.5,.5,1); }
 .mystic-try-check svg { flex-shrink: 0; }
@@ -840,14 +840,17 @@
 .relax-bg .relax-pond-landscape { display: none; }
 @media (min-aspect-ratio: 4/5) { .relax-bg .relax-pond-portrait { display: none; } .relax-bg .relax-pond-landscape { display: block; } }
 .relax-player-wrap { position: relative; z-index: 1; min-height: 100vh; min-height: 100svh; padding: 2rem 1.5rem; display: grid; place-items: center; }
-.relax-player-card { --kumara-link-ink: oklch(.4 .05 320); width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: oklch(.99 .01 90); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: translateY(var(--player-drift, 0px)) rotate(.5deg); opacity: var(--player-fade, 1); will-change: transform, opacity; }
+.relax-player-card { --kumara-link-ink: oklch(.4 .05 320); --kumara-paper: oklch(.99 .01 90 / .92); width: min(560px, 100%); padding: 3rem 2.5rem 2.5rem; text-align: center; background: var(--kumara-paper); border: 1.5px solid oklch(.25 .075 320 / .18); border-radius: 4px 26px 6px 24px / 22px 5px 24px 7px; box-shadow: 0 18px 40px -22px oklch(.25 .075 320 / .35); transform: translateY(var(--player-drift, 0px)) rotate(.5deg); opacity: var(--player-fade, 1); will-change: transform, opacity; }
 .relax-kumara-link { display: inline-flex; align-items: center; gap: .35rem; margin-top: 1rem; font: 400 .85rem "DM Sans", sans-serif; color: var(--kumara-link-ink); text-underline-offset: 4px; }
 .relax-player-icon { margin: 0 auto .5rem; color: oklch(.62 .22 350); }
 .relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }
 .relax-player-card p { margin: 0 auto 1.5rem; max-width: 32ch; font: 400 1rem/1.55 "DM Sans", sans-serif; color: oklch(.4 .05 320); }
 .relax-audio { width: 100%; accent-color: oklch(.62 .22 350); }
-.relax-projects { position: relative; z-index: 1; margin-top: -250px; padding-top: 2.5rem; min-height: 115svh; background: transparent; view-timeline-name: --relax-projects; }
-.relax-projects-headline { margin-bottom: 3rem; }
+.relax-projects { position: relative; z-index: 1; margin-top: 0; padding: 0; min-height: 190svh; display: block; background: transparent; }
+.relax-project-stage { --relax-card-width: min(420px, calc(100% - 3rem), calc((100svh - 13rem) * .8)); position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
+.relax-projects-headline { position: absolute; bottom: calc(50% + var(--relax-card-width) * .625 + 1.25rem); left: 1rem; right: 1rem; margin: 0; max-width: none; font-size: 2.5rem; line-height: 1; }
+.relax-project-stage .relax-lake-card { width: var(--relax-card-width); }
+@media (max-width: 640px), (max-height: 700px) { .relax-projects-headline { font-size: 1.8rem; } }
 .relax-projects-headline em span { display: block; }
 .relax-lake-card::before { content: ""; position: absolute; inset: 0; z-index: 2; background: oklch(.86 .07 200); pointer-events: none; opacity: var(--relax-solid, 1); }
 .relax-bg { opacity: var(--relax-bg, 1); }
