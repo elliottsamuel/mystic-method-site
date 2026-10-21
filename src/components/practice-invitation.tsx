@@ -16,7 +16,7 @@ export function PracticeInvitation() {
         {practiceAreas.map(choice => <Button key={choice.id} variant="quiet" type="button" className="mystic-try-pill" aria-pressed={selected === choice.id} onClick={() => setSelected(choice.id)}><span className="mystic-try-check" aria-hidden="true"><Check size={14} /></span>{choice.label}</Button>)}
       </div>
       
-      <Button className="mystic-try-continue" disabled={!canStartPractice(selected)} onClick={() => { if (area) void navigate({ to: "/practice", search: { area: area.id } }); }}>Continue<ArrowRight size={17} /></Button>
+      <Button className="mystic-try-continue" disabled={!canStartPractice(selected)} onClick={() => { if (!area) return; try { sessionStorage.setItem("mystic-return-to-invitation", "yes"); } catch { /* Optional return marker. */ } void navigate({ to: "/practice", search: { area: area.id } }); }}>Continue<ArrowRight size={17} /></Button>
     </div>
   </section>;
 }
