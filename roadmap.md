@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Add empty-answer skip confirmations, personal-life wording, free-drawn loader and final-page copy; verify skipping every question.
+- [x] Add empty-answer skip confirmations, personal-life wording, free-drawn loader and final-page copy; verified cancel, every question skipped, and restored completion on mobile/desktop; 14 tests passed.
 
 - [x] Increase Kumara card transparency and add a subtle shadow under its audio player.
 - [x] Bridge early homepage loading with native scroll-linked opening motion; verify first scroll during delayed loading and reverse motion at 702px/393px, with 23 timeline tests passing.
