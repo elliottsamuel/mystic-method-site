@@ -51,6 +51,19 @@ function FireHome() {
   const paintCanvas = useRef<HTMLCanvasElement>(null);
   const gustCanvas = useRef<HTMLCanvasElement>(null);
   const jumpToInvitation = (animate = false) => {
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (animate && !reduce && !document.documentElement.dataset["mysticJumping"]) {
+      const veil = document.createElement("div");
+      veil.style.cssText = "position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0";
+      veil.style.background = "oklch(0.12 0.01 60)";
+      document.documentElement.dataset["mysticJumping"] = "1";
+      document.body.appendChild(veil);
+      veil.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 220, easing: "ease-in", fill: "forwards" }).finished.then(() => {
+        jumpToInvitation(true);
+        veil.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 650, easing: "ease-out", fill: "forwards" }).finished.then(() => { veil.remove(); delete document.documentElement.dataset["mysticJumping"]; });
+      });
+      return;
+    }
     const viewport = scene.current?.clientHeight || window.innerHeight;
     window.scrollTo({ top: (wrap.current?.offsetTop || 0) + HOMEPAGE_SCROLL_LENGTH * viewport, behavior: "instant" });
     tryTab.current?.setAttribute("hidden", "");
