@@ -1,4 +1,6 @@
 # Roadmap
+- [ ] Restore meaningful-progress-only reflection and verify positive, negative and skipped answers.
+- [ ] Check sender verification and explain precisely which email steps require the user versus Lovable.
 - [x] Add empty-answer skip confirmations, personal-life wording, free-drawn loader and final-page copy; verified cancel, every question skipped, and restored completion on mobile/desktop; 14 tests passed.
 
 - [x] Increase Kumara card transparency and add a subtle shadow under its audio player.
