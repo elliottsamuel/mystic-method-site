@@ -19,6 +19,7 @@ import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
+import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -70,6 +71,11 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
   path: '/social-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
+  id: '/practice_/confirmed',
+  path: '/practice/confirmed',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/practice/confirmed': typeof PracticeConfirmedRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -94,6 +101,7 @@ export interface FileRoutesByTo {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/practice/confirmed': typeof PracticeConfirmedRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/practice_/confirmed': typeof PracticeConfirmedRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +130,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/practice/confirmed'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -133,6 +143,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/practice/confirmed'
   id:
     | '__root__'
     | '/'
@@ -145,6 +156,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/practice_/confirmed'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -158,6 +170,7 @@ export interface RootRouteChildren {
   RelaxRoute: typeof RelaxRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
+  PracticeConfirmedRoute: typeof PracticeConfirmedRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -232,6 +245,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SocialMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/practice_/confirmed': {
+      id: '/practice_/confirmed'
+      path: '/practice/confirmed'
+      fullPath: '/practice/confirmed'
+      preLoaderRoute: typeof PracticeConfirmedRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -246,6 +266,7 @@ const rootRouteChildren: RootRouteChildren = {
   RelaxRoute: RelaxRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
+  PracticeConfirmedRoute: PracticeConfirmedRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
