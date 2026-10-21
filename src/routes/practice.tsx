@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
@@ -33,6 +33,7 @@ export const Route = createFileRoute("/practice")({
 
 function PracticePage() {
   const { area: areaId } = Route.useSearch();
+  const navigate = useNavigate();
   const area = getPracticeArea(areaId);
   const storageKey = practiceStorageKey(areaId);
   const [answers, setAnswers] = useState<PracticeAnswers>(emptyPracticeAnswers);
@@ -137,6 +138,8 @@ function PracticePage() {
       const { error: signupError } = await supabase.from("waitlist_signups").insert({ email: result.data.toLowerCase(), interest: "general" });
       if (signupError && signupError.code !== "23505") throw signupError;
       setSignup("done");
+      try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "" })); } catch { /* optional */ }
+      void navigate({ to: "/practice/confirmed" });
     } catch { setError("We couldn’t save your signup. Please try again."); setSignup("idle"); }
   };
 
@@ -171,6 +174,7 @@ function PracticePage() {
             <li>Instructions arrive in your inbox every day.</li>
             <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
             <li>You’ll own the method for life, and can apply it to any problem you’re working on.</li>
+            <li>Get a free guided relaxation meditation when you sign up.</li>
           </ul>
           {signup === "done" ? <div role="status"><h2>You’re in.</h2><p>Watch your inbox for day one.</p></div> : <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : "Save my spot"}<ArrowRight size={17} /></Button></form>}
           {error && <p role="alert" className="practice-error">{error}</p>}
