@@ -846,7 +846,7 @@
 .relax-player-card h1 { margin: 0 0 .6rem; font-family: "Cormorant Infant", serif; font-style: italic; font-weight: 500; font-size: clamp(2rem, 6vw, 2.9rem); color: oklch(.25 .075 320); }
 .relax-player-card p { margin: 0 auto 1.5rem; max-width: 32ch; font: 400 1rem/1.55 "DM Sans", sans-serif; color: oklch(.4 .05 320); }
 .relax-audio { width: 100%; accent-color: oklch(.62 .22 350); }
-.relax-projects { position: relative; z-index: 1; margin-top: 0; padding: 0; min-height: 190svh; display: block; background: transparent; }
+.relax-projects { position: relative; z-index: 1; margin-top: 0; padding: 0; min-height: 110svh; display: block; background: transparent; }
 .relax-project-stage { --relax-card-width: min(420px, calc(100% - 3rem), calc((100svh - 13rem) * .8)); position: sticky; top: 0; height: 100svh; display: grid; place-items: center; }
 .relax-projects-headline { position: absolute; bottom: calc(50% + var(--relax-card-width) * .625 + 1.25rem); left: 1rem; right: 1rem; margin: 0; max-width: none; font-size: 2.5rem; line-height: 1; }
 .relax-project-stage .relax-lake-card { width: var(--relax-card-width); }
@@ -871,7 +871,7 @@
 .ember-black { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, oklch(0.05 0 0 / .68), oklch(0.03 0 0)); opacity: var(--fire-dark, 0); }
 .ember-opening { position: absolute; inset: 0; display: grid; place-items: center; }
 .ember-opening h1 { width: min(94vw, 1250px); margin: 0; animation: ember-float 7s ease-in-out infinite; mix-blend-mode: difference; }
-@media (min-width: 768px) { .ember-opening h1 { width: min(72vw, 900px); } }
+@media (min-width: 641px) { .ember-opening h1 { width: min(62vw, 760px); } }
 .ember-opening img { width: 100%; height: auto; aspect-ratio: 1920 / 1088; display: block; opacity: var(--logo, 1); transform: scale(var(--logo-scale, 1)); transform-origin: center; will-change: transform, opacity; }
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
@@ -903,7 +903,7 @@
 .ember-word-yellow { --impact-yellow: oklch(.94 .18 100); color: var(--impact-yellow); }
 .ember-agency-copy .ember-word-cyan { --word: var(--aw1, 0); --word-rise: var(--aw1-rise, 34px); --word-scale: var(--aw1-scale, .5); }
 .ember-agency-copy .ember-word-coral { --word: var(--aw2, 0); --word-rise: var(--aw2-rise, 34px); --word-scale: var(--aw2-scale, .5); }
-.ember-agency-copy .ember-word-pink { --word: var(--aw3, 0); --word-rise: var(--aw3-rise, 34px); --word-scale: var(--aw3-scale, .5); }
+.ember-agency-copy .ember-word-yellow { --word: var(--aw3, 0); --word-rise: var(--aw3-rise, 34px); --word-scale: var(--aw3-scale, .5); }
 .ember-mystical-copy .ember-word-cyan { --word: var(--w1, 0); --word-rise: var(--w1-rise, 34px); --word-scale: var(--w1-scale, .5); }
 .ember-mystical-copy .ember-word-coral { --word: var(--w2, 0); --word-rise: var(--w2-rise, 34px); --word-scale: var(--w2-scale, .5); }
 .ember-mystical-copy .ember-word-yellow { --word: var(--w3, 0); --word-rise: var(--w3-rise, 34px); --word-scale: var(--w3-scale, .5); }
@@ -917,8 +917,8 @@
 .version-index a { text-decoration: underline; }
 @media (max-width: 560px) { .version-index li { grid-template-columns: 1fr 1fr; gap: .4rem; } }
 
-.mystic-agency-stage .mystic-agency-sub { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 4rem; line-height: 1.05; text-transform: none; letter-spacing: 0; color: var(--brand-pink); width: 100vw; left: 50%; transform: translateX(-50%); }
-@media (max-width: 640px) { .mystic-agency-stage .mystic-agency-sub { font-size: 2.25rem; margin-bottom: 1.25rem; } }
+.mystic-agency-stage .mystic-agency-sub { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 2.75rem; line-height: 1.05; text-transform: none; letter-spacing: 0; color: var(--brand-pink); width: 100vw; left: 50%; transform: translateX(-50%); }
+@media (max-width: 640px) { .mystic-agency-stage .mystic-agency-sub { font-size: 1.75rem; margin-bottom: 1.25rem; } }
 /* Label stays fixed, centred in the gap above the landed card (card lands 8% below centre). */
 .mystic-agency-stage .mystic-agency-sub { bottom: auto; top: calc((50svh + 8svh - var(--homepage-card-width) * .625) / 2); margin: 0; translate: 0 -50%; z-index: 1; pointer-events: none; }
 .mystic-currents-copy { text-align: center; }
@@ -950,8 +950,9 @@
 .ember-poster-row:nth-child(1) { --shift: -.09em; }
 .ember-poster-row:nth-child(2) { margin-top: -.14em; }
 .ember-poster-row:nth-child(3) { margin-top: .16em; }
-.ember-poster-row:nth-child(4) { margin-top: -.05em; }
-.ember-poster-row:nth-child(6) { margin-top: -.07em; }
+.ember-poster-row:nth-child(4) { margin-top: -.1em; position: relative; z-index: 2; }
+.ember-poster-row:nth-child(6) { margin-top: -.16em; }
+.ember-poster-row:nth-child(8) { margin-top: -.08em; }
 .cp-roman { font-style: normal; }
 .cp-heavy { font-family: var(--font-condensed); font-weight: 900; text-transform: uppercase; letter-spacing: -.015em; }
 .cp-serif { font-family: var(--font-display); font-style: normal; font-weight: 700; letter-spacing: -.02em; }
@@ -1009,6 +1010,6 @@
 .ember-def-backdrop { --definition-pink: var(--brand-pink); --definition-shadow: 10px 10px 0 var(--brand-pink), 0 30px 60px oklch(.2 .05 290 / .3); }
 .relax-audio { accent-color: var(--brand-pink); }
 .relax-projects-headline em { color: color-mix(in oklch, oklch(.98 .01 90), var(--brand-pink) calc(var(--relax-pink, 0) * 100%)); }
-.ember-try-tab { position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 40; min-height: 38px; height: auto; padding: .6rem 1rem; border-radius: 0 0 8px 8px; background: var(--invitation-paper); color: var(--invitation-ink); border: 1px solid var(--invitation-border); border-top: 0; font: 500 12px var(--font-sans); box-shadow: 0 3px 12px var(--invitation-border); }
+.ember-try-tab { --tab-paper: color-mix(in srgb, var(--invitation-paper) 78%, transparent); position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 40; min-height: 38px; height: auto; padding: .6rem 1rem; border-radius: 0 0 8px 8px; background: var(--tab-paper); color: var(--invitation-ink); border: 1px solid var(--invitation-border); border-top: 0; font: 500 12px var(--font-sans); box-shadow: 0 3px 12px var(--invitation-border); backdrop-filter: blur(8px); mix-blend-mode: luminosity; }
 .ember-try-tab[hidden] { display: none; }
 .ember-try-tab:hover { background: var(--invitation-choice); }

@@ -3,11 +3,10 @@ import { relationshipChoices, relationshipReady, relationshipSubject } from "./p
 it("offers all nine relationship choices", () => {
   expect(relationshipChoices).toEqual(["Myself", "My Partner", "My Son", "My Daughter", "My Mother", "My Father", "A Colleague", "A Friend", "Other"]);
 });
-it("requires confirmation of a nonempty custom relationship", () => {
-  expect(relationshipReady("Other", "mentor", false)).toBe(false);
-  expect(relationshipReady("Other", " ", true)).toBe(false);
-  expect(relationshipReady("Other", "mentor", true)).toBe(true);
-  expect(relationshipReady("My Partner", "", false)).toBe(true);
+it("accepts Other with a name without an extra confirmation", () => {
+  expect(relationshipReady("Other", " ")).toBe(false);
+  expect(relationshipReady("Other", "mentor")).toBe(true);
+  expect(relationshipReady("My Partner", "")).toBe(true);
 });
 it("personalizes relationships in the second person", () => {
   expect(relationshipSubject("Myself", "")).toBe("yourself");

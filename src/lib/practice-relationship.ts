@@ -5,6 +5,6 @@ export function relationshipSubject(choice: string, other: string) {
   if (choice === "Myself") return "yourself";
   return choice.toLowerCase().replace(/^my /, "your ");
 }
-export function relationshipReady(choice: string, other: string, confirmed: boolean) {
-  return !!relationshipSubject(choice, other) && (choice !== "Other" || confirmed);
+export function relationshipReady(choice: string, other: string) {
+  return !!relationshipSubject(choice, other);
 }

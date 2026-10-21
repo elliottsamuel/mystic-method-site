@@ -69,7 +69,7 @@ function RelaxPage() {
       <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
         <div className="relax-project-stage">
         <h2 className="mystic-agency-headline relax-projects-headline"><em><span>Also from</span><span>The Mystic Method</span></em></h2>
-        <a href="https://www.takeadipinthelake.com" className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
+        <a href="https://www.takeadipinthelake.com" target="_blank" rel="noopener noreferrer" className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">
           <video className="mystic-currents-river" muted loop playsInline autoPlay preload="auto" aria-hidden="true"><source src={lake.url} type="video/webm" /></video>
           <span className="mystic-currents-copy relax-lake-title"><span>Take a</span><span>Dip in The Lake</span></span>
           <span className="relax-lake-sub">A guided 1-hour experience to help you relax deeply and find a new perspective.</span>
