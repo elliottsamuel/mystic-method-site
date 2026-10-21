@@ -1,7 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { completedAnswerKeys, confirmationDestination, practiceFrames } from "./practice-journey";
+import { completedAnswerKeys, confirmationDestination, needsSkipConfirmation, practiceFrames } from "./practice-journey";
 
 describe("practice journey", () => {
+  for (const question of ["goal", "feeling", "present", "other relationship"]) {
+    it(`requires confirmation before skipping an empty ${question}`, () => {
+      expect(needsSkipConfirmation("  ")).toBe(true);
+      expect(needsSkipConfirmation("One small step")).toBe(false);
+    });
+  }
   it("places embodiment after feeling and before existing progress", () => {
     expect(practiceFrames).toEqual(["goal", "feeling", "embody", "present"]);
   });
