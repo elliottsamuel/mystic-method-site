@@ -35,4 +35,4 @@
 - Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
 - Keep scroll sampling alive and pointer-focused controls stationary; invitation jumps land instantly. Bridge hydration with native scroll-linked opening motion and full journey height until the JS timeline paints, so early input responds.
 - Use managed app email sending to avoid local email queues.
-- Select burning-opening video sources explicitly from the scene aspect ratio on resize rather than video source media attributes, and contain portrait footage so mobile browsers cannot crop the name before scroll-driven zoom.
+- Select burning-opening video sources explicitly from the scene aspect ratio on resize rather than video source media attributes; preserve portrait footage's contained horizontal bounds while stretching it to the dynamic viewport height, so the name remains uncropped without vertical letterboxing as browser chrome changes.
