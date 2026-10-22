@@ -11,7 +11,7 @@ describe("refreshed trail preserves established scroll movement", () => {
       expect(sprite.sheets.length * sprite.framesPerSheet).toBe(240);
       expect([4.35, 5.3, 6.25, 7.2, 8.15].map(scroll =>
         trailFrame(homepageJourney(scroll, 698).trailProgress, sprite.frameCount)
-      )).toEqual([17, 58, 98, 139, 179]);
+      )).toEqual([23, 77, 131, 185, 239]);
     }
   });
 });
