@@ -18,7 +18,12 @@ export const sendPracticeWelcome = createServerFn({ method: "POST" })
     // Only send to an address that signed up in the last 15 minutes (prevents using this as an open relay).
     const since = new Date(Date.now() - 15 * 60_000).toISOString();
     const { data: row } = await supabaseAdmin.from("waitlist_signups").select("id, created_at").eq("email", email).order("created_at", { ascending: false }).limit(1).maybeSingle();
-    if (!row || row.created_at < since) return { sent: false as const };
+    if (!row) return { sent: false as const };
+    // A re-signup keeps its original row; refresh its timestamp so the send window covers it.
+    if (row.created_at < since) {
+      const { error: refreshError } = await supabaseAdmin.from("waitlist_signups").update({ created_at: new Date().toISOString() }).eq("id", row.id);
+      if (refreshError) return { sent: false as const };
+    }
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
       const result = await sendTemplateEmail("practice-welcome", email, {
