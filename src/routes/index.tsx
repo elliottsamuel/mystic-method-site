@@ -45,9 +45,12 @@ function TryTabLabel() {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number>();
   const box = useRef<HTMLSpanElement>(null);
+  const prevWidth = useRef(0);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
+      // Capture the current width before the phrase swap so it can animate.
+      prevWidth.current = box.current?.offsetWidth ?? 0;
       setIndex(current => {
         setLeaving(current);
         return (current + 1) % TAB_PHRASES.length;
@@ -64,9 +67,10 @@ function TryTabLabel() {
   useLayoutEffect(() => {
     const el = box.current;
     if (!el) return;
-    const from = el.offsetWidth;
+    const from = prevWidth.current;
     el.style.width = "auto";
     const to = el.offsetWidth;
+    prevWidth.current = to;
     if (from === 0 || from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) {
       el.style.width = "";
       return;
