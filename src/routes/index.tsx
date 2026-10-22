@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
@@ -44,6 +44,7 @@ const TAB_PHRASES = ["Try The Mystic Method now", "Dream bigger.", "Try The Myst
 function TryTabLabel() {
   const [index, setIndex] = useState(0);
   const [leaving, setLeaving] = useState<number>();
+  const box = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const timer = setInterval(() => {
@@ -56,10 +57,29 @@ function TryTabLabel() {
   }, []);
   useEffect(() => {
     if (leaving === undefined) return;
-    const cleanup = setTimeout(() => setLeaving(undefined), 700);
+    const cleanup = setTimeout(() => setLeaving(undefined), 750);
     return () => clearTimeout(cleanup);
   }, [leaving]);
-  return <span className="ember-try-tab-phrases">
+  // Animate the tab width between phrases instead of letting it snap.
+  useLayoutEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    const from = el.offsetWidth;
+    el.style.width = "auto";
+    const to = el.offsetWidth;
+    if (from === 0 || from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      el.style.width = "";
+      return;
+    }
+    el.style.width = `${from}px`;
+    void el.offsetWidth;
+    el.style.width = `${to}px`;
+    const release = () => { el.style.width = ""; };
+    el.addEventListener("transitionend", release, { once: true });
+    const fallback = setTimeout(release, 700);
+    return () => { el.removeEventListener("transitionend", release); clearTimeout(fallback); };
+  }, [index]);
+  return <span ref={box} className="ember-try-tab-phrases">
     {leaving !== undefined && <span key={`out-${leaving}`} className="ember-try-tab-phrase is-leaving" aria-hidden="true">{TAB_PHRASES[leaving]}</span>}
     <span key={index} className="ember-try-tab-phrase">{TAB_PHRASES[index]}</span>
   </span>;
