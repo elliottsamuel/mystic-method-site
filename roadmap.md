@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Retitle the end card to "What's an area of your life where you want more?" at mid-size; synchronize tab phrase in/out motion; jiggle the down arrow every 10s on the CTA phrase; log prompt.
 - [x] Sharpen the mountain-trail frames, keep camera and natural scenery moving through the sky exit, verify reverse scrolling on phone/desktop, and strengthen the scroll cue; 24 tests passed.
 - [x] Replace the trail with a scroll-reversible walk into a lake vista, synchronize the final word and held view, and verify phone/desktop; 24 tests passed.
 - [x] Make the opening scroll label smaller and bolder; record the prompt.

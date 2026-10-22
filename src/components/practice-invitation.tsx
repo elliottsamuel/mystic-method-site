@@ -10,7 +10,7 @@ export function PracticeInvitation() {
   const area = getPracticeArea(selected);
   return <section className="mystic-relax" id="try-mystic-method" tabIndex={-1} aria-labelledby="try-title">
     <div className="mystic-relax-card mystic-practice-invitation">
-      <h2 id="try-title">Where aren’t you fully satisfied?</h2>
+      <h2 id="try-title">What’s an area of your life where you want more?</h2>
       <div className="mystic-try-choices" role="group" aria-labelledby="try-title">
         {practiceAreas.map(choice => <Button key={choice.id} variant="quiet" type="button" className="mystic-try-pill" aria-pressed={selected === choice.id} onClick={() => setSelected(choice.id)}><span className="mystic-try-check" aria-hidden="true"><Check size={14} /></span>{choice.label}</Button>)}
       </div>
