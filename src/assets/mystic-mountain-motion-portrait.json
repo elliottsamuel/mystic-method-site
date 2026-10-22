@@ -1,0 +1,219 @@
+{
+  "width": 540,
+  "height": 960,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 300,
+  "windowed": true,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "a55705f2-c2f0-4e9e-8c88-8e5f586d08ca",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a55705f2-c2f0-4e9e-8c88-8e5f586d08ca/mystic-mountain-motion-portrait-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a55705f2-c2f0-4e9e-8c88-8e5f586d08ca/mystic-mountain-motion-portrait-0.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-0.jpg",
+      "size": 2131347,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:08Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a760fdc1-9ffa-4302-a8c5-c94f52c7907a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a760fdc1-9ffa-4302-a8c5-c94f52c7907a/mystic-mountain-motion-portrait-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a760fdc1-9ffa-4302-a8c5-c94f52c7907a/mystic-mountain-motion-portrait-1.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-1.jpg",
+      "size": 1563779,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:11Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "1c6c18bd-1a86-4874-b2ed-8e92255fac06",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/1c6c18bd-1a86-4874-b2ed-8e92255fac06/mystic-mountain-motion-portrait-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/1c6c18bd-1a86-4874-b2ed-8e92255fac06/mystic-mountain-motion-portrait-2.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-2.jpg",
+      "size": 1478896,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:14Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "cf435e54-494d-4b93-a764-3b0b1fbe6d92",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/cf435e54-494d-4b93-a764-3b0b1fbe6d92/mystic-mountain-motion-portrait-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/cf435e54-494d-4b93-a764-3b0b1fbe6d92/mystic-mountain-motion-portrait-3.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-3.jpg",
+      "size": 1438694,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:18Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "465e6ecb-a5e0-4fb1-aca5-07cf515eff93",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/465e6ecb-a5e0-4fb1-aca5-07cf515eff93/mystic-mountain-motion-portrait-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/465e6ecb-a5e0-4fb1-aca5-07cf515eff93/mystic-mountain-motion-portrait-4.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-4.jpg",
+      "size": 1405848,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:21Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "810b56b4-f367-4dd7-8f21-aafd02be6be7",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/810b56b4-f367-4dd7-8f21-aafd02be6be7/mystic-mountain-motion-portrait-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/810b56b4-f367-4dd7-8f21-aafd02be6be7/mystic-mountain-motion-portrait-5.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-5.jpg",
+      "size": 1372443,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:25Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6f2f4bd1-ab94-47d7-9150-2d5b8a1f3637",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6f2f4bd1-ab94-47d7-9150-2d5b8a1f3637/mystic-mountain-motion-portrait-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6f2f4bd1-ab94-47d7-9150-2d5b8a1f3637/mystic-mountain-motion-portrait-6.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-6.jpg",
+      "size": 1290259,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:29Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "391cca48-3ef5-430a-9d39-213b98527ee4",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/391cca48-3ef5-430a-9d39-213b98527ee4/mystic-mountain-motion-portrait-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/391cca48-3ef5-430a-9d39-213b98527ee4/mystic-mountain-motion-portrait-7.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-7.jpg",
+      "size": 989232,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:32Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6178ce96-db50-49a3-9851-8ce3d7e0e847",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6178ce96-db50-49a3-9851-8ce3d7e0e847/mystic-mountain-motion-portrait-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6178ce96-db50-49a3-9851-8ce3d7e0e847/mystic-mountain-motion-portrait-8.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-8.jpg",
+      "size": 804700,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:35Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "33630357-be0a-448d-a8b7-a127c02e3b56",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/33630357-be0a-448d-a8b7-a127c02e3b56/mystic-mountain-motion-portrait-9.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/33630357-be0a-448d-a8b7-a127c02e3b56/mystic-mountain-motion-portrait-9.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-9.jpg",
+      "size": 720085,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:38Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d6da9fb6-fbe6-4172-9bd8-05f681826dbd",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d6da9fb6-fbe6-4172-9bd8-05f681826dbd/mystic-mountain-motion-portrait-10.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d6da9fb6-fbe6-4172-9bd8-05f681826dbd/mystic-mountain-motion-portrait-10.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-10.jpg",
+      "size": 729545,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:41Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "2d8b7f24-b5fc-457c-bf07-c20a44c4f3d7",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/2d8b7f24-b5fc-457c-bf07-c20a44c4f3d7/mystic-mountain-motion-portrait-11.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/2d8b7f24-b5fc-457c-bf07-c20a44c4f3d7/mystic-mountain-motion-portrait-11.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-11.jpg",
+      "size": 786498,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:44Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "af9ee509-c2e0-44a1-b82e-afdeafad4d0b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/af9ee509-c2e0-44a1-b82e-afdeafad4d0b/mystic-mountain-motion-portrait-12.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/af9ee509-c2e0-44a1-b82e-afdeafad4d0b/mystic-mountain-motion-portrait-12.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-12.jpg",
+      "size": 799263,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:46Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "5e185830-1a97-48f7-b0ae-3f789d28f893",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/5e185830-1a97-48f7-b0ae-3f789d28f893/mystic-mountain-motion-portrait-13.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/5e185830-1a97-48f7-b0ae-3f789d28f893/mystic-mountain-motion-portrait-13.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-13.jpg",
+      "size": 638826,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:49Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "50a20cc3-c10a-4ff0-b00f-c6fff31731e8",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/50a20cc3-c10a-4ff0-b00f-c6fff31731e8/mystic-mountain-motion-portrait-14.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/50a20cc3-c10a-4ff0-b00f-c6fff31731e8/mystic-mountain-motion-portrait-14.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-14.jpg",
+      "size": 486148,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:53Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "1c9a1508-7db2-4aa6-9750-e09d04410d2d",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/1c9a1508-7db2-4aa6-9750-e09d04410d2d/mystic-mountain-motion-portrait-15.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/1c9a1508-7db2-4aa6-9750-e09d04410d2d/mystic-mountain-motion-portrait-15.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-15.jpg",
+      "size": 427145,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:56Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "14459905-9b74-4c90-8aca-58be5f50db35",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/14459905-9b74-4c90-8aca-58be5f50db35/mystic-mountain-motion-portrait-16.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/14459905-9b74-4c90-8aca-58be5f50db35/mystic-mountain-motion-portrait-16.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-16.jpg",
+      "size": 426613,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:59Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "86093cce-5ee0-4566-80e2-1d356510ba3b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/86093cce-5ee0-4566-80e2-1d356510ba3b/mystic-mountain-motion-portrait-17.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/86093cce-5ee0-4566-80e2-1d356510ba3b/mystic-mountain-motion-portrait-17.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-17.jpg",
+      "size": 395413,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:03:02Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e7c56f42-2512-40db-95af-3bb174a06593",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e7c56f42-2512-40db-95af-3bb174a06593/mystic-mountain-motion-portrait-18.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e7c56f42-2512-40db-95af-3bb174a06593/mystic-mountain-motion-portrait-18.jpg",
+      "original_filename": "mystic-mountain-motion-portrait-18.jpg",
+      "size": 311472,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:03:06Z"
+    }
+  ]
+}

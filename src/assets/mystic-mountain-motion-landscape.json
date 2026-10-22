@@ -1,0 +1,219 @@
+{
+  "width": 960,
+  "height": 540,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 300,
+  "windowed": true,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "668d4660-2e4c-42a8-bda1-53a2b11a300e",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/668d4660-2e4c-42a8-bda1-53a2b11a300e/mystic-mountain-motion-landscape-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/668d4660-2e4c-42a8-bda1-53a2b11a300e/mystic-mountain-motion-landscape-0.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-0.jpg",
+      "size": 2586396,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:06Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "ecc7bec0-87fd-41ea-897b-c1e76443f389",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/ecc7bec0-87fd-41ea-897b-c1e76443f389/mystic-mountain-motion-landscape-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/ecc7bec0-87fd-41ea-897b-c1e76443f389/mystic-mountain-motion-landscape-1.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-1.jpg",
+      "size": 1956576,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:09Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "62d36fdf-a72e-43e7-8d1b-c4b4745a7c4b",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/62d36fdf-a72e-43e7-8d1b-c4b4745a7c4b/mystic-mountain-motion-landscape-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/62d36fdf-a72e-43e7-8d1b-c4b4745a7c4b/mystic-mountain-motion-landscape-2.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-2.jpg",
+      "size": 1887439,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:12Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e3662add-58d6-40be-a920-9fb29f74085a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e3662add-58d6-40be-a920-9fb29f74085a/mystic-mountain-motion-landscape-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e3662add-58d6-40be-a920-9fb29f74085a/mystic-mountain-motion-landscape-3.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-3.jpg",
+      "size": 1875450,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:16Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "d71c1e32-0402-4046-9999-420d1b582d19",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/d71c1e32-0402-4046-9999-420d1b582d19/mystic-mountain-motion-landscape-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/d71c1e32-0402-4046-9999-420d1b582d19/mystic-mountain-motion-landscape-4.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-4.jpg",
+      "size": 1844345,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:18Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4a202964-2270-4fe3-9108-6bcba7e0b595",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4a202964-2270-4fe3-9108-6bcba7e0b595/mystic-mountain-motion-landscape-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4a202964-2270-4fe3-9108-6bcba7e0b595/mystic-mountain-motion-landscape-5.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-5.jpg",
+      "size": 1816725,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:20Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "0ba8a185-67f1-4446-b340-cf191cc4ba5a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/0ba8a185-67f1-4446-b340-cf191cc4ba5a/mystic-mountain-motion-landscape-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/0ba8a185-67f1-4446-b340-cf191cc4ba5a/mystic-mountain-motion-landscape-6.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-6.jpg",
+      "size": 1742781,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:23Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "726604cd-ecd5-42dd-a38c-7629d4a5f85c",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/726604cd-ecd5-42dd-a38c-7629d4a5f85c/mystic-mountain-motion-landscape-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/726604cd-ecd5-42dd-a38c-7629d4a5f85c/mystic-mountain-motion-landscape-7.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-7.jpg",
+      "size": 1464885,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:26Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "b8950dd9-9b96-4bfc-b835-1a8c62248eb8",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/b8950dd9-9b96-4bfc-b835-1a8c62248eb8/mystic-mountain-motion-landscape-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/b8950dd9-9b96-4bfc-b835-1a8c62248eb8/mystic-mountain-motion-landscape-8.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-8.jpg",
+      "size": 1197487,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:29Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "31a99a2c-9a1d-4d1e-8d58-6ac5f756d12a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/31a99a2c-9a1d-4d1e-8d58-6ac5f756d12a/mystic-mountain-motion-landscape-9.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/31a99a2c-9a1d-4d1e-8d58-6ac5f756d12a/mystic-mountain-motion-landscape-9.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-9.jpg",
+      "size": 1110158,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:33Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "07212cd6-5562-45e4-a74a-e4f676a9d4cc",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/07212cd6-5562-45e4-a74a-e4f676a9d4cc/mystic-mountain-motion-landscape-10.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/07212cd6-5562-45e4-a74a-e4f676a9d4cc/mystic-mountain-motion-landscape-10.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-10.jpg",
+      "size": 1129502,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:36Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "b81c1be7-20be-4deb-9262-5eb9ee125403",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/b81c1be7-20be-4deb-9262-5eb9ee125403/mystic-mountain-motion-landscape-11.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/b81c1be7-20be-4deb-9262-5eb9ee125403/mystic-mountain-motion-landscape-11.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-11.jpg",
+      "size": 1136876,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:40Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6c3346a6-2867-4085-8f05-7e240ade2025",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6c3346a6-2867-4085-8f05-7e240ade2025/mystic-mountain-motion-landscape-12.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6c3346a6-2867-4085-8f05-7e240ade2025/mystic-mountain-motion-landscape-12.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-12.jpg",
+      "size": 1098578,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:44Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "3f6ad69c-de35-4e5d-9325-cc60961226e5",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/3f6ad69c-de35-4e5d-9325-cc60961226e5/mystic-mountain-motion-landscape-13.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/3f6ad69c-de35-4e5d-9325-cc60961226e5/mystic-mountain-motion-landscape-13.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-13.jpg",
+      "size": 957176,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:46Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4ee12fbc-5f65-48d5-b5fc-c8f5a0c8c50f",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4ee12fbc-5f65-48d5-b5fc-c8f5a0c8c50f/mystic-mountain-motion-landscape-14.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4ee12fbc-5f65-48d5-b5fc-c8f5a0c8c50f/mystic-mountain-motion-landscape-14.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-14.jpg",
+      "size": 798579,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:50Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "0a86558c-bc05-4ba7-b726-20b96215957f",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/0a86558c-bc05-4ba7-b726-20b96215957f/mystic-mountain-motion-landscape-15.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/0a86558c-bc05-4ba7-b726-20b96215957f/mystic-mountain-motion-landscape-15.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-15.jpg",
+      "size": 719924,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:53Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "886620c7-8db8-4f80-9047-a86cdf643f14",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/886620c7-8db8-4f80-9047-a86cdf643f14/mystic-mountain-motion-landscape-16.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/886620c7-8db8-4f80-9047-a86cdf643f14/mystic-mountain-motion-landscape-16.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-16.jpg",
+      "size": 678464,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:01:57Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "e656d074-2041-4416-8676-52605d2297a1",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/e656d074-2041-4416-8676-52605d2297a1/mystic-mountain-motion-landscape-17.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/e656d074-2041-4416-8676-52605d2297a1/mystic-mountain-motion-landscape-17.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-17.jpg",
+      "size": 567865,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:00Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "639e48e9-d648-4a93-a74b-dde7eb91027a",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/639e48e9-d648-4a93-a74b-dde7eb91027a/mystic-mountain-motion-landscape-18.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/639e48e9-d648-4a93-a74b-dde7eb91027a/mystic-mountain-motion-landscape-18.jpg",
+      "original_filename": "mystic-mountain-motion-landscape-18.jpg",
+      "size": 457167,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T19:02:02Z"
+    }
+  ]
+}
