@@ -83,10 +83,15 @@ function TryTabLabel() {
     const fallback = setTimeout(release, 700);
     return () => { el.removeEventListener("transitionend", release); clearTimeout(fallback); };
   }, [index]);
-  return <span ref={box} className="ember-try-tab-phrases">
-    {leaving !== undefined && <span key={`out-${leaving}`} className="ember-try-tab-phrase is-leaving" aria-hidden="true">{TAB_PHRASES[leaving]}</span>}
-    <span key={index} className="ember-try-tab-phrase">{TAB_PHRASES[index]}</span>
-  </span>;
+  const isCta = index % 2 === 0;
+  return <>
+    <span ref={box} className="ember-try-tab-phrases">
+      {leaving !== undefined && <span key={`out-${leaving}`} className="ember-try-tab-phrase is-leaving" aria-hidden="true">{TAB_PHRASES[leaving]}</span>}
+      <span key={index} className="ember-try-tab-phrase">{TAB_PHRASES[index]}</span>
+    </span>
+    {" "}
+    <span className={`ember-try-tab-arrow${isCta ? " is-jiggling" : ""}`}><ArrowDown size={14} /></span>
+  </>;
 }
 
 function FireHome() {
@@ -337,7 +342,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}><TryTabLabel /> <ArrowDown size={14} /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">

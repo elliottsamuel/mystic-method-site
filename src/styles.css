@@ -818,7 +818,7 @@
 
 .mystic-signup-motion .mystic-practice-invitation { width: min(480px, calc(100% - 2.5rem)); padding: 1.75rem 1.5rem; background: var(--invitation-paper); color: var(--invitation-ink); }
 .mystic-try-kicker { margin: 0 0 .65rem; font: 500 .75rem/1.4 var(--font-sans); color: var(--invitation-muted); }
-.mystic-practice-invitation h2 { font-size: clamp(1.5rem, 4.2vw, 1.8rem); line-height: 1.18; color: var(--invitation-ink); margin-bottom: 1rem; }
+.mystic-practice-invitation h2 { font-size: clamp(1.9rem, 5.4vw, 2.3rem); line-height: 1.16; color: var(--invitation-ink); margin-bottom: 1rem; }
 .mystic-try-question { margin: 0 0 1.1rem; font: 500 .95rem/1.4 var(--font-sans); }
 .mystic-try-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.25rem; }
 .mystic-try-check { display: inline-flex; width: 0; flex: 0 0 auto; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .28s ease, margin .28s ease, opacity .2s ease, transform .28s cubic-bezier(.3,1.5,.5,1); }
@@ -832,7 +832,7 @@
 .mystic-try-feedback { min-height: 7.5em; margin: 1rem 0; font: 400 .9rem/1.5 var(--font-sans); color: var(--invitation-muted); }
 .mystic-practice-invitation .mystic-try-continue { background: var(--invitation-accent); color: var(--invitation-light); border-radius: 8px; width: 100%; min-height: 44px; }
 .mystic-practice-invitation .mystic-try-continue:hover { background: var(--invitation-accent-hover); }
-@media (max-height: 650px) { .mystic-signup-motion .mystic-practice-invitation { padding: 1rem 1.25rem; } .mystic-practice-invitation h2 { font-size: 1.55rem; margin-bottom: .6rem; } .mystic-try-feedback { margin: .65rem 0; font-size: .85rem; min-height: 6em; } }
+@media (max-height: 650px) { .mystic-signup-motion .mystic-practice-invitation { padding: 1rem 1.25rem; } .mystic-practice-invitation h2 { font-size: 1.8rem; margin-bottom: .6rem; } .mystic-try-feedback { margin: .65rem 0; font-size: .85rem; min-height: 6em; } }
 
 .relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
 .relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -1036,7 +1036,11 @@
 .ember-try-tab { --tab-paper: color-mix(in srgb, var(--invitation-paper) 78%, transparent); position: fixed; top: 0; left: 50%; transform: translateX(-50%); z-index: 40; min-height: 38px; height: auto; padding: .6rem 1rem; border-radius: 0 0 8px 8px; background: var(--tab-paper); color: var(--invitation-ink); border: 1px solid var(--invitation-border); border-top: 0; font: 500 12px var(--font-sans); box-shadow: 0 3px 12px var(--invitation-border); backdrop-filter: blur(8px); mix-blend-mode: luminosity; }
 .ember-try-tab[hidden] { display: none; }
 .ember-try-tab-phrases { position: relative; display: inline-grid; overflow: hidden; padding-block: 1px; transition: width .55s cubic-bezier(.16, 1, .3, 1); }
-.ember-try-tab-phrase { grid-area: 1 / 1; white-space: nowrap; animation: ember-tab-phrase-in .7s .08s cubic-bezier(.16, 1, .3, 1) both; }
+.ember-try-tab-phrase { grid-area: 1 / 1; white-space: nowrap; animation: ember-tab-phrase-in .7s cubic-bezier(.16, 1, .3, 1) both; }
+.ember-try-tab-arrow { display: inline-flex; }
+.ember-try-tab-arrow.is-jiggling { animation: ember-tab-arrow-jiggle 10s ease-in-out infinite; }
+@keyframes ember-tab-arrow-jiggle { 0%, 86%, 100% { transform: translateY(0) rotate(0deg); } 88% { transform: translateY(2px) rotate(-8deg); } 90% { transform: translateY(-1px) rotate(7deg); } 92% { transform: translateY(2px) rotate(-5deg); } 94% { transform: translateY(0) rotate(3deg); } 96% { transform: translateY(1px) rotate(-1deg); } }
+@media (prefers-reduced-motion: reduce) { .ember-try-tab-arrow.is-jiggling { animation: none; } }
 .ember-try-tab-phrase.is-leaving { position: absolute; inset: 0; animation: ember-tab-phrase-out .55s cubic-bezier(.5, 0, .75, 0) both; }
 @keyframes ember-tab-phrase-in { from { opacity: 0; transform: translateY(110%); } to { opacity: 1; transform: translateY(0); } }
 @keyframes ember-tab-phrase-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-110%); } }
