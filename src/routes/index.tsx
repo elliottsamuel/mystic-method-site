@@ -9,10 +9,10 @@ import fireTallMp4 from "@/assets/burning-stack-portrait.mp4.asset.json";
 import fire from "@/assets/burning-stack-landscape.webm.asset.json";
 import fireMp4 from "@/assets/burning-stack-landscape.mp4.asset.json";
 import firePoster from "@/assets/burning-stack-portrait.jpg";
-import trailLandscapeSprite from "@/assets/mystic-serene-trail-landscape.json";
+import trailLandscapeSprite from "@/assets/mystic-trail-lake-landscape.json";
 import paintLandscapeSprite from "@/assets/mystic-paint-sprite-landscape.json";
 import paintPortraitSprite from "@/assets/mystic-paint-sprite-portrait.json";
-import trailPortraitSprite from "@/assets/mystic-serene-trail-portrait.json";
+import trailPortraitSprite from "@/assets/mystic-trail-lake-portrait.json";
 import skyLandscape from "@/assets/mystic-prairie-loop-landscape.mp4.asset.json";
 import skyPortrait from "@/assets/mystic-prairie-loop-portrait.mp4.asset.json";
 import skyLandscapeWebm from "@/assets/mystic-prairie-loop-landscape.webm.asset.json";
@@ -298,7 +298,7 @@ function FireHome() {
         <h3>Scene two: a whisper in the dark</h3>
         <p>Out of that darkness, words drift up like smoke: “What is now proved was once only imagined.” The poet William Blake wrote that. Let it float there for a breath.</p>
         <h3>Scene three: the trail</h3>
-        <p>Now you’re flying. Imagine you’re a bird gliding just above a mountain trail on a bright summer morning. Wildflowers sway on both sides, the peaks shine in the distance, and the path winds ahead of you. This is earth: something solid beneath your imagination, a place to begin. Over the view, one word at a time, a sentence appears: The Mystic Method is a design thinking methodology.</p>
+        <p>Now you’re walking. Look down at a dirt trail, with lush greenery brushing both sides. As you move forward, your gaze slowly lifts. The path opens into a clearing, and there before you is a beautiful lake, held in the embrace of mountains. You pause at the overlook as the last words settle over the water: The Mystic Method is a design thinking methodology. This is earth: something solid beneath your imagination, a place to begin.</p>
         <h3>Scene four: the paint</h3>
         <p>Suddenly, giant paintbrushes sweep across your view. Thick, joyful strokes of pink, teal, coral and gold, faster and faster, until every inch is covered in color. Over the paint, more words pop in: That will help increase your creativity… your productivity… and your impact.</p>
         <p>And here’s our fifth element: creativity. Not something you have to find outside yourself, but the spark you bring. Imagine it turning all these colors into something that didn’t exist a moment ago. That’s the spirit of The Mystic Method: making room for what you can imagine, then bringing it to life.</p>
