@@ -11,6 +11,8 @@ import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescripti
 import { supabase } from "@/integrations/supabase/client";
 import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
+import { sendPracticeWelcome } from "@/lib/practice-email.functions";
+import { confirmationDestination } from "@/lib/practice-journey";
 import { getPracticeArea, practiceStorageKey } from "@/lib/practice-areas";
 import practiceCss from "@/practice.css?url";
 import trail from "@/assets/mystic-aerial-mountain-trail.jpg.asset.json";
@@ -181,6 +183,7 @@ function PracticePage() {
     try {
       const { error: signupError } = await supabase.from("waitlist_signups").insert({ email: result.data.toLowerCase(), interest: "general" });
       if (signupError && signupError.code !== "23505") throw signupError;
+      void sendPracticeWelcome({ data: { email: result.data, toward: person ? `the relationship you want with ${person}` : summary?.ok ? confirmationDestination(gerund ?? "") : "", goal: answers.goal, feeling: answers.feeling, present: answers.present } }).catch(() => {});
       try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "", person })); } catch { /* optional */ }
       setLeaving(true);
       transitionTimer.current = setTimeout(() => { void navigate({ to: "/practice/confirmed" }); }, 220);
