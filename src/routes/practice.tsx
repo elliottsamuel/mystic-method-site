@@ -199,7 +199,7 @@ function PracticePage() {
     </div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {!textReady ? <PracticeLoading label="Preparing your next page" /> : showRelationship ? <div className="practice-page" key="relationship">
+      {!textReady ? <PracticeLoading label="Preparing your next page" quote={{ text: "If the path before you is clear, you’re probably on somebody else’s.", author: "Carl Jung" }} /> : showRelationship ? <div className="practice-page" key="relationship">
         <h1 tabIndex={-1} ref={heading}>Who is the relationship with?</h1>
         <div className="practice-relationship-choices" role="group" aria-label="Relationship with">
           {relationshipChoices.map(choice => <Button key={choice} variant="quiet" className="practice-relationship-pill" aria-pressed={relationship === choice} onClick={() => { setRelationship(choice); }}><span className="practice-relationship-check" aria-hidden="true"><Check size={14} /></span>{choice}</Button>)}
@@ -223,7 +223,7 @@ function PracticePage() {
           <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<Button className="practice-next" type="submit" disabled={leaving}>{editing ? "Save changes" : current.key === "present" && !answers.present.trim() ? "Skip" : "Continue"}<ArrowRight size={17} /></Button></div>
         </form>
       </div> : <div className="practice-page practice-final">
-        {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
+        {reflection === undefined ? <PracticeLoading label="Writing your reflection" quote={{ text: "There is no greater agony than bearing an untold story inside you.", author: "Maya Angelou" }} /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
           {progress && <p className="practice-guidance">{progress}</p>}
           <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
