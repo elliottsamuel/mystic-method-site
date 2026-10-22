@@ -5,8 +5,15 @@ describe("practice area selection", () => {
   it("offers five distinct areas", () => {
     expect(practiceAreas.map(area => area.id)).toEqual(["personal", "business", "relationship", "career", "spirituality"]);
   });
-  it("prefaces every goal question with the sky phrase", () => {
-    for (const area of practiceAreas) expect(area.title.startsWith("If the sky were the limit, ")).toBe(true);
+  it("prefaces goal questions with the sky phrase, and spirituality with the possible phrase", () => {
+    for (const area of practiceAreas) {
+      const expected = area.id === "spirituality" ? "If anything were possible, " : "If the sky were the limit, ";
+      expect(area.title.startsWith(expected)).toBe(true);
+    }
+  });
+  it("uses the renamed area labels", () => {
+    expect(practiceAreas.map(area => area.label)).toEqual(["My personal life", "Money", "A relationship", "Work", "My spirituality"]);
+    expect(getPracticeArea("business")?.title).toContain("money-related goal");
   });
   it("requires a valid selection before continuing", () => {
     expect(canStartPractice("spirituality")).toBe(true);
