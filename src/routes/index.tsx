@@ -3,7 +3,6 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
-import flatLogo from "@/assets/mystic-wordmark-clean.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fire from "@/assets/mystic-burning-letters.webm.asset.json";
 import fireMp4 from "@/assets/mystic-burning-letters.mp4.asset.json";

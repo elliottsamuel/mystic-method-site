@@ -24,9 +24,9 @@ import { credentialsAssembly } from "@/lib/credentials-motion";
 
 export const Route = createFileRoute("/home_004")({
   head: () => ({ meta: [
-    { title: "The Mystic Method — Imagine Something New" },
+    { title: "The Mystic Method — Home 004 Archive" },
     { name: "description", content: "A new approach to productivity. Explore imagination, discover Currents, and take five with a guided relaxation." },
-    { property: "og:title", content: "The Mystic Method — Imagine Something New" },
+    { property: "og:title", content: "The Mystic Method — Home 004 Archive" },
     { property: "og:description", content: "What is now proved was once only imagined." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
