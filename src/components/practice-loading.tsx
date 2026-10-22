@@ -1,8 +1,11 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+
+const GLYPHS = "▚▞▘▝▓░⌁∴◊※";
 
 /** A continuous ink line wanders between softly rounded random destinations. */
-export function PracticeLoading({ label, quote }: { label: string; quote?: { text: string; author: string } }) {
+export function PracticeLoading({ label }: { label: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const [display, setDisplay] = useState("Synthesizing");
   useEffect(() => {
     const el = canvas.current;
     const ctx = el?.getContext("2d");
@@ -47,10 +50,25 @@ export function PracticeLoading({ label, quote }: { label: string; quote?: { tex
     frame = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(frame);
   }, []);
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const word = "Synthesizing";
+    let timer: number;
+    const scramble = () => {
+      const i = Math.floor(Math.random() * word.length);
+      setDisplay(word.slice(0, i) + GLYPHS[Math.floor(Math.random() * GLYPHS.length)] + word.slice(i + 1));
+      timer = window.setTimeout(() => {
+        setDisplay(word);
+        timer = window.setTimeout(scramble, 500 + Math.random() * 1600);
+      }, 80 + Math.random() * 140);
+    };
+    timer = window.setTimeout(scramble, 700);
+    return () => clearTimeout(timer);
+  }, []);
   return <div className="practice-loading" role="status">
     <div className="practice-art" aria-hidden="true">
       <canvas ref={canvas} className="practice-harmonograph" />
-      {quote && <p className="practice-quote"><span>“{quote.text}”</span><cite>— {quote.author}</cite></p>}
+      <p className="practice-synthesizing">{display}</p>
     </div>
     <span className="sr-only">{label}</span>
   </div>;
