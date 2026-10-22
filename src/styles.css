@@ -818,7 +818,7 @@
 
 .mystic-signup-motion .mystic-practice-invitation { width: min(480px, calc(100% - 2.5rem)); padding: 1.75rem 1.5rem; background: var(--invitation-paper); color: var(--invitation-ink); }
 .mystic-try-kicker { margin: 0 0 .65rem; font: 500 .75rem/1.4 var(--font-sans); color: var(--invitation-muted); }
-.mystic-practice-invitation h2 { font-size: 2.65rem; line-height: .98; color: var(--invitation-ink); margin-bottom: 1.1rem; }
+.mystic-practice-invitation h2 { font-size: clamp(1.5rem, 4.2vw, 1.8rem); line-height: 1.18; color: var(--invitation-ink); margin-bottom: 1rem; }
 .mystic-try-question { margin: 0 0 1.1rem; font: 500 .95rem/1.4 var(--font-sans); }
 .mystic-try-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.25rem; }
 .mystic-try-check { display: inline-flex; width: 0; flex: 0 0 auto; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .28s ease, margin .28s ease, opacity .2s ease, transform .28s cubic-bezier(.3,1.5,.5,1); }
@@ -832,7 +832,7 @@
 .mystic-try-feedback { min-height: 7.5em; margin: 1rem 0; font: 400 .9rem/1.5 var(--font-sans); color: var(--invitation-muted); }
 .mystic-practice-invitation .mystic-try-continue { background: var(--invitation-accent); color: var(--invitation-light); border-radius: 8px; width: 100%; min-height: 44px; }
 .mystic-practice-invitation .mystic-try-continue:hover { background: var(--invitation-accent-hover); }
-@media (max-height: 650px) { .mystic-signup-motion .mystic-practice-invitation { padding: 1rem 1.25rem; } .mystic-practice-invitation h2 { font-size: 2.2rem; margin-bottom: .6rem; } .mystic-try-feedback { margin: .65rem 0; font-size: .85rem; min-height: 6em; } }
+@media (max-height: 650px) { .mystic-signup-motion .mystic-practice-invitation { padding: 1rem 1.25rem; } .mystic-practice-invitation h2 { font-size: 1.55rem; margin-bottom: .6rem; } .mystic-try-feedback { margin: .65rem 0; font-size: .85rem; min-height: 6em; } }
 
 .relax-page { background: var(--portal-paper, oklch(.97 .025 310)); min-height: 100vh; position: relative; timeline-scope: --relax-projects; }
 .relax-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -940,7 +940,7 @@
 @media (max-width: 560px) { .version-index li { grid-template-columns: 1fr 1fr; gap: .4rem; } }
 
 .mystic-agency-stage .mystic-agency-sub { font-family: var(--font-display); font-style: italic; font-weight: 500; font-size: 2.75rem; line-height: 1.05; text-transform: none; letter-spacing: 0; color: var(--brand-pink); width: 100vw; left: 50%; transform: translateX(-50%); }
-@media (max-width: 640px) { .mystic-agency-stage .mystic-agency-sub { font-size: 1.75rem; margin-bottom: 1.25rem; } }
+@media (max-width: 640px) { .mystic-agency-stage .mystic-agency-sub { font-size: 2.25rem; width: var(--homepage-card-width); margin-bottom: 1.25rem; } }
 /* Label stays fixed, centred in the gap above the landed card (card lands 8% below centre). */
 .mystic-agency-stage .mystic-agency-sub { bottom: auto; top: calc((50svh + 8svh - var(--homepage-card-width) * .625) / 2); margin: 0; translate: 0 -50%; z-index: 1; pointer-events: none; }
 .mystic-currents-copy { text-align: center; }
