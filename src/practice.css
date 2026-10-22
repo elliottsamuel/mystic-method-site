@@ -163,10 +163,32 @@
 .practice-progress-note { font-style: italic; }
 .practice-loading .practice-art { width: 240px; height: 240px; animation: none; }
 .practice-harmonograph { width: 240px; height: 240px; display: block; filter: drop-shadow(0 0 14px oklch(1 0 0 / .18)); }
-.practice-quote { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; margin: 0; padding: 26px; text-align: center; pointer-events: none; color: var(--practice-pink); mix-blend-mode: plus-lighter; }
-.practice-quote span { font: italic 500 14.5px/1.45 var(--font-serif, Georgia, serif); letter-spacing: .01em; }
-.practice-quote cite { font: 500 10px/1 var(--font-sans); font-style: normal; letter-spacing: .14em; text-transform: uppercase; opacity: .85; }
-@supports not (mix-blend-mode: plus-lighter) { .practice-quote { mix-blend-mode: screen; } }
+.practice-synthesizing { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; pointer-events: none; color: var(--practice-pink); mix-blend-mode: plus-lighter; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; letter-spacing: .38em; text-indent: .38em; text-transform: uppercase; }
+@supports not (mix-blend-mode: plus-lighter) { .practice-synthesizing { mix-blend-mode: screen; } }
+.practice-synthesizing::before, .practice-synthesizing::after { content: "Synthesizing"; position: absolute; inset: 0; display: grid; place-content: center; margin: 0; letter-spacing: .38em; text-indent: .38em; text-transform: uppercase; opacity: 0; }
+.practice-synthesizing::before { color: var(--practice-white); animation: practice-glitch-a 3.7s steps(1) infinite; }
+.practice-synthesizing::after { color: var(--practice-soft); animation: practice-glitch-b 4.3s steps(1) infinite; }
+@keyframes practice-glitch-a {
+  0%, 100% { opacity: 0; transform: none; clip-path: none; }
+  11% { opacity: .8; transform: translateX(-1.5px); clip-path: inset(12% 0 58% 0); }
+  12.5% { opacity: 0; }
+  47% { opacity: .6; transform: translateX(1px); clip-path: inset(64% 0 8% 0); }
+  48.5% { opacity: 0; }
+  83% { opacity: .7; transform: translateY(-1px); clip-path: inset(38% 0 34% 0); }
+  84.5% { opacity: 0; }
+}
+@keyframes practice-glitch-b {
+  0%, 100% { opacity: 0; transform: none; clip-path: none; }
+  6% { opacity: .55; transform: translateX(1.5px); clip-path: inset(30% 0 42% 0); }
+  7.5% { opacity: 0; }
+  31% { opacity: .7; transform: translateY(1px); clip-path: inset(70% 0 6% 0); }
+  32.5% { opacity: 0; }
+  61% { opacity: .6; transform: translateX(-1px); clip-path: inset(4% 0 78% 0); }
+  62.5% { opacity: 0; }
+  92% { opacity: .5; transform: translateX(-2px); clip-path: inset(52% 0 24% 0); }
+  93.5% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .practice-synthesizing::before, .practice-synthesizing::after { animation: none; opacity: 0; } }
 .practice-skip-dialog { --skip-paper: oklch(.98 .008 105); --skip-ink: oklch(.22 .045 156); background: var(--skip-paper); color: var(--skip-ink); border-radius: 8px; }
 .practice-skip-dialog p { color: var(--skip-ink); line-height: 1.6; }
 .practice-skip-dialog button { background: var(--skip-paper); color: var(--skip-ink); }
