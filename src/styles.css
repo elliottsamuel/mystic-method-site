@@ -866,7 +866,7 @@
 /* Fire homepage */
 .ember-home { position: relative; height: var(--journey-height, 1875svh); background: var(--homepage-white, oklch(.99 .004 90)); }
 .ember-scene { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: clip; isolation: isolate; }
-.ember-fire { position: absolute; inset: 0; transform: scale(var(--fire-scale, 1)); transform-origin: 50% 70%; will-change: transform; }
+.ember-fire { position: absolute; inset: 0; transform: scale(var(--fire-scale, 1)); transform-origin: 50% 55%; will-change: transform; }
 .ember-fire video { width: 100%; height: 100%; object-fit: cover; }
 .ember-black { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 60%, oklch(0.05 0 0 / .68), oklch(0.03 0 0)); opacity: var(--fire-dark, 0); }
 .ember-opening { position: absolute; inset: 0; display: grid; place-items: center; }
@@ -884,7 +884,7 @@
   .ember-scene:not([data-timeline-ready]) .ember-fire {
     animation: ember-early-fire-scale 1s linear both;
     animation-timeline: scroll(root block);
-    animation-range: 0px 220svh;
+    animation-range: 0px 395svh;
   }
 }
 @keyframes ember-early-logo-fade {
@@ -893,7 +893,7 @@
 @keyframes ember-early-logo-scale {
   0% { transform: scale(1); } 25% { transform: scale(1.14546875); } 50% { transform: scale(1.35); } 75% { transform: scale(1.55453125); } 100% { transform: scale(1.7); }
 }
-@keyframes ember-early-fire-scale { from { transform: scale(1); } to { transform: scale(2.6); } }
+@keyframes ember-early-fire-scale { from { transform: scale(1); } to { transform: scale(3.6); } }
 @keyframes ember-float { 50% { transform: translateY(-1.5%) rotate(-1deg); } }
 .ember-scroll { position: absolute; bottom: 4vh; left: 50%; translate: -50% 0; flex-direction: column; height: auto; color: oklch(0.96 0.03 80); font-family: "DM Sans", sans-serif; letter-spacing: .2em; text-transform: uppercase; }
 .ember-scroll { opacity: var(--cue, 1); transition: opacity .2s linear; }
@@ -1040,5 +1040,4 @@
 
 /* Burning-letters opening (current homepage only): the name lives inside the footage */
 .ember-burning { background: oklch(0.03 0 0); }
-.ember-burning video { object-fit: contain; transform: scale(.94); -webkit-mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(transparent, #000 9%, #000 91%, transparent), linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); mask-composite: intersect; }
-@media (max-aspect-ratio: 1/1) { .ember-burning video { transform: none; } }
+.ember-burning video { object-fit: cover; }
