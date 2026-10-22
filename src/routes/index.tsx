@@ -4,9 +4,11 @@ import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
 import river from "@/assets/currents-river-loop.webm.asset.json";
-import fire from "@/assets/mystic-burning-letters.webm.asset.json";
-import fireMp4 from "@/assets/mystic-burning-letters.mp4.asset.json";
-import firePoster from "@/assets/mystic-burning-letters-poster.jpg";
+import fireTall from "@/assets/burning-stack-portrait.webm.asset.json";
+import fireTallMp4 from "@/assets/burning-stack-portrait.mp4.asset.json";
+import fire from "@/assets/burning-stack-landscape.webm.asset.json";
+import fireMp4 from "@/assets/burning-stack-landscape.mp4.asset.json";
+import firePoster from "@/assets/burning-stack-portrait.jpg";
 import trailLandscapeSprite from "@/assets/mystic-serene-trail-landscape.json";
 import paintLandscapeSprite from "@/assets/mystic-paint-sprite-landscape.json";
 import paintPortraitSprite from "@/assets/mystic-paint-sprite-portrait.json";
@@ -124,8 +126,9 @@ function FireHome() {
       paintPlayer?.update(motion.paintProgress);
       el.style.setProperty("--paint-dark", String(motion.paintDark));
       const s = el.style;
-      s.setProperty("--fire-scale", String(1 + clamp(scroll / 2.2) * 1.6));
-      s.setProperty("--fire-dark", String(clamp((scroll - .05) / 1.6)));
+      s.setProperty("--fire-scale", String(1 + clamp(scroll / 3.95) * 2.6));
+      // Ghosted behind the quote, then fully gone exactly as the trail arrives.
+      s.setProperty("--fire-dark", String(clamp((scroll - .05) / 1.6) * .82 + clamp((scroll - 3.35) / .6) * .18));
       s.setProperty("--logo", String(motion.opening.opacity));
       s.setProperty("--logo-scale", String(motion.opening.scale));
       s.setProperty("--cue", String(1 - clamp(scroll / .2)));
@@ -286,7 +289,7 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /><source src={fireMp4.url} type="video/mp4" /></video></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source media="(max-aspect-ratio: 1/1)" src={fireTallMp4.url} type="video/mp4" /><source media="(max-aspect-ratio: 1/1)" src={fireTall.url} type="video/webm" /><source src={fire.url} type="video/webm" /><source src={fireMp4.url} type="video/mp4" /></video></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
