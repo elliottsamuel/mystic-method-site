@@ -23,6 +23,7 @@
 - Keep unavailable-choice rocks dark enough for white DM Sans copy, and style their signup forms with the homepage's tactile paper aesthetic without automatic field focus.
 - Drive the fire, trail, paint, copy, project, and signup journey through one pure viewport-based timeline in one sticky scene; measure duration only on resize to preserve deterministic reverse motion without layout feedback.
 - Render dense aspect-specific JPEG trail sprite sheets with scroll-derived fractional frame blending on a canvas, so forward/reverse motion stays smooth and deterministic without video seeks; use native playback for one-shot paint and pause offscreen media.
+- Use a nearby-sheet decode window for high-resolution trail sprites so sharper frames do not require decoding the entire sequence into memory at once.
 - Prepare brushstroke paint from the established painting textures with broad sequential stroke masks and a fully covered final mask, so coverage does not depend on generated footage leaving white edges.
 - Fade the looping cloud video behind signup from the same project exit timeline and pause it offscreen to avoid unnecessary decoding.
 - Choose portrait or landscape trail and paint footage by scene aspect ratio; preserve the aerial framing on mobile and hold the completed painting without looping. Keep paint copy opaque during its scene, with only scroll-driven drift and exit, so contrast against the footage reveals the words naturally.

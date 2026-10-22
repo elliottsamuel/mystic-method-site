@@ -4,6 +4,7 @@ export type TrailSprite = {
   columns: number;
   framesPerSheet: number;
   frameCount: number;
+  windowed?: boolean;
   sheets: { url: string }[];
 };
 
@@ -18,6 +19,17 @@ export function createTrailSprite(canvas: HTMLCanvasElement, sprite: TrailSprite
   let current = 0;
   let drawn = -1;
   const images = sprite.sheets.map(() => new Image());
+  const prepare = () => {
+    const sheet = Math.floor(current / sprite.framesPerSheet);
+    images.forEach((image, index) => {
+      const nearby = Math.abs(index - sheet) <= 2;
+      if (!sprite.windowed || nearby) {
+        if (!image.getAttribute("src")) image.src = sprite.sheets[index]?.url || "";
+      } else if (image.getAttribute("src")) {
+        image.removeAttribute("src");
+      }
+    });
+  };
   const draw = () => {
     if (!active || !context || drawn === current) return;
     const base = Math.floor(current);
@@ -45,10 +57,10 @@ export function createTrailSprite(canvas: HTMLCanvasElement, sprite: TrailSprite
   };
   images.forEach((image, index) => {
     image.onload = () => { drawn = -1; draw(); };
-    image.src = sprite.sheets[index]?.url || "";
   });
+  prepare();
   return {
-    update(progress: number) { current = Math.max(0, Math.min(1, progress)) * (sprite.frameCount - 1); draw(); },
+    update(progress: number) { current = Math.max(0, Math.min(1, progress)) * (sprite.frameCount - 1); prepare(); draw(); },
     resize(width: number, height: number) {
       canvas.width = width; canvas.height = height; drawn = -1; draw();
     },
