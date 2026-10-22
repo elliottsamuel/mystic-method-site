@@ -64,8 +64,15 @@ describe("continuous homepage journey", () => {
   });
   it("moves along the trail with scrolling and clears it when paint fills the frame", () => {
     expect(homepageJourney(3.95, 1000).trailProgress).toBe(0);
-    expect(homepageJourney(6.05, 1000).trailProgress).toBeCloseTo(.375);
+    expect(homepageJourney(5.15, 1000).trailProgress).toBeCloseTo(.5);
     expect(homepageJourney(8.15, 1000).trail).toBe(0);
+  });
+  it("lands on the lake as methodology finishes and holds the vista before paint", () => {
+    const arrival = homepageJourney(6.35, 1000);
+    expect(arrival.trailProgress).toBeCloseTo(1);
+    expect(arrival.agency.increase[2]?.t).toBeCloseTo(1);
+    expect(homepageJourney(6.3, 1000).trailProgress).toBeLessThan(1);
+    expect(homepageJourney(7.45, 1000).trailProgress).toBe(1);
   });
   it("moves the trail from its first hint of visibility", () => {
     const first = homepageJourney(3.96, 1000);

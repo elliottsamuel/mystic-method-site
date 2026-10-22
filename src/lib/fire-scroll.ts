@@ -59,7 +59,8 @@ export function homepageJourney(scroll: number, viewport: number) {
     // The gust sprite and the poster words share this scroll-driven clock.
     gustProgress: clamp((scroll - CREDENTIALS_START) / 1.5),
     trail: ease((scroll - 3.95) / .75) * (1 - ease((scroll - 7.45) / .7)),
-    trailProgress: clamp((scroll - 3.95) / 4.2) * .75,
+    // Reach the lake with the final word (5.95 + .4), then hold until paint.
+    trailProgress: clamp((scroll - 3.95) / 2.4),
     // Slow start that accelerates; the frames themselves also speed up near the end.
     paintProgress: Math.pow(clamp((scroll - 7.45) / 2.3), 1.7),
     paintDark: ease((scroll - 9.1) / .6),

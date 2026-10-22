@@ -1,0 +1,174 @@
+{
+  "width": 360,
+  "height": 640,
+  "columns": 4,
+  "framesPerSheet": 16,
+  "frameCount": 240,
+  "sheets": [
+    {
+      "version": 1,
+      "asset_id": "8c21576e-9576-4bbc-9dad-497e92bde4aa",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/8c21576e-9576-4bbc-9dad-497e92bde4aa/mystic-trail-lake-portrait-0.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/8c21576e-9576-4bbc-9dad-497e92bde4aa/mystic-trail-lake-portrait-0.jpg",
+      "original_filename": "mystic-trail-lake-portrait-0.jpg",
+      "size": 719512,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:36Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "60176f07-de0e-4814-bb08-ed11cde80fbd",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/60176f07-de0e-4814-bb08-ed11cde80fbd/mystic-trail-lake-portrait-1.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/60176f07-de0e-4814-bb08-ed11cde80fbd/mystic-trail-lake-portrait-1.jpg",
+      "original_filename": "mystic-trail-lake-portrait-1.jpg",
+      "size": 387218,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:39Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "8c92d2ff-a4be-4c8f-bf73-4b829e7016c5",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/8c92d2ff-a4be-4c8f-bf73-4b829e7016c5/mystic-trail-lake-portrait-2.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/8c92d2ff-a4be-4c8f-bf73-4b829e7016c5/mystic-trail-lake-portrait-2.jpg",
+      "original_filename": "mystic-trail-lake-portrait-2.jpg",
+      "size": 357770,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:42Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "70086b36-b25b-4d28-9264-59be7af3d747",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/70086b36-b25b-4d28-9264-59be7af3d747/mystic-trail-lake-portrait-3.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/70086b36-b25b-4d28-9264-59be7af3d747/mystic-trail-lake-portrait-3.jpg",
+      "original_filename": "mystic-trail-lake-portrait-3.jpg",
+      "size": 348529,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:46Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "b4327860-b546-4b16-83d4-5646ba411c84",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/b4327860-b546-4b16-83d4-5646ba411c84/mystic-trail-lake-portrait-4.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/b4327860-b546-4b16-83d4-5646ba411c84/mystic-trail-lake-portrait-4.jpg",
+      "original_filename": "mystic-trail-lake-portrait-4.jpg",
+      "size": 313637,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:48Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "4b71086f-1db7-4929-b24d-3abf9710f9d3",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/4b71086f-1db7-4929-b24d-3abf9710f9d3/mystic-trail-lake-portrait-5.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/4b71086f-1db7-4929-b24d-3abf9710f9d3/mystic-trail-lake-portrait-5.jpg",
+      "original_filename": "mystic-trail-lake-portrait-5.jpg",
+      "size": 330597,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:51Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "3560014f-4c62-4bf3-a282-57b7236223a3",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/3560014f-4c62-4bf3-a282-57b7236223a3/mystic-trail-lake-portrait-6.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/3560014f-4c62-4bf3-a282-57b7236223a3/mystic-trail-lake-portrait-6.jpg",
+      "original_filename": "mystic-trail-lake-portrait-6.jpg",
+      "size": 318683,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:54Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "43bf26d7-4242-4c0b-8bc1-b6a5b9bb5498",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/43bf26d7-4242-4c0b-8bc1-b6a5b9bb5498/mystic-trail-lake-portrait-7.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/43bf26d7-4242-4c0b-8bc1-b6a5b9bb5498/mystic-trail-lake-portrait-7.jpg",
+      "original_filename": "mystic-trail-lake-portrait-7.jpg",
+      "size": 313586,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:45:56Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "5eb54b66-2279-4aa2-90e8-8b7368127be3",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/5eb54b66-2279-4aa2-90e8-8b7368127be3/mystic-trail-lake-portrait-8.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/5eb54b66-2279-4aa2-90e8-8b7368127be3/mystic-trail-lake-portrait-8.jpg",
+      "original_filename": "mystic-trail-lake-portrait-8.jpg",
+      "size": 308116,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:00Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "a7bce2f0-51c9-421c-a016-0d2019f68ef4",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/a7bce2f0-51c9-421c-a016-0d2019f68ef4/mystic-trail-lake-portrait-9.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/a7bce2f0-51c9-421c-a016-0d2019f68ef4/mystic-trail-lake-portrait-9.jpg",
+      "original_filename": "mystic-trail-lake-portrait-9.jpg",
+      "size": 282106,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:02Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "8bd8cc25-7c1e-4a9d-bf6e-862a2bd61266",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/8bd8cc25-7c1e-4a9d-bf6e-862a2bd61266/mystic-trail-lake-portrait-10.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/8bd8cc25-7c1e-4a9d-bf6e-862a2bd61266/mystic-trail-lake-portrait-10.jpg",
+      "original_filename": "mystic-trail-lake-portrait-10.jpg",
+      "size": 277152,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:05Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "6a7d6780-439e-465c-9242-6872f8884b3c",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/6a7d6780-439e-465c-9242-6872f8884b3c/mystic-trail-lake-portrait-11.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/6a7d6780-439e-465c-9242-6872f8884b3c/mystic-trail-lake-portrait-11.jpg",
+      "original_filename": "mystic-trail-lake-portrait-11.jpg",
+      "size": 268476,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:08Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "012c6923-960a-4354-b77e-69083e330ab4",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/012c6923-960a-4354-b77e-69083e330ab4/mystic-trail-lake-portrait-12.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/012c6923-960a-4354-b77e-69083e330ab4/mystic-trail-lake-portrait-12.jpg",
+      "original_filename": "mystic-trail-lake-portrait-12.jpg",
+      "size": 263442,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:10Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "3761831e-fd82-455a-bfbc-7073a797a422",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/3761831e-fd82-455a-bfbc-7073a797a422/mystic-trail-lake-portrait-13.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/3761831e-fd82-455a-bfbc-7073a797a422/mystic-trail-lake-portrait-13.jpg",
+      "original_filename": "mystic-trail-lake-portrait-13.jpg",
+      "size": 157181,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:12Z"
+    },
+    {
+      "version": 1,
+      "asset_id": "00e9e09b-d322-4f59-89c8-d527ea9f79d2",
+      "project_id": "a4d8556c-6b38-4247-a9da-03a394774d26",
+      "url": "/__l5e/assets-v1/00e9e09b-d322-4f59-89c8-d527ea9f79d2/mystic-trail-lake-portrait-14.jpg",
+      "r2_key": "a/v1/a4d8556c-6b38-4247-a9da-03a394774d26/00e9e09b-d322-4f59-89c8-d527ea9f79d2/mystic-trail-lake-portrait-14.jpg",
+      "original_filename": "mystic-trail-lake-portrait-14.jpg",
+      "size": 148001,
+      "content_type": "image/jpeg",
+      "created_at": "2026-10-22T18:46:15Z"
+    }
+  ]
+}
