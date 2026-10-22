@@ -307,7 +307,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" aria-label={TAB_CTA} onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
