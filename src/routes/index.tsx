@@ -23,6 +23,7 @@ import gustSprite from "@/assets/mystic-gust-sprite.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
 import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
 import { credentialsAssembly } from "@/lib/credentials-motion";
+import { startTabPhraseCycle, TAB_CTA } from "@/lib/tab-phrase-cycle";
 
 export const Route = createFileRoute("/")({
   head: () => ({ meta: [
@@ -38,59 +39,23 @@ export const Route = createFileRoute("/")({
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
-const TAB_PHRASES = ["Try The Mystic Method now", "Dream bigger.", "Try The Mystic Method now", "You are unlimited.", "Try The Mystic Method now", "Don’t stop believin’"];
-
 /** Cycles the invitation tab between the call to action and short inspiring phrases. */
 function TryTabLabel() {
-  const [index, setIndex] = useState(0);
-  const [leaving, setLeaving] = useState<number>();
   const box = useRef<HTMLSpanElement>(null);
-  const prevWidth = useRef(0);
+  const first = useRef<HTMLSpanElement>(null);
+  const second = useRef<HTMLSpanElement>(null);
+  const arrow = useRef<HTMLSpanElement>(null);
   useEffect(() => {
-    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const timer = setInterval(() => {
-      // Capture the current width before the phrase swap so it can animate.
-      prevWidth.current = box.current?.offsetWidth ?? 0;
-      setIndex(current => {
-        setLeaving(current);
-        return (current + 1) % TAB_PHRASES.length;
-      });
-    }, 5000);
-    return () => clearInterval(timer);
+    if (!box.current || !first.current || !second.current) return;
+    return startTabPhraseCycle(box.current, [first.current, second.current], arrow.current);
   }, []);
-  useEffect(() => {
-    if (leaving === undefined) return;
-    const cleanup = setTimeout(() => setLeaving(undefined), 750);
-    return () => clearTimeout(cleanup);
-  }, [leaving]);
-  // Animate the tab width between phrases instead of letting it snap.
-  useLayoutEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const from = prevWidth.current;
-    el.style.width = "auto";
-    const to = el.offsetWidth;
-    prevWidth.current = to;
-    if (from === 0 || from === to || matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      el.style.width = "";
-      return;
-    }
-    el.style.width = `${from}px`;
-    void el.offsetWidth;
-    el.style.width = `${to}px`;
-    const release = () => { el.style.width = ""; };
-    el.addEventListener("transitionend", release, { once: true });
-    const fallback = setTimeout(release, 700);
-    return () => { el.removeEventListener("transitionend", release); clearTimeout(fallback); };
-  }, [index]);
-  const isCta = index % 2 === 0;
   return <>
-    <span ref={box} className="ember-try-tab-phrases">
-      {leaving !== undefined && <span key={`out-${leaving}`} className="ember-try-tab-phrase is-leaving" aria-hidden="true">{TAB_PHRASES[leaving]}</span>}
-      <span key={index} className="ember-try-tab-phrase">{TAB_PHRASES[index]}</span>
+    <span ref={box} className="ember-try-tab-phrases" aria-hidden="true">
+      <span ref={first} className="ember-try-tab-phrase">{TAB_CTA}</span>
+      <span ref={second} className="ember-try-tab-phrase" />
     </span>
     {" "}
-    <span className={`ember-try-tab-arrow${isCta ? " is-jiggling" : ""}`}><ArrowDown size={14} /></span>
+    <span ref={arrow} className="ember-try-tab-arrow" aria-hidden="true"><ArrowDown size={14} /></span>
   </>;
 }
 
