@@ -1037,3 +1037,7 @@
 .ember-try-tab:hover { background: var(--invitation-choice); }
 .relax-projects { min-height: 100svh; }
 .relax-stage-footer { position: absolute; left: 0; right: 0; bottom: 0; background: transparent; }
+
+/* Burning-letters opening (current homepage only): the name lives inside the footage */
+.ember-burning { background: oklch(0.03 0 0); }
+@media (max-aspect-ratio: 1/1) { .ember-burning video { object-fit: contain; transform: scale(1.18); } }
