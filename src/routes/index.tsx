@@ -205,6 +205,18 @@ function FireHome() {
         rows.forEach((row, i) => row.style.setProperty("--row-size", `${(sizes[i] || 24) * scale}px`));
       }
       const wide = window.innerWidth / viewport >= .8;
+      // Select explicitly: some mobile browsers ignore <source media> on videos.
+      const openingFire = fireVideo.current;
+      if (openingFire) {
+        const portrait = window.innerWidth <= viewport;
+        const mp4 = openingFire.canPlayType("video/mp4") !== "";
+        const asset = portrait ? (mp4 ? fireTallMp4 : fireTall) : (mp4 ? fireMp4 : fire);
+        if (openingFire.getAttribute("src") !== asset.url) {
+          openingFire.src = asset.url;
+          openingFire.load();
+          resumeFire();
+        }
+      }
       const canvas = trailCanvas.current;
       if (canvas) {
         if (spriteWide !== wide) {
@@ -289,7 +301,7 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source media="(max-aspect-ratio: 1/1)" src={fireTallMp4.url} type="video/mp4" /><source media="(max-aspect-ratio: 1/1)" src={fireTall.url} type="video/webm" /><source src={fire.url} type="video/webm" /><source src={fireMp4.url} type="video/mp4" /></video></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} src={fireTallMp4.url} /></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
