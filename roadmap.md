@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Sharpen the mountain-trail frames, keep camera and natural scenery moving through the sky exit, verify reverse scrolling, and strengthen the scroll cue.
 - [x] Replace the trail with a scroll-reversible walk into a lake vista, synchronize the final word and held view, and verify phone/desktop; 24 tests passed.
 - [x] Make the opening scroll label smaller and bolder; record the prompt.
 - [x] Restore meaningful-progress-only reflection; real positive/no-progress browser journeys and 17 regression tests pass, including blank/skipped safeguards.
