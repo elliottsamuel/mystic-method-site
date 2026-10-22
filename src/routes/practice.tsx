@@ -181,7 +181,7 @@ function PracticePage() {
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please check your email."); return; }
     setError(""); setSignup("sending");
     try {
-      const { error: signupError } = await supabase.from("waitlist_signups").upsert({ email: result.data.toLowerCase(), interest: "general" }, { onConflict: "email" });
+      const { error: signupError } = await supabase.from("waitlist_signups").upsert({ email: result.data.toLowerCase(), interest: "general" }, { onConflict: "email,interest" });
       if (signupError) throw signupError;
       void sendPracticeWelcome({ data: { email: result.data, toward: person ? `the relationship you want with ${person}` : summary?.ok ? confirmationDestination(gerund ?? "") : "", goal: answers.goal, feeling: answers.feeling, present: answers.present } }).catch(() => {});
       try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "", person })); } catch { /* optional */ }
