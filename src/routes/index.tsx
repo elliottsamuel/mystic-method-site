@@ -230,7 +230,7 @@ function FireHome() {
       if (canvas) {
         if (spriteWide !== wide) {
           spritePlayer?.destroy();
-          spritePlayer = createTrailSprite(canvas, wide ? trailLandscapeSprite : trailPortraitSprite);
+          spritePlayer = createTrailSprite(canvas, wide ? trailLandscapeSprite : trailPortraitSprite, { smooth: true });
           paintPlayer?.destroy();
           if (paintCanvas.current) paintPlayer = createTrailSprite(paintCanvas.current, wide ? paintLandscapeSprite : paintPortraitSprite);
           gustPlayer?.destroy();
