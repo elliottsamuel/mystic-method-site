@@ -49,6 +49,15 @@ function FireHome() {
   const footer = useRef<HTMLElement>(null);
   const [defOpen, setDefOpen] = useState(false);
   const fireVideo = useRef<HTMLVideoElement>(null);
+  const fireNeedsWebm = useRef(false);
+  const recoverFirePlayback = () => {
+    const video = fireVideo.current;
+    if (!video || fireNeedsWebm.current) return;
+    fireNeedsWebm.current = true;
+    video.src = window.innerWidth <= (scene.current?.clientHeight || window.innerHeight) ? fireTall.url : fire.url;
+    video.load();
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) void video.play().catch(() => {});
+  };
   const trailCanvas = useRef<HTMLCanvasElement>(null);
   const skyVideo = useRef<HTMLVideoElement>(null);
   const paintCanvas = useRef<HTMLCanvasElement>(null);
@@ -209,7 +218,7 @@ function FireHome() {
       const openingFire = fireVideo.current;
       if (openingFire) {
         const portrait = window.innerWidth <= viewport;
-        const mp4 = openingFire.canPlayType("video/mp4") !== "";
+        const mp4 = !fireNeedsWebm.current && openingFire.canPlayType("video/mp4") !== "";
         const asset = portrait ? (mp4 ? fireTallMp4 : fireTall) : (mp4 ? fireMp4 : fire);
         if (openingFire.getAttribute("src") !== asset.url) {
           openingFire.src = asset.url;
@@ -301,7 +310,7 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} src={fireTallMp4.url} /></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} src={fireTallMp4.url} onError={recoverFirePlayback} /></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
