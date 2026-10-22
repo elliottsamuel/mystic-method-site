@@ -5,6 +5,9 @@ describe("practice area selection", () => {
   it("offers five distinct areas", () => {
     expect(practiceAreas.map(area => area.id)).toEqual(["personal", "business", "relationship", "career", "spirituality"]);
   });
+  it("prefaces every goal question with the sky phrase", () => {
+    for (const area of practiceAreas) expect(area.title.startsWith("If the sky were the limit, ")).toBe(true);
+  });
   it("requires a valid selection before continuing", () => {
     expect(canStartPractice("spirituality")).toBe(true);
     expect(canStartPractice("wellbeing")).toBe(false);
