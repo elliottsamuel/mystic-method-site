@@ -14,6 +14,7 @@ import { Route as R5RouteImport } from './routes/5'
 import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as Home_002RouteImport } from './routes/home_002'
 import { Route as Home_003RouteImport } from './routes/home_003'
+import { Route as Home_004RouteImport } from './routes/home_004'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
@@ -45,6 +46,11 @@ const Home_002Route = Home_002RouteImport.update({
 const Home_003Route = Home_003RouteImport.update({
   id: '/home_003',
   path: '/home_003',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const Home_004Route = Home_004RouteImport.update({
+  id: '/home_004',
+  path: '/home_004',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PracticeRoute = PracticeRouteImport.update({
@@ -90,6 +96,7 @@ export interface FileRoutesByFullPath {
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
+  '/home_004': typeof Home_004Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -104,6 +111,7 @@ export interface FileRoutesByTo {
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
+  '/home_004': typeof Home_004Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -119,6 +127,7 @@ export interface FileRoutesById {
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
+  '/home_004': typeof Home_004Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -135,6 +144,7 @@ export interface FileRouteTypes {
     | '/home_001'
     | '/home_002'
     | '/home_003'
+    | '/home_004'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -149,6 +159,7 @@ export interface FileRouteTypes {
     | '/home_001'
     | '/home_002'
     | '/home_003'
+    | '/home_004'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -163,6 +174,7 @@ export interface FileRouteTypes {
     | '/home_001'
     | '/home_002'
     | '/home_003'
+    | '/home_004'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -178,6 +190,7 @@ export interface RootRouteChildren {
   Home_001Route: typeof Home_001Route
   Home_002Route: typeof Home_002Route
   Home_003Route: typeof Home_003Route
+  Home_004Route: typeof Home_004Route
   PracticeRoute: typeof PracticeRoute
   PromptsRoute: typeof PromptsRoute
   RelaxRoute: typeof RelaxRoute
@@ -222,6 +235,13 @@ declare module '@tanstack/react-router' {
       path: '/home_003'
       fullPath: '/home_003'
       preLoaderRoute: typeof Home_003RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/home_004': {
+      id: '/home_004'
+      path: '/home_004'
+      fullPath: '/home_004'
+      preLoaderRoute: typeof Home_004RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/practice': {
@@ -282,6 +302,7 @@ const rootRouteChildren: RootRouteChildren = {
   Home_001Route: Home_001Route,
   Home_002Route: Home_002Route,
   Home_003Route: Home_003Route,
+  Home_004Route: Home_004Route,
   PracticeRoute: PracticeRoute,
   PromptsRoute: PromptsRoute,
   RelaxRoute: RelaxRoute,

@@ -1,0 +1,56 @@
+import * as React from 'react'
+import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
+import type { TemplateEntry } from './registry'
+
+interface Props {
+  toward?: string
+  goal?: string
+  feeling?: string
+  present?: string
+  siteUrl?: string
+}
+
+const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://mysticmethod.com' }: Props) => (
+  <Html lang="en" dir="ltr">
+    <Head />
+    <Preview>You did step one. Here’s everything for the free workshop, October 26–30.</Preview>
+    <Body style={main}>
+      <Container style={container}>
+        <Text style={brand}>THE MYSTIC METHOD</Text>
+        <Heading style={h1}>Congratulations. You’re already on your way{toward ? ` toward ${toward}` : ''}.</Heading>
+        <Text style={text}>You just did step one of The Mystic Method: naming where you want to go. Here’s what you shared, so you can come back to it anytime.</Text>
+        {goal ? <Section style={card}><Text style={label}>Your goal</Text><Text style={answer}>{goal}</Text></Section> : null}
+        {feeling ? <Section style={card}><Text style={label}>How it will feel</Text><Text style={answer}>{feeling}</Text></Section> : null}
+        {present ? <Section style={card}><Text style={label}>Where you are right now</Text><Text style={answer}>{present}</Text></Section> : null}
+        <Hr style={hr} />
+        <Heading as="h2" style={h2}>Join the free Mystic Method workshop</Heading>
+        <Text style={text}>Block out one hour every day, October 26–30, to work toward your goal. You’re going to make more progress than you thought possible in a single week.</Text>
+        <Text style={text}>• It starts with a 50-minute live call on Monday, October 26 at 10:00 a.m. Pacific.<br />• Can’t make it live? You’ll get the replay.<br />• Details about other calls will arrive in your email.<br />• Steps 2–5 will arrive in your inbox every morning.</Text>
+        <Hr style={hr} />
+        <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
+        <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>
+        <Text style={footer}>See you Monday,<br />The Mystic Method</Text>
+      </Container>
+    </Body>
+  </Html>
+)
+
+export const template = {
+  component: PracticeWelcome,
+  subject: 'You did step one — your Mystic Method workshop details',
+  displayName: 'Practice welcome',
+  previewData: { toward: 'landing five private clients', goal: 'Land five private clients this month.', feeling: 'Confident and free.', present: 'I have two clients and a clear offer.' },
+} satisfies TemplateEntry
+
+const main = { backgroundColor: '#ffffff', fontFamily: 'Georgia, serif', color: '#1d1a17' }
+const container = { padding: '32px 24px', maxWidth: '560px' }
+const brand = { fontSize: '12px', letterSpacing: '3px', color: '#ED248E', fontWeight: 700, margin: '0 0 20px' }
+const h1 = { fontSize: '28px', lineHeight: '1.25', margin: '0 0 16px' }
+const h2 = { fontSize: '21px', margin: '0 0 10px' }
+const text = { fontSize: '16px', lineHeight: '1.6', margin: '0 0 14px' }
+const card = { backgroundColor: '#fbf6ea', borderRadius: '12px', padding: '12px 16px', margin: '0 0 10px' }
+const label = { fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercase' as const, color: '#8a7b66', margin: '0 0 4px', fontFamily: 'Arial, sans-serif' }
+const answer = { fontSize: '16px', lineHeight: '1.5', margin: 0, whiteSpace: 'pre-wrap' as const }
+const hr = { borderColor: '#eee3cf', margin: '24px 0' }
+const button = { backgroundColor: '#ED248E', color: '#ffffff', borderRadius: '999px', padding: '14px 24px', fontSize: '16px', fontFamily: 'Arial, sans-serif', fontWeight: 700, textDecoration: 'none' }
+const footer = { fontSize: '15px', lineHeight: '1.6', marginTop: '28px', color: '#5c5247' }

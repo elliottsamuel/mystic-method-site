@@ -3,10 +3,10 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
-import flatLogo from "@/assets/mystic-wordmark-clean.png";
 import river from "@/assets/currents-river-loop.webm.asset.json";
-import fire from "@/assets/mystic-fire-loop.webm.asset.json";
-import firePoster from "@/assets/mystic-fire-poster.jpg";
+import fire from "@/assets/mystic-burning-letters.webm.asset.json";
+import fireMp4 from "@/assets/mystic-burning-letters.mp4.asset.json";
+import firePoster from "@/assets/mystic-burning-letters-poster.jpg";
 import trailLandscapeSprite from "@/assets/mystic-serene-trail-landscape.json";
 import paintLandscapeSprite from "@/assets/mystic-paint-sprite-landscape.json";
 import paintPortraitSprite from "@/assets/mystic-paint-sprite-portrait.json";
@@ -270,7 +270,7 @@ function FireHome() {
         <p>This site is full of visual wizardry, and we didn’t want you to miss any of it. So I’m going to do my best to paint it for you, and you’ll do the rest. The Mystic Method is all about tapping into your imagination, so this is a perfect place to start. Ready? Picture this.</p>
         <p>There’s a little secret woven into this journey: the four elements. Fire, earth, wind, and water. Visitors taking it in with their eyes might never notice that thread. But here, we get to follow it together. Keep those elements tucked into your imagination as we go.</p>
         <h3>Scene one: the fire</h3>
-        <p>It’s dark, and you’re sitting in front of a fireplace. Orange flames crackle and lick upward. Floating in the middle of the fire is our name, The Mystic Method, cut from glass, with the firelight glowing through each letter. As you move forward, the fire swells and grows until it fills everything around you… and then slowly fades into a soft, quiet black.</p>
+        <p>It’s dark, and you’re sitting in front of a fireplace. Orange flames crackle and lick upward. Rising out of a great bonfire is our name, The Mystic Method, in enormous letters of thick timber, and the words themselves are burning, embers glowing in every crack of the wood. As you move forward, the fire swells and grows until it fills everything around you… and then slowly fades into a soft, quiet black.</p>
         <h3>Scene two: a whisper in the dark</h3>
         <p>Out of that darkness, words drift up like smoke: “What is now proved was once only imagined.” The poet William Blake wrote that. Let it float there for a breath.</p>
         <h3>Scene three: the trail</h3>
@@ -286,10 +286,10 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /></video></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster}><source src={fire.url} type="video/webm" /><source src={fireMp4.url} type="video/mp4" /></video></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
-          <h1><span className="sr-only">The Mystic Method</span><img src={flatLogo} alt="" width={1920} height={1088} /></h1>
+          <h1><span className="sr-only">The Mystic Method</span></h1>
           <Button variant="quiet" className="ember-scroll" aria-hidden="true" tabIndex={-1} onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
         </section>
         <section className="ember-quote" aria-hidden="true">
