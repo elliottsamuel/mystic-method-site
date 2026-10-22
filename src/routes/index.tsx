@@ -44,6 +44,7 @@ function FireHome() {
   const feature = useRef<HTMLDivElement>(null);
   const signup = useRef<HTMLDivElement>(null);
   const credBadge = useRef<HTMLButtonElement>(null);
+  const footer = useRef<HTMLElement>(null);
   const [defOpen, setDefOpen] = useState(false);
   const fireVideo = useRef<HTMLVideoElement>(null);
   const trailCanvas = useRef<HTMLCanvasElement>(null);
@@ -153,6 +154,7 @@ function FireHome() {
       s.setProperty("--feature-opacity", String(motion.project.cardOpacity));
       s.setProperty("--feature-scale", String(motion.project.cardScale));
       s.setProperty("--signup-opacity", String(motion.project.signup));
+      if (footer.current) footer.current.dataset["open"] = String(motion.project.signup >= .95);
       s.setProperty("--signup-rise", `${(1 - motion.project.signup) * viewport}px`);
       gustPlayer?.update(motion.gustProgress);
       s.setProperty("--cred-assembly", String(credentialsAssembly(motion.gustProgress, reduce.matches)));
@@ -316,7 +318,7 @@ function FireHome() {
        <div className="mystic-signup-motion" ref={signup}><PracticeInvitation /></div>
     </div>
         {defOpen && <DefinitionCard onClose={() => setDefOpen(false)} />}
-        <footer className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
+        <footer ref={footer} className="mystic-prompts-footer ember-footer"><Link to="/prompts">Version history</Link></footer>
       </div>
     </main>
   </>;

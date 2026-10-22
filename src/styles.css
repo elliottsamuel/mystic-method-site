@@ -948,7 +948,8 @@
 .ember-home .mystic-currents-cta { text-align: left; }
 .mystic-currents-card video { transform: translateZ(0); backface-visibility: hidden; }
 .ember-footer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; background: transparent; padding: 1rem; opacity: var(--signup-opacity, 0); pointer-events: none; }
-.ember-footer a { pointer-events: auto; }
+.ember-footer a { pointer-events: none; }
+.ember-footer[data-open="true"] a { pointer-events: auto; }
 .ember-footer a, .mystic-prompts-footer.ember-footer a { color: oklch(1 0 0); text-decoration: none; }
 .mystic-relax-card button[type="submit"] { background: oklch(.6 .22 350); color: oklch(1 0 0); border: none; box-shadow: none; }
 .mystic-relax-card button[type="submit"]:hover { background: oklch(.54 .22 350); }
