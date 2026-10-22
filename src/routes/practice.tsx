@@ -71,7 +71,7 @@ function PracticePage() {
   const frameKey = practiceFrames[step];
   const baseStep = practiceSteps.find(item => item.key === frameKey);
   const current = !baseStep ? undefined
-    : step === 0 ? (area ? { ...baseStep, title: areaId === "relationship" && relationshipSubject(relationship, otherRelationship) ? `What is a change you’d be excited to see in your relationship with ${relationshipSubject(relationship, otherRelationship)} over the next month?` : area.title, placeholder: area.placeholder } : baseStep)
+    : step === 0 ? (area ? { ...baseStep, title: areaId === "relationship" && relationshipSubject(relationship, otherRelationship) ? `If the sky were the limit, what is a change you’d be excited to see in your relationship with ${relationshipSubject(relationship, otherRelationship)} over the next month?` : area.title, placeholder: area.placeholder } : baseStep)
     : step === 1 ? { ...baseStep, title: person ? `If the change you want in your relationship with ${person} were a reality today, how would you feel?` : summary?.ok && summary.hypothetical ? `If you ${summary.hypothetical} today, how would you feel?` : "If your goal were a reality today, how would you feel?" }
     : { ...baseStep, title: person ? `What progress have you already made toward your goal for your relationship with ${person}, and where are you right now?` : summary?.ok ? `What progress have you already made towards ${gerund}, and where are you right now?` : "What progress have you already made towards your goal, and where are you right now?", placeholder: "So far, I’ve…" };
   const landscape: string = current?.landscape ?? "lake";

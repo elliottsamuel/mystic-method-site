@@ -7,7 +7,7 @@ export const practiceAnswerSchema = z.string().trim().min(1, "Give yourself a fe
 export const PROGRAM_START_LABEL = "Monday, October 26";
 export const PROGRAM_CALL_TIME = "10:00 a.m. Pacific";
 export const practiceSteps = [
-  { key: "goal", label: "Your goal", title: "What would you like to move toward?", prompt: "Your goal", placeholder: "In the next month, I’d love to…", landscape: "trail" },
+  { key: "goal", label: "Your goal", title: "If the sky were the limit, what would you like to move toward?", prompt: "Your goal", placeholder: "In the next month, I’d love to…", landscape: "trail" },
   { key: "feeling", label: "How it would feel", title: "How would it feel?", prompt: "How it would feel", placeholder: "I’d feel…", landscape: "lake" },
   { key: "present", label: "Where you are now", title: "Where are you right now?", prompt: "Where you are right now", placeholder: "Right now…", landscape: "sky" },
 ] as const;
