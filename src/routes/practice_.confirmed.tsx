@@ -38,7 +38,7 @@ function ConfirmedPage() {
     <div className="practice-landscape" aria-hidden="true"><img src={sky.url} alt="" /></div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}><Link className="practice-brand" to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {!ready ? <PracticeLoading label="Preparing your congratulations" /> : <div className="practice-page practice-final">
+      {!ready ? <PracticeLoading label="Preparing your congratulations" quote={{ text: "I am not afraid. I was born to do this.", author: "Joan of Arc" }} /> : <div className="practice-page practice-final">
         <h1>Congratulations. You’re already on your way toward {goal.person ? `the relationship you want with ${goal.person}` : toward}.</h1>
         <p className="practice-guidance">Naming where you want to go is the first step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {goal.person ? `your goal for your relationship with ${goal.person}` : toward} than you thought possible in a single week.</p>
         <section className="practice-event" aria-labelledby="plan-title">

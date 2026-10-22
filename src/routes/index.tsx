@@ -38,6 +38,33 @@ export const Route = createFileRoute("/")({
 
 const clamp = (v: number) => Math.max(0, Math.min(1, v));
 
+const TAB_PHRASES = ["Try The Mystic Method now", "Dream bigger.", "Try The Mystic Method now", "You are unlimited.", "Try The Mystic Method now", "Don’t stop believin’"];
+
+/** Cycles the invitation tab between the call to action and short inspiring phrases. */
+function TryTabLabel() {
+  const [index, setIndex] = useState(0);
+  const [leaving, setLeaving] = useState<number>();
+  useEffect(() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = setInterval(() => {
+      setIndex(current => {
+        setLeaving(current);
+        return (current + 1) % TAB_PHRASES.length;
+      });
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
+  useEffect(() => {
+    if (leaving === undefined) return;
+    const cleanup = setTimeout(() => setLeaving(undefined), 700);
+    return () => clearTimeout(cleanup);
+  }, [leaving]);
+  return <span className="ember-try-tab-phrases">
+    {leaving !== undefined && <span key={`out-${leaving}`} className="ember-try-tab-phrase is-leaving" aria-hidden="true">{TAB_PHRASES[leaving]}</span>}
+    <span key={index} className="ember-try-tab-phrase">{TAB_PHRASES[index]}</span>
+  </span>;
+}
+
 function FireHome() {
   const { hash } = useLocation();
   const tryTab = useRef<HTMLButtonElement>(null);
@@ -286,7 +313,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}>Try The Mystic Method now <ArrowDown size={14} /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" onClick={() => jumpToInvitation(true)}><TryTabLabel /> <ArrowDown size={14} /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">

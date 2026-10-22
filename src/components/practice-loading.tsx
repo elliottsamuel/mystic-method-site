@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /** A continuous ink line wanders between softly rounded random destinations. */
-export function PracticeLoading({ label }: { label: string }) {
+export function PracticeLoading({ label, quote }: { label: string; quote?: { text: string; author: string } }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const el = canvas.current;
@@ -48,7 +48,10 @@ export function PracticeLoading({ label }: { label: string }) {
     return () => cancelAnimationFrame(frame);
   }, []);
   return <div className="practice-loading" role="status">
-    <div className="practice-art" aria-hidden="true"><canvas ref={canvas} className="practice-harmonograph" /></div>
+    <div className="practice-art" aria-hidden="true">
+      <canvas ref={canvas} className="practice-harmonograph" />
+      {quote && <p className="practice-quote"><span>“{quote.text}”</span><cite>— {quote.author}</cite></p>}
+    </div>
     <span className="sr-only">{label}</span>
   </div>;
 }
