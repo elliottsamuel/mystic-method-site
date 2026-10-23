@@ -6,7 +6,9 @@ describe("fire opening", () => {
     expect(fireSceneMotion(0)).toEqual({ scale: 1, lift: 0, originY: 64 });
     expect(fireSceneMotion(1).lift).toBeLessThan(0);
     expect(fireSceneMotion(3.95)).toEqual({ scale: 3.6, lift: -4, originY: 64 });
-    expect(fireSceneMotion(1)).toEqual(fireSceneMotion(1));
+    const forward = fireSceneMotion(1);
+    fireSceneMotion(3.95);
+    expect(fireSceneMotion(1)).toEqual(forward);
     expect(fireSceneMotion(10).lift).toBe(-4);
   });
   it("responds immediately to the first scroll pixels", () => {
