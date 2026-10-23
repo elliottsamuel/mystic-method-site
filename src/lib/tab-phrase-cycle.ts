@@ -13,7 +13,7 @@ export const TAB_SWAP_MS = 5000;
 
 /** Phrase shown at a given step: the call to action alternates with each inspiration. */
 export function tabPhraseAt(step: number): string {
-  return step % 2 === 0 ? TAB_CTA : TAB_INSPIRATIONS[Math.floor(step / 2) % TAB_INSPIRATIONS.length];
+  return step % 2 === 0 ? TAB_CTA : TAB_INSPIRATIONS[Math.floor(step / 2) % TAB_INSPIRATIONS.length] ?? TAB_CTA;
 }
 
 const EASE = "cubic-bezier(.22, 1, .36, 1)";
