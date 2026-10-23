@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Plane, Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlameSkywriting } from "@/components/flame-skywriting";
-import waterPortrait from "@/assets/fullfire-out-water-portrait-compatible.mp4.asset.json";
+import waterPortrait from "@/assets/fullfire-final-water-portrait-compatible.mp4.asset.json";
 import waterLandscape from "@/assets/fullfire-water-landscape-compatible.mp4.asset.json";
-import waterPortraitWebm from "@/assets/fullfire-out-water-portrait.webm.asset.json";
+import waterPortraitWebm from "@/assets/fullfire-final-water-portrait.webm.asset.json";
 import waterLandscapeWebm from "@/assets/fullfire-water-landscape.webm.asset.json";
 
 export function OpeningPaths({ onLand }: { onLand: () => void }) {
@@ -16,19 +16,27 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
   const [away, setAway] = useState(false);
   const [resets, setResets] = useState(0);
   useEffect(() => {
-    // Leaving the top hides the water (flames return); coming back resets the choice.
+    // Leaving the top hides the water (flames return); once the scene is
+    // offscreen the choice resets, so it is already restored on the way back.
     let left = false;
+    let resetTimer = 0;
+    const reset = () => {
+      chosen.current = false; setWaterReady(false); setPath("choose"); setResets(count => count + 1);
+      const video = water.current; if (video) { video.pause(); video.currentTime = 0; }
+    };
     const onScroll = () => {
       const y = scrollY;
-      if (y > 40 && !left) { left = true; setAway(true); }
-      else if (y <= 2 && left) {
+      if (y > 40 && !left) {
+        left = true; setAway(true);
+        resetTimer = window.setTimeout(() => { if (left) reset(); }, 700);
+      } else if (y <= 2 && left) {
         left = false; setAway(false);
-        chosen.current = false; setWaterReady(false); setPath("choose"); setResets(count => count + 1);
-        const video = water.current; if (video) { video.pause(); video.currentTime = 0; }
+        window.clearTimeout(resetTimer);
+        reset();
       }
     };
     addEventListener("scroll", onScroll, { passive: true });
-    return () => removeEventListener("scroll", onScroll);
+    return () => { removeEventListener("scroll", onScroll); window.clearTimeout(resetTimer); };
   }, []);
   useEffect(() => {
     const resize = () => {
