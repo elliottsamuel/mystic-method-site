@@ -9,7 +9,7 @@ export function PracticeInvitation() {
   const navigate = useNavigate();
   const area = getPracticeArea(selected);
   const card = useRef<HTMLDivElement>(null);
-  const before = useRef<{ height: number; pills: Map<Element, DOMRect> }>();
+  const before = useRef<{ height: number; pills: Map<Element, DOMRect> } | undefined>(undefined);
   const choose = (id: PracticeArea) => {
     // Remember where everything sits so reflowed pills and the card can glide.
     if (card.current) before.current = { height: card.current.getBoundingClientRect().height, pills: new Map([...card.current.querySelectorAll(".mystic-try-pill")].map(el => [el, el.getBoundingClientRect()])) };
