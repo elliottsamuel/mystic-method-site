@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,25 +9,35 @@ export function PracticeInvitation() {
   const navigate = useNavigate();
   const area = getPracticeArea(selected);
   const card = useRef<HTMLDivElement>(null);
-  const before = useRef<{ height: number; pills: Map<Element, DOMRect> } | undefined>(undefined);
+  const watch = useRef(0);
   const choose = (id: PracticeArea) => {
-    // Remember where everything sits so reflowed pills and the card can glide.
-    if (card.current) before.current = { height: card.current.getBoundingClientRect().height, pills: new Map([...card.current.querySelectorAll(".mystic-try-pill")].map(el => [el, el.getBoundingClientRect()])) };
     setSelected(id);
-  };
-  useLayoutEffect(() => {
-    const el = card.current, prev = before.current;
-    before.current = undefined;
-    if (!el || !prev || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const el = card.current;
+    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // The checkmark grows over a few frames, so a pill can wrap to a new row
+    // mid-transition. Watch layout briefly and glide any jump that happens.
+    cancelAnimationFrame(watch.current);
     const ease = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
-    prev.pills.forEach((rect, pill) => {
-      const now = pill.getBoundingClientRect();
-      const dx = rect.left - now.left, dy = rect.top - now.top;
-      if (Math.abs(dx) > .5 || Math.abs(dy) > .5) pill.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], ease);
-    });
-    const height = el.getBoundingClientRect().height;
-    if (Math.abs(height - prev.height) > .5) el.animate([{ height: `${prev.height}px`, overflow: "hidden" }, { height: `${height}px`, overflow: "hidden" }], ease);
-  }, [selected]);
+    const pills = [...el.querySelectorAll<HTMLElement>(".mystic-try-pill")];
+    const spot = (pill: HTMLElement) => ({ x: pill.offsetLeft, y: pill.offsetTop });
+    const natural = () => { const last = el.lastElementChild as HTMLElement; return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom) - el.offsetTop * 0; };
+    let spots = pills.map(spot);
+    let height = natural();
+    const until = performance.now() + 500;
+    const tick = () => {
+      pills.forEach((pill, i) => {
+        const now = spot(pill), was = spots[i]!;
+        const dx = was.x - now.x, dy = was.y - now.y;
+        if (Math.abs(dy) > 1) pill.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], ease);
+        spots[i] = now;
+      });
+      const next = natural();
+      if (Math.abs(next - height) > 1) { const from = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${from + next - height}px`, overflow: "hidden" }], ease); }
+      height = next;
+      if (performance.now() < until) watch.current = requestAnimationFrame(tick);
+    };
+    watch.current = requestAnimationFrame(tick);
+  };
   return <section className="mystic-relax" id="try-mystic-method" tabIndex={-1} aria-labelledby="try-title">
     <div ref={card} className="mystic-relax-card mystic-practice-invitation">
       <h2 id="try-title">What’s an area of your life where you want more?</h2>
