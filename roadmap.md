@@ -208,3 +208,4 @@
 - [x] Replace relaxation background with a complete overhead pond, refine foreground fades, and add project links.
 - [x] Verify both page journeys on phone and desktop and log the request.
 - [x] Add the period to the agency line and recast the paint frame as one sentence with creativity, productivity, and impact colored and popped in sequence; verify phone/desktop.
+- [x] Make the tab arrow jiggle with a stronger rotation swing and nudge the featured project label down; verified ±23° rotation on phone/desktop and a 13.6px downward shift, 80 tests passed.
