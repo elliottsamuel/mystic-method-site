@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
 import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { relationshipChoices, relationshipReady, relationshipSubject } from "@/lib/practice-relationship";
@@ -14,7 +14,7 @@ import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { sendPracticeWelcome } from "@/lib/practice-email.functions";
 import { confirmationDestination } from "@/lib/practice-journey";
 import { getPracticeArea, practiceStorageKey } from "@/lib/practice-areas";
-import practiceCss from "@/practice.css?url";
+import "@/practice.css";
 import trail from "@/assets/mystic-aerial-mountain-trail.jpg.asset.json";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import lakePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json";
@@ -27,7 +27,7 @@ import river from "@/assets/currents-river-loop.webm.asset.json";
 
 export const Route = createFileRoute("/practice")({
   validateSearch: (search: Record<string, unknown>) => ({ area: getPracticeArea(search["area"])?.id }),
-  head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
+  head: () => ({ meta: [
     { title: "Practice — Clarify Your Destination | The Mystic Method" },
     { name: "description", content: "Practice Step One of The Mystic Method. Explore your goal, ideal outcome, inner destination, starting point, and the barriers in between." },
     { property: "og:title", content: "Practice The Mystic Method — Clarify Your Destination" },
@@ -39,6 +39,7 @@ export const Route = createFileRoute("/practice")({
 });
 
 function PracticePage() {
+  useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
   const { area: areaId } = Route.useSearch();
   const navigate = useNavigate();
   const area = getPracticeArea(areaId);
