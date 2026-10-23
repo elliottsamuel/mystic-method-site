@@ -53,11 +53,11 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
           <Button variant="quiet" onClick={() => select("direct")}><Plane size={16} />The direct flight</Button>
         </div>
       </div>
-      {path === "scenic" && <div className="opening-skywriting" role="status" aria-label="Just scroll">
+      {path === "scenic" && <div className="opening-skywriting">
         <FlameSkywriting />
-        <ArrowDown size={25} strokeWidth={1.5} />
+        <ArrowDown size={25} strokeWidth={1.5} aria-hidden="true" />
       </div>}
-      {path === "direct" && <span className="sr-only" role="status">The fire is being extinguished.</span>}
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{path === "scenic" ? "The scenic route it is. A little ribbon of flame writes ‘just scroll’ in the air. The mountain trail awaits whenever you’re ready to scroll." : path === "direct" ? "Direct flight, coming right up. Water cascades over the burning letters; the flames surrender to a soft cloud of steam." : path === "landed" ? "A gentle landing. The fire is out. Choose ‘The plane has landed’ to head straight to your invitation to dream bigger." : ""}</span>
       {path === "landed" && <Button variant="quiet" className="opening-landed" onClick={onLand}><Plane size={17} />The plane has landed<ArrowDown size={17} /></Button>}
     </div>
   </div>;

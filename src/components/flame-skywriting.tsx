@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
+import { skywritingFrame } from "@/lib/skywriting-motion";
 
 const sheets = Object.entries(import.meta.glob<{ default: { url: string } }>("../assets/skywriting/*.asset.json", { eager: true }))
   .sort(([a], [b]) => a.localeCompare(b)).map(([, asset]) => asset.default.url);
-const WIDTH = 600, HEIGHT = 225, FRAMES = 296;
+const WIDTH = 600, HEIGHT = 225;
 
 /** Generated fire, with black removed offline into straight-alpha PNG sheets. */
 export function FlameSkywriting() {
@@ -11,7 +12,7 @@ export function FlameSkywriting() {
     const element = canvas.current;
     const context = element?.getContext("2d");
     if (!context || !element) return;
-    let alive = true, raf = 0, started = 0, lastTime = 0, elapsed = 0;
+    let alive = true, raf = 0, lastTime = 0, elapsed = 0;
     const images: HTMLImageElement[] = [];
     const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
     const draw = (frame: number, alpha: number) => {
@@ -24,15 +25,25 @@ export function FlameSkywriting() {
     };
     const tick = (now: number) => {
       if (!alive) return;
-      if (!started) { started = now; lastTime = now; }
+      if (!lastTime) lastTime = now;
       const visible = element.getBoundingClientRect().bottom > 0 && Number(getComputedStyle(element.closest(".opening-paths") || element).opacity) > .01;
       if (visible && document.visibilityState === "visible") {
-        const next = Math.min(FRAMES - 1, elapsed * 60 / 1000);
-        const frame = reduced ? 210 : Math.floor(next);
-        if (images[Math.floor(frame / 20)]?.complete) {
+        const next = skywritingFrame(elapsed, reduced);
+        const frame = Math.floor(next);
+        const samples = reduced ? [{ frame, weight: 1 }] : [
+          { frame: Math.max(0, frame - 1), weight: .2 * (1 - (next - frame)) },
+          { frame, weight: .6 * (1 - (next - frame)) + .2 * (next - frame) },
+          { frame: Math.min(295, frame + 1), weight: .2 * (1 - (next - frame)) + .6 * (next - frame) },
+          { frame: Math.min(295, frame + 2), weight: .2 * (next - frame) },
+        ];
+        if (samples.every(sample => images[Math.floor(sample.frame / 20)]?.naturalWidth)) {
           context.clearRect(0, 0, WIDTH, HEIGHT);
-          draw(frame, 1);
-          if (!reduced && frame < FRAMES - 1) draw(frame + 1, next - frame);
+          // Sum premultiplied samples instead of stacking translucent frames:
+          // source-over interpolation caused brightness/opacity flicker.
+          context.globalCompositeOperation = "lighter";
+          samples.forEach(sample => { if (sample.weight > 0) draw(sample.frame, sample.weight); });
+          context.globalCompositeOperation = "source-over";
+          context.globalAlpha = 1;
           element.dataset["frame"] = String(frame);
           elapsed += Math.min(now - lastTime, 40);
         }

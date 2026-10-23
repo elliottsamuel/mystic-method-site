@@ -328,13 +328,16 @@ function FireHome() {
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
-        <h2 id="described-title">Welcome. Close your eyes for a moment.</h2>
-        <p>This site is full of visual wizardry, and we didn’t want you to miss any of it. So I’m going to do my best to paint it for you, and you’ll do the rest. The Mystic Method is all about tapping into your imagination, so this is a perfect place to start. Ready? Picture this.</p>
-        <p>There’s a little secret woven into this journey: the four elements. Fire, earth, wind, and water. Visitors taking it in with their eyes might never notice that thread. But here, we get to follow it together. Keep those elements tucked into your imagination as we go.</p>
+        <h2 id="described-title">Welcome to The Mystic Method. Bring your imagination.</h2>
+        <p>Consider this your private seat beside the storyteller. We’ll put the scenery into words; you can give it whatever shape you like. No picture in your mind? No problem. Follow the textures, the movement, the feeling. There’s room for you here.</p>
+        <p>Our travelling companions are fire, earth, wind, and water. A secret elemental thread runs through the whole adventure. And there’s a fifth companion we’ll meet along the way: the creativity you bring with you.</p>
         <h3>Scene one: the fire</h3>
-        <p>It’s dark, and you’re sitting in front of a fireplace. Orange flames crackle and lick upward. Rising out of a great bonfire is our name, The Mystic Method, in enormous letters of thick timber, and the words themselves are burning, embers glowing in every crack of the wood. As you move forward, the fire swells and grows until it fills everything around you… and then slowly fades into a soft, quiet black.</p>
+        <p>Night has settled around an open-air bonfire. Three rows of thick timber spell THE, MYSTIC, METHOD. Flames curl around the letters; little sparks take the night shift among the stars. Below, a bed of glowing logs gives way to rough, dark ground. There’s space to linger.</p>
+        <h3>Your first bit of magic: choose a path</h3>
+        <p>Which path do you want to take? The scenic route sends the choices flying away, and a ribbon of real flame writes “just scroll” in the air. It keeps gently dancing until you move on. Scroll whenever you’re ready: we’ll lean closer to those glowing logs, then follow the trail.</p>
+        <p>Prefer the direct flight? Water pours over the burning name. Fire gives way to steam, and a button announces “The plane has landed.” Choose it to arrive straight at the invitation to explore an area of your life where you want more. Same destination, less hiking. Both choices follow this tour, along with a skip link if you’d like to go straight there.</p>
         <h3>Scene two: a whisper in the dark</h3>
-        <p>Out of that darkness, words drift up like smoke: “What is now proved was once only imagined.” The poet William Blake wrote that. Let it float there for a breath.</p>
+        <p>Over the fire, a thought drifts into view: “What is now proved was once only imagined.” William Blake wrote that. Once, even a trail was just a possibility. Let the words linger as the bonfire gives way to the mountains.</p>
         <h3>Scene three: the trail</h3>
         <p>Now you’re walking. Look down at a rugged mountain trail, with greenery stirring in a gentle breeze on both sides. At the lookout, your gaze lifts to a beautiful lake far below, rippling in the embrace of mountains. The last words settle over the water: The Mystic Method is a design thinking methodology. Your gaze keeps rising toward the moving clouds as the scene fades. This is earth: something solid beneath your imagination, a place to begin.</p>
         <h3>Scene four: the paint</h3>
@@ -343,9 +346,9 @@ function FireHome() {
         <h3>Scene five: the gust</h3>
         <p>The paint is swept away and you’re looking at a clean white page. Then, like the tornado in The Wizard of Oz, a huge gust of wind rushes through from left to right, carrying words that tumble and spin and land, one by one, into a bold poster: {CRED_TEXT}</p>
         <h3>Scene six: the open sky</h3>
-        <p>Finally, everything opens up into a wide blue sky over a golden prairie, with clouds drifting slowly by. It’s calm. It’s spacious. This is where we invite you in.</p>
-        <p>And water? It’s flowing through our featured project, Currents: a river seen from above, moving steadily through the frame. Fire sparks, earth grounds, wind carries, water flows. And creativity lets you imagine where you might go next.</p>
-        <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
+        <p>The gust leaves us beneath a wide blue sky, with clouds wandering above a golden prairie. Our featured project, Catch a Current, offers a little breathing room: a river flowing beneath you, seen from above. Water has travelled with us too, from the direct flight’s splash to the mountain lake and this moving river.</p>
+        <p>Then a paper-like invitation settles into the sky: “What’s an area of your life where you want more?” My personal life. A relationship. Money. Work. My spirituality. Choose whatever calls to you, then Continue into your own Mystic Method practice.</p>
+        <p>Fire sparks. Earth grounds. Wind carries. Water flows. Creativity makes a new possibility out of it all. That’s our journey; what comes next belongs to you.</p>
       </section>
       <div className="ember-scene" ref={scene}>
         <div className="ember-fire ember-burning" aria-hidden="true"><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
