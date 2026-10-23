@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
+import { OpeningPaths } from "@/components/opening-paths";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fireTall from "@/assets/burning-stack-portrait.webm.asset.json";
 import fireTallMp4 from "@/assets/burning-stack-portrait.mp4.asset.json";
@@ -170,6 +171,9 @@ function FireHome() {
       s.setProperty("--logo", String(motion.opening.opacity));
       s.setProperty("--logo-scale", String(motion.opening.scale));
       s.setProperty("--cue", String(1 - clamp(scroll / .2)));
+      s.setProperty("--opening-space", String(1 - clamp(scroll / .8)));
+      const paths = el.querySelector<HTMLElement>(".opening-paths");
+      if (paths) paths.inert = scroll > .2;
       s.setProperty("--white", String(motion.white));
       s.setProperty("--rain", String(motion.rain));
       s.setProperty("--trail", String(motion.trail));
@@ -339,12 +343,12 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
-          <Button variant="quiet" className="ember-scroll" aria-hidden="true" tabIndex={-1} onClick={() => window.scrollTo({ top: window.innerHeight * 2.2, behavior: "smooth" })}><span>scroll</span><ArrowDown size={36} strokeWidth={1.3} /></Button>
         </section>
+        <OpeningPaths onLand={() => jumpToInvitation(true)} />
         <section className="ember-quote" aria-hidden="true">
           <blockquote><p><span>What is now proved</span><em>was once only</em><span>imagined.</span></p><cite>William Blake</cite></blockquote>
         </section>
