@@ -166,9 +166,8 @@
 .practice-progress-note { font-style: italic; }
 .practice-loading .practice-art { width: 240px; height: 240px; animation: none; }
 .practice-harmonograph { width: 240px; height: 240px; display: block; filter: drop-shadow(0 0 14px oklch(1 0 0 / .18)); }
-.practice-synthesizing { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; pointer-events: none; color: var(--practice-pink); mix-blend-mode: plus-lighter; font-family: "Space Mono", ui-monospace, monospace; font-size: 13px; font-weight: 400; letter-spacing: .38em; text-indent: .38em; text-transform: uppercase; }
-@supports not (mix-blend-mode: plus-lighter) { .practice-synthesizing { mix-blend-mode: screen; } }
-.practice-synthesizing::before, .practice-synthesizing::after { content: "Synthesizing"; position: absolute; inset: 0; display: grid; place-content: center; margin: 0; letter-spacing: .38em; text-indent: .38em; text-transform: uppercase; opacity: 0; }
+.practice-synthesizing { position: absolute; inset: 0; display: grid; place-content: center; margin: 0; pointer-events: none; color: var(--brand-yellow); mix-blend-mode: screen; font-family: "Space Mono", ui-monospace, monospace; font-size: 15px; font-weight: 700; letter-spacing: .2em; text-indent: .2em; text-transform: uppercase; }
+.practice-synthesizing::before, .practice-synthesizing::after { content: "Synthesizing"; position: absolute; inset: 0; display: grid; place-content: center; margin: 0; letter-spacing: inherit; text-indent: inherit; text-transform: uppercase; opacity: 0; }
 .practice-synthesizing::before { color: var(--practice-white); animation: practice-glitch-a 3.7s steps(1) infinite; }
 .practice-synthesizing::after { color: var(--practice-soft); animation: practice-glitch-b 4.3s steps(1) infinite; }
 @keyframes practice-glitch-a {
