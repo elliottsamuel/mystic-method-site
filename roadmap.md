@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Calm scenic skywriting, loop the completed lettering, and refresh the screen-reader tour; verify playback and accessible path announcements.
 - [x] Correct mobile fire lettering with a stationary single-word render, smooth its matched-endpoint loop to 60fps, soften the desktop loop boundary, and gently lift the log-anchored zoom; 26 tests passed and phone/desktop playback, reverse scrolling, and direct-flight landing verified. Real-iPhone Safari remains unverified.
 - [x] Re-render complete full-width fire and matching extinction scenes with reserved lower copy space; removed inset framing, verified moving fire and water/landing at 402×725, 1280×1800, and 1440×900; 25 tests passed and preview clean. Real-iPhone Safari remains unverified.
 - [x] Uncrop the opening over full-frame ground, delay the tab until the header is passed, balance the question, and replace SVG lettering with rendered 60fps transparent PNG frames; both paths, landing and tab behavior verified at phone/tall desktop/wide desktop sizes; 25 tests passed. Real-iPhone Safari remains unverified.
