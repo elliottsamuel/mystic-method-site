@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Reproduce and smooth Continue/navigation and practice screen changes with a pinned outgoing view, opacity-only copy and persistent crossfading art; real-input phone/desktop journeys reached the workshop with stationary heading positions and no errors; 35 practice tests passed; prompt recorded. Safari engine crashed opening the media-heavy homepage, so real-device Safari remains unverified.
 - [x] Prevent the Continue scroll/style flash and center the spinner; verified delayed navigation with no homepage scroll reset or unstyled practice frame and zero spinner-center drift across 110 frames; 80 tests passed.
 - [x] Animate the tab exit, fade return/direct end-card arrival, and show immediate Continue feedback; verified navigation, right-edge spinner, Back-arrow return fade and direct arrival on phone; 80 tests passed.
 - [x] Replace repeated invitation reflow animations with one synchronized 280ms transition; verify selection/reselection on phone and desktop; 80 tests passed.

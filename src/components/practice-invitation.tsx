@@ -3,6 +3,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { canStartPractice, getPracticeArea, practiceAreas, type PracticeArea } from "@/lib/practice-areas";
+import { enterPractice } from "@/lib/practice-transition";
 
 export function PracticeInvitation() {
   const [selected, setSelected] = useState<PracticeArea>();
@@ -70,10 +71,11 @@ export function PracticeInvitation() {
   const proceed = () => {
     if (!area || continuingRef.current) return;
     continuingRef.current = true;
+    stop.current?.();
     setContinuing(true);
     try { sessionStorage.setItem("mystic-return-to-invitation", "yes"); } catch { /* Optional return marker. */ }
     requestAnimationFrame(() => {
-      void navigate({ to: "/practice", search: { area: area.id }, resetScroll: false }).catch(() => {
+      void enterPractice(() => navigate({ to: "/practice", search: { area: area.id }, resetScroll: false })).catch(() => {
         continuingRef.current = false;
         setContinuing(false);
       });
