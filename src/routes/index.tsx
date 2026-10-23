@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
@@ -99,7 +99,7 @@ function FireHome() {
     }
     const viewport = scene.current?.clientHeight || window.innerHeight;
     window.scrollTo({ top: (wrap.current?.offsetTop || 0) + HOMEPAGE_SCROLL_LENGTH * viewport, behavior: "instant" });
-    tryTab.current?.setAttribute("hidden", "");
+    if (tryTab.current) { tryTab.current.dataset["exiting"] = "true"; tryTab.current.inert = true; }
     document.getElementById("try-mystic-method")?.focus({ preventScroll: true });
     if (animate && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
       signup.current?.getAnimations().forEach(animation => animation.cancel());
@@ -107,12 +107,16 @@ function FireHome() {
       scene.current?.querySelector(".ember-sky")?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 950, easing: "ease-out" });
     }
   };
-  useEffect(() => {
+  useLayoutEffect(() => {
     let returning = false;
     try { returning = sessionStorage.getItem("mystic-return-to-invitation") === "yes"; sessionStorage.removeItem("mystic-return-to-invitation"); } catch { /* Hash navigation still works. */ }
     if (hash === "try-mystic-method" || returning) {
-      const frame = requestAnimationFrame(() => jumpToInvitation());
-      return () => cancelAnimationFrame(frame);
+      jumpToInvitation();
+      const sky = scene.current?.querySelector(".ember-sky");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const arrival = sky?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 200 : 950, easing: "ease-out", fill: "backwards" });
+      const cardArrival = signup.current?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: reduced ? 200 : 650, delay: reduced ? 0 : 120, easing: "ease-out", fill: "backwards" });
+      return () => { arrival?.cancel(); cardArrival?.cancel(); };
     }
     return undefined;
   }, [hash]);
@@ -143,7 +147,11 @@ function FireHome() {
       if (!el || !w) return;
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
       const motion = homepageJourney(scroll, viewport);
-      if (tryTab.current) tryTab.current.hidden = motion.project.signup >= .95;
+      if (tryTab.current) {
+        const exiting = motion.project.signup >= .95;
+        tryTab.current.dataset["exiting"] = String(exiting);
+        tryTab.current.inert = exiting;
+      }
       const showFire = motion.white < .999;
       if (showFire && !fireVisible && fireVideo.current) fireVideo.current.currentTime = 0;
       fireVisible = showFire;

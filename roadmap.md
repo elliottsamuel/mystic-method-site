@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Animate the tab exit, fade return/direct end-card arrival, and show immediate Continue feedback; verify the real navigation and return flow.
 - [x] Replace repeated invitation reflow animations with one synchronized 280ms transition; verify selection/reselection on phone and desktop; 80 tests passed.
 - [x] Retitle the end card to "What's an area of your life where you want more?" at mid-size; synchronize tab phrase in/out motion; jiggle the down arrow every 10s on the CTA phrase; log prompt.
 - [x] Rename areas to A relationship / Money / Work, money-related goal wording, spirituality "If anything were possible" preface; restart preview so tab changes show; log prompt.

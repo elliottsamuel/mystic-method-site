@@ -1,11 +1,13 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, LoaderCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { canStartPractice, getPracticeArea, practiceAreas, type PracticeArea } from "@/lib/practice-areas";
 
 export function PracticeInvitation() {
   const [selected, setSelected] = useState<PracticeArea>();
+  const [continuing, setContinuing] = useState(false);
+  const continuingRef = useRef(false);
   const navigate = useNavigate();
   const area = getPracticeArea(selected);
   const card = useRef<HTMLDivElement>(null);
@@ -13,6 +15,7 @@ export function PracticeInvitation() {
   const stop = useRef<(() => void) | undefined>(undefined);
   useEffect(() => () => stop.current?.(), []);
   const choose = (id: PracticeArea) => {
+    if (continuingRef.current) return;
     if (selected === id) return;
     const el = card.current;
     if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -64,6 +67,18 @@ export function PracticeInvitation() {
     stop.current = cleanup;
     void Promise.all(animations.map(animation => animation.finished)).then(cleanup, () => {});
   }, [selected]);
+  const proceed = () => {
+    if (!area || continuingRef.current) return;
+    continuingRef.current = true;
+    setContinuing(true);
+    try { sessionStorage.setItem("mystic-return-to-invitation", "yes"); } catch { /* Optional return marker. */ }
+    requestAnimationFrame(() => {
+      void navigate({ to: "/practice", search: { area: area.id } }).catch(() => {
+        continuingRef.current = false;
+        setContinuing(false);
+      });
+    });
+  };
   return <section className="mystic-relax" id="try-mystic-method" tabIndex={-1} aria-labelledby="try-title">
     <div ref={card} className="mystic-relax-card mystic-practice-invitation">
       <h2 id="try-title">What’s an area of your life where you want more?</h2>
@@ -71,7 +86,7 @@ export function PracticeInvitation() {
         {practiceAreas.map(choice => <Button key={choice.id} variant="quiet" type="button" className="mystic-try-pill" aria-pressed={selected === choice.id} onClick={() => choose(choice.id)}><span className="mystic-try-check" aria-hidden="true"><Check size={14} /></span>{choice.label}</Button>)}
       </div>
       
-      <Button className="mystic-try-continue" disabled={!canStartPractice(selected)} onClick={() => { if (!area) return; try { sessionStorage.setItem("mystic-return-to-invitation", "yes"); } catch { /* Optional return marker. */ } void navigate({ to: "/practice", search: { area: area.id } }); }}>Continue<ArrowRight size={17} /></Button>
+      <Button className="mystic-try-continue" disabled={!canStartPractice(selected) || continuing} aria-busy={continuing} onClick={proceed}>Continue<span className="mystic-continue-icon" aria-hidden="true">{continuing ? <LoaderCircle size={17} className="mystic-continue-spinner" /> : <ArrowRight size={17} />}</span></Button>
     </div>
   </section>;
 }
