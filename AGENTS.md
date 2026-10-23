@@ -40,5 +40,6 @@
 - Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
 - Keep scroll sampling alive and pointer-focused controls stationary; invitation jumps land instantly. Bridge hydration with native scroll-linked opening motion and full journey height until the JS timeline paints, so early input responds.
 - Use managed app email sending to avoid local email queues.
-- Select burning-opening video sources explicitly from the scene aspect ratio on resize rather than video source media attributes; preserve portrait footage's contained horizontal bounds while stretching it to the dynamic viewport height, so the name remains uncropped without vertical letterboxing as browser chrome changes.
+- Select burning-opening sources explicitly from scene aspect ratio on resize; contain the entire fire and extinction frames over shared photographic full-viewport ground so neither aspect ratio crops the name or base.
+- Use generated straight-alpha PNG sprite sheets for scenic skywriting with time-derived 60fps canvas playback and pause when hidden; this preserves real flame detail without an opaque video rectangle.
 - Keep opening path interactions in a dedicated overlay with shared media bounds for fire and extinction clips; reveal water only after playback starts and retain the existing invitation jump so both paths join the same journey without layout resets.

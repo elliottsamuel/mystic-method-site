@@ -10,6 +10,8 @@ import fireTallMp4 from "@/assets/burning-stack-portrait.mp4.asset.json";
 import fire from "@/assets/burning-stack-landscape.webm.asset.json";
 import fireMp4 from "@/assets/burning-stack-landscape.mp4.asset.json";
 import firePoster from "@/assets/burning-stack-portrait.jpg";
+import emberGround from "@/assets/opening-ember-ground.jpg";
+import { openingTabVisible } from "@/lib/opening-tab";
 import trailLandscapeSprite from "@/assets/mystic-mountain-motion-landscape.json";
 import paintLandscapeSprite from "@/assets/mystic-paint-sprite-landscape.json";
 import paintPortraitSprite from "@/assets/mystic-paint-sprite-portrait.json";
@@ -149,7 +151,7 @@ function FireHome() {
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
       const motion = homepageJourney(scroll, viewport);
       if (tryTab.current) {
-        const exiting = motion.project.signup >= .95;
+        const exiting = !openingTabVisible(scroll, motion.project.signup);
         tryTab.current.dataset["exiting"] = String(exiting);
         tryTab.current.inert = exiting;
       }
@@ -319,7 +321,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" aria-label={TAB_CTA} onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" data-exiting="true" inert aria-label={TAB_CTA} onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
@@ -343,7 +345,7 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><img className="ember-ground" src={emberGround} width={1440} height={1024} alt="" /><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
