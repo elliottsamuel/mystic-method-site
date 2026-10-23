@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Plane, Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import waterPortrait from "@/assets/burning-extinguished-portrait.mp4.asset.json";
-import waterLandscape from "@/assets/burning-extinguished-landscape.mp4.asset.json";
+import waterPortrait from "@/assets/burning-extinguished-compatible-portrait.mp4.asset.json";
+import waterLandscape from "@/assets/burning-extinguished-compatible-landscape.mp4.asset.json";
 
 export function OpeningPaths({ onLand }: { onLand: () => void }) {
   const [path, setPath] = useState<"choose" | "scenic" | "direct" | "landed">("choose");
@@ -39,7 +39,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
   }, [path]);
   return <div ref={root} className="opening-paths" data-path={path}>
     <div className="opening-water ember-opening-media" data-visible={waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
-      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => setPath("landed")} onError={() => { if (chosen.current) setPath("landed"); }} />
+      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => setPath("landed")} onError={() => { if (path === "direct") setPath("landed"); }} />
     </div>
     <div className="opening-path-copy">
       <div className="opening-path-choice" inert={path !== "choose"}>
