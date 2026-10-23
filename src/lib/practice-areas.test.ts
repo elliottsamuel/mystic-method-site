@@ -3,7 +3,7 @@ import { canStartPractice, getPracticeArea, practiceAreas, practiceStorageKey } 
 
 describe("practice area selection", () => {
   it("offers five distinct areas", () => {
-    expect(practiceAreas.map(area => area.id)).toEqual(["personal", "business", "relationship", "career", "spirituality"]);
+    expect(practiceAreas.map(area => area.id)).toEqual(["personal", "relationship", "business", "career", "spirituality"]);
   });
   it("prefaces goal questions with the sky phrase, and spirituality with the possible phrase", () => {
     for (const area of practiceAreas) {
@@ -12,7 +12,7 @@ describe("practice area selection", () => {
     }
   });
   it("uses the renamed area labels", () => {
-    expect(practiceAreas.map(area => area.label)).toEqual(["My personal life", "Money", "A relationship", "Work", "My spirituality"]);
+    expect(practiceAreas.map(area => area.label)).toEqual(["My personal life", "A relationship", "Money", "Work", "My spirituality"]);
     expect(getPracticeArea("business")?.title).toContain("money-related goal");
   });
   it("requires a valid selection before continuing", () => {
