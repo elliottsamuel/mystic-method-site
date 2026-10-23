@@ -20,7 +20,7 @@ export function PracticeInvitation() {
     const ease = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
     const pills = [...el.querySelectorAll<HTMLElement>(".mystic-try-pill")];
     const spot = (pill: HTMLElement) => ({ x: pill.offsetLeft, y: pill.offsetTop });
-    const natural = () => { const last = el.lastElementChild as HTMLElement; return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom) - el.offsetTop * 0; };
+    const natural = () => { const last = el.lastElementChild as HTMLElement; return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom); };
     let spots = pills.map(spot);
     let height = natural();
     const until = performance.now() + 500;
