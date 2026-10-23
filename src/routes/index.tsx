@@ -7,6 +7,8 @@ import { OpeningPaths } from "@/components/opening-paths";
 import river from "@/assets/currents-river-loop.webm.asset.json";
 import fireTall from "@/assets/fullfire-loop-portrait-compatible.mp4.asset.json";
 import fire from "@/assets/fullfire-loop-landscape-compatible.mp4.asset.json";
+import fireTallWebm from "@/assets/fullfire-loop-portrait.webm.asset.json";
+import fireWebm from "@/assets/fullfire-loop-landscape.webm.asset.json";
 import firePoster from "@/assets/fullfire-frame-portrait.jpg";
 import firePosterWide from "@/assets/fullfire-frame-landscape.jpg";
 import { openingTabVisible } from "@/lib/opening-tab";
@@ -76,7 +78,7 @@ function FireHome() {
     const video = fireVideo.current;
     if (!video || fireNeedsWebm.current) return;
     fireNeedsWebm.current = true;
-    video.src = window.innerWidth <= (scene.current?.clientHeight || window.innerHeight) ? fireTall.url : fire.url;
+    video.src = window.innerWidth <= (scene.current?.clientHeight || window.innerHeight) ? fireTallWebm.url : fireWebm.url;
     video.load();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) void video.play().catch(() => {});
   };
@@ -251,7 +253,8 @@ function FireHome() {
       const openingFire = fireVideo.current;
       if (openingFire) {
         const portrait = window.innerWidth <= viewport;
-        const asset = portrait ? fireTall : fire;
+        const webm = fireNeedsWebm.current || openingFire.canPlayType("video/webm") !== "";
+        const asset = portrait ? (webm ? fireTallWebm : fireTall) : (webm ? fireWebm : fire);
         openingFire.poster = portrait ? firePoster : firePosterWide;
         if (openingFire.getAttribute("src") !== asset.url) {
           openingFire.src = asset.url;

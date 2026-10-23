@@ -4,6 +4,8 @@ import { Button } from "@/components/ui/button";
 import { FlameSkywriting } from "@/components/flame-skywriting";
 import waterPortrait from "@/assets/fullfire-water-portrait-compatible.mp4.asset.json";
 import waterLandscape from "@/assets/fullfire-water-landscape-compatible.mp4.asset.json";
+import waterPortraitWebm from "@/assets/fullfire-water-portrait.webm.asset.json";
+import waterLandscapeWebm from "@/assets/fullfire-water-landscape.webm.asset.json";
 
 export function OpeningPaths({ onLand }: { onLand: () => void }) {
   const [path, setPath] = useState<"choose" | "scenic" | "direct" | "landed">("choose");
@@ -16,7 +18,8 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
       const video = water.current;
       if (!video) return;
       const portrait = innerWidth <= (root.current?.parentElement?.clientHeight || innerHeight);
-      const url = (portrait ? waterPortrait : waterLandscape).url;
+      const webm = video.canPlayType("video/webm") !== "";
+      const url = (portrait ? (webm ? waterPortraitWebm : waterPortrait) : (webm ? waterLandscapeWebm : waterLandscape)).url;
       if (video.getAttribute("src") !== url) { video.src = url; video.load(); }
     };
     resize();
