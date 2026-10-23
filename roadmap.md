@@ -1,5 +1,5 @@
 # Roadmap
-- [ ] Replace repeated invitation reflow animations with one synchronized quick transition and verify selection/reselection on phone and desktop.
+- [x] Replace repeated invitation reflow animations with one synchronized 280ms transition; verify selection/reselection on phone and desktop; 80 tests passed.
 - [x] Retitle the end card to "What's an area of your life where you want more?" at mid-size; synchronize tab phrase in/out motion; jiggle the down arrow every 10s on the CTA phrase; log prompt.
 - [x] Rename areas to A relationship / Money / Work, money-related goal wording, spirituality "If anything were possible" preface; restart preview so tab changes show; log prompt.
 - [x] Sharpen the mountain-trail frames, keep camera and natural scenery moving through the sky exit, verify reverse scrolling on phone/desktop, and strengthen the scroll cue; 24 tests passed.

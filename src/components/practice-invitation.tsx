@@ -44,7 +44,9 @@ export function PracticeInvitation() {
       const saved = node.getAttribute("style");
       restore.push(() => { if (saved === null) node.removeAttribute("style"); else node.setAttribute("style", saved); });
       const borderX = parent.clientLeft, borderY = parent.clientTop;
+      const isChoices = node.classList.contains("mystic-try-choices");
       Object.assign(node.style, { position: "absolute", margin: "0", left: `${newRect.left - newParent.left - borderX}px`, top: `${newRect.top - newParent.top - borderY}px`, width: `${newRect.width}px`, height: `${newRect.height}px` });
+      if (isChoices) node.style.display = "block";
       animations.push(node.animate([
         { transform: `translate(${oldRect.left - oldParent.left - (newRect.left - newParent.left)}px, ${oldRect.top - oldParent.top - (newRect.top - newParent.top)}px)`, width: `${oldRect.width}px` },
         { transform: "translate(0, 0)", width: `${newRect.width}px` },
