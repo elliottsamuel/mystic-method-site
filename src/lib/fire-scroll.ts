@@ -9,6 +9,12 @@ export function fireOpening(scroll: number) {
   return { scale: 1 + .7 * (s * .55 + ease(s) * .45), opacity: 1 - (t * .55 + ease(t) * .45) };
 }
 
+/** A small upward drift, with the lower log bed as the zoom's anchor. */
+export function fireSceneMotion(scroll: number) {
+  const t = clamp(scroll / 3.95);
+  return { scale: 1 + t * 2.6, lift: -4 * t, originY: 64 };
+}
+
 /** Smooth eased arrival slightly below centre, then a constant gentle drift until the signup takes over. */
 export function featuredProject(scrollPx: number, viewport: number) {
   const scroll = scrollPx / viewport;
