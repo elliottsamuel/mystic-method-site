@@ -4,15 +4,15 @@ import { skywritingFrame } from "./skywriting-motion";
 describe("scenic flame playback", () => {
   it("writes once before looping only completed lettering", () => {
     expect(skywritingFrame(0)).toBe(0);
-    expect(skywritingFrame(180 / .032)).toBeCloseTo(180);
-    for (let ms = 5700; ms < 60000; ms += 100) {
+    expect(skywritingFrame(180 / .048)).toBeCloseTo(180);
+    for (let ms = 3800; ms < 60000; ms += 100) {
       expect(skywritingFrame(ms)).toBeGreaterThanOrEqual(180);
       expect(skywritingFrame(ms)).toBeLessThanOrEqual(295);
     }
     expect(skywritingFrame(9000)).not.toBe(skywritingFrame(10000));
   });
   it("turns smoothly without a frame jump at either loop endpoint", () => {
-    const end = (180 + 115) / .032;
+    const end = 180 / .048 + 115 / .032;
     expect(Math.abs(skywritingFrame(end + 16) - skywritingFrame(end))).toBeLessThan(.02);
     expect(Math.abs(skywritingFrame(end - 16) - skywritingFrame(end))).toBeLessThan(.02);
   });
