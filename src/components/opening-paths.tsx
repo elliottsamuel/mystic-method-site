@@ -39,17 +39,37 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
     return () => { removeEventListener("scroll", onScroll); window.clearTimeout(resetTimer); };
   }, []);
   useEffect(() => {
+    let source = "", localUrl = "";
+    let download: AbortController | undefined;
     const resize = () => {
       const video = water.current;
       if (!video) return;
       const portrait = innerWidth <= (root.current?.parentElement?.clientHeight || innerHeight);
       const webm = video.canPlayType("video/webm") !== "";
       const url = (portrait ? (webm ? waterPortraitWebm : waterPortrait) : (webm ? waterLandscapeWebm : waterLandscape)).url;
-      if (video.getAttribute("src") !== url) { video.src = url; video.load(); }
+      if (source === url) return;
+      source = url;
+      download?.abort();
+      if (localUrl) { URL.revokeObjectURL(localUrl); localUrl = ""; }
+      video.preload = "auto";
+      video.src = url;
+      video.load();
+      // Fetch the entire selected clip before the tap, not just the browser's
+      // optional initial preload range. A local blob needs no network at play.
+      const controller = new AbortController();
+      download = controller;
+      void fetch(url, { signal: controller.signal, cache: "force-cache" })
+        .then(response => { if (!response.ok) throw new Error("Water preload failed"); return response.blob(); })
+        .then(blob => {
+          if (controller.signal.aborted || chosen.current) return;
+          localUrl = URL.createObjectURL(blob);
+          video.src = localUrl;
+          video.load();
+        }).catch(() => { /* Native video preload remains available. */ });
     };
     resize();
     addEventListener("resize", resize);
-    return () => removeEventListener("resize", resize);
+    return () => { removeEventListener("resize", resize); download?.abort(); if (localUrl) URL.revokeObjectURL(localUrl); };
   }, []);
   const select = (next: "scenic" | "direct") => {
     if (chosen.current) return;
@@ -72,7 +92,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
     <div className="opening-water ember-opening-media" data-visible={!away && waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
       <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onTimeUpdate={event => {
         const video = event.currentTarget;
-        if (path === "direct" && Number.isFinite(video.duration) && video.currentTime >= video.duration - .9) setPath("landed");
+        if (path === "direct" && video.currentTime >= 3.2) setPath("landed");
       }} onEnded={() => { if (chosen.current) setPath("landed"); }} onError={() => { if (path === "direct") setPath("landed"); }} />
     </div>
     <div className="opening-path-copy">
@@ -87,7 +107,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
         <FlameSkywriting />
         <ArrowDown size={25} strokeWidth={1.5} aria-hidden="true" />
       </div>}
-      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{path === "scenic" ? "The scenic route it is. A little ribbon of flame writes ‘just scroll’ in the air. The mountain trail awaits whenever you’re ready to scroll." : path === "direct" ? "Direct flight, coming right up. Water cascades over the burning letters; the flames surrender to a soft cloud of steam." : path === "landed" ? "A gentle landing. The fire is out. Choose ‘The plane has landed’ to head straight to your invitation to dream bigger." : ""}</span>
+      <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{path === "scenic" ? "The scenic route it is. A little ribbon of flame writes ‘just scroll’ in the air. The mountain trail awaits whenever you’re ready to scroll." : path === "direct" ? "Direct flight, coming right up. Water cascades over the burning letters; the flames surrender to a soft cloud of steam." : path === "landed" ? "A gentle landing. The flames are settling into steam. Choose ‘The plane has landed’ to head straight to your invitation to dream bigger." : ""}</span>
       {path === "landed" && <Button variant="quiet" className="opening-landed" onClick={onLand}><Plane size={17} />The plane has landed<ArrowDown size={17} /></Button>}
     </div>
   </div>;
