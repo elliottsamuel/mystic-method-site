@@ -56,19 +56,24 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
     chosen.current = true;
     setPath(next);
     if (next === "direct" && water.current) {
-      water.current.currentTime = 0;
+      // The hidden clip is already parked at its opening frame; avoid a
+      // redundant seek on tap, which can delay playback on mobile browsers.
+      water.current.playbackRate = 1.25;
       void water.current.play().catch(() => setPath("landed"));
     }
   };
   useEffect(() => {
     if (path !== "direct") return;
     // Preserve a usable arrival even on browsers that cannot decode the clip.
-    const fallback = setTimeout(() => setPath("landed"), 11000);
+    const fallback = setTimeout(() => setPath("landed"), 8000);
     return () => clearTimeout(fallback);
   }, [path]);
   return <div ref={root} className="opening-paths" data-path={path}>
     <div className="opening-water ember-opening-media" data-visible={!away && waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
-      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => { window.setTimeout(() => { if (chosen.current) setPath("landed"); }, 1400); }} onError={() => { if (path === "direct") setPath("landed"); }} />
+      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onTimeUpdate={event => {
+        const video = event.currentTarget;
+        if (path === "direct" && Number.isFinite(video.duration) && video.currentTime >= video.duration - .9) setPath("landed");
+      }} onEnded={() => { if (chosen.current) setPath("landed"); }} onError={() => { if (path === "direct") setPath("landed"); }} />
     </div>
     <div className="opening-path-copy">
       <div key={resets} className="opening-path-choice" data-returning={resets > 0 || undefined} inert={path !== "choose"}>
