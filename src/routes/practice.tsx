@@ -23,7 +23,6 @@ import lakeWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { DictationButton } from "@/components/dictation-button";
-import river from "@/assets/currents-river-loop.webm.asset.json";
 
 export const Route = createFileRoute("/practice")({
   validateSearch: (search: Record<string, unknown>) => ({ area: getPracticeArea(search["area"])?.id }),
@@ -122,7 +121,7 @@ function PracticePage() {
     if (!media) return;
     const reduced = matchMedia("(prefers-reduced-motion: reduce)");
     const update = () => {
-      if (reduced.matches || document.hidden) media.pause();
+      if (reduced.matches || document.hidden || (landscape !== "lake" && landscape !== "river")) media.pause();
       else void media.play().catch(() => {});
     };
     media.playbackRate = .75;
