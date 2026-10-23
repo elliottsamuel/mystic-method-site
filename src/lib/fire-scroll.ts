@@ -12,7 +12,7 @@ export function fireOpening(scroll: number) {
 /** A small upward drift, with the lower log bed as the zoom's anchor. */
 export function fireSceneMotion(scroll: number) {
   const t = clamp(scroll / 3.95);
-  return { scale: 1 + t * 2.6, lift: -4 * t, originY: 64 };
+  return { scale: 1 + t * 2.6, lift: t === 0 ? 0 : -4 * t, originY: 64 };
 }
 
 /** Smooth eased arrival slightly below centre, then a constant gentle drift until the signup takes over. */
