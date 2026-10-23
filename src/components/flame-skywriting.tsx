@@ -30,12 +30,11 @@ export function FlameSkywriting() {
       if (visible && document.visibilityState === "visible") {
         const next = skywritingFrame(elapsed, reduced);
         const frame = Math.floor(next);
-        const samples = reduced ? [{ frame, weight: 1 }] : [
-          { frame: Math.max(0, frame - 1), weight: .2 * (1 - (next - frame)) },
-          { frame, weight: .6 * (1 - (next - frame)) + .2 * (next - frame) },
-          { frame: Math.min(295, frame + 1), weight: .2 * (1 - (next - frame)) + .6 * (next - frame) },
-          { frame: Math.min(295, frame + 2), weight: .2 * (next - frame) },
-        ];
+        // Wide gaussian temporal blend calms the footage's flame flicker.
+        const samples = reduced ? [{ frame, weight: 1 }] : [-4, -3, -2, -1, 0, 1, 2, 3, 4].map(offset => {
+          const distance = offset - (next - frame);
+          return { frame: Math.min(295, Math.max(0, frame + offset)), weight: Math.exp(-(distance * distance) / 8) };
+        }).map((sample, _, all) => ({ ...sample, weight: sample.weight / all.reduce((sum, item) => sum + item.weight, 0) }));
         if (samples.every(sample => images[Math.floor(sample.frame / 20)]?.naturalWidth)) {
           context.clearRect(0, 0, WIDTH, HEIGHT);
           // Sum premultiplied samples instead of stacking translucent frames:
