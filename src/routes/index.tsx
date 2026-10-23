@@ -160,7 +160,7 @@ function FireHome() {
       spritePlayer?.update(motion.trailProgress);
       skyVisible = motion.sky > .001;
       if (skyVisible && skyVideo.current?.paused) play(skyVideo.current);
-      else if (!skyVisible) skyVideo.current?.pause();
+      else if (!skyVisible && !skyVideo.current?.dataset["practiceHandoff"]) skyVideo.current?.pause();
       paintPlayer?.update(motion.paintProgress);
       el.style.setProperty("--paint-dark", String(motion.paintDark));
       const s = el.style;
