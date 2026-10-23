@@ -30,14 +30,14 @@ export function startTabPhraseCycle(box: HTMLElement, slots: [HTMLElement, HTMLE
   slots[1].textContent = "";
   slots[1].style.opacity = "0";
   // While the tab is hidden nothing can be measured, so fall back to natural width.
-  const settleWidth = () => { box.style.width = box.offsetParent ? `${Math.ceil(slots[front].getBoundingClientRect().width)}px` : ""; };
+  const settleWidth = () => { box.style.width = box.offsetParent ? `${Math.ceil(slots[front]!.getBoundingClientRect().width)}px` : ""; };
   settleWidth();
   void document.fonts?.ready.then(settleWidth);
 
   const swap = () => {
     step += 1;
-    const out = slots[front];
-    const into = slots[1 - front];
+    const out = slots[front]!;
+    const into = slots[1 - front]!;
     into.textContent = tabPhraseAt(step);
     // Skip motion while the tab is hidden; keep the sequence moving.
     if (!box.offsetParent) { out.style.opacity = "0"; into.style.opacity = "1"; front = 1 - front; settleWidth(); return; }
