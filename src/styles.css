@@ -821,7 +821,7 @@
 .mystic-practice-invitation h2 { font-size: clamp(1.9rem, 5.4vw, 2.3rem); line-height: 1.16; color: var(--invitation-ink); margin-bottom: 1rem; }
 .mystic-try-question { margin: 0 0 1.1rem; font: 500 .95rem/1.4 var(--font-sans); }
 .mystic-try-choices { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem; margin-bottom: 1.25rem; }
-.mystic-try-check { display: inline-flex; width: 0; flex: 0 0 auto; overflow: hidden; opacity: 0; transform: scale(.4); transition: width .28s ease, margin .28s ease, opacity .2s ease, transform .28s cubic-bezier(.3,1.5,.5,1); }
+.mystic-try-check { display: inline-flex; width: 0; flex: 0 0 auto; overflow: hidden; opacity: 0; transform: scale(.4); transition: opacity .28s ease, transform .28s ease; }
 .mystic-try-check svg { flex-shrink: 0; }
 .mystic-try-pill[aria-pressed="true"] .mystic-try-check { width: 14px; margin-right: 6px; opacity: 1; transform: scale(1); }
 .mystic-practice-invitation .mystic-try-pill { transition: background-color .25s ease, color .25s ease, border-color .25s ease; }

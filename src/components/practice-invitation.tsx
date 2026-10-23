@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -9,37 +9,59 @@ export function PracticeInvitation() {
   const navigate = useNavigate();
   const area = getPracticeArea(selected);
   const card = useRef<HTMLDivElement>(null);
-  const watch = useRef(0);
+  const before = useRef<Map<HTMLElement, DOMRect> | undefined>(undefined);
+  const stop = useRef<(() => void) | undefined>(undefined);
+  useEffect(() => () => stop.current?.(), []);
   const choose = (id: PracticeArea) => {
-    setSelected(id);
+    if (selected === id) return;
     const el = card.current;
-    if (!el || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    // The checkmark grows over a few frames, so a pill can wrap to a new row
-    // mid-transition. Watch layout briefly and glide any jump that happens.
-    cancelAnimationFrame(watch.current);
-    const ease = { duration: 420, easing: "cubic-bezier(.22, 1, .36, 1)" };
-    const pills = [...el.querySelectorAll<HTMLElement>(".mystic-try-pill")];
-    const spot = (pill: HTMLElement) => ({ x: pill.offsetLeft, y: pill.offsetTop });
-    const natural = () => { const last = el.lastElementChild as HTMLElement; return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom); };
-    let spots = pills.map(spot);
-    let height = natural();
-    let shown = el.getBoundingClientRect().height;
-    const until = performance.now() + 500;
-    const tick = () => {
-      pills.forEach((pill, i) => {
-        const now = spot(pill), was = spots[i]!;
-        const dx = was.x - now.x, dy = was.y - now.y;
-        if (Math.abs(dy) > 1) pill.animate([{ transform: `translate(${dx}px, ${dy}px)` }, { transform: "none" }], ease);
-        spots[i] = now;
-      });
-      const next = natural();
-      if (Math.abs(next - height) > 1) { const from = shown; el.getAnimations().forEach(a => a.cancel()); const to = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], ease); }
-      height = next;
-      shown = el.getBoundingClientRect().height;
-      if (performance.now() < until) watch.current = requestAnimationFrame(tick);
-    };
-    watch.current = requestAnimationFrame(tick);
+    if (el && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      before.current = new Map([el, ...el.querySelectorAll<HTMLElement>("h2, .mystic-try-choices, .mystic-try-pill, .mystic-try-continue")].map(node => [node, node.getBoundingClientRect()]));
+    }
+    stop.current?.();
+    setSelected(id);
   };
+  useLayoutEffect(() => {
+    const el = card.current;
+    const previous = before.current;
+    before.current = undefined;
+    const oldCard = el && previous?.get(el);
+    if (!el || !previous || !oldCard) return;
+    // Measure the final wrap once, before paint. Pin the layout while every
+    // element moves on the same clock; no growing-width reflows mid-animation.
+    const elements = [...previous.keys()].filter(node => node !== el);
+    const final = new Map(elements.map(node => [node, node.getBoundingClientRect()]));
+    const newCard = el.getBoundingClientRect();
+    const options = { duration: 280, easing: "ease", fill: "both" as const };
+    const animations: Animation[] = [];
+    const restore: (() => void)[] = [];
+    for (const node of elements) {
+      const oldRect = previous.get(node), newRect = final.get(node);
+      const parent = node.parentElement;
+      if (!oldRect || !newRect || !parent) continue;
+      const oldParent = previous.get(parent) ?? oldCard;
+      const newParent = final.get(parent) ?? newCard;
+      const saved = node.getAttribute("style");
+      restore.push(() => { if (saved === null) node.removeAttribute("style"); else node.setAttribute("style", saved); });
+      const borderX = parent.clientLeft, borderY = parent.clientTop;
+      Object.assign(node.style, { position: "absolute", margin: "0", left: `${newRect.left - newParent.left - borderX}px`, top: `${newRect.top - newParent.top - borderY}px`, width: `${newRect.width}px`, height: `${newRect.height}px` });
+      animations.push(node.animate([
+        { transform: `translate(${oldRect.left - oldParent.left - (newRect.left - newParent.left)}px, ${oldRect.top - oldParent.top - (newRect.top - newParent.top)}px)`, width: `${oldRect.width}px` },
+        { transform: "translate(0, 0)", width: `${newRect.width}px` },
+      ], options));
+    }
+    animations.push(el.animate([{ height: `${oldCard.height}px` }, { height: `${newCard.height}px` }], options));
+    let finished = false;
+    const cleanup = () => {
+      if (finished) return;
+      finished = true;
+      animations.forEach(animation => animation.cancel());
+      restore.forEach(reset => reset());
+      stop.current = undefined;
+    };
+    stop.current = cleanup;
+    void Promise.all(animations.map(animation => animation.finished)).then(cleanup, () => {});
+  }, [selected]);
   return <section className="mystic-relax" id="try-mystic-method" tabIndex={-1} aria-labelledby="try-title">
     <div ref={card} className="mystic-relax-card mystic-practice-invitation">
       <h2 id="try-title">What’s an area of your life where you want more?</h2>

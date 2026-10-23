@@ -9,6 +9,8 @@
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
 
+- Animate invitation selection from one pre-change and one final layout measurement over the checkmark duration, pinning child positions until completion; growing checkmark widths must not trigger repeated wrap/restart animations.
+
 - Keep Social Content as a lightweight full-screen stained-glass environment made from six broad angular CSS panes with restrained shared texture; do not use rendered glass-piece images or floating inner panes.
 - Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with tactile translucent glass, visible overlap mixing, and paper-like choice controls.
 - Reassemble the same six glass panes into a distinct palette when a focus choice changes; on close, pull each pane rapidly through its nearest side edge with no crossing or full-field overlay.
