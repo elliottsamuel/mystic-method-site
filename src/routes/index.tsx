@@ -5,12 +5,12 @@ import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
 import { OpeningPaths } from "@/components/opening-paths";
 import river from "@/assets/currents-river-loop.webm.asset.json";
-import fireTall from "@/assets/burning-stack-portrait.webm.asset.json";
-import fireTallMp4 from "@/assets/burning-stack-portrait.mp4.asset.json";
-import fire from "@/assets/burning-stack-landscape.webm.asset.json";
-import fireMp4 from "@/assets/burning-stack-landscape.mp4.asset.json";
-import firePoster from "@/assets/burning-stack-portrait.jpg";
-import emberGround from "@/assets/opening-ember-ground.jpg";
+import fireTall from "@/assets/fullfire-loop-portrait-compatible.mp4.asset.json";
+import fire from "@/assets/fullfire-loop-landscape-compatible.mp4.asset.json";
+import fireTallWebm from "@/assets/fullfire-loop-portrait.webm.asset.json";
+import fireWebm from "@/assets/fullfire-loop-landscape.webm.asset.json";
+import firePoster from "@/assets/fullfire-frame-portrait.jpg";
+import firePosterWide from "@/assets/fullfire-frame-landscape.jpg";
 import { openingTabVisible } from "@/lib/opening-tab";
 import trailLandscapeSprite from "@/assets/mystic-mountain-motion-landscape.json";
 import paintLandscapeSprite from "@/assets/mystic-paint-sprite-landscape.json";
@@ -78,7 +78,7 @@ function FireHome() {
     const video = fireVideo.current;
     if (!video || fireNeedsWebm.current) return;
     fireNeedsWebm.current = true;
-    video.src = window.innerWidth <= (scene.current?.clientHeight || window.innerHeight) ? fireTall.url : fire.url;
+    video.src = window.innerWidth <= (scene.current?.clientHeight || window.innerHeight) ? fireTallWebm.url : fireWebm.url;
     video.load();
     if (!matchMedia("(prefers-reduced-motion: reduce)").matches) void video.play().catch(() => {});
   };
@@ -253,8 +253,9 @@ function FireHome() {
       const openingFire = fireVideo.current;
       if (openingFire) {
         const portrait = window.innerWidth <= viewport;
-        const mp4 = !fireNeedsWebm.current && openingFire.canPlayType("video/webm") === "";
-        const asset = portrait ? (mp4 ? fireTallMp4 : fireTall) : (mp4 ? fireMp4 : fire);
+        const webm = fireNeedsWebm.current || openingFire.canPlayType("video/webm") !== "";
+        const asset = portrait ? (webm ? fireTallWebm : fireTall) : (webm ? fireWebm : fire);
+        openingFire.poster = portrait ? firePoster : firePosterWide;
         if (openingFire.getAttribute("src") !== asset.url) {
           openingFire.src = asset.url;
           openingFire.load();
@@ -345,7 +346,7 @@ function FireHome() {
         <p>That’s the show. Thanks for imagining it with us. Below you’ll find our featured project and a chance to try The Mystic Method on something in your own life.</p>
       </section>
       <div className="ember-scene" ref={scene}>
-        <div className="ember-fire ember-burning" aria-hidden="true"><img className="ember-ground" src={emberGround} width={1440} height={1024} alt="" /><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
+        <div className="ember-fire ember-burning" aria-hidden="true"><div className="ember-opening-media"><video ref={fireVideo} muted loop playsInline autoPlay preload="auto" poster={firePoster} onError={recoverFirePlayback} /></div></div>
         <div className="ember-black" aria-hidden="true" />
         <section className="ember-opening" aria-label="The Mystic Method">
           <h1><span className="sr-only">The Mystic Method</span></h1>
