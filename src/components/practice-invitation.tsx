@@ -23,6 +23,7 @@ export function PracticeInvitation() {
     const natural = () => { const last = el.lastElementChild as HTMLElement; return last.offsetTop + last.offsetHeight + parseFloat(getComputedStyle(el).paddingBottom); };
     let spots = pills.map(spot);
     let height = natural();
+    let shown = el.getBoundingClientRect().height;
     const until = performance.now() + 500;
     const tick = () => {
       pills.forEach((pill, i) => {
@@ -32,8 +33,9 @@ export function PracticeInvitation() {
         spots[i] = now;
       });
       const next = natural();
-      if (Math.abs(next - height) > 1) { const from = el.getBoundingClientRect().height; el.getAnimations().forEach(a => a.cancel()); const to = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], ease); }
+      if (Math.abs(next - height) > 1) { const from = shown; el.getAnimations().forEach(a => a.cancel()); const to = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], ease); }
       height = next;
+      shown = el.getBoundingClientRect().height;
       if (performance.now() < until) watch.current = requestAnimationFrame(tick);
     };
     watch.current = requestAnimationFrame(tick);
