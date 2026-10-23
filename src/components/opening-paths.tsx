@@ -63,12 +63,12 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
   useEffect(() => {
     if (path !== "direct") return;
     // Preserve a usable arrival even on browsers that cannot decode the clip.
-    const fallback = setTimeout(() => setPath("landed"), 8000);
+    const fallback = setTimeout(() => setPath("landed"), 11000);
     return () => clearTimeout(fallback);
   }, [path]);
   return <div ref={root} className="opening-paths" data-path={path}>
     <div className="opening-water ember-opening-media" data-visible={!away && waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
-      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => setPath("landed")} onError={() => { if (path === "direct") setPath("landed"); }} />
+      <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => { window.setTimeout(() => { if (chosen.current) setPath("landed"); }, 1400); }} onError={() => { if (path === "direct") setPath("landed"); }} />
     </div>
     <div className="opening-path-copy">
       <div key={resets} className="opening-path-choice" data-returning={resets > 0 || undefined} inert={path !== "choose"}>
