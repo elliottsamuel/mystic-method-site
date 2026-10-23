@@ -38,6 +38,39 @@ export type Database = {
         }
         Relationships: []
       }
+      site_events: {
+        Row: {
+          created_at: string
+          device: string | null
+          event_name: string
+          id: string
+          path: string | null
+          properties: Json
+          referrer: string | null
+          session_id: string
+        }
+        Insert: {
+          created_at?: string
+          device?: string | null
+          event_name: string
+          id?: string
+          path?: string | null
+          properties?: Json
+          referrer?: string | null
+          session_id: string
+        }
+        Update: {
+          created_at?: string
+          device?: string | null
+          event_name?: string
+          id?: string
+          path?: string | null
+          properties?: Json
+          referrer?: string | null
+          session_id?: string
+        }
+        Relationships: []
+      }
       waitlist_signups: {
         Row: {
           created_at: string

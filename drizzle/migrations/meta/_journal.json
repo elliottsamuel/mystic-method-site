@@ -15,6 +15,13 @@
       "when": 1790496191543,
       "tag": "0001_create_show_contestant_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1792792101436,
+      "tag": "0002_site_events",
+      "breakpoints": true
     }
   ]
 }
