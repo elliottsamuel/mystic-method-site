@@ -56,17 +56,19 @@ export function startTabPhraseCycle(box: HTMLElement, slots: [HTMLElement, HTMLE
     track(into.animate([{ opacity: 0, transform: `translate3d(0,${travel},0)` }, { opacity: 1, transform: "translate3d(0,0,0)" }], { duration: calm ? 300 : SWAP_MS, easing: EASE }));
     if (!calm && Math.abs(from - to) > 0.5) track(box.animate([{ width: `${from}px` }, { width: `${to}px` }], { duration: SWAP_MS, easing: EASE }));
 
-    // A little jiggle on the arrow each time the call to action returns.
+    // A stronger rotation jiggle on the arrow each time the call to action returns.
     if (arrow && !calm && step % 2 === 0) {
       track(arrow.animate([
-        { transform: "translateY(0) rotate(0deg)" },
-        { transform: "translateY(2px) rotate(-9deg)", offset: .18 },
-        { transform: "translateY(-1px) rotate(8deg)", offset: .36 },
-        { transform: "translateY(2px) rotate(-6deg)", offset: .54 },
-        { transform: "translateY(0) rotate(3deg)", offset: .72 },
-        { transform: "translateY(1px) rotate(-1deg)", offset: .86 },
-        { transform: "translateY(0) rotate(0deg)" },
-      ], { duration: 900, delay: SWAP_MS, easing: "ease-in-out" }));
+        { transform: "rotate(0deg)" },
+        { transform: "rotate(-26deg)", offset: .1 },
+        { transform: "rotate(22deg)", offset: .24 },
+        { transform: "rotate(-18deg)", offset: .38 },
+        { transform: "rotate(14deg)", offset: .52 },
+        { transform: "rotate(-10deg)", offset: .66 },
+        { transform: "rotate(6deg)", offset: .8 },
+        { transform: "rotate(-3deg)", offset: .9 },
+        { transform: "rotate(0deg)" },
+      ], { duration: 1200, delay: SWAP_MS, easing: "ease-in-out" }));
     }
   };
 
