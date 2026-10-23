@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Plane, Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlameSkywriting } from "@/components/flame-skywriting";
-import waterPortrait from "@/assets/fullfire-water-portrait-compatible.mp4.asset.json";
+import waterPortrait from "@/assets/fullfire-clean-water-portrait-compatible.mp4.asset.json";
 import waterLandscape from "@/assets/fullfire-water-landscape-compatible.mp4.asset.json";
-import waterPortraitWebm from "@/assets/fullfire-water-portrait.webm.asset.json";
+import waterPortraitWebm from "@/assets/fullfire-clean-water-portrait.webm.asset.json";
 import waterLandscapeWebm from "@/assets/fullfire-water-landscape.webm.asset.json";
 
 export function OpeningPaths({ onLand }: { onLand: () => void }) {
@@ -13,6 +13,22 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const water = useRef<HTMLVideoElement>(null);
   const chosen = useRef(false);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    // Leaving the top hides the water (flames return); coming back resets the choice.
+    let left = false;
+    const onScroll = () => {
+      const y = scrollY;
+      if (y > 40 && !left) { left = true; setAway(true); }
+      else if (y <= 2 && left) {
+        left = false; setAway(false);
+        chosen.current = false; setWaterReady(false); setPath("choose");
+        const video = water.current; if (video) { video.pause(); video.currentTime = 0; }
+      }
+    };
+    addEventListener("scroll", onScroll, { passive: true });
+    return () => removeEventListener("scroll", onScroll);
+  }, []);
   useEffect(() => {
     const resize = () => {
       const video = water.current;
@@ -42,7 +58,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
     return () => clearTimeout(fallback);
   }, [path]);
   return <div ref={root} className="opening-paths" data-path={path}>
-    <div className="opening-water ember-opening-media" data-visible={waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
+    <div className="opening-water ember-opening-media" data-visible={!away && waterReady && (path === "direct" || path === "landed")} aria-hidden="true">
       <video ref={water} muted playsInline preload="auto" onPlaying={() => setWaterReady(true)} onEnded={() => setPath("landed")} onError={() => { if (path === "direct") setPath("landed"); }} />
     </div>
     <div className="opening-path-copy">
