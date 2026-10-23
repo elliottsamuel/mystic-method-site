@@ -147,24 +147,32 @@ function PracticePage() {
     return () => { live = false; };
   }, [ready, storageKey, step]);
 
-  const go = (next: number) => {
+  const go = (next: number, prepare?: () => void) => {
     if (leaving) return;
+    if (document.activeElement instanceof HTMLElement) document.activeElement.blur();
     setError(""); setLeaving(true);
     transitionTimer.current = setTimeout(() => {
-      setStep(next); setLeaving(false);
-      window.scrollTo({ top: 0, behavior: "instant" });
-      requestAnimationFrame(() => heading.current?.focus({ preventScroll: true }));
+      prepare?.();
+      setStep(next);
     }, matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 220);
   };
+  // Reset only while the old copy is invisible, before the destination paints.
+  useLayoutEffect(() => {
+    window.scrollTo({ top: 0, behavior: "instant" });
+    setLeaving(false);
+  }, [step]);
+  useEffect(() => {
+    if (textReady && !leaving) heading.current?.focus({ preventScroll: true });
+  }, [step, textReady, leaving]);
   const finishAnswer = (skip = false) => {
     if (!current) return;
     const result = skip ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
     setSkipped(prev => skip ? [...new Set([...prev, current.key])] : prev.filter(key => key !== current.key));
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
-    if (current.key === "feeling" || current.key === "present") setReflection(undefined);
-    if (editing) { setEditing(false); go(practiceFrames.length); }
-    else go(step + 1);
+    const prepare = () => { if (current.key === "feeling" || current.key === "present") setReflection(undefined); };
+    if (editing) { setEditing(false); go(practiceFrames.length, prepare); }
+    else go(step + 1, prepare);
   };
   const advance = (event: FormEvent) => {
     event.preventDefault();
@@ -192,15 +200,19 @@ function PracticePage() {
   };
 
   return <div className={`practice-world${leaving ? " practice-is-leaving" : ""}`}>
-    <div className="practice-landscape" key={landscape} aria-hidden="true">
-      <img src={landscape === "trail" ? trail.url : landscape === "sky" ? sky.url : lakePoster.url} alt="" />
-      {(landscape === "lake" || landscape === "river") && <video key={landscape} ref={video} muted loop playsInline preload="auto" poster={lakePoster.url}>
-        {landscape === "lake" ? <><source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" /></> : <source src={river.url} type="video/webm" />}
-      </video>}
+    <div className="practice-landscape practice-landscape-persistent" aria-hidden="true">
+      <img className={`practice-scene-layer${landscape === "trail" ? " is-active" : ""}`} src={trail.url} alt="" />
+      <img className={`practice-scene-layer${landscape === "sky" ? " is-active" : ""}`} src={sky.url} alt="" />
+      <div className={`practice-scene-layer${landscape === "lake" || landscape === "river" ? " is-active" : ""}`}>
+        <img src={lakePoster.url} alt="" />
+        <video ref={video} muted loop playsInline preload="auto" poster={lakePoster.url}>
+          <source src={lakeMp4.url} type="video/mp4" /><source src={lakeWebm.url} type="video/webm" />
+        </video>
+      </div>
     </div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {!textReady ? <PracticeLoading label="Preparing your next page" /> : showRelationship ? <div className="practice-page" key="relationship">
+      {!textReady ? <div className="practice-page" key="loading"><PracticeLoading label="Preparing your next page" /></div> : showRelationship ? <div className="practice-page" key="relationship">
         <h1 tabIndex={-1} ref={heading}>Who is the relationship with?</h1>
         <div className="practice-relationship-choices" role="group" aria-label="Relationship with">
           {relationshipChoices.map(choice => <Button key={choice} variant="quiet" className="practice-relationship-pill" aria-pressed={relationship === choice} onClick={() => { setRelationship(choice); }}><span className="practice-relationship-check" aria-hidden="true"><Check size={14} /></span>{choice}</Button>)}
