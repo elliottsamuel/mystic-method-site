@@ -4,6 +4,7 @@ import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { canStartPractice, getPracticeArea, practiceAreas, type PracticeArea } from "@/lib/practice-areas";
 import { enterPractice } from "@/lib/practice-transition";
+import { track } from "@/lib/track";
 
 export function PracticeInvitation() {
   const [selected, setSelected] = useState<PracticeArea>();
@@ -70,6 +71,7 @@ export function PracticeInvitation() {
   }, [selected]);
   const proceed = () => {
     if (!area || continuingRef.current) return;
+    track("practice_continue", { area: area.id });
     continuingRef.current = true;
     stop.current?.();
     setContinuing(true);
