@@ -2,10 +2,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Plane, Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlameSkywriting } from "@/components/flame-skywriting";
-import waterPortrait from "@/assets/burning-extinguished-compatible-portrait.mp4.asset.json";
-import waterLandscape from "@/assets/burning-extinguished-compatible-landscape.mp4.asset.json";
-import waterPortraitWebm from "@/assets/burning-extinguished-portrait.webm.asset.json";
-import waterLandscapeWebm from "@/assets/burning-extinguished-landscape.webm.asset.json";
+import waterPortrait from "@/assets/fullfire-water-portrait-compatible.mp4.asset.json";
+import waterLandscape from "@/assets/fullfire-water-landscape-compatible.mp4.asset.json";
 
 export function OpeningPaths({ onLand }: { onLand: () => void }) {
   const [path, setPath] = useState<"choose" | "scenic" | "direct" | "landed">("choose");
@@ -18,8 +16,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
       const video = water.current;
       if (!video) return;
       const portrait = innerWidth <= (root.current?.parentElement?.clientHeight || innerHeight);
-      const webm = video.canPlayType("video/webm") !== "";
-      const url = (portrait ? (webm ? waterPortraitWebm : waterPortrait) : (webm ? waterLandscapeWebm : waterLandscape)).url;
+      const url = (portrait ? waterPortrait : waterLandscape).url;
       if (video.getAttribute("src") !== url) { video.src = url; video.load(); }
     };
     resize();
