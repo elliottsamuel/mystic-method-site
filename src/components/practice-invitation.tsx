@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
-import { ArrowRight, Check, LoaderCircle } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { canStartPractice, getPracticeArea, practiceAreas, type PracticeArea } from "@/lib/practice-areas";
 
@@ -73,7 +73,7 @@ export function PracticeInvitation() {
     setContinuing(true);
     try { sessionStorage.setItem("mystic-return-to-invitation", "yes"); } catch { /* Optional return marker. */ }
     requestAnimationFrame(() => {
-      void navigate({ to: "/practice", search: { area: area.id } }).catch(() => {
+      void navigate({ to: "/practice", search: { area: area.id }, resetScroll: false }).catch(() => {
         continuingRef.current = false;
         setContinuing(false);
       });
@@ -86,7 +86,7 @@ export function PracticeInvitation() {
         {practiceAreas.map(choice => <Button key={choice.id} variant="quiet" type="button" className="mystic-try-pill" aria-pressed={selected === choice.id} onClick={() => choose(choice.id)}><span className="mystic-try-check" aria-hidden="true"><Check size={14} /></span>{choice.label}</Button>)}
       </div>
       
-      <Button className="mystic-try-continue" disabled={!canStartPractice(selected) || continuing} aria-busy={continuing} onClick={proceed}>Continue<span className="mystic-continue-icon" aria-hidden="true">{continuing ? <LoaderCircle size={17} className="mystic-continue-spinner" /> : <ArrowRight size={17} />}</span></Button>
+      <Button className="mystic-try-continue" disabled={!canStartPractice(selected) || continuing} aria-busy={continuing} onClick={proceed}>Continue<span className="mystic-continue-icon" aria-hidden="true">{continuing ? <span className="mystic-continue-spinner" /> : <ArrowRight size={17} />}</span></Button>
     </div>
   </section>;
 }
