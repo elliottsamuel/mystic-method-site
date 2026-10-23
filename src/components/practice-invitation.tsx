@@ -32,7 +32,7 @@ export function PracticeInvitation() {
         spots[i] = now;
       });
       const next = natural();
-      if (Math.abs(next - height) > 1) { const from = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${from + next - height}px`, overflow: "hidden" }], ease); }
+      if (Math.abs(next - height) > 1) { const from = el.getBoundingClientRect().height; el.getAnimations().forEach(a => a.cancel()); const to = el.getBoundingClientRect().height; el.animate([{ height: `${from}px`, overflow: "hidden" }, { height: `${to}px`, overflow: "hidden" }], ease); }
       height = next;
       if (performance.now() < until) watch.current = requestAnimationFrame(tick);
     };
