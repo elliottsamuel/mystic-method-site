@@ -1,3 +1,4 @@
+import { track } from "@/lib/track";
 import { useEffect, useRef, useState } from "react";
 import { ArrowDown, Plane, Route } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -75,6 +76,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
     if (chosen.current) return;
     chosen.current = true;
     setPath(next);
+    track("path_selected", { path: next });
     if (next === "direct" && water.current) {
       // The hidden clip is already parked at its opening frame; avoid a
       // redundant seek on tap, which can delay playback on mobile browsers.
@@ -108,7 +110,7 @@ export function OpeningPaths({ onLand }: { onLand: () => void }) {
         <ArrowDown size={25} strokeWidth={1.5} aria-hidden="true" />
       </div>}
       <span className="sr-only" role="status" aria-live="polite" aria-atomic="true">{path === "scenic" ? "The scenic route it is. A little ribbon of flame writes ‘just scroll’ in the air. The mountain trail awaits whenever you’re ready to scroll." : path === "direct" ? "Direct flight, coming right up. Water cascades over the burning letters; the flames surrender to a soft cloud of steam." : path === "landed" ? "A gentle landing. The flames are settling into steam. Choose ‘The plane has landed’ to head straight to your invitation to dream bigger." : ""}</span>
-      {path === "landed" && <Button variant="quiet" className="opening-landed" onClick={onLand}><Plane size={17} />The plane has landed<ArrowDown size={17} /></Button>}
+      {path === "landed" && <Button variant="quiet" className="opening-landed" onClick={() => { track("plane_landed_tap"); onLand(); }}><Plane size={17} />The plane has landed<ArrowDown size={17} /></Button>}
     </div>
   </div>;
 }

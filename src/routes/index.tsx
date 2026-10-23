@@ -1,3 +1,4 @@
+import { track } from "@/lib/track";
 import { createFileRoute, Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, X } from "lucide-react";
@@ -150,6 +151,7 @@ function FireHome() {
       if (!el || !w) return;
       const scroll = Math.max(0, -w.getBoundingClientRect().top / viewport);
       const motion = homepageJourney(scroll, viewport);
+      for (const m of [1, 4, 8, 12, 16, HOMEPAGE_SCROLL_LENGTH - .3]) if (scroll >= m) track("scroll_depth", { screens: Math.round(m) }, true);
       if (tryTab.current) {
         const exiting = !openingTabVisible(scroll, motion.project.signup);
         tryTab.current.dataset["exiting"] = String(exiting);
@@ -324,7 +326,7 @@ function FireHome() {
   }, []);
 
   return <>
-    <Button ref={tryTab} variant="quiet" className="ember-try-tab" data-exiting="true" inert aria-label={TAB_CTA} onClick={() => jumpToInvitation(true)}><TryTabLabel /></Button>
+    <Button ref={tryTab} variant="quiet" className="ember-try-tab" data-exiting="true" inert aria-label={TAB_CTA} onClick={() => { track("try_tab_tap"); jumpToInvitation(true); }}><TryTabLabel /></Button>
     <main className="ember-home" ref={wrap}>
       <a className="mystic-skip" href="#try-mystic-method" onClick={(e) => { e.preventDefault(); jumpToInvitation(); }}>Skip to Try The Mystic Method</a>
       <section className="sr-only" aria-labelledby="described-title">
