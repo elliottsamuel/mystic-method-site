@@ -5,10 +5,10 @@ import { Button } from "@/components/ui/button";
 import { PracticeInvitation } from "@/components/practice-invitation";
 import { OpeningPaths } from "@/components/opening-paths";
 import river from "@/assets/currents-river-loop.webm.asset.json";
-import fireTall from "@/assets/fullfire-loop-portrait-compatible.mp4.asset.json";
-import fire from "@/assets/fullfire-loop-landscape-compatible.mp4.asset.json";
-import fireTallWebm from "@/assets/fullfire-loop-portrait.webm.asset.json";
-import fireWebm from "@/assets/fullfire-loop-landscape.webm.asset.json";
+import fireTall from "@/assets/fullfire-single-the-smooth.mp4.asset.json";
+import fire from "@/assets/fullfire-seamless-landscape.mp4.asset.json";
+import fireTallWebm from "@/assets/fullfire-single-the-smooth.webm.asset.json";
+import fireWebm from "@/assets/fullfire-seamless-landscape.webm.asset.json";
 import firePoster from "@/assets/fullfire-frame-portrait.jpg";
 import firePosterWide from "@/assets/fullfire-frame-landscape.jpg";
 import { openingTabVisible } from "@/lib/opening-tab";
@@ -24,7 +24,7 @@ import skyLandscapePoster from "@/assets/mystic-prairie-loop-landscape.jpg.asset
 import skyPortraitPoster from "@/assets/mystic-prairie-loop-portrait.jpg.asset.json";
 import gustSprite from "@/assets/mystic-gust-sprite.json";
 import { createTrailSprite } from "@/lib/trail-sprite";
-import { HOMEPAGE_SCROLL_LENGTH, homepageJourney } from "@/lib/fire-scroll";
+import { HOMEPAGE_SCROLL_LENGTH, homepageJourney, fireSceneMotion } from "@/lib/fire-scroll";
 import { credentialsAssembly } from "@/lib/credentials-motion";
 import { startTabPhraseCycle, TAB_CTA } from "@/lib/tab-phrase-cycle";
 
@@ -167,7 +167,9 @@ function FireHome() {
       paintPlayer?.update(motion.paintProgress);
       el.style.setProperty("--paint-dark", String(motion.paintDark));
       const s = el.style;
-      s.setProperty("--fire-scale", String(1 + clamp(scroll / 3.95) * 2.6));
+      const fireMotion = fireSceneMotion(scroll);
+      s.setProperty("--fire-scale", String(fireMotion.scale));
+      s.setProperty("--fire-lift", `${fireMotion.lift}%`);
       // Ghosted behind the quote, then fully gone exactly as the trail arrives.
       s.setProperty("--fire-dark", String(clamp((scroll - .05) / 1.6) * .82 + clamp((scroll - 3.35) / .6) * .18));
       s.setProperty("--logo", String(motion.opening.opacity));
