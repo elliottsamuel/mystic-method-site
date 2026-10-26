@@ -56,6 +56,7 @@ function RelaxPage() {
   return (
     <main className="relax-page" ref={page}>
       <PrepMeditationMessage />
+      <Link className="relax-prep-toast" to="/callprep">Tap here for information about preparing for a Mystic Method call.</Link>
       <div className="relax-bg" aria-hidden="true">
         <video className="relax-pond-portrait" muted loop playsInline autoPlay preload="auto" poster={waterPoster.url}><source src={waterWebm.url} type="video/webm" /><source src={water.url} type="video/mp4" /></video>
         <video className="relax-pond-landscape" muted loop playsInline autoPlay preload="auto" poster={widePoster.url}><source src={wideWebm.url} type="video/webm" /><source src={wideWater.url} type="video/mp4" /></video>
