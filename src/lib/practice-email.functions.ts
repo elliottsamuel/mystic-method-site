@@ -30,6 +30,14 @@ export const sendPracticeWelcome = createServerFn({ method: "POST" })
         templateData: { toward: data.toward, goal: data.goal, feeling: data.feeling, present: data.present },
         idempotencyKey: `practice-welcome-${row.id}`,
       });
+      // Until today's call starts (10 AM Pacific, Oct 26 2026), follow up with the call prep page.
+      if (result.sent && Date.now() < Date.parse("2026-10-26T17:00:00Z")) {
+        try {
+          await sendTemplateEmail("call-prep-reminder", email, { idempotencyKey: `call-prep-reminder-${row.id}` });
+        } catch (error) {
+          console.error("call prep reminder failed", error);
+        }
+      }
       return { sent: result.sent };
     } catch (error) {
       console.error("practice welcome email failed", error);
