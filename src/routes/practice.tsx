@@ -1,4 +1,4 @@
-import { track } from "@/lib/track";
+import { optOutIfOwner, track } from "@/lib/track";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import type React from "react";
