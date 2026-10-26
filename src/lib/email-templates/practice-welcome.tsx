@@ -55,4 +55,3 @@ const label = { fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercas
 const answer = { fontSize: '16px', lineHeight: '1.5', margin: 0, whiteSpace: 'pre-wrap' as const }
 const hr = { borderColor: '#eee3cf', margin: '24px 0' }
 const button = { backgroundColor: '#ED248E', color: '#ffffff', borderRadius: '999px', padding: '14px 24px', fontSize: '16px', fontFamily: 'Arial, sans-serif', fontWeight: 700, textDecoration: 'none' }
-const footer = { fontSize: '15px', lineHeight: '1.6', marginTop: '28px', color: '#5c5247' }
