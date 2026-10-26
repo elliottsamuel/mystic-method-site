@@ -195,3 +195,7 @@
 .practice-skip-dialog p { color: var(--skip-ink); line-height: 1.6; }
 .practice-skip-dialog button { background: var(--skip-paper); color: var(--skip-ink); }
 .practice-skip-dialog button:last-child { background: var(--brand-pink); color: var(--skip-paper); }
+.practice-note form { display: grid; gap: 12px; }
+.practice-note textarea { width: 100%; padding: 14px 16px; border-radius: 4px; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); background: color-mix(in oklab, var(--practice-white) 85%, transparent); color: inherit; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
+.practice-note button { justify-self: start; }
+.practice-note button:disabled { opacity: .55; }

@@ -22,6 +22,13 @@
       "when": 1792792101436,
       "tag": "0002_site_events",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1792974079986,
+      "tag": "0003_experience_notes",
+      "breakpoints": true
     }
   ]
 }

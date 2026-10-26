@@ -9,6 +9,7 @@ import tornEdge from "@/assets/practice-torn-edge.png";
 import { PROGRAM_CALL_TIME } from "@/lib/practice";
 import { confirmationDestination } from "@/lib/practice-journey";
 import { PracticeLoading } from "@/components/practice-loading";
+import { ExperienceNote } from "@/components/experience-note";
 
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
@@ -51,6 +52,7 @@ function ConfirmedPage() {
           </ul>
           <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>
         </section>
+        <ExperienceNote />
       </div>}
     </main>
   </div>;

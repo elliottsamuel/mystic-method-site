@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 
 const sent = new Set<string>();
 
-function sessionId() {
+export function sessionId() {
   try {
     let id = sessionStorage.getItem("mystic-session");
     if (!id) { id = crypto.randomUUID(); sessionStorage.setItem("mystic-session", id); }
