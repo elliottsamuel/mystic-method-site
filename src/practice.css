@@ -199,3 +199,7 @@
 .practice-note textarea { width: 100%; padding: 14px 16px; border-radius: 4px; border: 1px solid color-mix(in oklab, currentColor 25%, transparent); background: color-mix(in oklab, var(--practice-white) 85%, transparent); color: inherit; font: inherit; font-size: 16px; line-height: 1.5; resize: vertical; }
 .practice-note button { justify-self: start; }
 .practice-note button:disabled { opacity: .55; }
+.practice-note textarea { color: var(--practice-ink); background: oklch(1 0 0); }
+.practice-note textarea::placeholder { color: color-mix(in oklch, var(--practice-ink) 60%, transparent); }
+.practice-mic-badge { margin: 0 0 14px; padding: 12px 14px; border-radius: 10px; background: var(--brand-yellow, oklch(.9 .17 95)); color: var(--practice-ink); font-size: 14px; line-height: 1.45; text-align: left; }
+.practice-mic-badge strong { display: block; font-size: 15px; margin-bottom: 2px; }
