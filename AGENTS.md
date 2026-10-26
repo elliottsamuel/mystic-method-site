@@ -40,6 +40,7 @@
 - Recover failed module downloads with a guarded document refresh sharing the router's retry marker; manual retries refresh because failed imports stay cached.
 - Keep scroll sampling alive and pointer-focused controls stationary; invitation jumps land instantly. Bridge hydration with native scroll-linked opening motion and full journey height until the JS timeline paints, so early input responds.
 - Use managed app email sending to avoid local email queues.
+- Keep call-preparation styling isolated and use a consumed session-only arrival marker for its meditation message, so ordinary meditation visits stay unchanged.
 - Select aspect-specific full-frame fire and matching extinction footage on resize, mapping the complete frame to the viewport without masks or inset backgrounds; reserve lower foreground within the render so copy never requires cropping the scene.
 - Keep fire zoom and gentle lift in the pure scroll timeline with the same lower-log transform anchor on fire and extinction, so reverse scrolling and the water handoff stay aligned.
 - Use generated straight-alpha PNG sprite sheets for scenic skywriting with time-derived 60fps canvas playback and pause when hidden; this preserves real flame detail without an opaque video rectangle.
