@@ -193,8 +193,8 @@ function PracticePage() {
     try {
       const { error: signupError } = await supabase.from("waitlist_signups").insert({ email: result.data.toLowerCase(), interest: "general" });
       if (signupError && signupError.code !== "23505") throw signupError;
-      track("signup_completed");
       optOutIfOwner(result.data);
+      track("signup_completed");
       void sendPracticeWelcome({ data: { email: result.data, toward: person ? `the relationship you want with ${person}` : summary?.ok ? confirmationDestination(gerund ?? "") : "", goal: answers.goal, feeling: answers.feeling, present: answers.present } }).catch(() => {});
       try { sessionStorage.setItem("practice-confirmed", JSON.stringify({ verb: summary?.ok ? verb : "", gerund: summary?.ok ? gerund : "", person })); } catch { /* optional */ }
       setLeaving(true);
