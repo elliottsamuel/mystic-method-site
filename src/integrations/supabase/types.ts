@@ -14,6 +14,27 @@ export type Database = {
   }
   public: {
     Tables: {
+      experience_notes: {
+        Row: {
+          created_at: string
+          id: string
+          note: string
+          session_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          id?: string
+          note: string
+          session_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          note?: string
+          session_id?: string | null
+        }
+        Relationships: []
+      }
       show_contestant_applications: {
         Row: {
           challenge: string
