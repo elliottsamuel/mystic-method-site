@@ -1,4 +1,5 @@
 # Roadmap
+- [ ] Refine call preparation copy, cards, personal questions, choice spacing/checkmarks, and signed meditation handoff; verify submission and report fresh sign-ups.
 - [x] Reveal landing as the fire is mostly extinguished, fully preload water before tap, and verify prompt playback and scroll-back reuse; full blob preload confirmed, landing around 3s on both attempts, invitation reached with no page errors and clean build.
 - [x] Quicken opening exits, immediate water playback/crossfade, landing-button arrival, and scenic handwriting while preserving its gentle completed loop; phone check measured playback within 88ms and landing around 6s, scenic completed frame verified, 3 tests passed, no page errors and clean build.
 - [x] Restore both opening buttons sliding offscreen before the question fades, including selections after a scroll-back reset; frame samples verified both paths at 402×725 and preview build clean.
