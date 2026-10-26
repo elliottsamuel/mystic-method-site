@@ -1,7 +1,8 @@
 export const NEXT_CALL_LABEL = "Monday, October 26, 2026 at 10:00 a.m. Pacific";
 
-/** Set to the live call URL about 10 minutes before the call. Until then the Join button shows a "check back" modal. */
-export const CALL_LINK: string | null = null;
+/** The live call URL. Until it is set, the Join button shows a "check back" modal. */
+export const CALL_LINK: string | null =
+  "https://us05web.zoom.us/j/83842886578?pwd=rPF3GTbRzWGQU1cvnes41wzi2hgQaO.1";
 
 export const callPrepExtraQuestions = [
   { id: "accomplishment", label: "What's the accomplishment you're most proud of in your life?" },
