@@ -223,3 +223,5 @@
 - [x] Verify both page journeys on phone and desktop and log the request.
 - [x] Add the period to the agency line and recast the paint frame as one sentence with creativity, productivity, and impact colored and popped in sequence; verify phone/desktop.
 - [x] Make the tab arrow jiggle with a stronger rotation swing and nudge the featured project label down; verified ±23° rotation on phone/desktop and a 13.6px downward shift, 80 tests passed.
+- [x] Build /callprep session-prep page: logo, five-step tagline, next-call call-out (Mon Oct 26, 10:00 a.m. PST), locked Join button with check-back modal, three preparation steps, optional share-your-goal form (area, challenge/goal, details, optional name, expandable extra questions) saved to call_prep_shares (Oct 26, 2026)
+- [ ] Enable the Join the call link ~10 min before the call (set CALL_LINK in src/lib/callprep.ts) — waiting on Elliott's link

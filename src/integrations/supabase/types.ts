@@ -14,6 +14,39 @@ export type Database = {
   }
   public: {
     Tables: {
+      call_prep_shares: {
+        Row: {
+          area: string | null
+          created_at: string
+          details: string | null
+          extra: Json | null
+          id: string
+          kind: string | null
+          name: string | null
+          session_id: string | null
+        }
+        Insert: {
+          area?: string | null
+          created_at?: string
+          details?: string | null
+          extra?: Json | null
+          id?: string
+          kind?: string | null
+          name?: string | null
+          session_id?: string | null
+        }
+        Update: {
+          area?: string | null
+          created_at?: string
+          details?: string | null
+          extra?: Json | null
+          id?: string
+          kind?: string | null
+          name?: string | null
+          session_id?: string | null
+        }
+        Relationships: []
+      }
       experience_notes: {
         Row: {
           created_at: string
