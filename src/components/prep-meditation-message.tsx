@@ -12,8 +12,8 @@ export function PrepMeditationMessage() {
     <DialogContent className="prep-meditation-message">
       <DialogTitle className="prep-message-title">Thank you for committing to something meaningful for yourself.</DialogTitle>
       <DialogDescription className="prep-message-copy">I can't wait to teach you the Mystic Method.</DialogDescription>
-      <p className="prep-signature">Mystic</p>
-      <Button className="prep-message-listen" onClick={() => setOpen(false)}>Meditate for five minutes</Button>
+      <p className="prep-signature">—Mystic</p>
+      <Button className="prep-message-listen" onClick={() => setOpen(false)}>Meditate for 5 minutes</Button>
     </DialogContent>
   </Dialog>;
 }
