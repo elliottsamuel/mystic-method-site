@@ -9,12 +9,14 @@ import waterWebm from "@/assets/relax-overhead-pond-loop.webm.asset.json";
 import wideWater from "@/assets/relax-overhead-pond-wide-loop.mp4.asset.json";
 import wideWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import widePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json";
+import { PrepMeditationMessage } from "@/components/prep-meditation-message";
+import callprepCss from "@/callprep.css?url";
 
 export const Route = createFileRoute("/relax")({
-  head: () => ({ meta: [
-    { title: "Guided Meditation — Embody Your Desired Feelings | The Mystic Method" },
+  head: () => ({ links: [{ rel: "stylesheet", href: callprepCss }], meta: [
+    { title: "Guided Meditation—Embody Your Desired Feelings | The Mystic Method" },
     { name: "description", content: "What you want to feel is available right now. Use this five-minute guided meditation daily to embody it, and explore Take a Dip in The Lake." },
-    { property: "og:title", content: "Guided Meditation — The Mystic Method" },
+    { property: "og:title", content: "Guided Meditation—The Mystic Method" },
     { property: "og:description", content: "What you want to feel is available right now. Use this meditation daily to embody it." },
     { property: "og:image", content: widePoster.url },
     { name: "twitter:image", content: widePoster.url },
@@ -53,6 +55,7 @@ function RelaxPage() {
   }, []);
   return (
     <main className="relax-page" ref={page}>
+      <PrepMeditationMessage />
       <div className="relax-bg" aria-hidden="true">
         <video className="relax-pond-portrait" muted loop playsInline autoPlay preload="auto" poster={waterPoster.url}><source src={waterWebm.url} type="video/webm" /><source src={water.url} type="video/mp4" /></video>
         <video className="relax-pond-landscape" muted loop playsInline autoPlay preload="auto" poster={widePoster.url}><source src={wideWebm.url} type="video/webm" /><source src={wideWater.url} type="video/mp4" /></video>
