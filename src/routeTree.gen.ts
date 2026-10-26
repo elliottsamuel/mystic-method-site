@@ -22,6 +22,7 @@ import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
+import { Route as ApiPublicEmailTestRouteImport } from './routes/api/public/email-test'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -89,6 +90,11 @@ const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
   path: '/practice/confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicEmailTestRoute = ApiPublicEmailTestRouteImport.update({
+  id: '/api/public/email-test',
+  path: '/api/public/email-test',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -110,6 +116,7 @@ export interface FileRoutesByFullPath {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/email-test': typeof ApiPublicEmailTestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -126,6 +133,7 @@ export interface FileRoutesByTo {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/email-test': typeof ApiPublicEmailTestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -143,6 +151,7 @@ export interface FileRoutesById {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice_/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/email-test': typeof ApiPublicEmailTestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -161,6 +170,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice/confirmed'
+    | '/api/public/email-test'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -177,6 +187,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice/confirmed'
+    | '/api/public/email-test'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -193,6 +204,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice_/confirmed'
+    | '/api/public/email-test'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -210,6 +222,7 @@ export interface RootRouteChildren {
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
+  ApiPublicEmailTestRoute: typeof ApiPublicEmailTestRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -306,6 +319,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeConfirmedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/email-test': {
+      id: '/api/public/email-test'
+      path: '/api/public/email-test'
+      fullPath: '/api/public/email-test'
+      preLoaderRoute: typeof ApiPublicEmailTestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -330,6 +350,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
+  ApiPublicEmailTestRoute: ApiPublicEmailTestRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
