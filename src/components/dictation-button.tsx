@@ -80,6 +80,7 @@ export function DictationButton({ value, onChange }: { value: string; onChange: 
     <Dialog open={!!blocked} onOpenChange={o => { if (!o) setBlocked(false); }}>
       <DialogContent className="practice-mic-dialog">
         <DialogHeader>
+          <p className="practice-mic-badge" role="note"><strong>On Instagram?</strong> Instagram’s built-in browser can block the microphone. Tap ••• and choose “Open in external browser,” then speak your answers there.</p>
           <DialogTitle>{blocked === "silent" ? "No words came through." : blocked === "unavailable" ? "We couldn’t start voice input." : "We couldn’t turn on your microphone."}</DialogTitle>
           <DialogDescription>{blocked === "silent"
             ? "Your browser started voice input but didn’t send any words. Microphone permission alone doesn’t guarantee Safari’s speech recognition is available. Check that Siri and Dictation are enabled on your iPhone, and that you have an internet connection."
