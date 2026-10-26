@@ -10,10 +10,10 @@ import wideWater from "@/assets/relax-overhead-pond-wide-loop.mp4.asset.json";
 import wideWebm from "@/assets/relax-overhead-pond-wide-loop.webm.asset.json";
 import widePoster from "@/assets/relax-overhead-pond-wide-poster.jpg.asset.json";
 import { PrepMeditationMessage } from "@/components/prep-meditation-message";
-import callprepCss from "@/callprep.css?url";
+import "@/callprep.css";
 
 export const Route = createFileRoute("/relax")({
-  head: () => ({ links: [{ rel: "stylesheet", href: callprepCss }], meta: [
+  head: () => ({ meta: [
     { title: "Guided Meditation—Embody Your Desired Feelings | The Mystic Method" },
     { name: "description", content: "What you want to feel is available right now. Use this five-minute guided meditation daily to embody it, and explore Take a Dip in The Lake." },
     { property: "og:title", content: "Guided Meditation—The Mystic Method" },

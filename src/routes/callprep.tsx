@@ -3,8 +3,8 @@ import { useEffect, useState } from "react";
 import type React from "react";
 import { ArrowRight, X, Check, Plus, NotebookPen, Compass, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import callprepCss from "@/callprep.css?url";
-import practiceCss from "@/practice.css?url";
+import "@/practice.css";
+import "@/callprep.css";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
@@ -14,7 +14,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
 export const Route = createFileRoute("/callprep")({
-  head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }, { rel: "stylesheet", href: callprepCss }], meta: [
+  head: () => ({ meta: [
     { title: "Prepare for a Mystic Method Session" },
     { name: "description", content: "Prepare for the Mystic Method's simple 5-step process for navigating an obstacle or moving towards a goal in your life or business." },
     { property: "og:title", content: "Prepare for a Mystic Method Session" },
