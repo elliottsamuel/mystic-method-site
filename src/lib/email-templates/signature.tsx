@@ -6,7 +6,7 @@ export const SignatureFont = () => (
   <Font
     fontFamily="Nothing You Could Do"
     fallbackFontFamily="Georgia"
-    webFont={{ url: 'https://fonts.gstatic.com/s/nothingyoucoulddo/v19/oY1B8fbBpaP5OX3DtrRYf_Q2BPB1SnfZb3OOnVs.woff2', format: 'woff2' }}
+    webFont={{ url: 'https://fonts.gstatic.com/s/nothingyoucoulddo/v21/oY1B8fbBpaP5OX3DtrRYf_Q2BPB1SnfZb3OOnVs.woff2', format: 'woff2' }}
     fontWeight={400}
     fontStyle="normal"
   />
