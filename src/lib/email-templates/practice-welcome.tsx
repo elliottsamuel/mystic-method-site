@@ -1,6 +1,7 @@
 import * as React from 'react'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
+import { Signature, SignatureFont } from './signature'
 
 interface Props {
   toward?: string
@@ -12,7 +13,7 @@ interface Props {
 
 const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://mysticmethod.com' }: Props) => (
   <Html lang="en" dir="ltr">
-    <Head />
+    <Head><SignatureFont /></Head>
     <Preview>You did step one. Here’s everything for the free workshop, October 26–30.</Preview>
     <Body style={main}>
       <Container style={container}>
@@ -30,7 +31,7 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>
         <Text style={{ ...text, marginTop: '18px' }}><a href={`${siteUrl}/callprep`} style={{ color: '#ED248E', textDecoration: 'underline' }}>Click here for information about preparing for a Mystic Method session.</a></Text>
-        <Text style={footer}>See you Monday,<br />The Mystic</Text>
+        <Signature lead="See you Monday," />
       </Container>
     </Body>
   </Html>
@@ -54,4 +55,3 @@ const label = { fontSize: '11px', letterSpacing: '2px', textTransform: 'uppercas
 const answer = { fontSize: '16px', lineHeight: '1.5', margin: 0, whiteSpace: 'pre-wrap' as const }
 const hr = { borderColor: '#eee3cf', margin: '24px 0' }
 const button = { backgroundColor: '#ED248E', color: '#ffffff', borderRadius: '999px', padding: '14px 24px', fontSize: '16px', fontFamily: 'Arial, sans-serif', fontWeight: 700, textDecoration: 'none' }
-const footer = { fontSize: '15px', lineHeight: '1.6', marginTop: '28px', color: '#5c5247' }
