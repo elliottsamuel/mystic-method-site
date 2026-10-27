@@ -1,9 +1,9 @@
-export const NEXT_CALL_LABEL = "Tuesday, October 27, 2026 at 10:00 a.m. Pacific";
+export const NEXT_CALL_LABEL = "Wednesday, October 28, 2026 at 10:30 a.m. Pacific";
 
 /** The live call URL. Until it is set, the Join button shows a "check back" modal. */
-export const CALL_LINK: string | null =
-  "https://us06web.zoom.us/j/86317428734?pwd=Ke2cbOqLongB6HbHnVv9lqb5lysfV6.1";
-// Previous call (Oct 27 morning): https://us05web.zoom.us/j/83842886578?pwd=rPF3GTbRzWGQU1cvnes41wzi2hgQaO.1
+export const CALL_LINK: string | null = null;
+// Previous call (Oct 27 morning): https://us06web.zoom.us/j/86317428734?pwd=Ke2cbOqLongB6HbHnVv9lqb5lysfV6.1
+// Earlier call (Oct 27): https://us05web.zoom.us/j/83842886578?pwd=rPF3GTbRzWGQU1cvnes41wzi2hgQaO.1
 
 export const callPrepExtraQuestions = [
   { id: "accomplishment", label: "What's the accomplishment you're most proud of in your life?" },
