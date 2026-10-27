@@ -1,17 +1,17 @@
 export type ProgramId = "midlife" | "internet-business" | "childhood-trauma" | "energy-architecture" | "follow-your-bliss";
 
 export const programs: { id: ProgramId; title: string; body: string[]; quote?: { text: string; by: string } }[] = [
-  { id: "midlife", title: "How to find yourself again in midlife", body: [
+  { id: "midlife", title: "How to find your way home to yourself in midlife", body: [
     "We can lose ourselves through the journey of career and parenthood, losing touch with essential parts of ourselves we knew when we were younger and discarded as childish. In midlife we start to realize that without those parts, we lack fulfillment and purpose.",
     "It’s easy to feel like this is just how life is now, but that’s a disempowering, uninspired view of life. According to writers like Carl Jung and James Hollis, midlife is a homecoming: a time to return home to ourselves and heal the parts that drove us through our earlier challenges.",
   ] },
-  { id: "internet-business", title: "How to build an internet-based business in 2026", body: [
-    "I had an internet business in my 30s, about 20 years ago, and a lot has changed since then.",
-    "We’ll talk about how to leverage AI to support you, including autonomous AI and AI agents, which tools to use, and how to use AI to improve the design of your business.",
+  { id: "internet-business", title: "How to build a business in the new economy", body: [
+    "Over 25 years as a designer, I’ve played a significant role in building a variety of businesses: my own consulting practice, a tech startup that was acquired for over a billion dollars, and some of the biggest companies in the world.",
+    "Now I’m building my own company in an entirely new economy. We’ll talk about how to leverage AI to support you, including autonomous AI and AI agents, which tools to use, and how to use AI to improve the design of your business.",
   ] },
-  { id: "childhood-trauma", title: "How to heal your childhood trauma", body: [
-    "This should more accurately be called how I healed my childhood trauma, because the path is unique to each of us.",
-    "But you can learn how other people have done it and realize it’s possible for you too.",
+  { id: "childhood-trauma", title: "How to heal your childhood", body: [
+    "This should more accurately be called how I healed my childhood, because the path is unique to each of us. But you can learn how other people have done it and realize it’s possible for you too.",
+    "Healing is an ongoing journey. Every time we step into the next level of what’s possible in our lives, or available to us, we might find that we have some more healing to do.",
   ] },
   { id: "energy-architecture", title: "How to architect the way energy moves through your business", body: [
     "What leads you to your goals isn’t hard work or the right set of actions. It’s the way you approach your work. As a design leader, I helped creative people succeed by helping them clarify the energy with which they approached their work.",
@@ -36,6 +36,11 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
   }
   return out;
 }
+
+export const avatars = ["🔥", "🌙", "☀️", "⭐", "🌊", "🌿", "🦋", "🦉", "🐺", "🌈", "🍄", "🪐"] as const;
+
+export interface NoteDraft { note: string; isPublic: boolean; anonymous: boolean; name: string; avatar: string | null }
+export const emptyDraft: NoteDraft = { note: "", isPublic: true, anonymous: true, name: "", avatar: null };
 
 const VOTED_KEY = "mm-voted";
 const PENDING_KEY = "mm-pending-votes";
