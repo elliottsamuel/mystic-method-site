@@ -6,11 +6,13 @@ import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import { relationshipChoices, relationshipReady, relationshipSubject } from "@/lib/practice-relationship";
 import { feelingFragment, progressReflection } from "@/lib/practice-copy";
 import { PracticeLoading } from "@/components/practice-loading";
+import { MembershipCard } from "@/components/membership-card";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/lib/practice-journey";
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { sendPracticeWelcome } from "@/lib/practice-email.functions";
 import { confirmationDestination } from "@/lib/practice-journey";
@@ -57,6 +59,7 @@ function PracticePage() {
   const [leaving, setLeaving] = useState(false);
   const [skipPending, setSkipPending] = useState<"answer" | "relationship" | null>(null);
   const [skipped, setSkipped] = useState<string[]>([]);
+  const [infoOpen, setInfoOpen] = useState(false);
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
@@ -201,6 +204,10 @@ function PracticePage() {
       transitionTimer.current = setTimeout(() => { void navigate({ to: "/practice/confirmed" }); }, 220);
     } catch { setError("We couldn’t save your signup. Please try again."); setSignup("idle"); }
   };
+  const signupForm = (where: string) => <>
+    <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor={`practice-email-${where}`}>Email address</label><input id={`practice-email-${where}`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : `${ctaGoal} with The Mystic Method`}<ArrowRight size={17} /></Button></form>
+    {error && <p role="alert" className="practice-error">{error}</p>}
+  </>;
 
   return <div className={`practice-world${leaving ? " practice-is-leaving" : ""}`}>
     <div className="practice-landscape practice-landscape-persistent" aria-hidden="true">
@@ -236,7 +243,7 @@ function PracticePage() {
           <div className="practice-field"><textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : undefined} aria-invalid={!!error} rows={4} />
           <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
-          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<Button className="practice-next" type="submit" disabled={leaving}>{editing ? "Save changes" : current.key === "present" && !answers.present.trim() ? "Skip" : "Continue"}<ArrowRight size={17} /></Button></div>
+          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<span className="practice-actions-end">{(frameKey === "goal" || frameKey === "present") && !editing && <button type="button" className="practice-skip" disabled={leaving} onClick={() => { track("practice_skip", { frame: frameKey }); setSkipPending("answer"); }}>Skip</button>}<Button className="practice-next" type="submit" disabled={leaving}>{editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></span></div>
         </form>
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
@@ -245,17 +252,29 @@ function PracticePage() {
           <p className="practice-guidance"><strong>You just did step one of The Mystic Method.</strong> Steps 2—5 will help you find your own intuitive path towards {person ? `the change you want in your relationship with ${person}` : summary?.ok ? gerund : "the outcome you want"}, so that you feel {feeling}.</p>
         </>}
         <section className="practice-event" aria-labelledby="event-title">
-          <h2 id="event-title">Join the next Mystic Method workshop, Monday Oct 26, for free</h2>
-          <ul className="practice-event-facts">
-            <li>Instructions arrive in your inbox every morning.</li>
-            <li>Live call on Monday at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
-            <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
-            <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
-          </ul>
-          <form className="practice-signup" onSubmit={join}><label className="sr-only" htmlFor="practice-email">Email address</label><input id="practice-email" type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={event => setEmail(event.target.value)} /><Button className="practice-next" type="submit" disabled={signup === "sending"}>{signup === "sending" ? "Saving…" : `${ctaGoal} with The Mystic Method`}<ArrowRight size={17} /></Button></form>
-          {error && <p role="alert" className="practice-error">{error}</p>}
+          <div className="practice-call-card">
+            <h2 id="event-title">Learn the Mystic Method on a free call.</h2>
+            <p><span>Next call</span>{NEXT_FREE_CALL}</p>
+          </div>
+          {signupForm("main")}
+          <button type="button" className="practice-more-info" onClick={() => { setInfoOpen(true); track("practice_more_info"); }}>More info</button>
+          <Link to="/membership" className="practice-other-ways" onClick={() => track("membership_other_ways")}>Other ways to learn the Mystic Method<ArrowRight size={16} /></Link>
         </section>
+        <Sheet open={infoOpen} onOpenChange={setInfoOpen}>
+          <SheetContent side="bottom" className="practice-info-sheet">
+            <SheetTitle>About the free call</SheetTitle>
+            <SheetDescription className="sr-only">Details about the free Mystic Method call.</SheetDescription>
+            <ul className="practice-event-facts">
+              <li>Instructions arrive in your inbox every morning.</li>
+              <li>Live call at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
+              <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
+              <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
+            </ul>
+            {signupForm("sheet")}
+          </SheetContent>
+        </Sheet>
       </div>}
+      {textReady && <MembershipCard from={showRelationship ? "relationship" : String(frameKey ?? "final")} />}
     </main>
     <AlertDialog open={skipPending !== null} onOpenChange={open => { if (!open) setSkipPending(null); }}>
       <AlertDialogContent className="practice-skip-dialog max-w-[calc(100vw-2rem)] sm:max-w-md">
