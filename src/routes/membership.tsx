@@ -5,7 +5,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { addPending, addVoted, avatars, emptyDraft, programs, readLoopEmail, readPending, readVoted, removePending, saveLoopEmail, shuffled, type NoteDraft, type ProgramId } from "@/lib/membership";
-import { practiceEmailSchema } from "@/lib/practice";
+import { NEXT_FREE_CALL, practiceEmailSchema } from "@/lib/practice";
 import { optOutIfOwner, sessionId, track } from "@/lib/track";
 import book from "@/assets/membership-book.png";
 import { Button } from "@/components/ui/button";
@@ -151,6 +151,12 @@ function MembershipPage() {
         <p className="mm-elite-lede">I’ll custom tailor a program that will help you find your own way to whatever it is you most need right now.</p>
         <p className="mm-elite-includes">Includes lifetime access to all material mentioned above.</p>
         <a className="mm-elite-open" href={ELITE_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("elite_conversation")}>Explore<ArrowRight size={16} /></a>
+      </section>
+
+      <section className="mm-next-event" aria-labelledby="mm-next-event-title">
+        <p className="mm-eyebrow">Next live event</p>
+        <h2 id="mm-next-event-title">Free live call</h2>
+        <p>{NEXT_FREE_CALL}</p>
       </section>
     </main>
 
