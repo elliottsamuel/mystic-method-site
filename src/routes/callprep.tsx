@@ -10,7 +10,7 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
-import { NEXT_CALL_LABEL, CALL_LINK, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { NEXT_CALL_LABEL, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
@@ -19,7 +19,7 @@ export const Route = createFileRoute("/callprep")({
     { title: "Prepare for a Mystic Method Session" },
     { name: "description", content: "Prepare for the Mystic Method's simple 5-step process for navigating an obstacle or moving towards a goal in your life or business." },
     { property: "og:title", content: "Prepare for a Mystic Method Session" },
-    { property: "og:description", content: "Gain greater clarity on your challenge or goal and potentially see a new path forward. Prepare for your Mystic Method session." },
+    { property: "og:description", content: "Gain greater clarity on your challenge or goal and see a new path forward. Prepare for your Mystic Method session." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -36,7 +36,7 @@ function CallPrepPage() {
         <h1>Prepare for a Mystic Method session.</h1>
         <div className="callprep-intro">
           <p className="practice-guidance callprep-tagline">The Mystic Method is a simple 5-step process for navigating an obstacle, or moving towards a goal, in your life or business.</p>
-          <p className="practice-guidance">In our session, you'll gain greater clarity on your challenge or goal and potentially see a new path forward.</p>
+          <p className="practice-guidance">In our session, you'll gain greater clarity on your challenge or goal and see a new path forward.</p>
         </div>
 
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
@@ -69,11 +69,6 @@ function JoinButton() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  if (CALL_LINK) return <>
-    <Button type="button" className="practice-next" asChild>
-      <a href={CALL_LINK} target="_blank" rel="noreferrer" onClick={() => track("callprep_join_tapped")}>Join the call <ArrowRight size={17} /></a>
-    </Button>
-  </>;
   return <>
     <Button type="button" className="practice-next" onClick={() => { track("callprep_join_tapped"); setOpen(true); }}>Join the call <ArrowRight size={17} /></Button>
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
