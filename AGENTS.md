@@ -48,3 +48,5 @@
 - Keep opening path interactions in a dedicated overlay with shared media bounds for fire and extinction clips; reveal water only after playback starts and retain the existing invitation jump so both paths join the same journey without layout resets.
 - Fully preload the selected water clip into a revocable browser blob before selection, retaining native preload as fallback and never replacing a playing source; this avoids network waits on tap.
 - Membership votes are held in browser storage until an email is given, then inserted insert-only; public notes and counts are read only through the `membership_board()` function so emails stay private, and notes are hidden by setting `hidden`.
+
+- Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.

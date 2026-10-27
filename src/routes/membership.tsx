@@ -1,22 +1,22 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Check, X } from "lucide-react";
+import { ArrowRight, Check, X, ChevronDown } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { avatars, canSeeCounts, emptyDraft, programs, shuffled, tallyWithPending, type NoteDraft, type ProgramId } from "@/lib/membership";
 import { practiceEmailSchema } from "@/lib/practice";
 import { optOutIfOwner, sessionId, track } from "@/lib/track";
-import campfire from "@/assets/campfire-closeup.mp4.asset.json";
-import firePoster from "@/assets/mystic-fire-poster.jpg";
+import book from "@/assets/membership-book.png";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/mystic-wordmark.png";
 import "@/membership.css";
 
 export const Route = createFileRoute("/membership")({
   head: () => ({ meta: [
     { title: "Mystic Method Membership — Five Programs | The Mystic Method" },
-    { name: "description", content: "Five live five-week programs with Mystic: midlife, internet business, healing, energy and bliss. Vote on which runs first." },
+    { name: "description", content: "Five live five-week programs with Mystic: midlife, internet business, healing, energy and bliss. Explore the programs and express your interest." },
     { property: "og:title", content: "Mystic Method Membership" },
-    { property: "og:description", content: "Five programs, run one after another. Vote on which one starts first." },
+    { property: "og:description", content: "Five programs, run one after another. Explore the programs and express your interest." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -99,18 +99,13 @@ function MembershipPage() {
   const skipEmail = () => { setModal(null); track("membership_email_skipped"); };
 
   return <div className="mm-world">
-    <div className="mm-fire" aria-hidden="true">
-      <img src={firePoster} alt="" />
-      <video muted loop playsInline autoPlay preload="metadata" poster={firePoster}><source src={campfire.url} type="video/mp4" /></video>
-    </div>
     <header className="mm-top"><Link to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
 
     <main className="mm-main">
       <section className="mm-hero">
         <p className="mm-eyebrow">Mystic Method Membership</p>
-        <h1>Five programs. One for each part of you that’s been waiting.</h1>
-        <p className="mm-lede">Membership includes five programs, run one after another. You help decide which one comes first.</p>
-        <p className="mm-founding">Founding members get a free 25-minute private coaching call with Mystic.<span>For a limited time</span></p>
+        <h1>Membership includes 5 programs.<br />Run one after another.</h1>
+        <p className="mm-founding">Founding members get a free 25-minute private coaching call with Mystic.*<span>*It’s for a limited time.</span></p>
       </section>
 
       <section className="mm-includes" aria-labelledby="mm-includes-title">
@@ -122,15 +117,12 @@ function MembershipPage() {
           <li><strong>A private chat</strong> with Mystic for questions on the topic</li>
           <li><strong>Group coaching calls</strong></li>
         </ul>
-        <p className="mm-book">Complete all five and you’ll receive a printed book of all five essays in the mail, hand-signed by Mystic.</p>
+        <div className="mm-book"><img src={book} alt="A printed book with The Mystic Method on its cover" loading="lazy" width={768} height={1024} /><p>Complete all five and you’ll receive a printed book of all five essays in the mail, hand-signed by Mystic.</p></div>
       </section>
 
-      <p className="mm-whisper">Some people read this far and realize they want more than a program. If that’s you, keep reading.</p>
-
       <section aria-labelledby="mm-programs-title">
-        <h2 id="mm-programs-title" className="mm-section-title">Vote for the program that runs first</h2>
-        <p className="mm-section-sub">{showCounts ? `${total} ${total === 1 ? "vote" : "votes"} so far.` : "Results appear after you vote."}</p>
-        {pending && <div className="mm-pending" role="status">Your vote for “{programs.find(p => p.id === pending.program)?.title}” isn’t saved yet. <button type="button" onClick={() => { setDraft(pending.draft); setModal({ program: pending.program, kind: "vote", step: "email" }); }}>Add your email to save it</button></div>}
+        <h2 id="mm-programs-title" className="mm-section-title">Program details</h2>
+        {pending && <div className="mm-pending" role="status">Your interest in “{programs.find(p => p.id === pending.program)?.title}” isn’t saved yet. <button type="button" onClick={() => { setDraft(pending.draft); setModal({ program: pending.program, kind: "vote", step: "email" }); }}>Add your email to save it</button></div>}
         <ol className={`mm-programs${order ? " is-ready" : ""}`}>
           {(order ?? programs).map(p => {
             const n = counts[p.id] ?? 0;
@@ -138,11 +130,14 @@ function MembershipPage() {
             const notes = board.notes.filter(note => note.program_id === p.id);
             return <li key={p.id} className="mm-program">
               <h3>{p.title}</h3>
-              {p.body.map((para, i) => <p key={i}>{para}</p>)}
-              {p.quote && <blockquote>“{p.quote.text}”<cite>—{p.quote.by}</cite></blockquote>}
+              <details className="mm-details">
+                <summary>More detail<ChevronDown size={18} /></summary>
+                <div>{p.body.map((para, i) => <p key={i}>{para}</p>)}
+                {p.quote && <blockquote>“{p.quote.text}”<cite>—{p.quote.by}</cite></blockquote>}</div>
+              </details>
               <div className="mm-vote-row">
-                <button type="button" className={`mm-vote${mine ? " is-mine" : ""}`} onClick={() => open(p.id, "vote")} disabled={voted.includes(p.id)}>{mine ? <><Check size={16} />{voted.includes(p.id) ? "Voted" : "Vote held"}</> : "Vote"}</button>
-                {showCounts && <div className="mm-tally" aria-label={`${n} votes`}><span style={{ width: `${total ? (n / total) * 100 : 0}%` }} /><b>{n}</b></div>}
+                <Button type="button" className={`mm-vote${mine ? " is-mine" : ""}`} onClick={() => open(p.id, "vote")} disabled={voted.includes(p.id)}>{mine ? <><Check size={16} />{voted.includes(p.id) ? "Interest saved" : "Interest held"}</> : "Express interest"}</Button>
+                {showCounts && <div className="mm-tally" aria-label={`${n} expressions of interest`}><span style={{ width: `${total ? (n / total) * 100 : 0}%` }} /><b>{n}</b></div>}
               </div>
               {notes.length > 0 && <ul className="mm-notes">{notes.map(note => <li key={note.id}><span className="mm-avatar" aria-hidden="true">{note.avatar ?? "✦"}</span><div><p>{note.note}</p><small>—{note.name || "Anonymous"}</small></div></li>)}</ul>}
               <button type="button" className="mm-comment" onClick={() => open(p.id, "comment")}>Add a comment</button>
@@ -157,7 +152,7 @@ function MembershipPage() {
     <Dialog open={modal !== null} onOpenChange={o => { if (!o) setModal(null); }}>
       <DialogContent className="mm-dialog">
         {modal?.step === "note" ? <>
-          <DialogTitle>{modal.kind === "vote" ? "Cast your vote" : "Add a comment"}</DialogTitle>
+          <DialogTitle>{modal.kind === "vote" ? "Express interest" : "Add a comment"}</DialogTitle>
           <DialogDescription>{program?.title}. {modal.kind === "vote" ? "Everything below is optional." : "Share what’s on your mind."}</DialogDescription>
           <label className="mm-label" htmlFor="mm-note">What about this topic interests you? <span>Optional</span></label>
           <textarea id="mm-note" rows={4} maxLength={2000} value={draft.note} onChange={e => setDraft({ ...draft, note: e.target.value })} />
@@ -167,15 +162,15 @@ function MembershipPage() {
           <p className="mm-label">Pick a symbol <span>Optional</span></p>
           <div className="mm-avatars" role="group" aria-label="Avatar">{avatars.map(a => <button key={a} type="button" aria-pressed={draft.avatar === a} onClick={() => setDraft({ ...draft, avatar: draft.avatar === a ? null : a })}>{a}</button>)}</div>
           {error && <p className="mm-error" role="alert">{error}</p>}
-          <button type="button" className="mm-primary" onClick={cast}>{modal.kind === "vote" ? "Cast my vote" : "Continue"}</button>
+          <button type="button" className="mm-primary" onClick={cast}>{modal.kind === "vote" ? "Express my interest" : "Continue"}</button>
         </> : modal ? <form onSubmit={save}>
-          <DialogTitle>{modal.kind === "vote" ? "Save your vote" : "Post your comment"}</DialogTitle>
-          <DialogDescription>Add your email to {modal.kind === "vote" ? "save your vote" : "post this"} and hear when the first program is chosen. No account needed.</DialogDescription>
+          <DialogTitle>{modal.kind === "vote" ? "Save your interest" : "Post your comment"}</DialogTitle>
+          <DialogDescription>Add your email to {modal.kind === "vote" ? "save your interest" : "post this"} and hear about upcoming programs. No account needed.</DialogDescription>
           <label className="mm-label" htmlFor="mm-email">Email</label>
           <input id="mm-email" type="email" autoComplete="email" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
           {error && <p className="mm-error" role="alert">{error}</p>}
-          <button type="submit" className="mm-primary" disabled={status === "saving"}>{status === "saving" ? "Saving…" : modal.kind === "vote" ? "Save my vote" : "Post comment"}</button>
-          <button type="button" className="mm-skip" onClick={skipEmail}>{modal.kind === "vote" ? "Not now (your vote won’t be saved yet)" : "Cancel"}</button>
+          <button type="submit" className="mm-primary" disabled={status === "saving"}>{status === "saving" ? "Saving…" : modal.kind === "vote" ? "Save my interest" : "Post comment"}</button>
+          <button type="button" className="mm-skip" onClick={skipEmail}>{modal.kind === "vote" ? "Not now (your interest won’t be saved yet)" : "Cancel"}</button>
         </form> : null}
       </DialogContent>
     </Dialog>
