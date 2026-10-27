@@ -63,7 +63,9 @@ function PracticePage() {
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
+  const [summary, setSummary] = useState<{ for: string; ok: boolean; safe?: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
+  const [safety, setSafety] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [reflection, setReflection] = useState<{ feeling: string; meaningfulProgress?: boolean; progress?: string } | null>();
   const phraseReady = !answers.goal.trim() || (!!summary && summary.for === answers.goal.trim());
   const verb = phraseReady && summary?.ok ? summary.verb : "reach your goal";
@@ -91,6 +93,8 @@ function PracticePage() {
     setError("");
     setSummary(undefined);
     setReflection(undefined);
+    setSafety(false);
+    setChecking(false);
     setSkipped([]); setSkipPending(null);
     setRelationship(""); setOtherRelationship(""); setRelationshipChosen(false);
     try {
@@ -146,7 +150,7 @@ function PracticePage() {
     const goal = answers.goal.trim();
     if (ready !== storageKey || step === 0 || !goal || summary?.for === goal) return;
     let live = true;
-    void summarizeGoal({ data: { goal } }).then(r => { if (live) setSummary(r.ok ? { for: goal, ok: true, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: goal, ok: false }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
+    void summarizeGoal({ data: { goal } }).then(r => { if (!live) return; if (r.safe === false) { setSafety(true); track("practice_safety_redirect"); } setSummary(r.ok ? { for: goal, ok: true, safe: r.safe, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: goal, ok: false, safe: r.safe }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
     return () => { live = false; };
   }, [ready, storageKey, step]);
 
@@ -168,10 +172,19 @@ function PracticePage() {
   useEffect(() => {
     if (textReady && !leaving) heading.current?.focus({ preventScroll: true });
   }, [step, textReady, leaving]);
-  const finishAnswer = (skip = false) => {
+  const finishAnswer = async (skip = false) => {
     if (!current) return;
     const result = skip ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
+    if (!skip && !editing && current.key === "goal" && result.data) {
+      setChecking(true);
+      try {
+        const r = await summarizeGoal({ data: { goal: result.data } });
+        setSummary(r.ok ? { for: result.data, ok: true, safe: r.safe, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: result.data, ok: false, safe: r.safe });
+        if (r.safe === false) { setChecking(false); setSafety(true); track("practice_safety_redirect"); return; }
+      } catch { setSummary({ for: result.data, ok: false }); }
+      setChecking(false);
+    }
     setSkipped(prev => skip ? [...new Set([...prev, current.key])] : prev.filter(key => key !== current.key));
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
     const prepare = () => { if (current.key === "feeling" || current.key === "present") setReflection(undefined); };
@@ -222,7 +235,16 @@ function PracticePage() {
     </div>
     <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
-      {!textReady ? <div className="practice-page" key="loading"><PracticeLoading label="Preparing your next page" /></div> : showRelationship ? <div className="practice-page" key="relationship">
+      {!textReady ? <div className="practice-page" key="loading"><PracticeLoading label="Preparing your next page" /></div> : safety ? <div className="practice-page" key="safety">
+        <h1 tabIndex={-1} ref={heading}>Some things are too heavy to carry alone.</h1>
+        <p className="practice-guidance">The Mystic Method is a practice for personal growth, and it isn’t the right place for goals that could hurt you or someone else. If you’re going through something painful or dangerous, please reach out to people who can truly help:</p>
+        <ul className="practice-safety-resources">
+          <li><strong>Call or text 988</strong> — the Suicide &amp; Crisis Lifeline (US), free and confidential, 24/7.</li>
+          <li><strong>Text HOME to 741741</strong> — the Crisis Text Line.</li>
+          <li><strong>Call 911</strong> (or your local emergency number) if anyone is in immediate danger.</li>
+        </ul>
+        <div className="practice-actions"><Button variant="quiet" className="practice-back" type="button" onClick={() => { setSafety(false); setAnswers(prev => ({ ...prev, goal: "" })); }}><ArrowLeft size={16} />Write a different goal</Button></div>
+      </div> : showRelationship ? <div className="practice-page" key="relationship">
         <h1 tabIndex={-1} ref={heading}>Who is the relationship with?</h1>
         <div className="practice-relationship-choices" role="group" aria-label="Relationship with">
           {relationshipChoices.map(choice => <Button key={choice} variant="quiet" className="practice-relationship-pill" aria-pressed={relationship === choice} onClick={() => { setRelationship(choice); }}><span className="practice-relationship-check" aria-hidden="true"><Check size={14} /></span>{choice}</Button>)}
@@ -244,7 +266,7 @@ function PracticePage() {
           <div className="practice-field"><textarea id="practice-answer" maxLength={4000} value={answers[current.key]} onChange={event => { setAnswers(prev => ({ ...prev, [current.key]: event.target.value })); setError(""); }} placeholder={current.placeholder} aria-describedby={error ? "practice-error" : undefined} aria-invalid={!!error} rows={4} />
           <DictationButton value={answers[current.key]} onChange={text => { setAnswers(prev => ({ ...prev, [current.key]: text })); setError(""); }} /></div>
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
-          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<span className="practice-actions-end">{(frameKey === "goal" || frameKey === "present") && !editing && <button type="button" className="practice-skip" disabled={leaving} onClick={() => { track("practice_skip", { frame: frameKey }); setSkipPending("answer"); }}>Skip</button>}<Button className="practice-next" type="submit" disabled={leaving}>{editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></span></div>
+          <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<span className="practice-actions-end">{(frameKey === "goal" || frameKey === "present") && !editing && <button type="button" className="practice-skip" disabled={leaving} onClick={() => { track("practice_skip", { frame: frameKey }); setSkipPending("answer"); }}>Skip</button>}<Button className="practice-next" type="submit" disabled={leaving || checking}>{checking ? "One moment…" : editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></span></div>
         </form>
         <MembershipCard from={String(frameKey)} />
       </div> : <div className="practice-page practice-final">

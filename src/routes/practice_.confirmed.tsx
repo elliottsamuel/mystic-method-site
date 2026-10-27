@@ -6,11 +6,11 @@ import practiceCss from "@/practice.css?url";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
-import { PROGRAM_CALL_TIME } from "@/lib/practice";
+import { NEXT_FREE_CALL } from "@/lib/practice";
 import { confirmationDestination } from "@/lib/practice-journey";
 import { PracticeLoading } from "@/components/practice-loading";
 import { ExperienceNote } from "@/components/experience-note";
-import { MembershipCard } from "@/components/membership-card";
+import { MembershipCard, MembershipInviteLink } from "@/components/membership-card";
 
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
@@ -47,9 +47,8 @@ function ConfirmedPage() {
           <h2 id="plan-title">Block out one hour every day.</h2>
           <ul className="practice-event-facts">
             <li>Set aside an hour each day, October 26–30, to work toward your goal.</li>
-            <li>It starts with a 50-minute live call on Monday at {PROGRAM_CALL_TIME}.</li>
-            <li>Can’t make it live? You’ll get the replay.</li>
-            <li>Details about other calls will arrive in your email.</li>
+            <li>Our next call is {NEXT_FREE_CALL}.</li>
+            <li>Can’t make it live? <MembershipInviteLink from="confirmed-replays" className="practice-replays-link">Become a Mystic Method member for all the replays.</MembershipInviteLink></li>
           </ul>
           <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>
         </section>

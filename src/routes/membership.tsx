@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { addPending, addVoted, avatars, emptyDraft, programs, readLoopEmail, readPending, readVoted, removePending, saveLoopEmail, shuffled, type NoteDraft, type ProgramId } from "@/lib/membership";
 import { practiceEmailSchema } from "@/lib/practice";
@@ -24,6 +25,7 @@ export const Route = createFileRoute("/membership")({
 });
 
 const ELITE_LINK = "https://form.jotform.com/252987984518075";
+const SUBSTACK_LINK = "https://midlifemystic.substack.com/subscribe";
 type Modal = { program: ProgramId; step: "main" | "confirm" | "email" };
 
 function MembershipPage() {
@@ -37,6 +39,7 @@ function MembershipPage() {
   const [editingEmail, setEditingEmail] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
+  const [joinOpen, setJoinOpen] = useState(false);
 
   useEffect(() => {
     setOrder(shuffled(programs));
@@ -138,6 +141,10 @@ function MembershipPage() {
         </ol>
       </section>
 
+      <section className="mm-join">
+        <Button type="button" className="mm-join-button" onClick={() => { setJoinOpen(true); track("membership_join_open"); }}>Become a member</Button>
+      </section>
+
       <section className="mm-elite" aria-labelledby="mm-elite-title">
         <p className="mm-eyebrow">Elite · by invitation</p>
         <h2 id="mm-elite-title">I take on five private coaching clients at a time.</h2>
@@ -186,5 +193,15 @@ function MembershipPage() {
         </>}
       </DialogContent>
     </Dialog>
+
+    <Sheet open={joinOpen} onOpenChange={setJoinOpen}>
+      <SheetContent side="bottom" className="mm-join-sheet">
+        <SheetTitle>Become a Mystic Method member</SheetTitle>
+        <SheetDescription className="sr-only">How to become a Mystic Method member.</SheetDescription>
+        <p>To become a Mystic Method member, simply purchase a premium subscription to my Substack newsletter.</p>
+        <p className="mm-join-bonus">For a limited time, you’ll also get a free 25-minute private coaching session with Mystic.</p>
+        <a className="mm-join-link" href={SUBSTACK_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("membership_subscribe_tap")}>Subscribe on Substack<ArrowRight size={16} /></a>
+      </SheetContent>
+    </Sheet>
   </div>;
 }
