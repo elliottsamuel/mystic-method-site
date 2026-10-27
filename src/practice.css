@@ -206,7 +206,6 @@
 .callprep-page h1 { margin-bottom: 14px; }
 .callprep-tagline { font-size: 19px; font-weight: 600; color: var(--practice-ink); }
 .callprep-call-time { font-family: var(--font-display); font-size: 30px; line-height: 1.2; margin: 0 0 20px; color: var(--practice-ink); }
-.callprep-join-title { font-family: var(--font-display); font-size: 22px; font-weight: 400; margin: 0 0 12px; }
 .callprep-steps { margin: 0; padding-left: 22px; display: grid; gap: 14px; }
 .callprep-steps li { font-size: 15px; line-height: 1.55; padding-left: 4px; }
 .callprep-steps li strong { display: block; margin-bottom: 2px; }
