@@ -248,3 +248,9 @@
 - [x] Add membership card to congratulations page and bottom of call prep page.
 - [x] Verify on phone viewport; run membership tests; log prompt.
 - Verified at 402px: request modal, skip/held state, email reflect+edit, saved message, elite link, invite modal (3 screens, no autofocus), gate skip/save, confirmed+callprep cards; 3 tests pass, build clean.
+
+# Safety guard + membership polish (Oct 26 late)
+- [x] Goal safety classification in summarizeGoal (safe flag); unsafe goals redirect to a warm crisis-resources screen (988, Crisis Text Line, 911) with "Write a different goal"; verified live with a harmful test goal.
+- [x] Congratulations bullets: next call from NEXT_FREE_CALL, "Become a Mystic Method member for all the replays" opens the shared invitation dialog, email-details bullet removed.
+- [x] Invitation: "5" numerals, diagonal corner image exits with slight scale-down and minimal fade, vertical-only text motion; verified mid-transition at 402px.
+- [x] "Become a member" button after program list opens bottom sheet with Substack subscribe copy, limited-time coaching bonus, and https://midlifemystic.substack.com/subscribe link; verified at 402px. 5 tests pass, build clean.
