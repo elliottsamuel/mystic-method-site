@@ -52,7 +52,7 @@
 .mm-label { display: block; margin: 10px 0 4px; font-size: 14px; font-weight: 600; }
 .mm-label span { font-weight: 400; opacity: .65; font-size: 12px; margin-left: 4px; }
 .mm-world input:not([type=checkbox]), .mm-world textarea, .mm-dialog input:not([type=checkbox]), .mm-dialog textarea { width: 100%; padding: 12px 14px; border-radius: 4px; border: 1px solid oklch(.22 .03 45 / .25); background: oklch(1 0 0); color: oklch(.22 .03 45); font: inherit; font-size: 16px; }
-.mm-primary { width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 4px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-weight: 600; cursor: pointer; }
+.mm-primary { width: 100%; margin-top: 0; min-height: 50px; border: 0; border-radius: 4px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-weight: 600; cursor: pointer; }
 .mm-primary:disabled { opacity: .6; }
 .mm-error { margin: 8px 0 0; font-size: 14px; }
 .mm-dialog { background: oklch(.98 .01 85); color: oklch(.22 .03 45); border-radius: 10px; max-width: min(460px, calc(100vw - 2rem)); max-height: 90dvh; overflow-y: auto; font-family: var(--font-sans); }
