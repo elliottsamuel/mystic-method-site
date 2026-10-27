@@ -27,7 +27,7 @@ export function startAutoTrack() {
     const el = (e.target as Element | null)?.closest("button, a, [role=button], [role=radio], [role=tab], [role=checkbox], input[type=checkbox], input[type=radio], summary, label");
     if (!el) return;
     const props: Record<string, string> = { page: location.pathname, kind: el.tagName.toLowerCase(), label: label(el) || "(unlabeled)" };
-    const href = el.getAttribute("href"); if (href) props.href = href.slice(0, 120);
+    const href = el.getAttribute("href"); if (href) props["href"] = href.slice(0, 120);
     track("tap", props);
   };
   const onFocus = (e: FocusEvent) => {
