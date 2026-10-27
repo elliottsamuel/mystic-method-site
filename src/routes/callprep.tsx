@@ -69,6 +69,11 @@ function JoinButton() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
+  if (CALL_LINK) return <>
+    <Button type="button" className="practice-next" asChild>
+      <a href={CALL_LINK} target="_blank" rel="noreferrer" onClick={() => track("callprep_join_tapped")}>Join the call <ArrowRight size={17} /></a>
+    </Button>
+  </>;
   return <>
     <Button type="button" className="practice-next" onClick={() => { track("callprep_join_tapped"); setOpen(true); }}>Join the call <ArrowRight size={17} /></Button>
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
