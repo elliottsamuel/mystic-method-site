@@ -35,6 +35,15 @@
 .mm-vote:disabled { cursor: default; }
 .mm-status { display: flex; align-items: baseline; gap: 6px; margin: 16px 0 0; padding: 13px 15px; border-radius: 6px; background: var(--brand-yellow); color: var(--mm-paper-ink); font-size: 14px; line-height: 1.5; }
 .mm-status button { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; text-decoration: underline; color: inherit; cursor: pointer; }
+.mm-join { display: flex; justify-content: center; margin-top: 56px; }
+.mm-join-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 58px; padding: 16px 40px; border: 0; border-radius: 6px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-size: 19px; font-weight: 700; cursor: pointer; box-shadow: 0 2px 4px oklch(.2 .02 45 / .18), 0 16px 36px oklch(.2 .02 45 / .2), inset 0 1px 0 oklch(1 0 0 / .35); }
+.mm-join-button:hover { filter: brightness(1.05); }
+.mm-join-sheet { background: oklch(.98 .01 85); color: oklch(.22 .03 45); border-radius: 14px 14px 0 0; font-family: var(--font-sans); padding: 28px 24px calc(28px + env(safe-area-inset-bottom)); }
+.mm-join-sheet h2 { font-family: var(--font-display); font-weight: 400; font-size: 30px; line-height: 1.1; margin: 0 0 14px; }
+.mm-join-sheet p { margin: 0 0 14px; font-size: 17px; line-height: 1.6; color: oklch(.35 .03 45); }
+.mm-join-bonus { padding: 12px 14px; border-left: 3px solid var(--mm-ember); background: oklch(.94 .03 85); border-radius: 0 6px 6px 0; }
+.mm-join-link { display: inline-flex; align-items: center; justify-content: center; gap: 8px; width: 100%; margin-top: 8px; min-height: 52px; padding: 14px 22px; border-radius: 6px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-weight: 700; font-size: 17px; text-decoration: none; }
+.mm-join-link:hover { filter: brightness(1.05); }
 .mm-elite { position: relative; margin-top: 64px; padding: 32px 0; border-top: 1px solid var(--invitation-border); }
 .mm-elite > p { line-height: 1.65; color: var(--mm-soft); }
 .mm-elite-lede { font-size: 19px; color: var(--mm-ink) !important; }
