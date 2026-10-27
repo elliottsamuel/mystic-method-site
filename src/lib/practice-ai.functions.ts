@@ -30,7 +30,7 @@ export const summarizeGoal = createServerFn({ method: "POST" })
     );
     try {
       return parseGoalPhrases(JSON.parse(text ?? ""));
-    } catch { return { ok: false as const }; }
+    } catch { return { ok: false as const, safe: true }; }
   });
 
 const feelingSchema = z.object({ makesSense: z.boolean(), feeling: z.string(), meaningfulProgress: z.boolean(), progress: z.string() });
