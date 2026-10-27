@@ -1,7 +1,7 @@
 # Membership refinements
-- [ ] Compact practice card with in-flow summary and optional new-window details.
-- [ ] Stationary membership page, torn header, updated offer, illustrated book and expandable program details.
-- [ ] Verify page and dialog interactions.
+- [x] Compact practice card with in-flow summary and optional new-window details.
+- [x] Stationary membership page, torn header, updated offer, illustrated book and expandable program details.
+- [x] Verify page and dialog interactions; phone and desktop checked, four membership tests pass, preview healthy.
 - [ ] Swap in daytime campfire clip—waiting for Elliott’s upload.
 
 # Roadmap
