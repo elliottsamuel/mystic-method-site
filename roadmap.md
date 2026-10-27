@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Lock the Prepare page Join button back to the "check back closer to the call" modal and delete the heading above it; phone check found no direct link and no stray heading, modal opens and closes cleanly, build OK.
 - [ ] Refine call preparation copy, cards, personal questions, choice spacing/checkmarks, and signed meditation handoff; verify submission and report fresh sign-ups.
 - [x] Reveal landing as the fire is mostly extinguished, fully preload water before tap, and verify prompt playback and scroll-back reuse; full blob preload confirmed, landing around 3s on both attempts, invitation reached with no page errors and clean build.
 - [x] Quicken opening exits, immediate water playback/crossfade, landing-button arrival, and scenic handwriting while preserving its gentle completed loop; phone check measured playback within 88ms and landing around 6s, scenic completed frame verified, 3 tests passed, no page errors and clean build.
