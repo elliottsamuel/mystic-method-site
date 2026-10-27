@@ -1,8 +1,9 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useRef, useState, type FormEvent } from "react";
-import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import * as DialogPrimitive from "@radix-ui/react-dialog";
+import { ArrowDownRight, ArrowRight, ArrowUpLeft, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
+import { Dialog, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { readLoopEmail, saveLoopEmail } from "@/lib/membership";
 import { NEXT_FREE_CALL, practiceEmailSchema } from "@/lib/practice";
@@ -27,19 +28,14 @@ export function MembershipCard({ from, detailsLink = false }: { from: string; de
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
-  const scroller = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
 
-  const goTo = (i: number) => {
-    const el = scroller.current;
-    if (!el) return;
-    el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" });
-  };
-  const onScroll = () => {
-    const el = scroller.current;
-    if (!el || el.clientHeight === 0) return;
-    setIndex(Math.round(el.scrollTop / el.clientHeight));
-  };
+  // The dialog content mounts only when opened, so warm the illustrations with the page.
+  useEffect(() => {
+    for (const screen of screens) { const img = new Image(); img.src = screen.art; }
+  }, []);
+
+  const goTo = (i: number) => setIndex(Math.min(screens.length - 1, Math.max(0, i)));
 
   const goToMembership = () => {
     track("membership_details_tap", { from });
@@ -77,35 +73,39 @@ export function MembershipCard({ from, detailsLink = false }: { from: string; de
       </div>
     </aside>
     <Dialog open={open} onOpenChange={o => { setOpen(o); if (!o) { setGate(false); setError(""); setIndex(0); } }}>
-      <DialogContent className="membership-invite" onOpenAutoFocus={e => e.preventDefault()}>
-        <DialogTitle className="sr-only">Mystic Method Membership</DialogTitle>
-        <DialogDescription className="sr-only">An invitation to Mystic Method Membership.</DialogDescription>
-        {!gate ? <>
-          <div className="membership-invite-scroll" ref={scroller} onScroll={onScroll}>
-            {screens.map(screen => <section className="membership-invite-screen" key={screen.lines[0]}>
-              <img src={screen.art} alt={screen.alt} loading="lazy" width={1024} height={1024} />
-              <p>{screen.lines.map((line, i) => <span key={i}>{line}</span>)}</p>
-            </section>)}
-          </div>
-          <div className="membership-invite-nav">
-            <button type="button" aria-label="Previous screen" disabled={index === 0} onClick={() => goTo(index - 1)}><ChevronUp size={20} /></button>
-            <div className="membership-invite-dots" role="tablist" aria-label="Invitation screens">
-              {screens.map((screen, i) => <button key={screen.lines[0]} type="button" role="tab" aria-selected={i === index} aria-label={`Screen ${i + 1} of ${screens.length}`} onClick={() => goTo(i)} />)}
+      <DialogPrimitive.Portal>
+        <DialogPrimitive.Overlay className="membership-invite-overlay" />
+        <DialogPrimitive.Content className="membership-invite" onOpenAutoFocus={e => e.preventDefault()}>
+          <DialogTitle className="sr-only">Mystic Method Membership</DialogTitle>
+          <DialogDescription className="sr-only">An invitation to Mystic Method Membership.</DialogDescription>
+          <DialogPrimitive.Close className="membership-invite-close" aria-label="Close"><X size={24} /></DialogPrimitive.Close>
+          {!gate ? <>
+            <div className="membership-invite-stage">
+              {screens.map((screen, i) => <section key={screen.lines[0]} aria-hidden={i !== index} className={`membership-invite-screen${i === index ? " is-active" : i < index ? " is-before" : " is-after"}`}>
+                <img src={screen.art} alt={screen.alt} width={1024} height={1024} />
+                <p>{screen.lines.map((line, j) => <span key={j}>{line}</span>)}</p>
+              </section>)}
             </div>
-            <button type="button" aria-label="Next screen" disabled={index === screens.length - 1} onClick={() => goTo(index + 1)}><ChevronDown size={20} /></button>
-          </div>
-          {detailsLink && <div className="membership-invite-footer">
-            <Button className="membership-invite-more" onClick={goToMembership}>Learn more<ArrowRight size={16} /></Button>
-          </div>}
-        </> : <form className="membership-invite-gate" onSubmit={saveAndGo}>
-          <p>Enter your email below to stay in the loop about {NEXT_FREE_CALL}.</p>
-          <label className="sr-only" htmlFor={`membership-gate-email-${from}`}>Email address</label>
-          <input id={`membership-gate-email-${from}`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
-          {error && <p className="membership-invite-error" role="alert">{error}</p>}
-          <Button type="submit" className="membership-invite-more" disabled={status === "saving"}>{status === "saving" ? "Saving…" : "Keep me in the loop"}<ArrowRight size={16} /></Button>
-          <button type="button" className="membership-invite-skip" onClick={skipGate}>Skip</button>
-        </form>}
-      </DialogContent>
+            <div className="membership-invite-nav">
+              <button type="button" aria-label="Previous screen" disabled={index === 0} onClick={() => goTo(index - 1)}><ArrowUpLeft size={20} /></button>
+              <div className="membership-invite-dots" role="tablist" aria-label="Invitation screens">
+                {screens.map((screen, i) => <button key={screen.lines[0]} type="button" role="tab" aria-selected={i === index} aria-label={`Screen ${i + 1} of ${screens.length}`} onClick={() => goTo(i)} />)}
+              </div>
+              <button type="button" aria-label="Next screen" disabled={index === screens.length - 1} onClick={() => goTo(index + 1)}><ArrowDownRight size={20} /></button>
+            </div>
+            {detailsLink && <div className="membership-invite-footer">
+              <Button className="membership-invite-more" onClick={goToMembership}>Learn more<ArrowRight size={16} /></Button>
+            </div>}
+          </> : <form className="membership-invite-gate" onSubmit={saveAndGo}>
+            <p>Enter your email below to stay in the loop about {NEXT_FREE_CALL}.</p>
+            <label className="sr-only" htmlFor={`membership-gate-email-${from}`}>Email address</label>
+            <input id={`membership-gate-email-${from}`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
+            {error && <p className="membership-invite-error" role="alert">{error}</p>}
+            <Button type="submit" className="membership-invite-more" disabled={status === "saving"}>{status === "saving" ? "Saving…" : "Keep me in the loop"}<ArrowRight size={16} /></Button>
+            <button type="button" className="membership-invite-skip" onClick={skipGate}>Skip</button>
+          </form>}
+        </DialogPrimitive.Content>
+      </DialogPrimitive.Portal>
     </Dialog>
   </>;
 }
