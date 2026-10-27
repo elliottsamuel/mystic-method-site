@@ -1,6 +1,6 @@
 import { useNavigate } from "@tanstack/react-router";
-import { useState, type FormEvent } from "react";
-import { ArrowRight } from "lucide-react";
+import { useRef, useState, type FormEvent } from "react";
+import { ArrowRight, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
@@ -14,19 +14,32 @@ import inviteCrystal from "@/assets/invite-crystal.jpg";
 import inviteBook from "@/assets/invite-book.jpg";
 
 const screens = [
-  { art: inviteRocket, alt: "A robed mystic riding a fountain-pen rocket through a starry night sky", text: "Five programs. One community. A year of becoming." },
-  { art: inviteCrystal, alt: "Magician hands holding a crystal ball that contains a tiny disco universe", text: "Weekly live calls, written guides, and a private circle walking beside you." },
-  { art: inviteBook, alt: "A glowing mailbox on a mountain peak with an illuminated book flying out of it", text: "Complete all five, and a hand-signed book arrives in your mailbox." },
+  { art: inviteRocket, alt: "A robed mystic riding a fountain-pen rocket through a starry night sky", lines: ["Five programs.", "Five weeks each.", "Five steps in a new direction."] },
+  { art: inviteCrystal, alt: "Magician hands holding a crystal ball that contains a tiny disco universe", lines: ["Live events.", "Group coaching.", "Mind-expanding essays."] },
+  { art: inviteBook, alt: "A glowing mailbox on a mountain peak with an illuminated book flying out of it", lines: ["Join now and get Mystic’s first book.", "Hand-signed in the mail."] },
 ];
 
 /** Practice-flow membership teaser. The invitation stays in-flow; full details are an explicit choice. */
 export function MembershipCard({ from, detailsLink = false }: { from: string; detailsLink?: boolean }) {
   const [open, setOpen] = useState(false);
   const [gate, setGate] = useState(false);
+  const [index, setIndex] = useState(0);
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
+  const scroller = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
+
+  const goTo = (i: number) => {
+    const el = scroller.current;
+    if (!el) return;
+    el.scrollTo({ top: i * el.clientHeight, behavior: "smooth" });
+  };
+  const onScroll = () => {
+    const el = scroller.current;
+    if (!el || el.clientHeight === 0) return;
+    setIndex(Math.round(el.scrollTop / el.clientHeight));
+  };
 
   const goToMembership = () => {
     track("membership_details_tap", { from });
@@ -60,19 +73,26 @@ export function MembershipCard({ from, detailsLink = false }: { from: string; de
       </video>
       <div className="membership-card-body">
         <h2 id={`membership-card-${from}`}>Learn about Mystic Method Membership</h2>
-        <Button variant="secondary" className="membership-card-button" onClick={() => { setOpen(true); track("membership_card_tap", { from }); }}>Learn more<ArrowRight size={16} /></Button>
+        <Button variant="secondary" className="membership-card-button" onClick={() => { setOpen(true); setIndex(0); track("membership_card_tap", { from }); }}>Learn more<ArrowRight size={16} /></Button>
       </div>
     </aside>
-    <Dialog open={open} onOpenChange={o => { setOpen(o); if (!o) { setGate(false); setError(""); } }}>
+    <Dialog open={open} onOpenChange={o => { setOpen(o); if (!o) { setGate(false); setError(""); setIndex(0); } }}>
       <DialogContent className="membership-invite" onOpenAutoFocus={e => e.preventDefault()}>
         <DialogTitle className="sr-only">Mystic Method Membership</DialogTitle>
         <DialogDescription className="sr-only">An invitation to Mystic Method Membership.</DialogDescription>
         {!gate ? <>
-          <div className="membership-invite-scroll">
-            {screens.map(screen => <section className="membership-invite-screen" key={screen.text}>
+          <div className="membership-invite-scroll" ref={scroller} onScroll={onScroll}>
+            {screens.map(screen => <section className="membership-invite-screen" key={screen.lines[0]}>
               <img src={screen.art} alt={screen.alt} loading="lazy" width={1024} height={1024} />
-              <p>{screen.text}</p>
+              <p>{screen.lines.map((line, i) => <span key={i}>{line}</span>)}</p>
             </section>)}
+          </div>
+          <div className="membership-invite-nav">
+            <button type="button" aria-label="Previous screen" disabled={index === 0} onClick={() => goTo(index - 1)}><ChevronUp size={20} /></button>
+            <div className="membership-invite-dots" role="tablist" aria-label="Invitation screens">
+              {screens.map((screen, i) => <button key={screen.lines[0]} type="button" role="tab" aria-selected={i === index} aria-label={`Screen ${i + 1} of ${screens.length}`} onClick={() => goTo(i)} />)}
+            </div>
+            <button type="button" aria-label="Next screen" disabled={index === screens.length - 1} onClick={() => goTo(index + 1)}><ChevronDown size={20} /></button>
           </div>
           {detailsLink && <div className="membership-invite-footer">
             <Button className="membership-invite-more" onClick={goToMembership}>Learn more<ArrowRight size={16} /></Button>
