@@ -6,6 +6,8 @@ export const practiceEmailSchema = z.string().trim().email("Please enter a valid
 export const practiceAnswerSchema = z.string().trim().min(1, "Give yourself a few words before continuing.").max(4000);
 export const PROGRAM_START_LABEL = "Monday, October 26";
 export const PROGRAM_CALL_TIME = "10:00 a.m. Pacific";
+/** Edit this line to change the "Next call" date on the last practice screen. */
+export const NEXT_FREE_CALL = "Tuesday, Oct 27, 10am PT";
 export const practiceSteps = [
   { key: "goal", label: "Your goal", title: "If the sky were the limit, what would you like to move toward?", prompt: "Your goal", placeholder: "In the next month, I’d love to…", landscape: "trail" },
   { key: "feeling", label: "How it would feel", title: "How would it feel?", prompt: "How it would feel", placeholder: "I’d feel…", landscape: "lake" },

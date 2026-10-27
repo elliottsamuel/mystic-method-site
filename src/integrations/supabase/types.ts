@@ -47,6 +47,33 @@ export type Database = {
         }
         Relationships: []
       }
+      elite_applications: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          intention: string | null
+          name: string | null
+          session_id: string | null
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          intention?: string | null
+          name?: string | null
+          session_id?: string | null
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          intention?: string | null
+          name?: string | null
+          session_id?: string | null
+        }
+        Relationships: []
+      }
       experience_notes: {
         Row: {
           created_at: string
@@ -64,6 +91,51 @@ export type Database = {
           created_at?: string
           id?: string
           note?: string
+          session_id?: string | null
+        }
+        Relationships: []
+      }
+      membership_votes: {
+        Row: {
+          anonymous: boolean
+          avatar: string | null
+          created_at: string
+          display_name: string | null
+          email: string
+          hidden: boolean
+          id: string
+          kind: string
+          note: string | null
+          note_public: boolean
+          program_id: string
+          session_id: string | null
+        }
+        Insert: {
+          anonymous?: boolean
+          avatar?: string | null
+          created_at?: string
+          display_name?: string | null
+          email: string
+          hidden?: boolean
+          id?: string
+          kind?: string
+          note?: string | null
+          note_public?: boolean
+          program_id: string
+          session_id?: string | null
+        }
+        Update: {
+          anonymous?: boolean
+          avatar?: string | null
+          created_at?: string
+          display_name?: string | null
+          email?: string
+          hidden?: boolean
+          id?: string
+          kind?: string
+          note?: string | null
+          note_public?: boolean
+          program_id?: string
           session_id?: string | null
         }
         Relationships: []
@@ -151,7 +223,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      membership_board: { Args: never; Returns: Json }
     }
     Enums: {
       [_ in never]: never
