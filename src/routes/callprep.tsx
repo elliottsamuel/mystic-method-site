@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import type React from "react";
 import { ArrowRight, X, Check, Plus, NotebookPen, Compass, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { MembershipCard } from "@/components/membership-card";
 import "@/practice.css";
 import "@/callprep.css";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
@@ -55,6 +56,7 @@ function CallPrepPage() {
         </section>
 
         <ShareGoal />
+        <MembershipCard from="callprep" detailsLink />
       </div>
     </main>
   </div>;

@@ -258,7 +258,6 @@ function PracticePage() {
           </div>
           {signupForm("main")}
           <button type="button" className="practice-more-info" onClick={() => { setInfoOpen(true); track("practice_more_info"); }}>More info</button>
-          <Link to="/membership" className="practice-other-ways" onClick={() => track("membership_other_ways")}>Other ways to learn the Mystic Method<ArrowRight size={16} /></Link>
         </section>
         <Sheet open={infoOpen} onOpenChange={setInfoOpen}>
           <SheetContent side="bottom" className="practice-info-sheet">
@@ -273,8 +272,8 @@ function PracticePage() {
             {signupForm("sheet")}
           </SheetContent>
         </Sheet>
+        <MembershipCard from="final" detailsLink />
       </div>}
-      {textReady && <MembershipCard from={showRelationship ? "relationship" : String(frameKey ?? "final")} />}
     </main>
     <AlertDialog open={skipPending !== null} onOpenChange={open => { if (!open) setSkipPending(null); }}>
       <AlertDialogContent className="practice-skip-dialog max-w-[calc(100vw-2rem)] sm:max-w-md">
