@@ -232,6 +232,7 @@ function PracticePage() {
           <div className="practice-other-field"><input id="practice-other" maxLength={80} value={otherRelationship} placeholder="Your relationship…" onChange={e => { setOtherRelationship(e.target.value); }} /></div>
         </div>}
         <div className="practice-actions"><span /><Button className="practice-next" disabled={leaving} onClick={() => { if (!relationshipReady(relationship, otherRelationship)) setSkipPending("relationship"); else finishRelationship(); }}>Continue<ArrowRight size={17} /></Button></div>
+        <MembershipCard from="relationship" />
       </div> : frameKey === "embody" ? <div className="practice-page" key="embody">
         <h1 tabIndex={-1} ref={heading}>What you want to feel is available to you right now.</h1>
         <p className="practice-guidance">{person ? `You don’t have to wait for the change you want in your relationship with ${person}` : phraseReady && summary?.ok ? `You don’t have to wait until you ${verb}` : "You don’t have to wait until you reach your goal"} to begin feeling {feeling}. At the end of this experience, you’ll receive a guided meditation to help you feel this way today—and take a first step toward your goal.</p>
@@ -245,6 +246,7 @@ function PracticePage() {
           {error && <p className="practice-error" id="practice-error" role="alert">{error}</p>}
           <div className="practice-actions">{step > 0 ? <Button variant="quiet" className="practice-back" type="button" onClick={() => go(step - 1)}><ArrowLeft size={16} /> Back</Button> : areaId === "relationship" ? <Button variant="quiet" className="practice-back" type="button" onClick={() => setRelationshipChosen(false)}><ArrowLeft size={16} />Back</Button> : <span />}<span className="practice-actions-end">{(frameKey === "goal" || frameKey === "present") && !editing && <button type="button" className="practice-skip" disabled={leaving} onClick={() => { track("practice_skip", { frame: frameKey }); setSkipPending("answer"); }}>Skip</button>}<Button className="practice-next" type="submit" disabled={leaving}>{editing ? "Save changes" : "Continue"}<ArrowRight size={17} /></Button></span></div>
         </form>
+        <MembershipCard from={String(frameKey)} />
       </div> : <div className="practice-page practice-final">
         {reflection === undefined ? <PracticeLoading label="Writing your reflection" /> : <>
           <h1 tabIndex={-1} ref={heading}>{person ? `The Mystic Method can help you build the relationship you want with ${person}. Let’s find your path there.` : summary?.ok ? `The Mystic Method can help you ${verb}. Let’s find your path there.` : "The Mystic Method can help you move towards your goal. Let’s find your path there."}</h1>
