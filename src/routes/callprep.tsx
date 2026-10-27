@@ -10,7 +10,7 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
-import { NEXT_CALL_LABEL, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { NEXT_CALL_LABEL, CALL_LINK, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
