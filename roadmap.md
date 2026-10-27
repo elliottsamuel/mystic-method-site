@@ -1,3 +1,9 @@
+# Membership refinements
+- [ ] Compact practice card with in-flow summary and optional new-window details.
+- [ ] Stationary membership page, torn header, updated offer, illustrated book and expandable program details.
+- [ ] Verify page and dialog interactions.
+- [ ] Swap in daytime campfire clip—waiting for Elliott’s upload.
+
 # Roadmap
 - [ ] Refine call preparation copy, cards, personal questions, choice spacing/checkmarks, and signed meditation handoff; verify submission and report fresh sign-ups.
 - [x] Reveal landing as the fire is mostly extinguished, fully preload water before tap, and verify prompt playback and scroll-back reuse; full blob preload confirmed, landing around 3s on both attempts, invitation reached with no page errors and clean build.
