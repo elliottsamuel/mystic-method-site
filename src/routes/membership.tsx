@@ -135,7 +135,7 @@ function MembershipPage() {
               {!mine && !held && <div className="mm-vote-row">
                 <Button type="button" className="mm-vote" onClick={() => open(p.id)}>Express interest</Button>
               </div>}
-              {held && <p className="mm-status">Your interest in “{p.title}” has been expressed. <button type="button" onClick={() => open(p.id, "email")}>Provide your email for updates.</button></p>}
+              {held && <p className="mm-status mm-status-stack">Your interest in “{p.title}” has been expressed. <button type="button" onClick={() => open(p.id, "email")}>Provide your email for updates.</button></p>}
               {mine && <p className="mm-status"><Check size={15} /> We’ll keep you posted as soon as the start date of this program is announced.</p>}
             </li>;
           })}
