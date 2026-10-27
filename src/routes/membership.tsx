@@ -146,11 +146,11 @@ function MembershipPage() {
       </section>
 
       <section className="mm-elite" aria-labelledby="mm-elite-title">
-        <p className="mm-eyebrow">Elite · by invitation</p>
+        <p className="mm-eyebrow">Elite</p>
         <h2 id="mm-elite-title">I take on five private coaching clients at a time.</h2>
         <p className="mm-elite-lede">I’ll custom tailor a program that will help you find your own way to whatever it is you most need right now.</p>
-        <p>Includes lifetime access to all material mentioned above.</p>
-        <a className="mm-elite-open" href={ELITE_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("elite_conversation")}>Have a conversation<ArrowRight size={16} /></a>
+        <p className="mm-elite-includes">Includes lifetime access to all material mentioned above.</p>
+        <a className="mm-elite-open" href={ELITE_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("elite_conversation")}>Explore<ArrowRight size={16} /></a>
       </section>
     </main>
 
@@ -193,9 +193,9 @@ function MembershipPage() {
       <SheetContent side="bottom" className="mm-join-sheet">
         <SheetTitle>Become a Mystic Method member</SheetTitle>
         <SheetDescription className="sr-only">How to become a Mystic Method member.</SheetDescription>
-        <p>To become a Mystic Method member, simply purchase a premium subscription to my Substack newsletter.</p>
+        <p>To become a member and enroll in the programs listed on this page, please subscribe on the Substack platform and upgrade your subscription to premium. You will then receive an email about how to access all of your membership perks.</p>
         <p className="mm-join-bonus">For a limited time, you’ll also get a free 25-minute private coaching session with Mystic.</p>
-        <a className="mm-join-link" href={SUBSTACK_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("membership_subscribe_tap")}>Subscribe on Substack<ArrowRight size={16} /></a>
+        <a className="mm-join-link" href={SUBSTACK_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("membership_subscribe_tap")}>Continue<ArrowRight size={16} /></a>
       </SheetContent>
     </Sheet>
   </div>;

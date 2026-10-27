@@ -7,15 +7,15 @@ export const programs: { id: ProgramId; title: string; body: string[]; quote?: {
   ] },
   { id: "internet-business", title: "How to build a business in the new economy", body: [
     "Over 25 years as a designer, I’ve played a significant role in building a variety of businesses: my own consulting practice, a tech startup that was acquired for over a billion dollars, and some of the biggest companies in the world.",
-    "Now I’m building my own company in an entirely new economy. We’ll talk about how to leverage AI to support you, including autonomous AI and AI agents, which tools to use, and how to use AI to improve the design of your business.",
+    "Now I’m building my own company in an entirely new economy. We’ll talk about how to leverage AI to support you, including autonomous AI and AI agents, which tools to use, and how to use AI to improve the design of your business. And we’ll explore the strategies behind how the most successful companies in the world succeed.",
   ] },
-  { id: "childhood-trauma", title: "How to heal your childhood", body: [
-    "This should more accurately be called how I healed my childhood, because the path is unique to each of us. But you can learn how other people have done it and realize it’s possible for you too.",
+  { id: "childhood-trauma", title: "How to heal", body: [
+    "This should more accurately be called how I healed, because the path is unique to each of us. But you can learn how other people have done it and realize it’s possible for you too.",
     "Healing is an ongoing journey. Every time we step into the next level of what’s possible in our lives, or available to us, we might find that we have some more healing to do.",
   ] },
-  { id: "energy-architecture", title: "How to architect the way energy moves through your business", body: [
-    "What leads you to your goals isn’t hard work or the right set of actions. It’s the way you approach your work. As a design leader, I helped creative people succeed by helping them clarify the energy with which they approached their work.",
-    "If you’re not thinking about your work in terms of moving, leveraging and using energy, you’re wasting your most valuable resource. The right strategy defines the architecture of how energy moves through your business.",
+  { id: "energy-architecture", title: "How to master your energy", body: [
+    "What leads you to your goals isn’t hard work or the right set of actions. It’s the way you approach your work. As a creative leader, I helped others succeed by helping them clarify the energy with which they approached their work.",
+    "If you’re not thinking about your work in terms of moving, leveraging and using energy, you’re wasting your most valuable resource. The right strategy defines the architecture of how energy moves through your business and yourself.",
   ] },
   { id: "follow-your-bliss", title: "How to follow your bliss", body: [
     "We’ll look at what stands in the way of following our bliss, and at examples of some of the most impactful people in the world. Joseph Campbell, who coined the phrase “follow your bliss,” described it this way: when you follow your bliss, you find yourself on a path that was waiting for you, and doors open where you didn’t know there were doors.",
