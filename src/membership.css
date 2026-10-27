@@ -52,7 +52,7 @@
 .mm-label { display: block; margin: 10px 0 4px; font-size: 14px; font-weight: 600; }
 .mm-label span { font-weight: 400; opacity: .65; font-size: 12px; margin-left: 4px; }
 .mm-world input:not([type=checkbox]), .mm-world textarea, .mm-dialog input:not([type=checkbox]), .mm-dialog textarea { width: 100%; padding: 12px 14px; border-radius: 4px; border: 1px solid oklch(.22 .03 45 / .25); background: oklch(1 0 0); color: oklch(.22 .03 45); font: inherit; font-size: 16px; }
-.mm-primary { width: 100%; margin-top: 14px; min-height: 50px; border: 0; border-radius: 4px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-weight: 600; cursor: pointer; }
+.mm-primary { width: 100%; margin-top: 0; min-height: 50px; border: 0; border-radius: 4px; background: var(--brand-pink); color: oklch(1 0 0); font: inherit; font-weight: 600; cursor: pointer; }
 .mm-primary:disabled { opacity: .6; }
 .mm-error { margin: 8px 0 0; font-size: 14px; }
 .mm-dialog { background: oklch(.98 .01 85); color: oklch(.22 .03 45); border-radius: 10px; max-width: min(460px, calc(100vw - 2rem)); max-height: 90dvh; overflow-y: auto; font-family: var(--font-sans); }
@@ -63,9 +63,6 @@
 .mm-avatars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
 .mm-avatars button { aspect-ratio: 1; border-radius: 8px; border: 1px solid oklch(.22 .03 45 / .15); background: oklch(1 0 0); font-size: 22px; cursor: pointer; transition: transform .15s; }
 .mm-avatars button[aria-pressed='true'] { border-color: var(--brand-pink); box-shadow: 0 0 0 2px var(--brand-pink); transform: scale(1.06); }
-.mm-loop { margin-top: 18px; padding: 14px; border-radius: 6px; background: oklch(.94 .03 85); border: 1px solid oklch(.22 .03 45 / .12); }
-.mm-loop-title { margin: 0 0 8px; font-size: 14px; font-weight: 600; }
-.mm-loop-title span { font-weight: 400; opacity: .65; font-size: 12px; margin-left: 4px; }
 .mm-email-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 14px; border-radius: 4px; border: 1px solid oklch(.22 .03 45 / .25); background: oklch(1 0 0); font-size: 16px; overflow-wrap: anywhere; }
 .mm-email-row button { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; background: none; border: 0; color: var(--brand-pink); font: inherit; font-weight: 600; cursor: pointer; }
 .mm-skip { width: 100%; margin-top: 8px; padding: 10px; background: none; border: 0; color: oklch(.35 .03 45); font: inherit; font-size: 14px; text-decoration: underline; cursor: pointer; }
