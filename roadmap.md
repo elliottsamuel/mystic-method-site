@@ -232,3 +232,19 @@
 - [x] Make the tab arrow jiggle with a stronger rotation swing and nudge the featured project label down; verified ±23° rotation on phone/desktop and a 13.6px downward shift, 80 tests passed.
 - [x] Build /callprep session-prep page: logo, five-step tagline, next-call call-out (Mon Oct 26, 10:00 a.m. PST), locked Join button with check-back modal, three preparation steps, optional share-your-goal form (area, challenge/goal, details, optional name, expandable extra questions) saved to call_prep_shares (Oct 26, 2026)
 - [ ] Enable the Join the call link ~10 min before the call (set CALL_LINK in src/lib/callprep.ts) — waiting on Elliott's link
+
+# Membership + practice card overhaul (Oct 26 eve)
+- [x] Membership page: rename Express interest → Request start date; modal headline "Request start date"; copy "The first program will start in November and will be the topic that the most people express interest in."; button "Keep me in the loop".
+- [x] Email lives inside the request modal (last field, no second screen); remove "No account needed"; skip link text "Skip"; no auto-focus on note field.
+- [x] Persist email (mm-email) and reflect it back with Edit button; never re-prompt once saved.
+- [x] Pending banner: "Your interest in {topic} has been expressed." + "Provide your email for updates."; after email saved, message becomes "We'll keep you posted as soon as the start date of this program is announced."
+- [x] Remove "Run one after another" from hero; remove "Add a comment" and public notes; remove tally/bullet counts.
+- [x] Program detail callouts: subtle background, tiny 3D, raised when expanded.
+- [x] Elite: headline "I take on five private coaching clients at a time."; new body copy; button "Have a conversation" → https://form.jotform.com/252987984518075.
+- [x] Practice membership card: full-screen dark invitation modal, close button top corner, 3 scrollable illustrated screens (whimsical mystical, minimal text); remove "I want to learn more now", "You'll be able to learn more at the end of this flow", "Continue my practice".
+- [x] Generate 3 whimsical illustrations + slow daytime flame video for the card.
+- [x] Remove membership card from the "what you feel is available" frame; move it to replace "Other ways to learn the Mystic Method" section.
+- [x] Card Learn more → same modal + bottom "Learn more" button → /membership; if no email yet, interstitial "Enter your email below to stay in the loop about {next live event}" (global constant) with Keep me in the loop + small Skip link.
+- [x] Add membership card to congratulations page and bottom of call prep page.
+- [x] Verify on phone viewport; run membership tests; log prompt.
+- Verified at 402px: request modal, skip/held state, email reflect+edit, saved message, elite link, invite modal (3 screens, no autofocus), gate skip/save, confirmed+callprep cards; 3 tests pass, build clean.
