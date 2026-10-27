@@ -30,7 +30,11 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
   const out = [...items];
   for (let i = out.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
+    const current = out[i];
+    const replacement = out[j];
+    if (current === undefined || replacement === undefined) continue;
+    out[i] = replacement;
+    out[j] = current;
   }
   return out;
 }
