@@ -1,7 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { ArrowRight } from "lucide-react";
-import firePoster from "@/assets/mystic-fire-poster.jpg";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { track } from "@/lib/track";
@@ -11,7 +10,6 @@ export function MembershipCard({ from }: { from: string }) {
   const [open, setOpen] = useState(false);
   return <>
     <aside className="membership-card" aria-labelledby={`membership-card-${from}`}>
-      <img className="membership-card-media" src={firePoster} alt="" aria-hidden="true" />
       <div className="membership-card-body">
         <h2 id={`membership-card-${from}`}>Learn about Mystic Method Membership</h2>
         <Button variant="secondary" className="membership-card-button" onClick={() => { setOpen(true); track("membership_card_tap", { from }); }}>Learn more<ArrowRight size={16} /></Button>
