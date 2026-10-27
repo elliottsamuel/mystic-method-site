@@ -166,11 +166,6 @@ function MembershipPage() {
           {!draft.anonymous && <><label className="mm-label" htmlFor="mm-name">Display name</label><input id="mm-name" maxLength={60} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></>}
           <p className="mm-label">Pick a symbol <span>Optional</span></p>
           <div className="mm-avatars" role="group" aria-label="Avatar">{avatars.map(a => <button key={a} type="button" aria-pressed={draft.avatar === a} onClick={() => setDraft({ ...draft, avatar: draft.avatar === a ? null : a })}>{a}</button>)}</div>
-          <div className="mm-loop">
-            <p className="mm-loop-title">Keep me in the loop <span>Optional</span></p>
-            <label className="sr-only" htmlFor="mm-email">Email</label>
-            {emailField("mm-email")}
-          </div>
           {error && <p className="mm-error" role="alert">{error}</p>}
           <button type="button" className="mm-primary" disabled={status === "saving"} onClick={express}>{status === "saving" ? "Saving…" : "Express interest"}</button>
         </>}
