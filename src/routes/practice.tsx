@@ -63,7 +63,9 @@ function PracticePage() {
   const transitionTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const video = useRef<HTMLVideoElement>(null);
   const heading = useRef<HTMLHeadingElement>(null);
-  const [summary, setSummary] = useState<{ for: string; ok: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
+  const [summary, setSummary] = useState<{ for: string; ok: boolean; safe?: boolean; verb?: string; gerund?: string; hypothetical?: string }>();
+  const [safety, setSafety] = useState(false);
+  const [checking, setChecking] = useState(false);
   const [reflection, setReflection] = useState<{ feeling: string; meaningfulProgress?: boolean; progress?: string } | null>();
   const phraseReady = !answers.goal.trim() || (!!summary && summary.for === answers.goal.trim());
   const verb = phraseReady && summary?.ok ? summary.verb : "reach your goal";
@@ -91,6 +93,8 @@ function PracticePage() {
     setError("");
     setSummary(undefined);
     setReflection(undefined);
+    setSafety(false);
+    setChecking(false);
     setSkipped([]); setSkipPending(null);
     setRelationship(""); setOtherRelationship(""); setRelationshipChosen(false);
     try {
@@ -146,7 +150,7 @@ function PracticePage() {
     const goal = answers.goal.trim();
     if (ready !== storageKey || step === 0 || !goal || summary?.for === goal) return;
     let live = true;
-    void summarizeGoal({ data: { goal } }).then(r => { if (live) setSummary(r.ok ? { for: goal, ok: true, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: goal, ok: false }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
+    void summarizeGoal({ data: { goal } }).then(r => { if (!live) return; if (r.safe === false) { setSafety(true); track("practice_safety_redirect"); } setSummary(r.ok ? { for: goal, ok: true, safe: r.safe, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: goal, ok: false, safe: r.safe }); }).catch(() => { if (live) setSummary({ for: goal, ok: false }); });
     return () => { live = false; };
   }, [ready, storageKey, step]);
 
@@ -168,10 +172,19 @@ function PracticePage() {
   useEffect(() => {
     if (textReady && !leaving) heading.current?.focus({ preventScroll: true });
   }, [step, textReady, leaving]);
-  const finishAnswer = (skip = false) => {
+  const finishAnswer = async (skip = false) => {
     if (!current) return;
     const result = skip ? { success: true as const, data: "" } : practiceAnswerSchema.safeParse(answers[current.key]);
     if (!result.success) { setError(result.error.issues[0]?.message ?? "Please add your answer."); return; }
+    if (!skip && !editing && current.key === "goal" && result.data) {
+      setChecking(true);
+      try {
+        const r = await summarizeGoal({ data: { goal: result.data } });
+        setSummary(r.ok ? { for: result.data, ok: true, safe: r.safe, verb: r.verb, gerund: r.gerund, hypothetical: r.hypothetical } : { for: result.data, ok: false, safe: r.safe });
+        if (r.safe === false) { setChecking(false); setSafety(true); track("practice_safety_redirect"); return; }
+      } catch { setSummary({ for: result.data, ok: false }); }
+      setChecking(false);
+    }
     setSkipped(prev => skip ? [...new Set([...prev, current.key])] : prev.filter(key => key !== current.key));
     setAnswers(prev => ({ ...prev, [current.key]: result.data }));
     const prepare = () => { if (current.key === "feeling" || current.key === "present") setReflection(undefined); };
