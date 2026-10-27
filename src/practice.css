@@ -286,4 +286,4 @@
 .membership-invite-gate input::placeholder { color: oklch(1 0 0 / .45); }
 .membership-invite-error { margin: 0; font-size: 14px; color: oklch(.85 .15 60); }
 .membership-invite-skip { background: none; border: 0; padding: 8px; color: oklch(1 0 0 / .6); font: inherit; font-size: 14px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .membership-card-media { display: none; } .membership-card { background: oklch(.2 .04 45); } }
+@media (prefers-reduced-motion: reduce) { .membership-card-media { display: none; } .membership-card { background: oklch(.2 .04 45); } .membership-invite[data-state='open'], .membership-invite[data-state='open'] .membership-invite-stage, .membership-invite[data-state='open'] .membership-invite-nav, .membership-invite[data-state='open'] .membership-invite-footer, .membership-invite[data-state='open'] .membership-invite-close, .membership-invite[data-state='open'] .membership-invite-gate { animation: none; } .membership-invite-screen, .membership-invite-screen p { transition: opacity .15s ease; } }
