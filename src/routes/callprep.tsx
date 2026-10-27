@@ -10,7 +10,7 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
-import { CALL_LINK, NEXT_CALL_LABEL, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { NEXT_CALL_LABEL, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
@@ -42,7 +42,6 @@ function CallPrepPage() {
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
           <h2 id="next-call-title">Next live call</h2>
           <p className="callprep-call-time">{NEXT_CALL_LABEL}</p>
-          <h3 className="callprep-join-title">Join the call</h3>
           <JoinButton />
         </section>
 
@@ -70,9 +69,6 @@ function JoinButton() {
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
-  if (CALL_LINK) {
-    return <a className="practice-next inline-flex items-center gap-2 px-6 py-3" href={CALL_LINK} target="_blank" rel="noreferrer">Join the call <ArrowRight size={17} /></a>;
-  }
   return <>
     <Button type="button" className="practice-next" onClick={() => { track("callprep_join_tapped"); setOpen(true); }}>Join the call <ArrowRight size={17} /></Button>
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>

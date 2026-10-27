@@ -7,7 +7,6 @@
 .callprep-page .callprep-call { padding: 22px 24px; background: var(--practice-pink); color: var(--practice-white); border-radius: 6px; }
 .callprep-call h2 { font-family: var(--font-sans); font-size: 13px; text-transform: uppercase; margin: 0 0 8px; }
 .callprep-call .callprep-call-time { font-size: 25px; margin-bottom: 20px; color: var(--practice-white); }
-.callprep-call .callprep-join-title { font-size: 18px; color: var(--practice-white); }
 .callprep-world .callprep-call .practice-next, .callprep-world .callprep-call .practice-next:hover { background: var(--practice-white); color: var(--practice-pink); }
 .callprep-page .callprep-steps { list-style: none; padding: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
 .callprep-page .callprep-steps li { background: var(--prep-surface); color: var(--prep-ink); border-radius: 6px; padding: 20px; opacity: .8; }
