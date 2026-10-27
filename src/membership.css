@@ -81,3 +81,6 @@
 @media (max-width: 600px) { .mm-section-title { font-size: 38px; } .mm-includes, .mm-elite { padding-left: 0; padding-right: 0; } .mm-book { gap: 14px; font-size: 15px; } .mm-book img { width: 94px; } }
 
 .mm-elite > p.mm-elite-includes { margin-top: 22px; font-size: 19px; }
+.mm-next-event { margin-top: 48px; padding: 32px 0 16px; border-top: 1px solid var(--invitation-border); }
+.mm-next-event h2 { font-family: var(--font-display); font-weight: 400; font-size: 28px; margin: 0 0 8px; }
+.mm-next-event > p:last-child { font-size: 19px; color: var(--mm-ink); margin: 0; }
