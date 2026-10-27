@@ -26,7 +26,7 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         <Hr style={hr} />
         <Heading as="h2" style={h2}>Join the free Mystic Method workshop</Heading>
         <Text style={text}>Block out one hour every day, October 26–30, to work toward your goal. You’re going to make more progress than you thought possible in a single week.</Text>
-        <Text style={text}>• It starts with a 50-minute live call on Monday, October 26 at 10:00 a.m. Pacific.<br />• Can’t make it live? You’ll get the replay.<br />• Details about other calls will arrive in your email.<br />• Steps 2–5 will arrive in your inbox every morning.</Text>
+        <Text style={text}>• It starts with a 50-minute live call on Tuesday, October 27 at 10:00 a.m. Pacific.<br />• Can’t make it live? You’ll get the replay.<br />• Details about other calls will arrive in your email.<br />• Steps 2–5 will arrive in your inbox every morning.</Text>
         <Hr style={hr} />
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>

@@ -4,7 +4,7 @@ export const PROGRAM_START = "2026-10-26";
 export const PROGRAM_DAYS = 5;
 export const practiceEmailSchema = z.string().trim().email("Please enter a valid email address.").max(255);
 export const practiceAnswerSchema = z.string().trim().min(1, "Give yourself a few words before continuing.").max(4000);
-export const PROGRAM_START_LABEL = "Monday, October 26";
+export const PROGRAM_START_LABEL = "Tuesday, October 27";
 export const PROGRAM_CALL_TIME = "10:00 a.m. Pacific";
 /** Edit this line to change the "Next call" date on the last practice screen. */
 export const NEXT_FREE_CALL = "Tuesday, Oct 27, 10am PT";
