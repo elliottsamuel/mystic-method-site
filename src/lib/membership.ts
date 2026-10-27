@@ -23,8 +23,6 @@ export const programs: { id: ProgramId; title: string; body: string[]; quote?: {
   ], quote: { text: "Don’t ask what the world needs. Ask what makes you come alive, and go do it. Because what the world needs is people who have come alive.", by: "Howard Thurman" } },
 ];
 
-export const avatars = ["🔥", "🌙", "☀️", "⭐", "🌊", "🌿", "🦋", "🦉", "🐺", "🌈", "🍄", "🪐"] as const;
-
 /** Fisher–Yates; random is injectable for tests. */
 export function shuffled<T>(items: readonly T[], random: () => number = Math.random): T[] {
   const out = [...items];
@@ -39,17 +37,46 @@ export function shuffled<T>(items: readonly T[], random: () => number = Math.ran
   return out;
 }
 
-/** Counts are hidden until the visitor has voted (saved or still pending). */
-export function canSeeCounts(voted: ProgramId[], pending: ProgramId | null) {
-  return voted.length > 0 || pending !== null;
+const VOTED_KEY = "mm-voted";
+const PENDING_KEY = "mm-pending-votes";
+const LEGACY_PENDING_KEY = "mm-pending-vote";
+const EMAIL_KEY = "mm-email";
+
+function read<T>(key: string, fallback: T): T {
+  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; }
+}
+function write(key: string, value: unknown) {
+  try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* optional */ }
 }
 
-/** A pending vote is shown in the tally locally so the visitor sees their own vote counted. */
-export function tallyWithPending(counts: Partial<Record<ProgramId, number>>, pending: ProgramId | null) {
-  const out = { ...counts };
-  if (pending) out[pending] = (out[pending] ?? 0) + 1;
-  return out;
+/** Programs whose start date was requested and saved with an email. */
+export function readVoted(): ProgramId[] {
+  return read<ProgramId[]>(VOTED_KEY, []).filter((id): id is ProgramId => programs.some(p => p.id === id));
+}
+export function addVoted(id: ProgramId) {
+  write(VOTED_KEY, [...new Set([...readVoted(), id])]);
 }
 
-export interface NoteDraft { note: string; isPublic: boolean; anonymous: boolean; name: string; avatar: string | null }
-export const emptyDraft: NoteDraft = { note: "", isPublic: true, anonymous: true, name: "", avatar: null };
+/** Requests held locally because no email has been given yet. */
+export function readPending(): ProgramId[] {
+  const legacy = read<{ program?: ProgramId } | null>(LEGACY_PENDING_KEY, null);
+  const list = read<ProgramId[]>(PENDING_KEY, []);
+  const all = legacy?.program ? [legacy.program, ...list] : list;
+  return [...new Set(all)].filter((id): id is ProgramId => programs.some(p => p.id === id));
+}
+export function addPending(id: ProgramId) {
+  write(PENDING_KEY, [...new Set([...readPending(), id])]);
+  write(LEGACY_PENDING_KEY, null);
+}
+export function removePending(id: ProgramId) {
+  write(PENDING_KEY, readPending().filter(p => p !== id));
+  write(LEGACY_PENDING_KEY, null);
+}
+
+/** The visitor's email, once given anywhere in the membership loop. */
+export function readLoopEmail(): string {
+  return read<string>(EMAIL_KEY, "");
+}
+export function saveLoopEmail(email: string) {
+  write(EMAIL_KEY, email);
+}
