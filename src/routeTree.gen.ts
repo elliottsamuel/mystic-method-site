@@ -23,6 +23,7 @@ import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
+import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -95,6 +96,11 @@ const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
   path: '/practice/confirmed',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicKitSyncRoute = ApiPublicKitSyncRouteImport.update({
+  id: '/api/public/kit-sync',
+  path: '/api/public/kit-sync',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -117,6 +123,7 @@ export interface FileRoutesByFullPath {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -134,6 +141,7 @@ export interface FileRoutesByTo {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -152,6 +160,7 @@ export interface FileRoutesById {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/practice_/confirmed': typeof PracticeConfirmedRoute
+  '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -171,6 +180,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice/confirmed'
+    | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -188,6 +198,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice/confirmed'
+    | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -205,6 +216,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/practice_/confirmed'
+    | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -223,6 +235,7 @@ export interface RootRouteChildren {
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
+  ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -326,6 +339,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PracticeConfirmedRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/kit-sync': {
+      id: '/api/public/kit-sync'
+      path: '/api/public/kit-sync'
+      fullPath: '/api/public/kit-sync'
+      preLoaderRoute: typeof ApiPublicKitSyncRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -351,6 +371,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
+  ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
