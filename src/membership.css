@@ -79,3 +79,5 @@
 .mm-details > div { padding: 2px 14px 14px; }
 .mm-details summary:focus-visible { outline: 2px solid var(--mm-ember); outline-offset: 4px; }
 @media (max-width: 600px) { .mm-section-title { font-size: 38px; } .mm-includes, .mm-elite { padding-left: 0; padding-right: 0; } .mm-book { gap: 14px; font-size: 15px; } .mm-book img { width: 94px; } }
+
+.mm-elite > p.mm-elite-includes { margin-top: 22px; font-size: 19px; }
