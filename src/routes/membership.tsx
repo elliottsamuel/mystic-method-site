@@ -40,6 +40,7 @@ function MembershipPage() {
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
   const [joinOpen, setJoinOpen] = useState(false);
+  const [noteActive, setNoteActive] = useState(false);
 
   useEffect(() => {
     setOrder(shuffled(programs));
@@ -53,7 +54,7 @@ function MembershipPage() {
 
   const open = (id: ProgramId, step: Modal["step"] = "main") => {
     const saved = readLoopEmail();
-    setDraft(emptyDraft); setError(""); setStoredEmail(saved); setEmail(saved); setEditingEmail(false);
+    setDraft(emptyDraft); setNoteActive(false); setError(""); setStoredEmail(saved); setEmail(saved); setEditingEmail(false);
     setModal({ program: id, step });
     track("membership_vote_open", { program: id, step });
   };
@@ -155,8 +156,9 @@ function MembershipPage() {
 
       <section className="mm-next-event" aria-labelledby="mm-next-event-title">
         <p className="mm-eyebrow">Next live event</p>
-        <h2 id="mm-next-event-title">Free live call</h2>
-        <p>{NEXT_FREE_CALL}</p>
+        <h2 id="mm-next-event-title">Free live call with Mystic</h2>
+        <p className="mm-next-event-time">{NEXT_FREE_CALL}</p>
+        <Link to="/callprep" className="mm-next-event-link" onClick={() => track("membership_next_event_tap")}>Learn more<ArrowRight size={16} /></Link>
       </section>
     </main>
 
@@ -166,21 +168,25 @@ function MembershipPage() {
           <DialogTitle>{program.title}</DialogTitle>
           <DialogDescription>The first program will start in November, and it will be the topic that the most people express interest in.</DialogDescription>
           <label className="mm-label" htmlFor="mm-note">What about this topic interests you? <span>Optional</span></label>
-          <textarea id="mm-note" rows={4} maxLength={2000} value={draft.note} onChange={e => setDraft({ ...draft, note: e.target.value })} />
+          <textarea id="mm-note" rows={4} maxLength={2000} value={draft.note} onFocus={() => setNoteActive(true)} onChange={e => { setDraft({ ...draft, note: e.target.value }); setNoteActive(true); }} />
+          <div className={`mm-reveal${noteActive ? " is-open" : ""}`} aria-hidden={!noteActive} inert={!noteActive}><div>
           <label className="mm-check"><input type="checkbox" checked={draft.isPublic} onChange={e => setDraft({ ...draft, isPublic: e.target.checked })} />Display my note publicly</label>
           <label className="mm-check"><input type="checkbox" checked={draft.anonymous} onChange={e => setDraft({ ...draft, anonymous: e.target.checked })} />Post anonymously</label>
           {!draft.anonymous && <><label className="mm-label" htmlFor="mm-name">Display name</label><input id="mm-name" maxLength={60} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></>}
           <p className="mm-label">Pick a symbol <span>Optional</span></p>
           <div className="mm-avatars" role="group" aria-label="Avatar">{avatars.map(a => <button key={a} type="button" aria-pressed={draft.avatar === a} onClick={() => setDraft({ ...draft, avatar: draft.avatar === a ? null : a })}>{a}</button>)}</div>
-          {error && <p className="mm-error" role="alert">{error}</p>}
+          </div></div>
+          <div className="mm-field"><label className="mm-label" htmlFor="mm-main-email">Email <span>Optional</span></label>
+          {emailField("mm-main-email")}
+          {error && <p className="mm-error" role="alert">{error}</p>}</div>
           <button type="button" className="mm-primary" disabled={status === "saving"} onClick={express}>{status === "saving" ? "Saving…" : "Express interest"}</button>
         </>}
         {modal?.step === "confirm" && <>
           <DialogTitle>Stay in the loop?</DialogTitle>
-          <DialogDescription>Enter your email to stay in the loop.</DialogDescription>
-          <label className="sr-only" htmlFor="mm-confirm-email">Email</label>
+          <DialogDescription className="sr-only">Enter your email to stay in the loop.</DialogDescription>
+          <div className="mm-field"><label className="sr-only" htmlFor="mm-confirm-email">Email</label>
           <input id="mm-confirm-email" type="email" autoComplete="email" maxLength={255} value={email} onChange={e => setEmail(e.target.value)} placeholder="Your email address" />
-          {error && <p className="mm-error" role="alert">{error}</p>}
+          {error && <p className="mm-error" role="alert">{error}</p>}</div>
           <button type="button" className="mm-primary" disabled={status === "saving"} onClick={() => void saveWithEmail()}>{status === "saving" ? "Saving…" : "Continue"}</button>
           <button type="button" className="mm-skip" onClick={hold}>Express interest without sharing email</button>
         </>}
