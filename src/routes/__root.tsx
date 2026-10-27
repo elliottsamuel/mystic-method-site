@@ -124,6 +124,13 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
+  useEffect(() => {
+    let onNav: ((p: string) => void) | undefined;
+    void import("@/lib/auto-track").then(m => { onNav = m.startAutoTrack(); });
+    return router.subscribe("onResolved", e => onNav?.(e.toLocation.pathname));
+  }, [router]);
+
 
   return (
     <QueryClientProvider client={queryClient}>
