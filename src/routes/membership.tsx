@@ -1,9 +1,9 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useCallback, useEffect, useState, type FormEvent } from "react";
-import { ArrowRight, Check, X, ChevronDown } from "lucide-react";
+import { useEffect, useState, type FormEvent } from "react";
+import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { avatars, canSeeCounts, emptyDraft, programs, shuffled, tallyWithPending, type NoteDraft, type ProgramId } from "@/lib/membership";
+import { addPending, addVoted, programs, readLoopEmail, readPending, readVoted, removePending, saveLoopEmail, shuffled, type ProgramId } from "@/lib/membership";
 import { practiceEmailSchema } from "@/lib/practice";
 import { optOutIfOwner, sessionId, track } from "@/lib/track";
 import book from "@/assets/membership-book.png";
@@ -14,66 +14,51 @@ import "@/membership.css";
 export const Route = createFileRoute("/membership")({
   head: () => ({ meta: [
     { title: "Mystic Method Membership — Five Programs | The Mystic Method" },
-    { name: "description", content: "Five live five-week programs with Mystic: midlife, internet business, healing, energy and bliss. Explore the programs and express your interest." },
+    { name: "description", content: "Five live five-week programs with Mystic: midlife, internet business, healing, energy and bliss. Explore the programs and request a start date." },
     { property: "og:title", content: "Mystic Method Membership" },
-    { property: "og:description", content: "Five programs, run one after another. Explore the programs and express your interest." },
+    { property: "og:description", content: "Five programs with Mystic. Explore the programs and request a start date." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: MembershipPage,
 });
 
-type Note = { id: string; program_id: ProgramId; note: string; name: string | null; avatar: string | null };
-type Board = { counts: Partial<Record<ProgramId, number>>; notes: Note[] };
-type Pending = { program: ProgramId; draft: NoteDraft };
-const VOTED = "mm-voted", PENDING = "mm-pending-vote", EMAIL = "mm-email";
-
-function read<T>(key: string, fallback: T): T {
-  try { const v = localStorage.getItem(key); return v ? JSON.parse(v) as T : fallback; } catch { return fallback; }
-}
-function write(key: string, value: unknown) {
-  try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, JSON.stringify(value)); } catch { /* optional */ }
-}
+const ELITE_LINK = "https://form.jotform.com/252987984518075";
 
 function MembershipPage() {
   const [order, setOrder] = useState<typeof programs | null>(null);
-  const [board, setBoard] = useState<Board>({ counts: {}, notes: [] });
   const [voted, setVoted] = useState<ProgramId[]>([]);
-  const [pending, setPending] = useState<Pending | null>(null);
-  const [modal, setModal] = useState<{ program: ProgramId; kind: "vote" | "comment"; step: "note" | "email" } | null>(null);
-  const [draft, setDraft] = useState<NoteDraft>(emptyDraft);
+  const [pending, setPending] = useState<ProgramId[]>([]);
+  const [modal, setModal] = useState<ProgramId | null>(null);
+  const [note, setNote] = useState("");
   const [email, setEmail] = useState("");
+  const [storedEmail, setStoredEmail] = useState("");
+  const [editingEmail, setEditingEmail] = useState(false);
   const [status, setStatus] = useState<"idle" | "saving">("idle");
   const [error, setError] = useState("");
 
-  const load = useCallback(async () => {
-    const { data } = await supabase.rpc("membership_board");
-    if (data) setBoard(data as unknown as Board);
-  }, []);
   useEffect(() => {
     setOrder(shuffled(programs));
-    setVoted(read<ProgramId[]>(VOTED, []));
-    setPending(read<Pending | null>(PENDING, null));
-    setEmail(read<string>(EMAIL, ""));
-    void load();
+    setVoted(readVoted());
+    setPending(readPending());
+    setStoredEmail(readLoopEmail());
     track("membership_view", {}, true);
-  }, [load]);
+  }, []);
 
-  const showCounts = canSeeCounts(voted, pending?.program ?? null);
-  const counts = tallyWithPending(board.counts, pending?.program ?? null);
-  const total = Object.values(counts).reduce((a, b) => a + (b ?? 0), 0);
-  const program = modal ? programs.find(p => p.id === modal.program) : undefined;
+  const program = modal ? programs.find(p => p.id === modal) : undefined;
 
-  const open = (id: ProgramId, kind: "vote" | "comment") => {
-    setDraft(pending?.program === id ? pending.draft : emptyDraft); setError("");
-    setModal({ program: id, kind, step: "note" });
-    track(kind === "vote" ? "membership_vote_open" : "membership_comment_open", { program: id });
+  const open = (id: ProgramId) => {
+    const saved = readLoopEmail();
+    setNote(""); setError(""); setStoredEmail(saved); setEmail(saved); setEditingEmail(!saved);
+    setModal(id);
+    track("membership_request_open", { program: id });
   };
-  const cast = () => {
+  const hold = () => {
     if (!modal) return;
-    if (!draft.anonymous && draft.note.trim() && !draft.name.trim()) { setError("Add a display name, or choose to post anonymously."); return; }
-    if (modal.kind === "vote") { const p = { program: modal.program, draft }; setPending(p); write(PENDING, p); track("membership_vote_cast", { program: modal.program }); }
-    setError(""); setModal({ ...modal, step: "email" });
+    addPending(modal);
+    setPending(readPending());
+    track("membership_request_held", { program: modal });
+    setModal(null);
   };
   const save = async (event: FormEvent) => {
     event.preventDefault();
@@ -81,22 +66,20 @@ function MembershipPage() {
     const parsed = practiceEmailSchema.safeParse(email);
     if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please check your email."); return; }
     setStatus("saving"); setError("");
-    const note = draft.note.trim();
     const { error: dbError } = await supabase.from("membership_votes").insert({
-      kind: modal.kind, program_id: modal.program, email: parsed.data.toLowerCase(), note: note || null, note_public: draft.isPublic,
-      anonymous: draft.anonymous, display_name: draft.anonymous ? null : draft.name.trim() || null, avatar: draft.avatar, session_id: sessionId(),
+      kind: "vote", program_id: modal, email: parsed.data.toLowerCase(), note: note.trim() || null,
+      note_public: false, anonymous: true, display_name: null, avatar: null, session_id: sessionId(),
     });
     setStatus("idle");
     if (dbError) { setError("We couldn’t save that. Please try again."); return; }
-    optOutIfOwner(parsed.data); write(EMAIL, parsed.data);
-    if (modal.kind === "vote") {
-      const next = [...new Set([...voted, modal.program])]; setVoted(next); write(VOTED, next);
-      setPending(null); write(PENDING, null);
-    }
-    track("membership_vote_saved", { program: modal.program, kind: modal.kind });
-    setModal(null); void load();
+    optOutIfOwner(parsed.data);
+    saveLoopEmail(parsed.data);
+    setStoredEmail(parsed.data);
+    addVoted(modal); removePending(modal);
+    setVoted(readVoted()); setPending(readPending());
+    track("membership_request_saved", { program: modal });
+    setModal(null);
   };
-  const skipEmail = () => { setModal(null); track("membership_email_skipped"); };
 
   return <div className="mm-world">
     <header className="mm-top"><Link to="/" aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
@@ -104,7 +87,7 @@ function MembershipPage() {
     <main className="mm-main">
       <section className="mm-hero">
         <p className="mm-eyebrow">Mystic Method Membership</p>
-        <h1>Membership includes 5 programs.<br />Run one after another.</h1>
+        <h1>Membership includes 5 programs.</h1>
         <p className="mm-founding">Founding members get a free 25-minute private coaching call with Mystic.*<span>*It’s for a limited time.</span></p>
       </section>
 
@@ -122,12 +105,10 @@ function MembershipPage() {
 
       <section aria-labelledby="mm-programs-title">
         <h2 id="mm-programs-title" className="mm-section-title">Program details</h2>
-        {pending && <div className="mm-pending" role="status">Your interest in “{programs.find(p => p.id === pending.program)?.title}” isn’t saved yet. <button type="button" onClick={() => { setDraft(pending.draft); setModal({ program: pending.program, kind: "vote", step: "email" }); }}>Add your email to save it</button></div>}
         <ol className={`mm-programs${order ? " is-ready" : ""}`}>
           {(order ?? programs).map(p => {
-            const n = counts[p.id] ?? 0;
-            const mine = voted.includes(p.id) || pending?.program === p.id;
-            const notes = board.notes.filter(note => note.program_id === p.id);
+            const mine = voted.includes(p.id);
+            const held = pending.includes(p.id) && !mine;
             return <li key={p.id} className="mm-program">
               <h3>{p.title}</h3>
               <details className="mm-details">
@@ -136,77 +117,39 @@ function MembershipPage() {
                 {p.quote && <blockquote>“{p.quote.text}”<cite>—{p.quote.by}</cite></blockquote>}</div>
               </details>
               <div className="mm-vote-row">
-                <Button type="button" className={`mm-vote${mine ? " is-mine" : ""}`} onClick={() => open(p.id, "vote")} disabled={voted.includes(p.id)}>{mine ? <><Check size={16} />{voted.includes(p.id) ? "Interest saved" : "Interest held"}</> : "Express interest"}</Button>
-                {showCounts && <div className="mm-tally" aria-label={`${n} expressions of interest`}><span style={{ width: `${total ? (n / total) * 100 : 0}%` }} /><b>{n}</b></div>}
+                <Button type="button" className={`mm-vote${mine || held ? " is-mine" : ""}`} onClick={() => open(p.id)} disabled={mine}>{mine ? <><Check size={16} />Start date requested</> : "Request start date"}</Button>
               </div>
-              {notes.length > 0 && <ul className="mm-notes">{notes.map(note => <li key={note.id}><span className="mm-avatar" aria-hidden="true">{note.avatar ?? "✦"}</span><div><p>{note.note}</p><small>—{note.name || "Anonymous"}</small></div></li>)}</ul>}
-              <button type="button" className="mm-comment" onClick={() => open(p.id, "comment")}>Add a comment</button>
+              {held && <p className="mm-status">Your interest in “{p.title}” has been expressed. <button type="button" onClick={() => open(p.id)}>Provide your email for updates.</button></p>}
+              {mine && <p className="mm-status">We’ll keep you posted as soon as the start date of this program is announced.</p>}
             </li>;
           })}
         </ol>
       </section>
 
-      <EliteInvitation />
+      <section className="mm-elite" aria-labelledby="mm-elite-title">
+        <p className="mm-eyebrow">Elite · by invitation</p>
+        <h2 id="mm-elite-title">I take on five private coaching clients at a time.</h2>
+        <p>If you want to work privately with me for five weeks on a topic we custom-tailor to a challenge you’re currently navigating, or a specific area where you want to grow, I’ll custom-tailor a program that will help you find your own way to whatever it is you most need right now.</p>
+        <a className="mm-elite-open" href={ELITE_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("elite_conversation")}>Have a conversation<ArrowRight size={16} /></a>
+      </section>
     </main>
 
     <Dialog open={modal !== null} onOpenChange={o => { if (!o) setModal(null); }}>
-      <DialogContent className="mm-dialog">
-        {modal?.step === "note" ? <>
-          <DialogTitle>{modal.kind === "vote" ? "Express interest" : "Add a comment"}</DialogTitle>
-          <DialogDescription>{program?.title}. {modal.kind === "vote" ? "Everything below is optional." : "Share what’s on your mind."}</DialogDescription>
+      <DialogContent className="mm-dialog" onOpenAutoFocus={e => e.preventDefault()}>
+        {modal && <form onSubmit={save}>
+          <DialogTitle>Request start date</DialogTitle>
+          <DialogDescription>{program?.title}. The first program will start in November, and it will be the topic that the most people request.</DialogDescription>
           <label className="mm-label" htmlFor="mm-note">What about this topic interests you? <span>Optional</span></label>
-          <textarea id="mm-note" rows={4} maxLength={2000} value={draft.note} onChange={e => setDraft({ ...draft, note: e.target.value })} />
-          <label className="mm-check"><input type="checkbox" checked={draft.isPublic} onChange={e => setDraft({ ...draft, isPublic: e.target.checked })} />Display my note publicly</label>
-          <label className="mm-check"><input type="checkbox" checked={draft.anonymous} onChange={e => setDraft({ ...draft, anonymous: e.target.checked })} />Post anonymously</label>
-          {!draft.anonymous && <><label className="mm-label" htmlFor="mm-name">Display name</label><input id="mm-name" maxLength={60} value={draft.name} onChange={e => setDraft({ ...draft, name: e.target.value })} /></>}
-          <p className="mm-label">Pick a symbol <span>Optional</span></p>
-          <div className="mm-avatars" role="group" aria-label="Avatar">{avatars.map(a => <button key={a} type="button" aria-pressed={draft.avatar === a} onClick={() => setDraft({ ...draft, avatar: draft.avatar === a ? null : a })}>{a}</button>)}</div>
-          {error && <p className="mm-error" role="alert">{error}</p>}
-          <button type="button" className="mm-primary" onClick={cast}>{modal.kind === "vote" ? "Express my interest" : "Continue"}</button>
-        </> : modal ? <form onSubmit={save}>
-          <DialogTitle>{modal.kind === "vote" ? "Save your interest" : "Post your comment"}</DialogTitle>
-          <DialogDescription>Add your email to {modal.kind === "vote" ? "save your interest" : "post this"} and hear about upcoming programs. No account needed.</DialogDescription>
+          <textarea id="mm-note" rows={4} maxLength={2000} value={note} onChange={e => setNote(e.target.value)} />
           <label className="mm-label" htmlFor="mm-email">Email</label>
-          <input id="mm-email" type="email" autoComplete="email" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
+          {storedEmail && !editingEmail
+            ? <div className="mm-email-row"><span>{storedEmail}</span><button type="button" onClick={() => { setEditingEmail(true); setEmail(storedEmail); }}><Pencil size={14} />Edit</button></div>
+            : <input id="mm-email" type="email" autoComplete="email" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />}
           {error && <p className="mm-error" role="alert">{error}</p>}
-          <button type="submit" className="mm-primary" disabled={status === "saving"}>{status === "saving" ? "Saving…" : modal.kind === "vote" ? "Save my interest" : "Post comment"}</button>
-          <button type="button" className="mm-skip" onClick={skipEmail}>{modal.kind === "vote" ? "Not now (your interest won’t be saved yet)" : "Cancel"}</button>
-        </form> : null}
+          <button type="submit" className="mm-primary" disabled={status === "saving"}>{status === "saving" ? "Saving…" : "Keep me in the loop"}</button>
+          <button type="button" className="mm-skip" onClick={hold}>Skip</button>
+        </form>}
       </DialogContent>
     </Dialog>
   </div>;
-}
-
-function EliteInvitation() {
-  const [open, setOpen] = useState(false);
-  const [form, setForm] = useState({ email: "", name: "", intention: "" });
-  const [state, setState] = useState<"idle" | "saving" | "done">("idle");
-  const [error, setError] = useState("");
-  const submit = async (event: FormEvent) => {
-    event.preventDefault();
-    const parsed = practiceEmailSchema.safeParse(form.email);
-    if (!parsed.success) { setError(parsed.error.issues[0]?.message ?? "Please check your email."); return; }
-    setState("saving"); setError("");
-    const { error: dbError } = await supabase.from("elite_applications").insert({ email: parsed.data.toLowerCase(), name: form.name.trim() || null, intention: form.intention.trim() || null, session_id: sessionId() });
-    if (dbError) { setState("idle"); setError("We couldn’t send that. Please try again."); return; }
-    optOutIfOwner(parsed.data); track("elite_application"); setState("done");
-  };
-  return <section className="mm-elite" aria-labelledby="mm-elite-title">
-    <p className="mm-eyebrow">Elite · by invitation</p>
-    <h2 id="mm-elite-title">For the few who want to work with me directly.</h2>
-    <p>Elite includes everything in General, with lifetime access, plus one private call with me during each program. It isn’t for everyone, and I keep the circle small so I can give each person real attention.</p>
-    {state === "done" ? <p className="mm-elite-done">Thank you. I read every request personally and will be in touch.<span className="mm-signature">—Mystic</span></p>
-      : !open ? <button type="button" className="mm-elite-open" onClick={() => { setOpen(true); track("elite_open"); }}>Request an invitation<ArrowRight size={16} /></button>
-      : <form onSubmit={submit} className="mm-elite-form">
-        <button type="button" className="mm-elite-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
-        <label className="mm-label" htmlFor="elite-name">Your name <span>Optional</span></label>
-        <input id="elite-name" maxLength={100} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} />
-        <label className="mm-label" htmlFor="elite-intention">What would you want to work on together? <span>Optional</span></label>
-        <textarea id="elite-intention" rows={4} maxLength={4000} value={form.intention} onChange={e => setForm({ ...form, intention: e.target.value })} />
-        <label className="mm-label" htmlFor="elite-email">Email</label>
-        <input id="elite-email" type="email" autoComplete="email" required maxLength={255} value={form.email} onChange={e => setForm({ ...form, email: e.target.value })} />
-        {error && <p className="mm-error" role="alert">{error}</p>}
-        <button type="submit" className="mm-primary" disabled={state === "saving"}>{state === "saving" ? "Sending…" : "Send my request"}</button>
-      </form>}
-  </section>;
 }
