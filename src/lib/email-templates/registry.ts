@@ -1,5 +1,6 @@
 import { template as practiceWelcome } from './practice-welcome'
 import { template as callPrepReminder } from './call-prep-reminder'
+import { template as liveWelcome } from './live-welcome'
 import type { ComponentType } from 'react'
 
 export interface TemplateEntry {
@@ -22,6 +23,7 @@ export interface TemplateEntry {
 export const TEMPLATES: Record<string, TemplateEntry> = {
   'practice-welcome': practiceWelcome,
   'call-prep-reminder': callPrepReminder,
+  'live-welcome': liveWelcome,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
 }
