@@ -32,10 +32,13 @@ function LivePage() {
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
+  // Copy variants: "quiet" is the default; the original founder copy stays available at ?v=founder.
   const [fromNewsletter, setFromNewsletter] = useState<boolean | null>(null);
-  useEffect(() => { setFromNewsletter(visitSource() === "substack"); }, []);
-
-  useEffect(() => { track("live_invitation_viewed", { variant: visitSource() === "substack" ? "substack" : "default" }, true); }, []);
+  useEffect(() => {
+    const variant = new URLSearchParams(window.location.search).get("v") === "founder" ? "founder" : "quiet";
+    setFromNewsletter(variant === "quiet");
+    track("live_invitation_viewed", { variant, source: visitSource() ?? "direct" }, true);
+  }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
 
   const deliver = async (address: string) => {
