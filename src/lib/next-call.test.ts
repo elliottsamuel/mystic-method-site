@@ -12,8 +12,8 @@ describe("next live call labels", () => {
     for (const label of [NEXT_CALL_LABEL, NEXT_FREE_CALL, PROGRAM_START_LABEL]) {
       expect(label).not.toContain("Monday");
       expect(label).not.toContain("Tuesday");
-      expect(label).not.toContain("10:00");
-      expect(label).not.toMatch(/10am/);
+      expect(label).not.toContain("Wednesday");
+      expect(label).not.toContain("10:30");
     }
   });
 });
