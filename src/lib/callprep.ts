@@ -1,4 +1,4 @@
-export const NEXT_CALL_LABEL = "Wednesday, October 28, 2026 at 10:30 a.m. Pacific";
+export const NEXT_CALL_LABEL = "Thursday, October 29, 2026 at 10:00 a.m. Pacific";
 
 /** The live call URL. Until it is set, the Join button shows a "check back" modal. */
 export const CALL_LINK: string | null =
