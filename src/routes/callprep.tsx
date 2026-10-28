@@ -10,7 +10,7 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
-import { NEXT_CALL_LABEL, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { NEXT_CALL_LABEL, CALL_LINK, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
@@ -70,7 +70,11 @@ function JoinButton() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   return <>
-    <Button type="button" className="practice-next" onClick={() => { track("callprep_join_tapped"); setOpen(true); }}>Join the call <ArrowRight size={17} /></Button>
+    <Button type="button" className="practice-next" onClick={() => {
+      track("callprep_join_tapped");
+      if (CALL_LINK) window.open(CALL_LINK, "_blank", "noopener,noreferrer");
+      else setOpen(true);
+    }}>Join the call <ArrowRight size={17} /></Button>
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
       <div className="callprep-modal" role="dialog" aria-modal="true" aria-labelledby="callprep-modal-title" onClick={(e) => e.stopPropagation()}>
         <Button type="button" variant="ghost" size="icon" className="callprep-modal-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></Button>
