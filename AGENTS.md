@@ -50,4 +50,5 @@
 - Membership votes are held in browser storage until an email is given, then inserted insert-only; public notes and counts are read only through the `membership_board()` function so emails stay private, and notes are hidden by setting `hidden`.
 
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
-- Kit sync: route /api/public/kit-sync runs every 10 min via managed schedule, tags recent emails (30-min overlapping window; Kit tagging is idempotent).
+- Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
+- Isolate /live styling; use email-only waitlist signup for Kit, a dedicated managed welcome with shared call details, and inline native meditation independent of email delivery.
