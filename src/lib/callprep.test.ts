@@ -1,5 +1,7 @@
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, expect, it } from "vitest";
-import { consumePrepArrival, markPrepArrival } from "./callprep";
+import { CALL_LINK, consumePrepArrival, markPrepArrival } from "./callprep";
 
 describe("preparation meditation handoff", () => {
   function storage() {
@@ -14,5 +16,16 @@ describe("preparation meditation handoff", () => {
     markPrepArrival(store);
     expect(consumePrepArrival(store)).toBe(true);
     expect(consumePrepArrival(store)).toBe(false);
+});
+
+describe("live call link", () => {
+  it("is a Zoom meeting URL or unset", () => {
+    expect(CALL_LINK === null || /^https:\/\/us\d+web\.zoom\.us\/j\/\d+\?pwd=[\w.-]+$/.test(CALL_LINK)).toBe(true);
   });
+  it("reaches the Join button only through the shared constant, never a stale literal", () => {
+    const page = readFileSync(fileURLToPath(new URL("../routes/callprep.tsx", import.meta.url)), "utf8");
+    expect(page).toContain("CALL_LINK");
+    expect(page).not.toContain("zoom.us");
+  });
+});
 });
