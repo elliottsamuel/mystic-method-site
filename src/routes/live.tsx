@@ -7,7 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/live";
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { NEXT_FREE_CALL } from "@/lib/practice";
-import { optOutIfOwner, track } from "@/lib/track";
+import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import scenery from "@/assets/live-lake.jpg";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/live.css";
@@ -32,8 +32,10 @@ function LivePage() {
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
+  const [fromNewsletter, setFromNewsletter] = useState(false);
+  useEffect(() => { setFromNewsletter(visitSource() === "substack"); }, []);
 
-  useEffect(() => { track("live_invitation_viewed", {}, true); }, []);
+  useEffect(() => { track("live_invitation_viewed", { variant: visitSource() === "substack" ? "substack" : "default" }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
 
   const deliver = async (address: string) => {
@@ -68,11 +70,19 @@ function LivePage() {
     <header className="live-header"><h1 className="live-brand">The Mystic Method</h1></header>
     <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
-        <p className="live-eyebrow">A free live call with Mystic</p>
-        <h2>A little room for<br /><em>something different.</em></h2>
-        <p className="live-intro">You can build a successful life and still feel like something is missing.</p>
-        <p className="live-personal">I know that place. After decades of chasing success, it took my career falling apart to see what had been driving me. It changed the way I live.<br />I’d like to share a different approach with you.</p>
-        <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free</span></div>
+        {fromNewsletter ? <>
+          <p className="live-eyebrow">Step 4 of The Mystic Method · Live</p>
+          <h2>Trust what your<br /><em>body already knows.</em></h2>
+          <p className="live-intro">The big decisions were easier. It was the day-to-day ones where I kept overriding my instincts.</p>
+          <p className="live-personal">On this call, I’ll walk you through the process that helped me become a more instinctive decision maker—so you can be guided by a deeper intelligence than the one between your ears, and stop working so hard to get where you’re going.</p>
+          <div className="live-call"><strong>Learn to trust your intuition.</strong><span>{NEXT_FREE_CALL} · Free on Zoom</span></div>
+        </> : <>
+          <p className="live-eyebrow">A free live call with Mystic</p>
+          <h2>A little room for<br /><em>something different.</em></h2>
+          <p className="live-intro">You can build a successful life and still feel like something is missing.</p>
+          <p className="live-personal">I know that place. After decades of chasing success, it took my career falling apart to see what had been driving me. It changed the way I live.<br />I’d like to share a different approach with you.</p>
+          <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free</span></div>
+        </>}
         <form className="live-form" onSubmit={join} noValidate>
           <label htmlFor="live-email">Your email address</label>
           <input id="live-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={event => { setEmail(event.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "live-error" : "live-promise"} disabled={status === "saving"} required />
