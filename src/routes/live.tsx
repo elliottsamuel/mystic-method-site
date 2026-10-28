@@ -32,7 +32,7 @@ function LivePage() {
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
-  const [fromNewsletter, setFromNewsletter] = useState(false);
+  const [fromNewsletter, setFromNewsletter] = useState<boolean | null>(null);
   useEffect(() => { setFromNewsletter(visitSource() === "substack"); }, []);
 
   useEffect(() => { track("live_invitation_viewed", { variant: visitSource() === "substack" ? "substack" : "default" }, true); }, []);
@@ -68,14 +68,14 @@ function LivePage() {
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
     <div className="live-veil" aria-hidden="true" />
     <header className="live-header"><h1 className="live-brand">The Mystic Method</h1></header>
-    <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
+    <section className="live-content" style={status !== "ready" && fromNewsletter === null ? { opacity: 0 } : { opacity: 1, transition: "opacity 240ms ease" }} aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
         {fromNewsletter ? <>
-          <p className="live-eyebrow">Step 4 of The Mystic Method · Live</p>
-          <h2>Trust what your<br /><em>body already knows.</em></h2>
-          <p className="live-intro">The big decisions were easier. It was the day-to-day ones where I kept overriding my instincts.</p>
-          <p className="live-personal">On this call, I’ll walk you through the process that helped me become a more instinctive decision maker—so you can be guided by a deeper intelligence than the one between your ears, and stop working so hard to get where you’re going.</p>
-          <div className="live-call"><strong>Learn to trust your intuition.</strong><span>{NEXT_FREE_CALL} · Free on Zoom</span></div>
+          <p className="live-eyebrow">A free live call with Mystic</p>
+          <h2>A quieter way<br /><em>to move forward.</em></h2>
+          <p className="live-intro">Not everything worth knowing comes from thinking harder.</p>
+          <p className="live-personal">Join me for a live session on listening to a different kind of intelligence, and letting it guide you.</p>
+          <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free on Zoom</span></div>
         </> : <>
           <p className="live-eyebrow">A free live call with Mystic</p>
           <h2>A little room for<br /><em>something different.</em></h2>
