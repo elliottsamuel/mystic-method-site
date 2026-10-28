@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { liveSignupRecord, MEDITATION_MINUTES } from "./live";
 
 describe("live invitation signup", () => {
-  it("saves only the normalized email and live source, not personal answers", () => {
-    expect(liveSignupRecord("  Visitor@Example.com  ")).toEqual({ email: "visitor@example.com", interest: "live" });
+  it("saves only the normalized email and supported signup category, not personal answers", () => {
+    expect(liveSignupRecord("  Visitor@Example.com  ")).toEqual({ email: "visitor@example.com", interest: "general" });
   });
   it("requires a valid email before granting signup", () => {
     expect(() => liveSignupRecord("")).toThrow();

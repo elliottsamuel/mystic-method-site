@@ -1,7 +1,8 @@
 import { practiceEmailSchema } from "./practice";
 
 export const liveEmailSchema = practiceEmailSchema;
-export const LIVE_SIGNUP_INTEREST = "live";
+// Existing waitlist category; /live attribution stays in privacy-safe signup events.
+export const LIVE_SIGNUP_INTEREST = "general";
 export const MEDITATION_MINUTES = 5;
 
 export function liveSignupRecord(email: string) {
