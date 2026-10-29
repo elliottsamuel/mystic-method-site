@@ -36,7 +36,7 @@ function LivePage() {
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
   // Resolve the same copy on the server and client, before the entrance animation.
-  const { v: variant } = Route.useSearch();
+  const variant = Route.useSearch()["v"];
   const fromNewsletter = variant === "quiet";
   useEffect(() => {
     track("live_invitation_viewed", { variant, source: visitSource() ?? "direct" }, true);
