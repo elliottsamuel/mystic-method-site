@@ -18,9 +18,9 @@ export const Route = createFileRoute("/live")({
   }),
   head: () => ({ meta: [
     { title: "Join Mystic Live | The Mystic Method" },
-    { name: "description", content: "A little room for a new perspective. Join a free live call with Mystic and receive a five-minute guided relaxation meditation immediately." },
+    { name: "description", content: "Success without pretending. Join a free live call with Mystic on step five of The Mystic Method: be yourself." },
     { property: "og:title", content: "Join Mystic Live—The Mystic Method" },
-    { property: "og:description", content: "Join a free live call with Mystic. Take five minutes for yourself with a guided relaxation meditation, ready right now." },
+    { property: "og:description", content: "The path to your goals is the one where you get to be yourself. Join a free live call with Mystic." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -77,15 +77,15 @@ function LivePage() {
       {status !== "ready" ? <>
         {fromNewsletter ? <>
           <p className="live-eyebrow">A free live call with Mystic</p>
-          <h2>A quieter way<br /><em>to move forward.</em></h2>
-          <p className="live-intro">Not everything worth knowing comes from thinking harder.</p>
-          <p className="live-personal">Join me for a live session on listening to a different kind of intelligence, and letting it guide you.</p>
+          <h2>Succeed by<br /><em>being yourself.</em></h2>
+          <p className="live-intro">The path to your goals is the path where you get to be who you are.</p>
+          <p className="live-personal">Step five of The Mystic Method is simple: be yourself. Join me live to explore a life where you don’t have to be inauthentic to be successful.</p>
           <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free on Zoom</span></div>
         </> : <>
           <p className="live-eyebrow">A free live call with Mystic</p>
-          <h2>A little room for<br /><em>something different.</em></h2>
-          <p className="live-intro">You can build a successful life and still feel like something is missing.</p>
-          <p className="live-personal">I know that place. After decades of chasing success, it took my career falling apart to see what had been driving me. It changed the way I live.<br />I’d like to share a different approach with you.</p>
+          <h2>You don’t have to<br /><em>be someone else.</em></h2>
+          <p className="live-intro">What if the way to your goals was simply showing up as yourself?</p>
+          <p className="live-personal">For decades I chased success by being who I thought I had to be. The Mystic Method is how I found my way back to being me.<br />On this call, step five: be yourself.</p>
           <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free</span></div>
         </>}
         <form className="live-form" onSubmit={join} noValidate>
