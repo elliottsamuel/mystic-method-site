@@ -100,13 +100,26 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
           group.visible = opacity > .002;
           group.position.y = worldHeight * .095;
           group.rotation.z = reduced ? 0 : (world === 0 ? -.035 : 0) * (1 - t) + scatter * .18;
-          letters.forEach(({ mesh, x, index, row }) => {
+          letters.forEach(({ mesh, x, index, row, scale, base }) => {
             mesh.material.opacity = opacity;
-            mesh.position.x = x + scatter * Math.sin(index * 2.3 + row) * 2;
-            mesh.position.y = (1 - row) * spacing - .65 + scatter * Math.cos(index * 1.9) * 1.7;
-            mesh.position.z = scatter * Math.sin(index + row) * 3;
+            // Subtle idle glitch: brief per-letter jitter windows on a staggered period.
+            const period = 3200 + ((index * 613 + row * 1777 + world * 911) % 2600);
+            const phase = (time + index * 887 + row * 2347 + world * 5000) % period;
+            const glitch = reduced || phase > 130 ? 0 : (1 - phase / 130) * opacity;
+            mesh.position.x = x + scatter * Math.sin(index * 2.3 + row) * 2 + glitch * Math.sin(time * .83 + index * 3.1) * .24;
+            mesh.position.y = (1 - row) * spacing - .65 + scatter * Math.cos(index * 1.9) * 1.7 + glitch * Math.cos(time * 1.07 + index * 1.7) * .14;
+            mesh.position.z = scatter * Math.sin(index + row) * 3 + scatter * Math.sin(time * .004 + index * 1.7) * 1.6;
+            const warp = 1 + scatter * .3 * Math.sin(time * .009 + index * 2.1) + glitch * .3 * Math.sin(time * .5 + index * 7);
+            mesh.scale.set(scale * warp, scale * (warp + glitch * .4 * Math.sin(time * .6 + index)), scale);
             const float = reduced ? 0 : Math.sin(time * .0007 + row * 2) * .045 * (1 - t);
-            mesh.rotation.set((world === 0 ? .12 * (1 - t) : 0) + float + scatter * Math.sin(index) * 1.2, reduced ? 0 : (world === 0 ? -.12 * (1 - t) : 0) + t * Math.PI * 2 + scatter * Math.sin(index * 3) * .7, scatter * Math.cos(index) * .5);
+            mesh.rotation.set(
+              (world === 0 ? .12 * (1 - t) : 0) + float + scatter * Math.sin(index) * 1.2 + glitch * Math.sin(time * .7 + index) * .3,
+              (reduced ? 0 : (world === 0 ? -.12 * (1 - t) : 0) + t * Math.PI * 2) + scatter * Math.sin(index * 3) * .7 + scatter * Math.sin(time * .006 + index) * .8,
+              scatter * Math.cos(index) * .5 + glitch * Math.cos(time * .9 + index * 2) * .2);
+            // Psychedelic hue cycle peaks mid-turn; glitches add a quick color flash.
+            const cycle = Math.min(1, scatter * .85 + glitch * .6);
+            if (cycle > .01) mesh.material.color.setHSL((time * .00012 + index * .09 + row * .21) % 1, .85, .62).lerp(base, 1 - cycle);
+            else mesh.material.color.copy(base);
           });
         });
         renderer.render(scene, camera);
