@@ -52,4 +52,4 @@
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
-- Isolate /pmf CSS and lazy Three.js; one reversible scroll timeline drives worlds and letters, with readable fallback and reduced motion.
+- Isolate /pmf CSS and lazy Three.js; one reversible scroll timeline drives worlds and letters, with readable fallback and reduced motion. Paper cut-out animals leap randomly from the lake; letters get subtle time-based glitches and a psychedelic hue cycle at mid-turn, all gated by reduced motion.
