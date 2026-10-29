@@ -14,7 +14,7 @@ import "@/live.css";
 
 export const Route = createFileRoute("/live")({
   validateSearch: (search: Record<string, unknown>): { v: "quiet" | "founder" } => ({
-    v: search.v === "founder" ? "founder" : "quiet",
+    v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
     { title: "Join Mystic Live | The Mystic Method" },
