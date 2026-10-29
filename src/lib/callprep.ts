@@ -1,7 +1,8 @@
 export const NEXT_CALL_LABEL = "Thursday, October 29, 2026 at 10:00 a.m. Pacific";
 
 /** The live call URL. Until it is set, the Join button shows a "check back" modal. */
-export const CALL_LINK: string | null = null;
+export const CALL_LINK: string | null =
+  "https://us06web.zoom.us/j/82011358960?pwd=zgrGEg22NouX28BoI5nTdRIZiaLNpC.1";
 // Previous call (Oct 28): https://us06web.zoom.us/j/84910834339?pwd=dY19Wt9keN4Wiox56twWXtwl2eHXLw.1
 // Previous call (Oct 27 morning): https://us06web.zoom.us/j/86317428734?pwd=Ke2cbOqLongB6HbHnVv9lqb5lysfV6.1
 // Earlier call (Oct 27): https://us05web.zoom.us/j/83842886578?pwd=rPF3GTbRzWGQU1cvnes41wzi2hgQaO.1
