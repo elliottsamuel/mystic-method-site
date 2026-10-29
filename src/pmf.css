@@ -1,6 +1,6 @@
 .pmf-page { position: relative; height: 360svh; background: var(--pmf-paper); color: var(--pmf-ink); font-family: var(--font-sans); }
 .pmf-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; --pmf-turn: 0; --pmf-river: 0; --pmf-lake-copy: 1; --pmf-river-copy: 0; }
-.pmf-world { position: absolute; inset: -3%; width: 106%; height: 106%; object-fit: cover; pointer-events: none; }
+.pmf-world { position: absolute; inset: -3%; width: 106%; max-width: none; height: 106%; object-fit: cover; pointer-events: none; }
 .pmf-lake { transform: scale(calc(1 + var(--pmf-turn) * .12)) rotate(calc(var(--pmf-turn) * -5deg)); }
 .pmf-office { opacity: var(--pmf-river); transform: scale(calc(1.12 - var(--pmf-river) * .12)) rotate(calc((1 - var(--pmf-river)) * 5deg)); }
 .pmf-three { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
@@ -17,11 +17,11 @@
 .pmf-bottom { position: absolute; z-index: 3; bottom: 55px; left: 7%; right: 7%; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
 .pmf-copy { max-width: 330px; position: relative; }
 .pmf-copy p { margin: 8px 0 0; font-size: 19px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }
-.pmf-copy-lake { opacity: var(--pmf-lake-copy); color: var(--pmf-ink); }
+.pmf-copy-lake { opacity: var(--pmf-lake-copy); color: var(--pmf-light); text-shadow: var(--pmf-copy-shadow); }
 .pmf-copy-river { position: absolute; inset: auto 0 0; opacity: var(--pmf-river-copy); color: var(--pmf-light); text-shadow: var(--pmf-copy-shadow); }
 .pmf-scroll { display: flex; gap: 12px; align-items: center; color: var(--pmf-ink); font-size: 11px; font-family: 'Space Mono', monospace; opacity: calc(1 - var(--pmf-river)); }
 .pmf-scroll svg { width: 22px; height: 42px; animation: pmf-arrow 2s ease-in-out infinite; }
-.pmf-bottom-line { position: absolute; z-index: 4; bottom: 20px; left: 30px; right: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-family: 'Space Mono', monospace; text-transform: uppercase; }
+.pmf-bottom-line { position: absolute; z-index: 4; bottom: 20px; left: 30px; right: 30px; display: flex; justify-content: space-between; align-items: center; font-size: 9px; font-family: 'Space Mono', monospace; text-transform: uppercase; color: var(--pmf-light); text-shadow: var(--pmf-copy-shadow); }
 .pmf-progress { width: 110px; height: 2px; background: var(--pmf-line); }
 .pmf-progress span { display: block; height: 100%; width: 100%; background: var(--pmf-ink); transform-origin: left; transform: scaleX(var(--pmf-progress)); }
 .pmf-drafting { position: absolute; z-index: 1; inset: 13% 10% 29%; opacity: calc(var(--pmf-river) * .35); border: 1px solid var(--pmf-ink); pointer-events: none; }

@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { FontLoader } from 'three/examples/jsm/loaders/FontLoader.js';
 import { TextGeometry } from 'three/examples/jsm/geometries/TextGeometry.js';
 import fontUrl from '@/assets/pmf/block.typeface.json?url';
+import technicalFontUrl from '@/assets/pmf/technical.typeface.json?url';
 import { pmfTimeline } from '@/lib/pmf-timeline';
 
 type Props = { progress: React.RefObject<number>; reduced: boolean; onReady: () => void };
@@ -35,8 +36,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const scene = new THREE.Scene();
     const camera = new THREE.OrthographicCamera(-8, 8, 6, -6, .1, 100);
     camera.position.set(0, 0, 28);
-    scene.add(new THREE.AmbientLight(tokenColor('--pmf-light', element), 2.3));
-    const key = new THREE.DirectionalLight(tokenColor('--pmf-light', element), 4);
+    scene.add(new THREE.AmbientLight(tokenColor('--pmf-light', element), 1.5));
+    const key = new THREE.DirectionalLight(tokenColor('--pmf-light', element), 3);
     key.position.set(-6, 8, 12);
     scene.add(key);
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
@@ -56,16 +57,18 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const observer = new ResizeObserver(resize);
     observer.observe(element);
     resize();
-    new FontLoader().load(fontUrl, font => {
+    const loader = new FontLoader();
+    void Promise.all([loader.loadAsync(fontUrl), loader.loadAsync(technicalFontUrl)]).then(([blockFont, technicalFont]) => {
       if (disposed) return;
       const sets = [['PASSION,', 'MAGNETISM,', 'FIRE.'], ['PRODUCT', 'MARKET', 'FIT.']];
       const colors = ['--pmf-coral', '--pmf-yellow', '--pmf-cyan'];
       sets.forEach((words, world) => {
+        const font = world === 0 ? blockFont : technicalFont;
         const group = new THREE.Group();
         const letters: typeof worlds[number]['letters'] = [];
         words.forEach((word, row) => {
           const geometries = [...word].map(letter => {
-            const geometry = new TextGeometry(letter, { font, size: 1.65, depth: world === 0 ? .48 : .16, curveSegments: 8, bevelEnabled: true, bevelThickness: .065, bevelSize: .045, bevelSegments: 3 });
+            const geometry = new TextGeometry(letter, { font, size: 1.65, depth: world === 0 ? .8 : .12, curveSegments: 8, bevelEnabled: true, bevelThickness: world === 0 ? .09 : .015, bevelSize: world === 0 ? .065 : .012, bevelSegments: 3 });
             geometry.computeBoundingBox();
             return geometry;
           });
@@ -103,7 +106,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             mesh.position.y = (1 - row) * spacing - .65 + scatter * Math.cos(index * 1.9) * 1.7;
             mesh.position.z = scatter * Math.sin(index + row) * 3;
             const float = reduced ? 0 : Math.sin(time * .0007 + row * 2) * .045 * (1 - t);
-            mesh.rotation.set(float + scatter * Math.sin(index) * 1.2, reduced ? 0 : t * Math.PI * 2 + scatter * Math.sin(index * 3) * .7, scatter * Math.cos(index) * .5);
+            mesh.rotation.set((world === 0 ? .12 * (1 - t) : 0) + float + scatter * Math.sin(index) * 1.2, reduced ? 0 : (world === 0 ? -.12 * (1 - t) : 0) + t * Math.PI * 2 + scatter * Math.sin(index * 3) * .7, scatter * Math.cos(index) * .5);
           });
         });
         renderer.render(scene, camera);
@@ -111,7 +114,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       };
       render(0);
       onReady();
-    });
+    }).catch(() => { /* The semantic heading stays visible if font loading fails. */ });
     return () => {
       disposed = true;
       cancelAnimationFrame(frame);
