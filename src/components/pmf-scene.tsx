@@ -43,7 +43,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
     fill.position.set(8, -4, 6);
     scene.add(fill);
-    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial>; x: number; index: number; row: number }[] }[] = [];
+    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial>; x: number; index: number; row: number; scale: number; base: THREE.Color }[] }[] = [];
     let worldHeight = 12;
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -83,7 +83,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             mesh.position.x = cursor;
             cursor += (widths[index] ?? 1) * scale;
             group.add(mesh);
-            letters.push({ mesh, x: mesh.position.x, index, row });
+            letters.push({ mesh, x: mesh.position.x, index, row, scale, base: material.color.clone() });
           });
         });
         scene.add(group);
