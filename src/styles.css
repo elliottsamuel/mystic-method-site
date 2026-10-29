@@ -66,6 +66,14 @@
 }
 
 :root {
+  --pmf-paper: oklch(.96 .012 230);
+  --pmf-light: oklch(.99 .005 90);
+  --pmf-ink: oklch(.22 .022 230);
+  --pmf-coral: oklch(.65 .24 25);
+  --pmf-yellow: oklch(.9 .19 93);
+  --pmf-cyan: oklch(.72 .16 220);
+  --pmf-line: oklch(.22 .022 230 / .25);
+  --pmf-copy-shadow: 0 1px 8px oklch(.15 .01 230 / .85);
   --live-ink: oklch(.23 .035 165);
   --live-light: oklch(.985 .008 85);
   --live-muted: oklch(.4 .025 165);
