@@ -13,6 +13,9 @@ import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/live.css";
 
 export const Route = createFileRoute("/live")({
+  validateSearch: (search: Record<string, unknown>): { v: "quiet" | "founder" } => ({
+    v: search.v === "founder" ? "founder" : "quiet",
+  }),
   head: () => ({ meta: [
     { title: "Join Mystic Live | The Mystic Method" },
     { name: "description", content: "A little room for a new perspective. Join a free live call with Mystic and receive a five-minute guided relaxation meditation immediately." },
@@ -32,13 +35,12 @@ function LivePage() {
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
-  // Copy variants: "quiet" is the default; the original founder copy stays available at ?v=founder.
-  const [fromNewsletter, setFromNewsletter] = useState<boolean | null>(null);
+  // Resolve the same copy on the server and client, before the entrance animation.
+  const { v: variant } = Route.useSearch();
+  const fromNewsletter = variant === "quiet";
   useEffect(() => {
-    const variant = new URLSearchParams(window.location.search).get("v") === "founder" ? "founder" : "quiet";
-    setFromNewsletter(variant === "quiet");
     track("live_invitation_viewed", { variant, source: visitSource() ?? "direct" }, true);
-  }, []);
+  }, [variant]);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
 
   const deliver = async (address: string) => {
@@ -71,7 +73,7 @@ function LivePage() {
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
     <div className="live-veil" aria-hidden="true" />
     <header className="live-header"><h1 className="live-brand">The Mystic Method</h1></header>
-    <section className="live-content" style={status !== "ready" && fromNewsletter === null ? { opacity: 0 } : { opacity: 1, transition: "opacity 240ms ease" }} aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
+    <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
         {fromNewsletter ? <>
           <p className="live-eyebrow">A free live call with Mystic</p>
