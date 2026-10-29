@@ -51,4 +51,4 @@
 
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
-- Isolate /live styling; use email-only waitlist signup for Kit, a dedicated managed welcome with shared call details, and inline native meditation independent of email delivery.
+- Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
