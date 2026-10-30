@@ -12,18 +12,20 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
     let frame = 0;
     let alive = true;
     const source = new Image();
-    // Deterministic stars orbiting a fixed celestial pole high in the sky,
-    // like a long-exposure rotation around the North Star. Each star completes
-    // a full 360° orbit, so the motion is perfectly seamless by construction.
-    const stars: Star[] = Array.from({ length: 170 }, (_, i) => {
+    // Deterministic stars orbiting Polaris like a real circumpolar sky: every
+    // star shares one sidereal angular rate, so stars near the pole crawl and
+    // distant stars sweep long arcs, all counterclockwise as seen facing north.
+    // Full 360° orbits make the motion seamless by construction.
+    const SIDEREAL_RATE = (Math.PI * 2) / 110000;
+    const stars: Star[] = Array.from({ length: 210 }, (_, i) => {
       const seed = ((i * 2654435761) % 1000) / 1000;
       const seed2 = ((i * 40503 + 137) % 1000) / 1000;
       const seed3 = ((i * 7919 + 31) % 1000) / 1000;
       return {
-        radius: .05 + seed * .52,
+        radius: .03 + Math.pow(seed, .7) * .78,
         angle: seed2 * Math.PI * 2,
-        speed: (Math.PI * 2) / (40000 + seed3 * 35000),
-        size: .5 + seed3 * 1.3,
+        speed: SIDEREAL_RATE,
+        size: .4 + seed3 * 1.2,
         twinkle: 1.5 + seed2 * 3,
         cool: seed > .78,
       };
@@ -56,11 +58,12 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
             const shift = (Math.sin(y * .055 + time * .0013) * 5 + Math.sin(y * .021 - time * .0008) * 2) * depth;
             ctx.drawImage(source, sx, sy + y / scale, sw, 3 / scale, shift - 3, y, w + 6, 3);
           }
-          const poleX = w * .62, poleY = h * .1;
+          // Pole matches the Polaris label in pmf.css (left 16%, top 21%).
+          const poleX = w * .16, poleY = h * .21;
           stars.forEach((star) => {
-            const a = star.angle + time * star.speed;
+            const a = star.angle - time * star.speed;
             const x = poleX + Math.cos(a) * star.radius * w;
-            const y = poleY + Math.sin(a) * star.radius * w * .82;
+            const y = poleY + Math.sin(a) * star.radius * w;
             if (y > horizon - 4 || x < -4 || x > w + 4 || y < -4) return;
             const tw = .55 + .45 * Math.sin(time * .001 * star.twinkle + star.angle * 7);
             ctx.globalAlpha = (.3 + .5 * tw) * nightAmount;
@@ -69,6 +72,11 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
             ctx.arc(x, y, star.size, 0, Math.PI * 2);
             ctx.fill();
           });
+          ctx.globalAlpha = .95 * nightAmount;
+          ctx.fillStyle = '#ffffff';
+          ctx.beginPath();
+          ctx.arc(poleX, poleY, 1.7, 0, Math.PI * 2);
+          ctx.fill();
           ctx.globalAlpha = 1;
         }
         frame = requestAnimationFrame(draw);

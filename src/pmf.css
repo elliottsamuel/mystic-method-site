@@ -38,6 +38,10 @@
 .pmf-v2 .pmf-stage { --pmf-night: 0; --pmf-flame: 0; --pmf-match-angle: 0deg; --pmf-match-x: 0%; --pmf-match-y: 0%; }
 .pmf-v2 .pmf-lake { transform: none; }
 .pmf-night { opacity: var(--pmf-night); }
+.pmf-polaris { position: absolute; z-index: 1; left: 16%; top: 21%; opacity: var(--pmf-polaris, 0); pointer-events: none; color: var(--pmf-light); }
+.pmf-polaris-ring { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 50%; opacity: .9; }
+.pmf-polaris-line { position: absolute; left: 10px; top: 1px; width: 54px; height: 1px; background: currentColor; opacity: .6; transform: rotate(14deg); transform-origin: left center; }
+.pmf-polaris-text { position: absolute; left: 70px; top: 6px; font: 9px 'Space Mono', monospace; letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; opacity: .85; }
 .pmf-v2 .pmf-top, .pmf-v2 .pmf-scroll { color: color-mix(in oklab, var(--pmf-light) calc(var(--pmf-night) * 100%), var(--pmf-ink)); }
 .pmf-match-field { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: calc(var(--pmf-match-enter, 0) * (1 - var(--pmf-turn))); }
 .pmf-match { position: absolute; height: 42%; width: auto; aspect-ratio: 115 / 1460; top: 27%; left: 50%; transform: translateX(-50%) rotate(var(--pmf-match-angle)); transform-origin: 50% 50%; }

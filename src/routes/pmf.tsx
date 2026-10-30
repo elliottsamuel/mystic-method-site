@@ -77,6 +77,7 @@ function PmfPage() {
         stage.style.setProperty('--pmf-river-copy', String(timeline.riverCopy));
         stage.style.setProperty('--pmf-progress', String(timeline.progress));
         stage.style.setProperty('--pmf-night', String(timeline.night));
+        stage.style.setProperty('--pmf-polaris', String(timeline.polaris));
         stage.style.setProperty('--pmf-flame', String(timeline.flame * (1 - timeline.turn)));
         stage.style.setProperty('--pmf-match-angle', `${timeline.matchAngle}deg`);
         stage.style.setProperty('--pmf-match-enter', String(timeline.matchEnter));
@@ -94,6 +95,7 @@ function PmfPage() {
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
       {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
       <PmfNightWater reduced={reduced} />
+      <div className="pmf-polaris" aria-hidden="true"><span className="pmf-polaris-ring" /><span className="pmf-polaris-line" /><span className="pmf-polaris-text">Polaris — the North Star</span></div>
       <img className="pmf-world pmf-office" src={office} width={1536} height={1024} alt="A surreal concrete office standing in a rushing river, with a chrome table and an architectural model." />
       <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">Duality in business<br /><span data-pmf-edition>01 / 02</span></span></header>
       <div className="pmf-match-field" aria-hidden="true"><div className="pmf-match"><img src={match} className="pmf-match-image" width={115} height={1460} alt="" /><div className="pmf-flame"><img src={flame} width={262} height={1053} alt="" /><img src={flame} width={262} height={1053} alt="" /></div></div></div>

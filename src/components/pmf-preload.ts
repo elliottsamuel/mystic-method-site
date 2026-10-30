@@ -19,12 +19,18 @@ export function usePmfPreload() {
     const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
     let blobUrl = '';
+    const started = performance.now();
     const report = () => {
       const bytes = counts.reduce((a, b) => a + b, 0);
       const total = totals.reduce((a, b) => a + b, 0);
-      const percent = Math.min(98, Math.floor(bytes / Math.max(1, total) * 98));
-      setState(s => ({ ...s, percent: Math.max(s.percent, percent) }));
+      const real = Math.min(98, Math.floor(bytes / Math.max(1, total) * 98));
+      const ramp = Math.min(20, Math.floor((performance.now() - started) / 1400 * 20));
+      setState(s => ({ ...s, percent: Math.max(s.percent, real, ramp) }));
     };
+    const ticker = window.setInterval(() => {
+      report();
+      if (performance.now() - started > 3200) window.clearInterval(ticker);
+    }, 60);
     const load = async (url: string, index: number) => {
       const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) throw new Error('Asset unavailable');
@@ -56,7 +62,7 @@ export function usePmfPreload() {
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
       if (!controller.signal.aborted && completed === urls.length) setState({ percent: 99, complete: true, video: blobUrl, error: false });
     }).catch(() => { if (!controller.signal.aborted) setState(s => ({ ...s, error: true })); });
-    return () => { controller.abort(); if (blobUrl) URL.revokeObjectURL(blobUrl); };
+    return () => { controller.abort(); window.clearInterval(ticker); if (blobUrl) URL.revokeObjectURL(blobUrl); };
   }, []);
   return state;
 }
