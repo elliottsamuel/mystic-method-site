@@ -28,10 +28,10 @@ describe('PMF membership program', () => {
   });
   it('has a different lesson for each of the five method steps', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.title)).toEqual([
-      'Clarify your purpose.',
-      'Notice how you’re moving.',
-      'Find your fire.',
-      'Move in a new way.',
+      'Clarify your destination.',
+      'Visualize the path.',
+      'Feel the transformation.',
+      'Follow your strategy.',
       'Be yourself.',
     ]);
     expect(new Set(PMF_PROGRAM.weeks.map(w => w.title)).size).toBe(5);
@@ -41,5 +41,11 @@ describe('PMF membership program', () => {
   });
   it('limits the Elite invitation to five places', () => {
     expect(PMF_PROGRAM.elite.places).toBe(5);
+  });
+  it('uses Pacific Time for the 10 AM option', () => {
+    expect(PMF_PROGRAM.calls.timeZone).toBe('America/Los_Angeles');
+  });
+  it('supports other session times across time zones', () => {
+    expect(PMF_PROGRAM.calls.flexibleTimes).toBe(true);
   });
 });

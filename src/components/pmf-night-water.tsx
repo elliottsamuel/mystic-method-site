@@ -54,7 +54,7 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
           starsCtx.beginPath();
           for (const point of points) {
             starsCtx.moveTo(px + Math.cos(point.tailAngle) * point.radius, py + Math.sin(point.tailAngle) * point.radius);
-            starsCtx.arc(px, py, point.radius, point.tailAngle, point.angle, true);
+            starsCtx.arc(px, py, point.radius, point.tailAngle, point.angle, false);
           }
           starsCtx.lineWidth = Math.max(.8, scale * 1.6);
           starsCtx.globalAlpha = brightness * .10;
