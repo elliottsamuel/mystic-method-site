@@ -1,39 +1,108 @@
 import { useEffect, useRef } from 'react';
 import night from '@/assets/pmf/v2-night.jpg';
+import sheet0 from '@/assets/pmf/pmf-stars-0.jpg.asset.json';
+import sheet1 from '@/assets/pmf/pmf-stars-1.jpg.asset.json';
+import sheet2 from '@/assets/pmf/pmf-stars-2.jpg.asset.json';
+import sheet3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
+import sheet4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
+import sheet5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
+import sheet6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
 
-type Star = { radius: number; angle: number; speed: number; size: number; twinkle: number; cool: boolean };
+// Scroll-driven star rotation: 70 frames rendered from the real night still,
+// its actual stars wheeling counterclockwise around Polaris. 7 sheets x 10
+// frames (5x2 grid), only the sky rows are drawn so the live water ripple
+// below stays visible.
+const SHEETS = [sheet0.url, sheet1.url, sheet2.url, sheet3.url, sheet4.url, sheet5.url, sheet6.url];
+const FRAME_W = 1024, FRAME_H = 683, SKY_H = 396, PER_SHEET = 10, COLS = 5, FRAMES = 70;
+const POLE_X = .36 * FRAME_W, POLE_Y = .21 * FRAME_H;
 
 export default function PmfNightWater({ reduced }: { reduced: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const starsRef = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
+    const starsCanvas = starsRef.current;
     const ctx = canvas?.getContext('2d');
+    const starsCtx = starsCanvas?.getContext('2d');
     if (!canvas || !ctx) return;
     let frame = 0;
     let alive = true;
     const source = new Image();
-    // Deterministic stars orbiting Polaris like a real circumpolar sky: every
-    // star shares one sidereal angular rate, so stars near the pole crawl and
-    // distant stars sweep long arcs, all counterclockwise as seen facing north.
-    // Full 360° orbits make the motion seamless by construction.
-    const SIDEREAL_RATE = (Math.PI * 2) / 110000;
-    const stars: Star[] = Array.from({ length: 210 }, (_, i) => {
-      const seed = ((i * 2654435761) % 1000) / 1000;
-      const seed2 = ((i * 40503 + 137) % 1000) / 1000;
-      const seed3 = ((i * 7919 + 31) % 1000) / 1000;
-      return {
-        radius: .03 + Math.pow(seed, .7) * .78,
-        angle: seed2 * Math.PI * 2,
-        speed: SIDEREAL_RATE,
-        size: .4 + seed3 * 1.2,
-        twinkle: 1.5 + seed2 * 3,
-        cool: seed > .78,
-      };
-    });
     const stage = canvas.closest('.pmf-stage');
+
+    // --- star sprite state ---
+    const images = SHEETS.map(() => new Image());
+    let target = 0, current = 0, raf2 = 0;
+    const prepare = () => {
+      const sheet = Math.floor(Math.min(current, FRAMES - 1) / PER_SHEET);
+      images.forEach((image, index) => {
+        const nearby = Math.abs(index - sheet) <= 1;
+        if (nearby) { if (!image.getAttribute('src')) image.src = SHEETS[index] ?? ''; }
+        else if (image.getAttribute('src')) image.removeAttribute('src');
+      });
+    };
+    const drawStars = () => {
+      if (!starsCanvas || !starsCtx) return;
+      const w = starsCanvas.width, h = starsCanvas.height;
+      if (!w || !h) return;
+      const scale = Math.max(w / FRAME_W, h / FRAME_H);
+      const dx = (w - FRAME_W * scale) / 2, dy = (h - FRAME_H * scale) / 2;
+      const paint = (image: HTMLImageElement, index: number, alpha: number) => {
+        const local = index % PER_SHEET;
+        starsCtx.globalAlpha = alpha;
+        starsCtx.drawImage(image, (local % COLS) * FRAME_W, Math.floor(local / COLS) * FRAME_H, FRAME_W, SKY_H,
+          dx, dy, FRAME_W * scale, SKY_H * scale);
+      };
+      const base = Math.floor(current);
+      let image = images[Math.floor(base / PER_SHEET)];
+      let drawBase = base;
+      if (!image?.complete || !image.naturalWidth) {
+        const sheet = Math.floor(base / PER_SHEET);
+        let found = -1;
+        for (let d = 1; d < images.length && found < 0; d++) for (const i of [sheet - d, sheet + d]) {
+          const candidate = images[i];
+          if (found < 0 && candidate?.complete && candidate.naturalWidth) found = i;
+        }
+        if (found < 0) return;
+        image = images[found];
+        drawBase = found < sheet ? (found + 1) * PER_SHEET - 1 : found * PER_SHEET;
+      }
+      starsCtx.clearRect(0, 0, w, h);
+      paint(image, drawBase, 1);
+      if (drawBase === base) {
+        const next = Math.min(base + 1, FRAMES - 1);
+        const following = images[Math.floor(next / PER_SHEET)];
+        if (following?.complete && following.naturalWidth && next !== base) paint(following, next, current - base);
+      }
+      starsCtx.globalAlpha = 1;
+      // Keep the Polaris ring glued to the actual pole through cover-fit crops.
+      if (stage) {
+        (stage as HTMLElement).style.setProperty('--pmf-pole-x', `${dx + POLE_X * scale}px`);
+        (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${dy + POLE_Y * scale}px`);
+      }
+    };
+    const step = () => {
+      raf2 = 0;
+      if (!alive) return;
+      const gap = target - current;
+      current = Math.abs(gap) < .02 ? target : current + gap * .22;
+      prepare();
+      drawStars();
+      if (current !== target) raf2 = requestAnimationFrame(step);
+    };
+    const updateStars = (progress: number) => {
+      const starProgress = Math.max(0, Math.min(1, (progress - .16) / .81));
+      target = starProgress * (FRAMES - 1);
+      if (Math.abs(target - current) > FRAMES * .25) { current = target; prepare(); drawStars(); return; }
+      if (!raf2) raf2 = requestAnimationFrame(step);
+    };
+    images.forEach((image) => { image.onload = () => drawStars(); });
+
     const resize = () => {
       canvas.width = Math.round(canvas.clientWidth);
       canvas.height = Math.round(canvas.clientHeight);
+      if (starsCanvas) { starsCanvas.width = canvas.width; starsCanvas.height = canvas.height; }
+      drawStars();
     };
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
@@ -41,7 +110,8 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
     source.onload = () => {
       const draw = (time: number) => {
         if (!alive) return;
-        const nightAmount = parseFloat((stage as HTMLElement | null)?.style.getPropertyValue('--pmf-night') || '0');
+        const style = (stage as HTMLElement | null)?.style;
+        const nightAmount = parseFloat(style?.getPropertyValue('--pmf-night') || '0');
         if (nightAmount < .01) {
           frame = requestAnimationFrame(draw);
           return;
@@ -58,33 +128,23 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
             const shift = (Math.sin(y * .055 + time * .0013) * 5 + Math.sin(y * .021 - time * .0008) * 2) * depth;
             ctx.drawImage(source, sx, sy + y / scale, sw, 3 / scale, shift - 3, y, w + 6, 3);
           }
-          // Pole matches the Polaris label in pmf.css (left 16%, top 21%).
-          const poleX = w * .16, poleY = h * .21;
-          stars.forEach((star) => {
-            const a = star.angle - time * star.speed;
-            const x = poleX + Math.cos(a) * star.radius * w;
-            const y = poleY + Math.sin(a) * star.radius * w;
-            if (y > horizon - 4 || x < -4 || x > w + 4 || y < -4) return;
-            const tw = .55 + .45 * Math.sin(time * .001 * star.twinkle + star.angle * 7);
-            ctx.globalAlpha = (.3 + .5 * tw) * nightAmount;
-            ctx.fillStyle = star.cool ? '#cfe0ff' : '#ffffff';
-            ctx.beginPath();
-            ctx.arc(x, y, star.size, 0, Math.PI * 2);
-            ctx.fill();
-          });
-          ctx.globalAlpha = .95 * nightAmount;
-          ctx.fillStyle = '#ffffff';
-          ctx.beginPath();
-          ctx.arc(poleX, poleY, 1.7, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.globalAlpha = 1;
+          updateStars(parseFloat(style?.getPropertyValue('--pmf-progress') || '0'));
         }
         frame = requestAnimationFrame(draw);
       };
       draw(0);
     };
     source.src = night;
-    return () => { alive = false; cancelAnimationFrame(frame); observer.disconnect(); };
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+      cancelAnimationFrame(raf2);
+      observer.disconnect();
+      images.forEach((image) => { image.onload = null; image.src = ''; });
+    };
   }, [reduced]);
-  return <canvas ref={ref} className="pmf-world pmf-night" aria-hidden="true" />;
+  return <>
+    <canvas ref={ref} className="pmf-world pmf-night" aria-hidden="true" />
+    {!reduced && <canvas ref={starsRef} className="pmf-world pmf-stars" aria-hidden="true" />}
+  </>;
 }

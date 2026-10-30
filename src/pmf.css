@@ -38,7 +38,8 @@
 .pmf-v2 .pmf-stage { --pmf-night: 0; --pmf-flame: 0; --pmf-match-angle: 0deg; --pmf-match-x: 0%; --pmf-match-y: 0%; }
 .pmf-v2 .pmf-lake { transform: none; }
 .pmf-night { opacity: var(--pmf-night); }
-.pmf-polaris { position: absolute; z-index: 1; left: 16%; top: 21%; opacity: var(--pmf-polaris, 0); pointer-events: none; color: var(--pmf-light); }
+.pmf-stars { opacity: var(--pmf-night); }
+.pmf-polaris { position: absolute; z-index: 1; left: var(--pmf-pole-x, 16%); top: var(--pmf-pole-y, 21%); opacity: var(--pmf-polaris, 0); pointer-events: none; color: var(--pmf-light); }
 .pmf-polaris-ring { position: absolute; left: -7px; top: -7px; width: 14px; height: 14px; border: 1px solid currentColor; border-radius: 50%; opacity: .9; }
 .pmf-polaris-line { position: absolute; left: 0; top: 8px; width: 1px; height: 22px; background: currentColor; opacity: .6; }
 .pmf-polaris-text { position: absolute; left: -14px; top: 34px; font: 9px 'Space Mono', monospace; letter-spacing: .14em; line-height: 1.7; text-transform: uppercase; white-space: nowrap; opacity: .85; }
