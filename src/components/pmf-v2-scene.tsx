@@ -43,7 +43,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
     fill.position.set(8, -4, 6);
     scene.add(fill);
-    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number; wheel: boolean; top: number }[] }[] = [];
+    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number; wheel: boolean; top: number; scale: number }[] }[] = [];
     let worldHeight = 12;
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -75,7 +75,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
               const positions = geometry.getAttribute('position');
               for (let i = 0; i < positions.count; i++) {
                 const x = positions.getX(i), y = positions.getY(i);
-                positions.setXY(i, x * (1 + .035 * Math.sin(y * 4)), y * .94);
+                positions.setXY(i, x * (1 + .015 * Math.sin(y * 4)), y * .99);
               }
               geometry.computeVertexNormals();
             }
@@ -103,7 +103,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             mesh.position.x = cursor + halfWidth * scale;
             cursor += (widths[index] ?? 1) * scale;
             group.add(mesh);
-            letters.push({ mesh, x: mesh.position.x, index, row, wheel, top });
+            letters.push({ mesh, x: mesh.position.x, index, row, wheel, top, scale });
           });
         });
         scene.add(group);
