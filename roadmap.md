@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Complete PMF design-thinking explanation, Elliott introduction, five-week curriculum/mechanics, proposed dates and shared membership enrollment; verify layouts and signup handoff.
+- [x] Complete PMF design-thinking explanation, Elliott introduction, five-week curriculum/mechanics, proposed dates and shared membership enrollment; 15 tests passed, all disclosures and both signup sheets verified on phone/desktop, no overflow/page errors and preview clean.
 - [ ] Add Elliott's portrait to PMF when he supplies the photo.
 - [x] Strengthen PMF star rotation across the visible night chapter and hold the last sky across decoding boundaries; ten tests passed, phone forward/reverse canvas pixels matched exactly, visible star displacement verified, no page errors and clean preview.
 - [x] Extend PMF with a classic advertising chapter, pencil interlude, drafted Mystic Method introduction and showroom/home link; phone/desktop artwork, layouts, home navigation and reverse reset verified, seven timeline tests pass and preview clean.
