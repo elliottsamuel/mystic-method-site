@@ -73,6 +73,8 @@ function PmfPage() {
         stage.style.setProperty('--pmf-flame', String(timeline.flame * (1 - timeline.turn)));
         stage.style.setProperty('--pmf-match-angle', `${timeline.matchAngle}deg`);
         stage.style.setProperty('--pmf-match-enter', String(timeline.matchEnter));
+        const edition = stage.querySelector('[data-pmf-edition]');
+        if (edition) edition.textContent = timeline.river >= .5 ? '02 / 02' : '01 / 02';
       }
       frame = requestAnimationFrame(sample);
     };
@@ -86,19 +88,19 @@ function PmfPage() {
       {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
       <PmfNightWater reduced={reduced} />
       <img className="pmf-world pmf-office" src={office} width={1536} height={1024} alt="A surreal concrete office standing in a rushing river, with a chrome table and an architectural model." />
-      <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">An inquiry into business<br />01 / 02</span></header>
+      <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">Duality in business<br /><span data-pmf-edition>01 / 02</span></span></header>
       <div className="pmf-match-field" aria-hidden="true"><div className="pmf-match"><img src={match} className="pmf-match-image" width={115} height={1460} alt="" /><div className="pmf-flame"><img src={flame} width={262} height={1053} alt="" /><img src={flame} width={262} height={1053} alt="" /></div></div></div>
       <div className="pmf-fallback"><h1>Purpose<br />Motion<br />Fire</h1><h2>Product<br />market<br />fit.</h2></div>
       <ClientOnly fallback={null}><Suspense fallback={null}>{loaded.complete && <PmfScene progress={progress} reduced={reduced} onReady={onReady} />}</Suspense></ClientOnly>
       <div className="pmf-drafting" aria-hidden="true"><span>FIG. 02 — PRODUCT / MARKET / FIT</span></div>
       <div className="pmf-bottom">
         <div className="pmf-copy">
-          <div className="pmf-copy-lake"><span className="pmf-index">01 / The lake</span><p>What lights you up.<br />What draws people in.<br />What you can’t help creating.</p></div>
-          <div className="pmf-copy-river"><span className="pmf-index">02 / The river</span><p>A real need. A meaningful solution.<br />A current that carries it forward.</p></div>
+          <div className="pmf-copy-lake"><span className="pmf-index">01 / The lake</span><p>Where are you going?<br />How will you get there?<br />How do you want it to feel?</p></div>
+          <div className="pmf-copy-river"><span className="pmf-index">02 / The river</span><p>What are you building?<br />What's your strategy?<br />Who is it for?</p></div>
         </div>
         <div className="pmf-scroll" aria-hidden="true"><span>Another perspective</span><ArrowDown strokeWidth={1.2} /></div>
       </div>
-      <footer className="pmf-bottom-line"><span>Same initials. Different worlds.</span><div className="pmf-progress" aria-hidden="true"><span /></div></footer>
+      <footer className="pmf-bottom-line"><div className="pmf-progress" aria-hidden="true"><span /></div></footer>
     </div>
   </main><footer className="pmf-history-tail"><Link to="/pmf-history">Version history</Link></footer></>;
 }

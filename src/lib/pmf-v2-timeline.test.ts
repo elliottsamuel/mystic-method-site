@@ -22,6 +22,14 @@ describe('Purpose / Motion / Fire match journey', () => {
     expect(pmfV2Timeline(.6)).toMatchObject({ matchAngle: 360, flame: 1, night: 1, river: 0, turn: 0 });
     expect(pmfV2Timeline(.7)).toMatchObject({ matchAngle: 360, flame: 1, night: 1, river: 0, turn: 0 });
   });
+  it('keeps Fire at strike height then raises it with the final upright rotation', () => {
+    expect(pmfV2Timeline(.315)).toMatchObject({ fire: 1, fireRise: 0 });
+    expect(pmfV2Timeline(.33).fireRise).toBe(0);
+    const halfway = pmfV2Timeline(.38);
+    expect(halfway.fireRise).toBeCloseTo(.5);
+    expect(halfway.matchAngle).toBeCloseTo(240 + 120 * halfway.fireRise);
+    expect(pmfV2Timeline(.43)).toMatchObject({ fireRise: 1, matchAngle: 360 });
+  });
   it('lands in Product Market Fit and reverses without remembered state', () => {
     expect(pmfV2Timeline(1)).toMatchObject({ river: 1, technical: 1, riverCopy: 1 });
     const before = pmfV2Timeline(.51);

@@ -11,6 +11,7 @@ export function pmfV2Timeline(progress: number) {
     matchEnter: smoothPmf(.025, .065, p),
     motion: invert,
     fire: smoothPmf(.285, .315, p),
+    fireRise: settle,
     matchAngle: 168 * invert + 72 * strike + 120 * settle,
     strike,
     flame: smoothPmf(.319, .322, p),

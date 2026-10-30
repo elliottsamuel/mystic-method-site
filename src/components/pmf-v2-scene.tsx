@@ -43,7 +43,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
     fill.position.set(8, -4, 6);
     scene.add(fill);
-    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number }[] }[] = [];
+    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number; wheel: boolean; top: number }[] }[] = [];
     let worldHeight = 12;
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -69,12 +69,21 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         words.forEach((word, row) => {
           const geometries = [...word].map(letter => {
             const geometry = new TextGeometry(letter, { font: world === 0 ? blockFont : font, size: 1.65, depth: world === 0 ? 1.45 : .12, curveSegments: 8, bevelEnabled: true, bevelThickness: world === 0 ? .018 : .015, bevelSize: world === 0 ? .015 : .012, bevelSegments: 3 });
-            if (world === 0 && row === 1) geometry.applyMatrix4(new THREE.Matrix4().makeShear(.18, 0, 0, 0, 0, 0));
+            const wheel = world === 0 && row === 1 && letter === 'O';
+            if (world === 0 && row === 1 && !wheel) geometry.applyMatrix4(new THREE.Matrix4().makeShear(.18, 0, 0, 0, 0, 0));
+            if (wheel) {
+              const positions = geometry.getAttribute('position');
+              for (let i = 0; i < positions.count; i++) {
+                const x = positions.getX(i), y = positions.getY(i);
+                positions.setXY(i, x * (1 + .035 * Math.sin(y * 4)), y * .94);
+              }
+              geometry.computeVertexNormals();
+            }
             geometry.computeBoundingBox();
             return geometry;
           });
           const widths = geometries.map(g => g.boundingBox ? g.boundingBox.max.x - g.boundingBox.min.x + .11 : 1);
-          const width = widths.reduce((a, b) => a + b, 0);
+          const width = widths.reduce((a, b) => a + b, 0) - .11;
           const scale = Math.min(1.15, 13.2 / width);
           let cursor = -width * scale / 2;
           geometries.forEach((geometry, index) => {
@@ -83,11 +92,17 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             side.color = tokenColor(world === 0 ? '--pmf-v2-metal' : '--pmf-ink', element);
             side.roughness = .5; side.metalness = .48;
             const mesh = new THREE.Mesh(geometry, [material, side]);
+            const bounds = geometry.boundingBox;
+            const halfWidth = bounds ? (bounds.max.x - bounds.min.x) / 2 : .5;
+            const centerY = bounds ? (bounds.max.y + bounds.min.y) / 2 : .65;
+            const wheel = world === 0 && row === 1 && word[index] === 'O';
+            const top = (bounds?.max.y ?? 1.3) * scale;
+            geometry.translate(-(bounds?.min.x ?? 0) - halfWidth, wheel ? -centerY : 0, 0);
             mesh.scale.setScalar(scale);
-            mesh.position.x = cursor;
+            mesh.position.x = cursor + halfWidth * scale;
             cursor += (widths[index] ?? 1) * scale;
             group.add(mesh);
-            letters.push({ mesh, x: mesh.position.x, index, row });
+            letters.push({ mesh, x: mesh.position.x, index, row, wheel, top });
           });
         });
         scene.add(group);
@@ -100,10 +115,10 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         const spacing = Math.min(3.05, worldHeight * .16);
         worlds.forEach(({ group, letters }, world) => {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
-          group.position.y = worldHeight * .07;
+          group.position.y = 0;
           group.rotation.set(0, 0, 0);
-          letters.forEach(({ mesh, x, index, row }) => {
-            const baseY = (1 - row) * spacing - .65;
+          letters.forEach(({ mesh, x, row, wheel, top }) => {
+            const baseY = (row === 0 && world === 0 ? .88 : 1 - row) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
               mesh.position.set(x, baseY, 0);
@@ -111,15 +126,16 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
               return;
             }
             const entry = row === 0 ? 1 : row === 1 ? timeline.motion : timeline.fire;
-            const initialY = row === 0 ? -spacing : baseY;
-            const liftedY = row === 0 ? -spacing + timeline.purposeRise * spacing * 2 : baseY;
+            const strikeY = worldHeight * (.02 + .21 * Math.cos(168 * Math.PI / 180)) - top;
+            const initialY = row === 2 ? THREE.MathUtils.lerp(strikeY, baseY, timeline.fireRise) : baseY;
+            const liftedY = -.65 + timeline.purposeRise * spacing * .88;
             mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical); });
             mesh.position.set(
               x + (1 - entry) * (row === 1 ? -17 : 17),
-              (row === 0 ? liftedY : initialY),
+              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0),
               1.2 - t * 1.2
             );
-            mesh.rotation.set(.2 * (1 - t), (row === 1 ? -.28 : .23) * (1 - t), row === 1 ? -.055 * (1 - t) : 0);
+            mesh.rotation.set(.2 * (1 - t), 0, wheel && !reduced ? -time * .0015 : 0);
           });
         });
         renderer.render(scene, camera);
