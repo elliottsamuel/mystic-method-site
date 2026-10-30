@@ -17,6 +17,9 @@ describe('PMF membership program', () => {
   it('enrolls through the existing premium Substack destination', () => {
     expect(MEMBERSHIP_SUBSCRIBE_URL).toBe('https://midlifemystic.substack.com/subscribe');
   });
+  it('prices each week as a $500 standalone program', () => {
+    expect(PMF_PROGRAM.weeks.every(w => w.price === 500)).toBe(true);
+  });
   it('starts the live call at 10:00 a.m.', () => {
     expect([PMF_PROGRAM.calls.hour, PMF_PROGRAM.calls.minute]).toEqual([10, 0]);
   });

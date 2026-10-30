@@ -16,20 +16,21 @@ export default function PmfMarketing() {
       <h2 id="pmf-program-title">Purpose,<br /><span>motion,</span> <em>fire.</em></h2>
       <p className="pmf-simple-lead">A five-week program exploring the elements that help you naturally find product-market fit in your business. Based on <Link to="/">The Mystic Method</Link>.</p>
       <p className="pmf-simple-copy">Connect with not just any audience, but the people who most value your most valuable work. And step into the next level of your success.</p>
-      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>I’m in.<ArrowUpRight size={19} /></Button><span>Included with Mystic Method membership.</span></div>
+      <p className="pmf-value-line">Each week is a $500 program on its own—$2,500 for all five. Mystic Method membership includes every week, live access to every call, and all of your existing member perks.</p>
+      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>I’m in.<ArrowUpRight size={19} /></Button><span>All five weeks. One membership.</span></div>
     </section>
     <section className="pmf-editorial-section pmf-simple-curriculum" aria-labelledby="pmf-fit-title">
       <div className="pmf-editorial-rule"><span>The 5-step Mystic Method</span><span>Your next level</span></div>
       <h2 id="pmf-fit-title">Five weeks.<br />A new way forward.</h2>
       <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(week => <li key={week.step}>
-        <span className="pmf-index">Week {week.step} / Step {week.step}</span>
+        <div className="pmf-week-head"><span className="pmf-index">Week {week.step} / Step {week.step}</span><span className="pmf-week-price">${week.price}</span></div>
         <h3>{week.title}</h3>
         <p>{week.energy}</p>
         {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map(skill => (
           <span key={skill} className="pmf-skill-pill">{skill}</span>
         ))}</p></div>}
       </li>)}</ol>
-      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>Five steps. One membership.</span></div>
+      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>$2,500 taken separately. Included with membership.</span></div>
     </section>
     <section className="pmf-editorial-section pmf-program-faq" aria-labelledby="pmf-questions-title">
       <div className="pmf-editorial-rule"><span>A few more things</span><span>If you’re curious</span></div>
@@ -40,7 +41,7 @@ export default function PmfMarketing() {
       <details><summary>How do the lessons work?<Plus size={18} /></summary><p>Each week covers a different step of the 5-step Mystic Method, with repeat sessions of that week’s lesson. Some sessions will be at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} AM Pacific Time. Mystic will explore different times to accommodate participants in different time zones. Attend on the day that suits you—or join more than once.</p></details>
       <PmfSessionRequest />
       <details><summary>When does it start?<Plus size={18} /></summary><p>Proposed start: <time dateTime={PMF_PROGRAM.weeks[0].date}>November 16</time>, with the fifth and final lesson in the week of December 14.</p></details>
-      <details><summary>How do I enroll?<Plus size={18} /></summary><p>The program is included with Mystic Method membership. Become a premium Midlife Mystic subscriber on Substack, then receive your access details by email. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
+      <details><summary>How do I enroll?<Plus size={18} /></summary><p>Each week is a $500 program on its own, but there’s no separate ticket: Mystic Method membership includes all five weeks, live access to every call, and all of your existing member perks. Become a premium Midlife Mystic subscriber on Substack, then receive your access details by email. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
     </section>
     <section className="pmf-membership-band" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
       <h2 id="pmf-membership-title">Your work.<br />Your people.<br />Your next level.</h2>
