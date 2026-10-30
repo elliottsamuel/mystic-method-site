@@ -132,7 +132,24 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         if (disposed) return;
         const timeline = pmfV2Timeline(progress.current);
         const t = timeline.turn;
+        const seconds = time / 1000;
         const spacing = Math.min(3.05, worldHeight * .16);
+        const fireRestY = -spacing - .65;
+        const fireY = THREE.MathUtils.lerp(worldHeight * (.02 + .21 * Math.cos(168 * Math.PI / 180)) - 1.55, fireRestY, timeline.fireRise);
+        const fireEnergy = reduced ? 0 : timeline.fire * (1 - timeline.technical);
+        fireGlow.intensity = fireEnergy * (7 + 2.4 * Math.sin(seconds * 11.7) + 1.6 * Math.sin(seconds * 19.3));
+        fireGlow.position.set(0, fireY + .9, 3.5);
+        sparkPoints.visible = fireEnergy > .03;
+        if (sparkPoints.visible) {
+          sparks.forEach((spark, i) => {
+            const phase = (seconds * spark.speed + spark.seed) % 1;
+            sparkPositions[i * 3] = fireMinX + (fireMaxX - fireMinX) * spark.seed + spark.drift * phase;
+            sparkPositions[i * 3 + 1] = fireY + .5 + phase * 2.8;
+            sparkPositions[i * 3 + 2] = 1.5 - t * 1.2;
+          });
+          sparkAttribute.needsUpdate = true;
+          sparkMaterial.opacity = .8 * fireEnergy;
+        }
         worlds.forEach(({ group, letters }, world) => {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
           group.position.y = 0;
