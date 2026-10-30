@@ -16,6 +16,7 @@ export function pmfV2Timeline(progress: number) {
     strike,
     flame: smoothPmf(.319, .322, p),
     night: smoothPmf(.18, .46, p),
+    polaris: smoothPmf(.36, .44, p) * (1 - smoothPmf(.52, .62, p)),
     turn: smoothPmf(.72, .91, p),
     river: smoothPmf(.73, .9, p),
     technical: smoothPmf(.79, .94, p),
