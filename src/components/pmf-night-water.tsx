@@ -37,28 +37,39 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
       starsCtx.strokeStyle = starColor;
       starsCtx.fillStyle = starColor;
       starsCtx.lineCap = 'round';
-      for (const point of stars) {
+      const projected = stars.map(point => {
         const { radius, angle, tailAngle } = pmfStarGeometry(point.x, point.y, progress);
         const x = px + Math.cos(angle) * radius * scale;
         const y = py + Math.sin(angle) * radius * scale;
         const skyY = (y - dy) / scale;
         const feather = Math.max(0, Math.min(1, (280 - skyY) / 28));
-        if (feather === 0) continue;
-        const brightness = (.22 + point.strength * .68) * feather;
+        return { x, y, radius: radius * scale, angle, tailAngle, strength: point.strength, brightness: (.22 + point.strength * .68) * feather };
+      });
+      // Batch paths by brightness: no hundreds of separate GPU strokes per
+      // scroll sample, and no readback/detection work during animation.
+      for (let band = 0; band < 4; band++) {
+        const points = projected.filter(p => p.brightness > 0 && Math.min(3, Math.floor(p.brightness * 4)) === band);
+        const brightness = (band + .5) / 4;
         if (trail > .001) {
-          // Soft halo and fine core share the exact same moving head and tail.
-          starsCtx.lineWidth = Math.max(.8, scale * 1.6);
-          starsCtx.globalAlpha = brightness * .12;
           starsCtx.beginPath();
-          starsCtx.arc(px, py, radius * scale, angle, tailAngle);
+          for (const point of points) {
+            starsCtx.moveTo(point.x, point.y);
+            starsCtx.arc(px, py, point.radius, point.angle, point.tailAngle);
+          }
+          starsCtx.lineWidth = Math.max(.8, scale * 1.6);
+          starsCtx.globalAlpha = brightness * .10;
           starsCtx.stroke();
           starsCtx.lineWidth = Math.max(.45, scale * .55);
-          starsCtx.globalAlpha = brightness * .48;
+          starsCtx.globalAlpha = brightness * .40;
           starsCtx.stroke();
         }
         starsCtx.globalAlpha = brightness * (1 - trail * .35);
         starsCtx.beginPath();
-        starsCtx.arc(x, y, Math.max(.45, scale * (.35 + point.strength * .6)), 0, Math.PI * 2);
+        for (const point of points) {
+          const size = Math.max(.45, scale * (.35 + point.strength * .6));
+          starsCtx.moveTo(point.x + size, point.y);
+          starsCtx.arc(point.x, point.y, size, 0, Math.PI * 2);
+        }
         starsCtx.fill();
       }
       starsCtx.restore();
