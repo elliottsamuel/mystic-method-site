@@ -10,7 +10,7 @@ export function pmfV2Timeline(progress: number) {
     purposeRise: smoothPmf(.035, .12, p),
     matchEnter: smoothPmf(.025, .065, p),
     motion: invert,
-    fire: smoothPmf(.285, .315, p),
+    fire: smoothPmf(.308, .33, p),
     fireRise: settle,
     matchAngle: 168 * invert + 72 * strike + 120 * settle,
     strike,
@@ -19,7 +19,7 @@ export function pmfV2Timeline(progress: number) {
     turn: smoothPmf(.72, .91, p),
     river: smoothPmf(.73, .9, p),
     technical: smoothPmf(.79, .94, p),
-    lakeCopy: 1 - smoothPmf(.12, .23, p),
+    lakeCopy: 1 - smoothPmf(.73, .9, p),
     riverCopy: smoothPmf(.91, .98, p),
   };
 }
