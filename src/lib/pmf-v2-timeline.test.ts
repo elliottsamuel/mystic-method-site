@@ -2,13 +2,21 @@ import { describe, expect, it } from 'vitest';
 import { pmfV2Timeline } from './pmf-v2-timeline';
 
 describe('Purpose / Motion / Fire match journey', () => {
-  it('opens with Purpose over an upright unlit match', () => {
-    expect(pmfV2Timeline(0)).toMatchObject({ purposeRise: 0, motion: 0, fire: 0, matchAngle: 0, flame: 0, night: 0, river: 0 });
+  it('opens with Purpose and keeps the match hidden until scrolling', () => {
+    expect(pmfV2Timeline(0)).toMatchObject({ purposeRise: 0, matchEnter: 0, motion: 0, fire: 0, matchAngle: 0, flame: 0, night: 0, river: 0 });
+    expect(pmfV2Timeline(.065).matchEnter).toBe(1);
   });
   it('holds almost upside down before striking', () => {
-    expect(pmfV2Timeline(.33).matchAngle).toBe(168);
-    expect(pmfV2Timeline(.4).matchAngle).toBe(168);
-    expect(pmfV2Timeline(.4).flame).toBe(0);
+    expect(pmfV2Timeline(.17).matchAngle).toBe(168);
+    expect(pmfV2Timeline(.28).matchAngle).toBe(168);
+    expect(pmfV2Timeline(.28).flame).toBe(0);
+  });
+  it('synchronizes Motion with inversion and ignites during the fast flick', () => {
+    expect(pmfV2Timeline(.14).matchAngle).toBe(pmfV2Timeline(.14).motion * 168);
+    expect(pmfV2Timeline(.322).flame).toBe(1);
+    expect(pmfV2Timeline(.322).matchAngle).toBeGreaterThan(168);
+    expect(pmfV2Timeline(.322).matchAngle).toBeLessThan(240);
+    expect(pmfV2Timeline(.43).matchAngle).toBe(360);
   });
   it('holds the upright burning match at night before the office arrives', () => {
     expect(pmfV2Timeline(.6)).toMatchObject({ matchAngle: 360, flame: 1, night: 1, river: 0, turn: 0 });
