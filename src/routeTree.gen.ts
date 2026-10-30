@@ -19,6 +19,8 @@ import { Route as Home_004RouteImport } from './routes/home_004'
 import { Route as LiveRouteImport } from './routes/live'
 import { Route as MembershipRouteImport } from './routes/membership'
 import { Route as PmfRouteImport } from './routes/pmf'
+import { Route as PmfHistoryRouteImport } from './routes/pmf-history'
+import { Route as PmfV1RouteImport } from './routes/pmf-v1'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
@@ -78,6 +80,16 @@ const PmfRoute = PmfRouteImport.update({
   path: '/pmf',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PmfHistoryRoute = PmfHistoryRouteImport.update({
+  id: '/pmf-history',
+  path: '/pmf-history',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PmfV1Route = PmfV1RouteImport.update({
+  id: '/pmf-v1',
+  path: '/pmf-v1',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeRoute = PracticeRouteImport.update({
   id: '/practice',
   path: '/practice',
@@ -131,6 +143,8 @@ export interface FileRoutesByFullPath {
   '/live': typeof LiveRoute
   '/membership': typeof MembershipRoute
   '/pmf': typeof PmfRoute
+  '/pmf-history': typeof PmfHistoryRoute
+  '/pmf-v1': typeof PmfV1Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -151,6 +165,8 @@ export interface FileRoutesByTo {
   '/live': typeof LiveRoute
   '/membership': typeof MembershipRoute
   '/pmf': typeof PmfRoute
+  '/pmf-history': typeof PmfHistoryRoute
+  '/pmf-v1': typeof PmfV1Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -172,6 +188,8 @@ export interface FileRoutesById {
   '/live': typeof LiveRoute
   '/membership': typeof MembershipRoute
   '/pmf': typeof PmfRoute
+  '/pmf-history': typeof PmfHistoryRoute
+  '/pmf-v1': typeof PmfV1Route
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
@@ -194,6 +212,8 @@ export interface FileRouteTypes {
     | '/live'
     | '/membership'
     | '/pmf'
+    | '/pmf-history'
+    | '/pmf-v1'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -214,6 +234,8 @@ export interface FileRouteTypes {
     | '/live'
     | '/membership'
     | '/pmf'
+    | '/pmf-history'
+    | '/pmf-v1'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -234,6 +256,8 @@ export interface FileRouteTypes {
     | '/live'
     | '/membership'
     | '/pmf'
+    | '/pmf-history'
+    | '/pmf-v1'
     | '/practice'
     | '/prompts'
     | '/relax'
@@ -255,6 +279,8 @@ export interface RootRouteChildren {
   LiveRoute: typeof LiveRoute
   MembershipRoute: typeof MembershipRoute
   PmfRoute: typeof PmfRoute
+  PmfHistoryRoute: typeof PmfHistoryRoute
+  PmfV1Route: typeof PmfV1Route
   PracticeRoute: typeof PracticeRoute
   PromptsRoute: typeof PromptsRoute
   RelaxRoute: typeof RelaxRoute
@@ -337,6 +363,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PmfRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/pmf-history': {
+      id: '/pmf-history'
+      path: '/pmf-history'
+      fullPath: '/pmf-history'
+      preLoaderRoute: typeof PmfHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/pmf-v1': {
+      id: '/pmf-v1'
+      path: '/pmf-v1'
+      fullPath: '/pmf-v1'
+      preLoaderRoute: typeof PmfV1RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice': {
       id: '/practice'
       path: '/practice'
@@ -407,6 +447,8 @@ const rootRouteChildren: RootRouteChildren = {
   LiveRoute: LiveRoute,
   MembershipRoute: MembershipRoute,
   PmfRoute: PmfRoute,
+  PmfHistoryRoute: PmfHistoryRoute,
+  PmfV1Route: PmfV1Route,
   PracticeRoute: PracticeRoute,
   PromptsRoute: PromptsRoute,
   RelaxRoute: RelaxRoute,

@@ -67,6 +67,10 @@
 
 :root {
   --pmf-paper: oklch(.96 .012 230);
+  --pmf-purpose: oklch(.86 .16 82);
+  --pmf-fire: oklch(.72 .2 35);
+  --pmf-night: oklch(.2 .04 250);
+  --pmf-match-glow: 0 0 24px oklch(.8 .19 65 / .65);
   --pmf-light: oklch(.99 .005 90);
   --pmf-ink: oklch(.22 .022 230);
   --pmf-coral: oklch(.65 .24 25);
