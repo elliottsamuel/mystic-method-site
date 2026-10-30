@@ -52,9 +52,9 @@ export default function PmfMarketing() {
       <div className="pmf-editorial-rule"><span>The process</span><span>Energy meets business practice</span></div>
       <h2 id="pmf-fit-title">A different way<br />to find your <em>fit.</em></h2>
       <dl className="pmf-acronym">
-        <div><dt><span>P</span>urpose</dt><dd>Know what you’re here to do.</dd></div>
-        <div><dt><span>M</span>ovement</dt><dd>Try new ways to reach your people.</dd></div>
-        <div><dt><span>F</span>ire</dt><dd>Bring the energy only you can bring.</dd></div>
+        <div><dt><span aria-hidden="true">P</span>Purpose</dt><dd>Know what you’re here to do.</dd></div>
+        <div><dt><span aria-hidden="true">M</span>Movement</dt><dd>Try new ways to reach your people.</dd></div>
+        <div><dt><span aria-hidden="true">F</span>Fire</dt><dd>Bring the energy only you can bring.</dd></div>
       </dl>
       <p className="pmf-fit-equation"><strong>P</strong>roduct <strong>M</strong>arket <strong>F</strong>it<span>Your meaningful work. A real need. A human connection.</span></p>
       <p className="pmf-process-copy">Mysticism makes room for intuition. Design thinking turns it into experiments: listen to people, shape your offer, and learn what connects.</p>
