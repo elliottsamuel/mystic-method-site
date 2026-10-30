@@ -299,7 +299,21 @@
 .pmf-inviting-weeks li { border-top: 1px solid var(--pmf-editorial-line); padding: 26px 0; }
 .pmf-inviting-weeks h3 { font: 600 28px/1.2 var(--font-sans); margin: 12px 0; }
 .pmf-inviting-weeks p { font-size: 18px; line-height: 1.6; max-width: 670px; margin: 0; }
+.pmf-simple-program { padding-top: 12px; }
+.pmf-simple-program h2 { font-size: 96px; margin-top: 26px; margin-bottom: 30px; }
+.pmf-simple-program h2 > span { color: var(--pmf-cyan); }
+.pmf-simple-program h2 > em { color: var(--pmf-coral); font-style: normal; }
+.pmf-simple-lead { max-width: 760px; font-size: 26px; line-height: 1.45; margin: 0 0 22px; }
+.pmf-simple-lead a { text-decoration: underline; text-underline-offset: 4px; }
+.pmf-simple-copy { max-width: 690px; font-size: 20px; line-height: 1.6; margin: 0; }
+.pmf-simple-curriculum .pmf-week-mechanics { max-width: 670px; margin-top: 14px; }
+.pmf-simple-curriculum .pmf-week-mechanics li { border: 0; padding: 0; margin-top: 10px; }
+.pmf-program-faq details > .pmf-enroll-button { margin-bottom: 28px; }
 @media (max-width: 600px) {
+  .pmf-simple-program { padding-top: 0; }
+  .pmf-simple-program h2 { font-size: 54px; margin-top: 22px; }
+  .pmf-simple-lead { font-size: 21px; }
+  .pmf-simple-copy { font-size: 18px; }
   .pmf-class .pmf-course-promise { font-size: 32px; }
   .pmf-pmf-questions h3, .pmf-inviting-weeks h3 { font-size: 24px; }
   .pmf-pmf-questions p, .pmf-inviting-weeks p { font-size: 17px; }
