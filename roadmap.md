@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Synchronize PMF loader number/bar, reverse MOTION wheels, add scroll-driven star trails and continue sky movement through its exit; verify delayed loading and forward/reverse sky.
 - [x] Simplify PMF after The Mystic Method headline: concise positioning, class logistics, audience, PMF connection and existing enrollment; seven tests passed, phone/desktop layout and enrollment dialog verified with no overflow or page errors.
 - [x] Keep PMF loading progress moving during stalled transfers and decoding, with a matching startup ramp; ten tests passed and delayed phone loading advanced beyond 20% before revealing the ready scene without errors.
 - [x] Complete PMF design-thinking explanation, Elliott introduction, five-week curriculum/mechanics, proposed dates and shared membership enrollment; 15 tests passed, all disclosures and both signup sheets verified on phone/desktop, no overflow/page errors and preview clean.

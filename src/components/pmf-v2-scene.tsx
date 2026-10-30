@@ -204,7 +204,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
               target ? THREE.MathUtils.lerp(driftedY, (1 - target.row) * spacing - .65, mapT) : driftedY,
               1.2 - t * 1.2
             );
-            mesh.rotation.set((.2 * (1 - t) + melt * Math.cos(index * 2.7 + row) * 1.8) * (1 - mapT), melt * Math.sin(index * 1.3 + row * .7) * 1.2 * (1 - mapT), (lean + tumble) * (1 - mapT) + (wheel && !reduced ? -seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
+            mesh.rotation.set((.2 * (1 - t) + melt * Math.cos(index * 2.7 + row) * 1.8) * (1 - mapT), melt * Math.sin(index * 1.3 + row * .7) * 1.2 * (1 - mapT), (lean + tumble) * (1 - mapT) + (wheel && !reduced ? seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
           });
         });
         renderer.render(scene, camera);
