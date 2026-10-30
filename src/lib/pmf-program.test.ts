@@ -4,9 +4,10 @@ describe('PMF membership program', () => {
   it('teaches five sequential steps over five weeks', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.step)).toEqual([1, 2, 3, 4, 5]);
   });
-  it('proposes November 16 through December 14 with seven days between weeks', () => {
+  it('proposes November 9 through December 12 with seven days between modules', () => {
     expect(PMF_PROGRAM.tentative).toBe(true);
-    expect(PMF_PROGRAM.weeks.map(w => w.date)).toEqual(['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14']);
+    expect(PMF_PROGRAM.weeks.map(w => w.date)).toEqual(['2026-11-09', '2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07']);
+    expect(PMF_PROGRAM.weeks.map(w => w.endDate)).toEqual(['2026-11-14', '2026-11-21', '2026-11-28', '2026-12-05', '2026-12-12']);
     for (let i = 1; i < PMF_PROGRAM.weeks.length; i++) {
       const previous = PMF_PROGRAM.weeks[i - 1];
       const current = PMF_PROGRAM.weeks[i];

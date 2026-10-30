@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
 import PmfSessionRequest from '@/components/pmf-session-request';
-import { PMF_PROGRAM } from '@/lib/pmf-program';
+import { PMF_PROGRAM, pmfWeekDate } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
 
 export default function PmfMarketing() {
@@ -30,6 +30,7 @@ export default function PmfMarketing() {
           <span key={skill} className="pmf-skill-pill">{skill}</span>
         ))}</p></div>}
       </li>)}</ol>
+      <p className="pmf-replay-note">Every module includes a replay and interactive exercises, so you can go through the material anytime.</p>
       <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>$2,500 taken separately. Included with membership.</span></div>
     </section>
     <section className="pmf-editorial-section pmf-program-faq" aria-labelledby="pmf-questions-title">
@@ -38,10 +39,10 @@ export default function PmfMarketing() {
       <details><summary>What will I come away with?<Plus size={18} /></summary><p>A 5-step process for the next level of your business: clarify who you serve, develop your offer, and make decisions that strengthen your impact. Apply it during the program, then bring it to your next venture, leadership decision, or creative challenge.</p></details>
       <details><summary>Is this for me if my business is already successful?<Plus size={18} /></summary><p>Yes. This is for experienced business owners and creative leaders deciding what comes next—not a course in getting started. Refine the work you most want to do and connect it with the people who value it most.</p></details>
       <details><summary>What is the Mystic Method based on?<Plus size={18} /></summary><p>Over 25 years of helping creative people do their best work. Mystic helped build an IoT company, led creative teams across continents, ran creative teams at some of the biggest companies in the world, and taught design thinking at Stanford University.</p><p>That experience became a 5-step method for achieving goals with greater ease—combining creative leadership, design thinking, and the energy people bring to their work.</p></details>
-      <details><summary>How do the lessons work?<Plus size={18} /></summary><p>Each week covers a different step of the 5-step Mystic Method, with repeat sessions of that week’s lesson. Some sessions will be at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} AM Pacific Time. Mystic will explore different times to accommodate participants in different time zones. Attend on the day that suits you—or join more than once.</p></details>
+      <details><summary>How do the modules work?<Plus size={18} /></summary><p>Each week a different module goes live, with repeat sessions of that module’s lesson. Some sessions will be at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} AM Pacific Time. Mystic will explore different times to accommodate participants in different time zones. Attend on the day that suits you—or join more than once. Every module includes a replay and interactive exercises.</p></details>
       <PmfSessionRequest />
-      <details><summary>When does it start?<Plus size={18} /></summary><p>Proposed start: <time dateTime={PMF_PROGRAM.weeks[0].date}>November 16</time>, with the fifth and final lesson in the week of December 14.</p></details>
-      <details><summary>How do I enroll?<Plus size={18} /></summary><p>Each week is a $500 program on its own, but there’s no separate ticket: Mystic Method membership includes all five weeks, live access to every call, and all of your existing member perks. Become a premium Midlife Mystic subscriber on Substack, then receive your access details by email. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
+      <details><summary>When does it start?<Plus size={18} /></summary><p>Proposed start: <time dateTime={PMF_PROGRAM.weeks[0].date}>November 9</time>, with the fifth and final module in the week of December 7.</p></details>
+      <details><summary>How do I enroll?<Plus size={18} /></summary><p>Each module is $500 on its own. Mystic Method membership includes all five modules, live access to every call, and all of your existing member perks. Become a premium Midlife Mystic subscriber on Substack to enroll. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
     </section>
     <section className="pmf-membership-band" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
       <h2 id="pmf-membership-title">Your work.<br />Your people.<br />Your next level.</h2>
