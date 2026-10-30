@@ -27,6 +27,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     let disposed = false;
     let frame = 0;
     let renderer: THREE.WebGLRenderer;
+    let sparkGeometry: THREE.BufferGeometry | undefined;
+    let sparkMaterial: THREE.PointsMaterial | undefined;
     try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }); }
     catch { onReady(); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
