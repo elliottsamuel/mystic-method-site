@@ -154,7 +154,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
           group.position.y = 0;
           group.rotation.set(0, 0, 0);
-          letters.forEach(({ mesh, x, index, row, wheel, top }) => {
+          letters.forEach(({ mesh, x, index, row, wheel, top, scale }) => {
             const baseY = (row === 0 && world === 0 ? .88 : 1 - row) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
@@ -166,21 +166,23 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const strikeY = worldHeight * (.02 + .21 * Math.cos(168 * Math.PI / 180)) - top;
             const initialY = row === 2 ? THREE.MathUtils.lerp(strikeY, baseY, timeline.fireRise) : baseY;
             const liftedY = -.65 + timeline.purposeRise * spacing * .88;
-            const seconds = time / 1000;
             const ambient = reduced ? 0 : entry * (1 - timeline.technical);
-            const lean = row === 1 ? ambient * (.012 * Math.sin(seconds * 2.8) + .006 * Math.sin(seconds * 6.7)) : 0;
-            const bounce = row === 1 ? ambient * (.035 * Math.sin(seconds * 8) + .017 * Math.sin(seconds * 13.1)) : 0;
-            const vibrationX = row === 0 ? ambient * .007 * Math.sin(seconds * 39) : 0;
-            const vibrationY = row === 0 ? ambient * .006 * Math.sin(seconds * 47) : 0;
+            const lean = row === 1 ? ambient * (.02 * Math.sin(seconds * 2.8) + .009 * Math.sin(seconds * 6.7)) : 0;
+            const bounce = row === 1 ? ambient * (.05 * Math.sin(seconds * 8) + .024 * Math.sin(seconds * 13.1) + .011 * Math.sin(seconds * 17.3)) : 0;
+            const pulse = row === 0 ? ambient * Math.pow(.5 + .5 * Math.sin(seconds * 1.7 + index * .4), 8) : 0;
+            const breathe = row === 0 ? ambient * .012 * Math.sin(seconds * 1.1 + index * .8) : 0;
+            const fireVibeX = row === 2 ? ambient * (.006 * Math.sin(seconds * 31 + index) + .003 * Math.sin(seconds * 47)) : 0;
+            const fireVibeY = row === 2 ? ambient * .005 * Math.sin(seconds * 39 + index * 1.3) : 0;
             mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical); });
             const front = mesh.material[0];
-            if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.025 + .014 * Math.sin(seconds * 11.7) + .011 * Math.sin(seconds * 19.3 + index * .6));
+            if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.03 + .018 * Math.sin(seconds * 11.7) + .013 * Math.sin(seconds * 19.3 + index * .6));
+            mesh.scale.setScalar(scale * (1 + .05 * pulse));
             mesh.position.set(
-              x * Math.cos(lean) + vibrationX + (1 - entry) * (row === 1 ? 17 : -17),
-              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + vibrationY,
+              x * Math.cos(lean) + fireVibeX + (1 - entry) * (row === 1 ? 17 : -17),
+              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + breathe + .06 * pulse + fireVibeY,
               1.2 - t * 1.2
             );
-            mesh.rotation.set(.2 * (1 - t), 0, lean + (wheel && !reduced ? -seconds * (index === 1 ? 4.8 : 5.25) + (index === 1 ? 0 : .7) : 0));
+            mesh.rotation.set(.2 * (1 - t), 0, lean + (wheel && !reduced ? -seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
           });
         });
         renderer.render(scene, camera);
