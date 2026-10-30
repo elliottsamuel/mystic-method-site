@@ -1,4 +1,4 @@
-.pmf-v1 .pmf-page { position: relative; height: 360svh; background: var(--pmf-paper); color: var(--pmf-ink); font-family: var(--font-sans); }
+.pmf-v1.pmf-page { position: relative; height: 360svh; background: var(--pmf-paper); color: var(--pmf-ink); font-family: var(--font-sans); }
 .pmf-v1 .pmf-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; --pmf-turn: 0; --pmf-river: 0; --pmf-lake-copy: 1; --pmf-river-copy: 0; }
 .pmf-v1 .pmf-world { position: absolute; inset: -3%; width: 106%; max-width: none; height: 106%; object-fit: cover; pointer-events: none; }
 .pmf-v1 .pmf-lake { transform: scale(calc(1 + var(--pmf-turn) * .12)) rotate(calc(var(--pmf-turn) * -5deg)); }
@@ -13,7 +13,7 @@
 .pmf-v1 .pmf-fallback h1, .pmf-v1 .pmf-fallback h2 { margin: 0; font: 900 92px/.96 var(--font-condensed); text-transform: uppercase; }
 .pmf-v1 .pmf-fallback h1 { opacity: calc(1 - var(--pmf-river)); color: var(--pmf-coral); }
 .pmf-v1 .pmf-fallback h2 { position: absolute; width: 100%; opacity: var(--pmf-river); color: var(--pmf-ink); }
-.pmf-v1 .pmf-ready .pmf-v1 .pmf-fallback { opacity: 0; }
+.pmf-v1.pmf-ready .pmf-fallback { opacity: 0; }
 .pmf-v1 .pmf-bottom { position: absolute; z-index: 3; bottom: 55px; left: 7%; right: 7%; display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 20px; }
 .pmf-v1 .pmf-copy { max-width: 330px; position: relative; }
 .pmf-v1 .pmf-copy p { margin: 8px 0 0; font-size: 19px; line-height: 1.45; font-weight: 500; text-wrap: pretty; }

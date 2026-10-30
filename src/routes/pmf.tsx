@@ -57,7 +57,7 @@ function PmfPage() {
         stage.style.setProperty('--pmf-flame', String(timeline.flame * (1 - timeline.turn)));
         stage.style.setProperty('--pmf-match-angle', `${timeline.matchAngle}deg`);
         stage.style.setProperty('--pmf-match-x', `${Math.sin(timeline.strike * Math.PI) * 14}%`);
-        stage.style.setProperty('--pmf-match-y', `${timeline.fire * (1 - timeline.strike) * -7}%`);
+        stage.style.setProperty('--pmf-match-y', `${timeline.fire * (1 - timeline.strike) * -12}%`);
       }
       frame = requestAnimationFrame(sample);
     };

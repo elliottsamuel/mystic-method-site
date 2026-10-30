@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Preserve PMF V1, build match-led Purpose/Motion/Fire V2 with moonlit water and initials-to-office handoff, add version history and verify forward/reverse motion and links.
+- [x] Preserve PMF V1, build match-led Purpose/Motion/Fire V2 with moonlit water and initials-to-office handoff, add version history; seven timeline tests and phone/desktop forward/reverse journeys, V1/history/home links checked, no page errors. Real-device smoothness remains unverified.
 - [x] Create /pmf with tactile 3D lake words and spinning scholarly river-office transformation; three viewport sizes, exact reverse scrolling, reduced motion, no-JS heading and home link verified; three timeline tests pass and preview clean.
 - [x] Build /live with focused invitation, shared next-call details, waitlist/Kit signup, dedicated managed welcome, immediate meditation and conversion tracking; five viewport sizes, valid/invalid signup, actual welcome send, native audio playback and call-prep navigation checked; four tests pass and build OK.
 - [x] Lock the Prepare page Join button back to the "check back closer to the call" modal and delete the heading above it; phone check found no direct link and no stray heading, modal opens and closes cleanly, build OK.
