@@ -7,6 +7,7 @@ import sheet3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
 import sheet4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
 import sheet5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
 import sheet6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
+import { pmfStarFrame, pmfStarPairReady } from '@/lib/pmf-stars';
 
 // Scroll-driven star rotation: 70 frames rendered from the real night still,
 // its actual stars wheeling counterclockwise around Polaris. 7 sheets x 10
@@ -32,13 +33,28 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
 
     // --- star sprite state ---
     const images = SHEETS.map(() => new Image());
-    let target = 0, current = 0, raf2 = 0;
+    let target = 0, current = 0;
+    const decoded = SHEETS.map(() => false);
+    const loading = SHEETS.map(() => false);
+    const isReady = (index: number) => decoded[index] === true;
     const prepare = () => {
-      const sheet = Math.floor(Math.min(current, FRAMES - 1) / PER_SHEET);
+      const sheet = Math.floor(target / PER_SHEET);
+      const canRelease = pmfStarPairReady(target, isReady);
       images.forEach((image, index) => {
         const nearby = Math.abs(index - sheet) <= 1;
-        if (nearby) { if (!image.getAttribute('src')) image.src = SHEETS[index] ?? ''; }
-        else if (image.getAttribute('src')) image.removeAttribute('src');
+        if (nearby && !decoded[index] && !loading[index]) {
+          loading[index] = true;
+          image.src = SHEETS[index] ?? '';
+          void image.decode().then(() => {
+            if (!alive) return;
+            decoded[index] = true;
+            loading[index] = false;
+            updateStars(lastProgress);
+          }).catch(() => { loading[index] = false; });
+        } else if (!nearby && canRelease && !loading[index] && image.getAttribute('src')) {
+          decoded[index] = false;
+          image.removeAttribute('src');
+        }
       });
     };
     const drawStars = () => {
@@ -64,7 +80,9 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
           if (found < 0 && candidate?.complete && candidate.naturalWidth) found = i;
         }
         if (found < 0) return;
-        image = images[found]!;
+        const fallback = images[found];
+        if (!fallback) return;
+        image = fallback;
         drawBase = found < sheet ? (found + 1) * PER_SHEET - 1 : found * PER_SHEET;
       }
       starsCtx.clearRect(0, 0, w, h);
@@ -92,22 +110,18 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
         (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${starsCanvas.offsetTop + py}px`);
       }
     };
-    const step = () => {
-      raf2 = 0;
-      if (!alive) return;
-      const gap = target - current;
-      current = Math.abs(gap) < .02 ? target : current + gap * .22;
-      prepare();
-      drawStars();
-      if (current !== target) raf2 = requestAnimationFrame(step);
-    };
+    let lastProgress = 0;
     const updateStars = (progress: number) => {
-      const starProgress = Math.max(0, Math.min(1, (progress - .16) / .81));
-      target = starProgress * (FRAMES - 1);
-      if (Math.abs(target - current) > FRAMES * .25) { current = target; prepare(); drawStars(); return; }
-      if (!raf2) raf2 = requestAnimationFrame(step);
+      lastProgress = progress;
+      target = pmfStarFrame(progress);
+      prepare();
+      // Never substitute a distant sheet: preserve the last painted sky while
+      // decoding, then resume at the exact scroll frame (also on reversal).
+      if (!pmfStarPairReady(target, isReady)) return;
+      current = target;
+      drawStars();
     };
-    images.forEach((image) => { image.onload = () => drawStars(); });
+    prepare();
 
     const resize = () => {
       canvas.width = Math.round(canvas.clientWidth);
@@ -149,7 +163,6 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
     return () => {
       alive = false;
       cancelAnimationFrame(frame);
-      cancelAnimationFrame(raf2);
       observer.disconnect();
       images.forEach((image) => { image.onload = null; image.src = ''; });
     };
