@@ -6,6 +6,7 @@ import office from '@/assets/pmf-river-office.jpg';
 import match from '@/assets/pmf/v2-rough-match.png';
 import flame from '@/assets/pmf/v2-flame.png';
 import PmfNightWater from '@/components/pmf-night-water';
+import pmfOg from '@/assets/pmf/pmf-og.jpg.asset.json';
 import { pmfV2Timeline } from '@/lib/pmf-v2-timeline';
 import { usePmfPreload } from '@/components/pmf-preload';
 import { Button } from '@/components/ui/button';
@@ -14,14 +15,20 @@ import '@/pmf.css';
 const PmfScene = lazy(() => import('@/components/pmf-v2-scene'));
 
 export const Route = createFileRoute('/pmf')({
-  head: () => ({ meta: [
-    { title: 'PMF V2: Purpose, Motion, Fire—The Mystic Method' },
-    { name: 'description', content: 'A floating match, purpose in motion, and a moonlit fire become a new perspective on product market fit.' },
-    { property: 'og:title', content: 'Purpose, Motion, Fire—The Mystic Method' },
-    { property: 'og:description', content: 'From a spark of purpose to the current of product market fit. An imaginative journey over water.' },
-    { property: 'og:type', content: 'website' },
-    { name: 'twitter:card', content: 'summary_large_image' },
-  ] }),
+  head: () => {
+    const shareImage = `https://mysticmethod.com${pmfOg.url}`;
+    return { meta: [
+      { title: 'The Mystic Method' },
+      { name: 'description', content: 'The Mystic Method' },
+      { property: 'og:title', content: 'The Mystic Method' },
+      { property: 'og:description', content: 'The Mystic Method' },
+      { property: 'og:type', content: 'website' },
+      { property: 'og:url', content: 'https://mysticmethod.com/pmf' },
+      { property: 'og:image', content: shareImage },
+      { name: 'twitter:card', content: 'summary_large_image' },
+      { name: 'twitter:image', content: shareImage },
+    ], links: [{ rel: 'canonical', href: 'https://mysticmethod.com/pmf' }] };
+  },
   component: PmfPage,
 });
 

@@ -157,7 +157,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
           group.position.y = 0;
           group.rotation.set(0, 0, 0);
           letters.forEach(({ mesh, x, index, row, wheel, top, scale }) => {
-            const baseY = (row === 0 && world === 0 ? .88 : 1 - row) * spacing - .65;
+            const baseY = ((row === 0 && world === 0 ? .88 : 1 - row) - (world === 0 && row === 1 ? .1 : 0)) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
               mesh.position.set(x, baseY, 0);
