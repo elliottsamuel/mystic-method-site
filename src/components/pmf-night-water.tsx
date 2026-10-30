@@ -14,7 +14,7 @@ import sheet6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
 // below stays visible.
 const SHEETS = [sheet0.url, sheet1.url, sheet2.url, sheet3.url, sheet4.url, sheet5.url, sheet6.url];
 const FRAME_W = 1024, FRAME_H = 683, SKY_H = 396, PER_SHEET = 10, COLS = 5, FRAMES = 70;
-const POLE_X = .36 * FRAME_W, POLE_Y = .21 * FRAME_H;
+const POLE_X = 333, POLE_Y = 170;
 
 export default function PmfNightWater({ reduced }: { reduced: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
