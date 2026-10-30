@@ -144,7 +144,9 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const active = world === 0 && antic?.letter === letterIndex ? antic : null;
             if (active) {
               const elapsed = time - active.start;
-              if (active.kind === 'melt') {
+              if (active.kind === 'melt' && elapsed > 3700) {
+                if (elapsed < 3800) restore(letterIndex);
+              } else if (active.kind === 'melt') {
                 // Sag from the top, spread at the base, drip unevenly, then snap back.
                 const amount = elapsed < 3400 ? ease(Math.min(1, elapsed / 3000)) : Math.max(0, 1 - (elapsed - 3400) / 260) * (1 + Math.sin((elapsed - 3400) * .05) * .1);
                 const position = mesh.geometry.attributes['position'] as THREE.BufferAttribute;
@@ -159,7 +161,6 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
                 }
                 position.needsUpdate = true;
                 mesh.geometry.computeVertexNormals();
-                if (elapsed > 3700) { restore(letterIndex); }
               } else if (active.kind === 'swing') {
                 // Nail through the bottom-left corner: tip over, dangle, pop back up.
                 if (elapsed < 5400) {
