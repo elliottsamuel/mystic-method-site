@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import night from '@/assets/pmf/v2-night.jpg';
 
-export default function PmfNightWater({ reduced, videoSrc }: { reduced: boolean; videoSrc?: string }) {
+export default function PmfNightWater({ reduced, videoSrc }: { reduced: boolean; videoSrc?: string | undefined }) {
   const ref = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = ref.current;
