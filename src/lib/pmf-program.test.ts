@@ -1,0 +1,20 @@
+import { describe, expect, it } from 'vitest';
+import { PMF_PROGRAM, MEMBERSHIP_SUBSCRIBE_URL } from './pmf-program';
+describe('PMF membership program', () => {
+  it('teaches five sequential steps over five weeks', () => {
+    expect(PMF_PROGRAM.weeks.map(w => w.step)).toEqual([1, 2, 3, 4, 5]);
+  });
+  it('proposes November 16 through December 14 with seven days between weeks', () => {
+    expect(PMF_PROGRAM.tentative).toBe(true);
+    expect(PMF_PROGRAM.weeks.map(w => w.date)).toEqual(['2026-11-16', '2026-11-23', '2026-11-30', '2026-12-07', '2026-12-14']);
+    for (let i = 1; i < PMF_PROGRAM.weeks.length; i++) {
+      const previous = PMF_PROGRAM.weeks[i - 1];
+      const current = PMF_PROGRAM.weeks[i];
+      if (!previous || !current) throw new Error('Missing week');
+      expect(Date.parse(current.date) - Date.parse(previous.date)).toBe(7 * 24 * 60 * 60 * 1000);
+    }
+  });
+  it('enrolls through the existing premium Substack destination', () => {
+    expect(MEMBERSHIP_SUBSCRIBE_URL).toBe('https://midlifemystic.substack.com/subscribe');
+  });
+});
