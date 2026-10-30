@@ -10,6 +10,7 @@ import pmfOg from '@/assets/pmf/pmf-og.jpg.asset.json';
 import { pmfV2Timeline } from '@/lib/pmf-v2-timeline';
 import { usePmfPreload } from '@/components/pmf-preload';
 import { Button } from '@/components/ui/button';
+import PmfMarketing from '@/components/pmf-marketing';
 import '@/pmf.css';
 
 const PmfScene = lazy(() => import('@/components/pmf-v2-scene'));
@@ -111,5 +112,5 @@ function PmfPage() {
       </div>
       <footer className="pmf-bottom-line"><div className="pmf-progress" aria-hidden="true"><span /></div></footer>
     </div>
-  </main><footer className="pmf-history-tail"><Link to="/pmf-history">Version history</Link></footer></>;
+  </main><PmfMarketing /><footer className="pmf-history-tail"><Link to="/pmf-history">Version history</Link></footer></>;
 }

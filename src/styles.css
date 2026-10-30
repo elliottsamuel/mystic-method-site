@@ -66,6 +66,10 @@
 }
 
 :root {
+  --pmf-editorial-paper: oklch(.988 .002 100);
+  --pmf-editorial-ink: oklch(.21 .005 100);
+  --pmf-editorial-muted: oklch(.46 .007 100);
+  --pmf-editorial-line: oklch(.21 .005 100 / .25);
   --pmf-paper: oklch(.96 .012 230);
   --pmf-purpose: oklch(.86 .16 82);
   --pmf-v2-stone: oklch(.94 .02 85);
