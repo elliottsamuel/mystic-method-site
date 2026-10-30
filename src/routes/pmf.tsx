@@ -33,7 +33,13 @@ function PmfPage() {
   const [videoReady, setVideoReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const loaded = usePmfPreload();
-  const ready = sceneReady && (reduced || videoReady);
+  const [ready, setReady] = useState(false);
+  const assetsReady = sceneReady && (reduced || videoReady);
+  useEffect(() => {
+    if (!assetsReady) return;
+    const timer = window.setTimeout(() => setReady(true), 180);
+    return () => window.clearTimeout(timer);
+  }, [assetsReady]);
   const onReady = useCallback(() => setSceneReady(true), []);
   useEffect(() => {
     if (ready) return;
@@ -74,7 +80,7 @@ function PmfPage() {
     return () => { cancelAnimationFrame(frame); observer.disconnect(); preference.removeEventListener('change', updatePreference); };
   }, []);
 
-  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span><span className="pmf-load-percent">{loaded.percent}%</span><progress value={loaded.percent} max={100} aria-label="Page loading" />{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
+  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span><span className="pmf-load-percent">{assetsReady ? 100 : loaded.percent}%</span><progress value={assetsReady ? 100 : loaded.percent} max={100} aria-label="Page loading" />{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
     <div ref={stageRef} className="pmf-stage">
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
       {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
