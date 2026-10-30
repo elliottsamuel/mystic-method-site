@@ -25,9 +25,17 @@ export default function PmfNightWater({ reduced, videoSrc }: { reduced: boolean;
     const observer = new ResizeObserver(resize);
     observer.observe(canvas);
     resize();
+    const stage = canvas.closest('.pmf-stage');
     const start = () => {
       const draw = (time: number) => {
         if (!alive) return;
+        const nightAmount = parseFloat((stage as HTMLElement | null)?.style.getPropertyValue('--pmf-night') || '0');
+        if (nightAmount < .01) {
+          if (clip && !clip.paused) clip.pause();
+          frame = requestAnimationFrame(draw);
+          return;
+        }
+        if (clip && clip.paused) void clip.play().catch(() => {});
         const source: CanvasImageSource = clip && clip.readyState >= 2 ? clip : still;
         const sourceWidth = clip && clip.readyState >= 2 ? clip.videoWidth : still.width;
         const sourceHeight = clip && clip.readyState >= 2 ? clip.videoHeight : still.height;
@@ -52,7 +60,6 @@ export default function PmfNightWater({ reduced, videoSrc }: { reduced: boolean;
     };
     still.onload = () => {
       start();
-      if (clip) void clip.play().catch(() => {});
     };
     still.src = night;
     return () => {
