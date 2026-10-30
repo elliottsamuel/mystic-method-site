@@ -36,7 +36,7 @@ describe('PMF membership program', () => {
     ]);
     expect(new Set(PMF_PROGRAM.weeks.map(w => w.title)).size).toBe(5);
   });
-  it('labels each week with business-skill pills joined by ampersands', () => {
+  it('labels each week with colored business-skill pills and no ampersands', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.skills)).toEqual([
       ['Branding', 'Marketing'],
       ['Creativity', 'Product development'],
@@ -44,7 +44,7 @@ describe('PMF membership program', () => {
       ['Planning', 'Prioritization'],
       ['Joy'],
     ]);
-    expect(PMF_PROGRAM.weeks.every(w => w.skills && !w.skills.some(s => /\band\b/i.test(s)))).toBe(true);
+    expect(PMF_PROGRAM.weeks.every(w => w.skills && !w.skills.some(s => s.includes('&')))).toBe(true);
   });
   it('allows people to attend multiple days', () => {
     expect(PMF_PROGRAM.calls.multipleDaysAllowed).toBe(true);

@@ -25,11 +25,8 @@ export default function PmfMarketing() {
         <span className="pmf-index">Week {week.step} / Step {week.step}</span>
         <h3>{week.title}</h3>
         <p>{week.energy}</p>
-        {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map((skill, i) => (
-          <span key={skill} className="pmf-skill-pill-wrap">
-            {i > 0 && <span className="pmf-skill-amp" aria-hidden="true">&amp;</span>}
-            <span className="pmf-skill-pill">{skill}</span>
-          </span>
+        {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map(skill => (
+          <span key={skill} className="pmf-skill-pill">{skill}</span>
         ))}</p></div>}
       </li>)}</ol>
       <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>Five steps. One membership.</span></div>
