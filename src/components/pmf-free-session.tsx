@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { useServerFn } from '@tanstack/react-start';
+import { Link } from '@tanstack/react-router';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -54,7 +55,7 @@ export default function PmfFreeSession() {
       <DialogTitle>You’re in the loop.</DialogTitle>
       <DialogDescription>Your next free live session: {NEXT_FREE_CALL}.</DialogDescription>
       <p role="status">{delivery === 'sent' ? 'We’ve sent you an email with the call details.' : delivery === 'sending' ? 'Your place is saved. Sending your email…' : 'Your place is saved, but we couldn’t send your email. You can still find the call details on the preparation page.'}</p>
-      {delivery === 'failed' && <Button variant="link" onClick={() => void deliver(email)}>Try sending again</Button>}
+      {delivery === 'failed' && <><Button variant="link" onClick={() => void deliver(email)}>Try sending again</Button><Button variant="link" asChild><Link to="/callprep">View call details</Link></Button></>}
       <Button className="pmf-enroll-button" onClick={() => setOpen(false)}>Keep reading</Button>
     </DialogContent></Dialog>
   </section>;
