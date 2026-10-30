@@ -150,7 +150,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             sparkPositions[i * 3 + 2] = 1.5 - t * 1.2;
           });
           sparkAttribute.needsUpdate = true;
-          sparkMaterial.opacity = .8 * fireEnergy;
+          if (sparkMaterial) sparkMaterial.opacity = .8 * fireEnergy;
         }
         worlds.forEach(({ group, letters }, world) => {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
