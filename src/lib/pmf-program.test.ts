@@ -26,6 +26,16 @@ describe('PMF membership program', () => {
   it('repeats the same material within each week', () => {
     expect(PMF_PROGRAM.calls.sameMaterialWithinWeek).toBe(true);
   });
+  it('has a different lesson for each of the five method steps', () => {
+    expect(PMF_PROGRAM.weeks.map(w => w.title)).toEqual([
+      'Clarify your purpose.',
+      'Notice how you’re moving.',
+      'Find your fire.',
+      'Move in a new way.',
+      'Be yourself.',
+    ]);
+    expect(new Set(PMF_PROGRAM.weeks.map(w => w.title)).size).toBe(5);
+  });
   it('allows people to attend multiple days', () => {
     expect(PMF_PROGRAM.calls.multipleDaysAllowed).toBe(true);
   });
