@@ -162,10 +162,14 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
           group.position.y = 0;
           group.rotation.set(0, 0, 0);
-          letters.forEach(({ mesh, x, index, row, wheel, top, scale }, letterIndex) => {
+          letters.forEach(({ mesh, x: baseX, index, row, wheel, top: baseTop, scale: baseScale }, letterIndex) => {
+            // Wide screens have a short stage, so shrink letters with row spacing to keep words from stacking.
+            const fit = Math.min(1, spacing / 3.05);
+            const x = baseX * fit, top = baseTop * fit, scale = baseScale * fit;
             const baseY = ((row === 0 && world === 0 ? .88 : 1 - row) - (world === 0 && row === 1 ? .1 : 0)) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
+              mesh.scale.setScalar(scale);
               mesh.position.set(x, baseY, 0);
               mesh.rotation.set(0, 0, 0);
               return;
@@ -200,7 +204,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const driftedX = x * Math.cos(lean) + fireVibeX + driftX + scatterX + (1 - entry) * (row === 1 ? 17 : -17);
             const driftedY = (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + breathe + .06 * pulse + fireVibeY + driftY + scatterY;
             mesh.position.set(
-              target ? THREE.MathUtils.lerp(driftedX, target.x, mapT) : driftedX,
+              target ? THREE.MathUtils.lerp(driftedX, target.x * fit, mapT) : driftedX,
               target ? THREE.MathUtils.lerp(driftedY, (1 - target.row) * spacing - .65, mapT) : driftedY,
               1.2 - t * 1.2
             );
