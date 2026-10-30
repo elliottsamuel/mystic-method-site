@@ -2,6 +2,7 @@ import { createFileRoute, Link, ClientOnly } from '@tanstack/react-router';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import lake from '@/assets/pmf-lake.jpg';
+import lakeLoop from '@/assets/pmf/lake-loop.mp4.asset.json';
 import office from '@/assets/pmf-river-office.jpg';
 import { pmfTimeline } from '@/lib/pmf-timeline';
 import '@/pmf.css';
@@ -56,6 +57,7 @@ function PmfPage() {
   return <main ref={pageRef} className={`pmf-page${ready ? ' pmf-ready' : ''}`}>
     <div ref={stageRef} className="pmf-stage">
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
+      {!reduced && <video className="pmf-world pmf-lake pmf-lake-video" src={lakeLoop.url} poster={lake} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />}
       <img className="pmf-world pmf-office" src={office} width={1536} height={1024} alt="A surreal concrete office standing in a rushing river, with a chrome table and an architectural model." />
       <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">An inquiry into business<br />01 / 02</span></header>
       <div className="pmf-fallback"><h1>Passion,<br />magnetism,<br />fire.</h1><h2>Product<br />market<br />fit.</h2></div>
