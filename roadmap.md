@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Refine V2 questions and edition indicator, center and tighten the word stack, synchronize FIRE’s strike-height rise, and try irregular spinning O wheels; verify forward/reverse layouts.
 - [x] Refine V2 monumental lettering, rugged scroll-only match, synchronized snappy strike/ignition, cohesive office handoff and complete percentage preload; original corner copy restored. Eight tests passed; phone/desktop forward/reverse screenshots and playing day-water checked with no page errors. Real-device feel remains unverified.
 - [x] Preserve PMF V1, build match-led Purpose/Motion/Fire V2 with moonlit water and initials-to-office handoff, add version history; seven timeline tests and phone/desktop forward/reverse journeys, V1/history/home links checked, no page errors. Real-device smoothness remains unverified.
 - [x] Create /pmf with tactile 3D lake words and spinning scholarly river-office transformation; three viewport sizes, exact reverse scrolling, reduced motion, no-JS heading and home link verified; three timeline tests pass and preview clean.
