@@ -29,7 +29,7 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
         if (!reduced && !document.hidden) {
           for (let y = Math.ceil(horizon); y < h; y += 3) {
             const depth = (y - horizon) / Math.max(1, h - horizon);
-            const shift = Math.sin(y * .055 + time * .0007) * 2.4 * depth;
+            const shift = (Math.sin(y * .055 + time * .0013) * 5 + Math.sin(y * .021 - time * .0008) * 2) * depth;
             ctx.drawImage(source, sx, sy + y / scale, sw, 3 / scale, shift - 3, y, w + 6, 3);
           }
         }
