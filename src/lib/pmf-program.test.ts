@@ -39,4 +39,7 @@ describe('PMF membership program', () => {
   it('allows people to attend multiple days', () => {
     expect(PMF_PROGRAM.calls.multipleDaysAllowed).toBe(true);
   });
+  it('limits the Elite invitation to five places', () => {
+    expect(PMF_PROGRAM.elite.places).toBe(5);
+  });
 });
