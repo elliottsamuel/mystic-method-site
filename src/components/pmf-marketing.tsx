@@ -12,18 +12,18 @@ export default function PmfMarketing() {
   const join = () => { setJoinOpen(true); track('membership_join_open', { source: 'pmf' }); };
   return <div className="pmf-marketing">
     <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
-      <span className="pmf-index">The program / Five weeks</span>
       <h2 id="pmf-program-title">Purpose,<br /><span>motion,</span> <em>fire.</em></h2>
-      <p className="pmf-simple-lead">A five-week program exploring the elements that help you naturally find product-market fit in your business. Based on <Link to="/">The Mystic Method</Link>.</p>
-      <p className="pmf-simple-copy">Connect with not just any audience, but the people who most value your most valuable work. And step into the next level of your success.</p>
-      <p className="pmf-value-line">Each week is a $500 program on its own—$2,500 for all five. Mystic Method membership includes every week, live access to every call, and all of your existing member perks.</p>
+      <p className="pmf-simple-lead">Explores the elements that help you naturally find product-market fit in your business. Based on <Link to="/">The Mystic Method</Link>.</p>
+      <p className="pmf-simple-copy">Connect with not just any audience, but the people who most value your deepest gifts. And step into the next level of your success.</p>
+      <p className="pmf-value-line">Each module is a $500 program on its own—$2,500 for all five. Mystic Method membership includes every module, live access to every call, and all of your existing member perks.</p>
       <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>I’m in.<ArrowUpRight size={19} /></Button><span>All five weeks. One membership.</span></div>
     </section>
     <section className="pmf-editorial-section pmf-simple-curriculum" aria-labelledby="pmf-fit-title">
       <div className="pmf-editorial-rule"><span>The 5-step Mystic Method</span><span>Your next level</span></div>
-      <h2 id="pmf-fit-title">Five weeks.<br />A new way forward.</h2>
+      <h2 id="pmf-fit-title">5 modules.</h2>
+      <p className="pmf-simple-lead">At the intersection of business fundamentals and energy.</p>
       <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(week => <li key={week.step}>
-        <div className="pmf-week-head"><span className="pmf-index">Week {week.step} / Step {week.step}</span><span className="pmf-week-price">${week.price}</span></div>
+        <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{week.step}</span><span className="pmf-module-dates">Live {pmfWeekDate(week.date)}–{pmfWeekDate(week.endDate)}</span><span className="pmf-week-price">${week.price}</span></div>
         <h3>{week.title}</h3>
         <p>{week.energy}</p>
         {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map(skill => (

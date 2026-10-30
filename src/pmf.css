@@ -34,7 +34,7 @@
 @media (max-width: 600px) { .pmf-top { inset: 20px 20px auto; } .pmf-edition { max-width: 120px; text-align: right; font-size: 9px; } .pmf-bottom { left: 24px; right: 24px; bottom: 62px; gap: 10px; } .pmf-copy { max-width: 270px; } .pmf-copy p { font-size: 16px; } .pmf-scroll span { display: none; } .pmf-bottom-line { left: 24px; right: 24px; font-size: 8px; } .pmf-fallback h1, .pmf-fallback h2 { font-size: 62px; } .pmf-fallback { top: 24%; } .pmf-drafting { inset: 24% 6% 37%; } }
 @media (prefers-reduced-motion: reduce) { .pmf-scroll svg { animation: none; } .pmf-lake, .pmf-office { transform: none; } }
 
-.pmf-v2.pmf-page { height: 680svh; }
+.pmf-v2.pmf-page { height: 840svh; }
 .pmf-v2 .pmf-stage { --pmf-night: 0; --pmf-flame: 0; --pmf-match-angle: 0deg; --pmf-match-x: 0%; --pmf-match-y: 0%; }
 .pmf-v2 .pmf-lake { transform: none; }
 .pmf-night { opacity: var(--pmf-night); }
@@ -297,8 +297,11 @@
 .pmf-curriculum-heading { font: 600 32px/1.2 var(--font-sans); margin: 48px 0 24px; }
 .pmf-inviting-weeks { list-style: none; margin: 0; padding: 0; max-width: 800px; }
 .pmf-inviting-weeks li { border-top: 1px solid var(--pmf-editorial-line); padding: 26px 0; }
-.pmf-week-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; }
+.pmf-week-head { display: flex; align-items: center; gap: 14px; }
+.pmf-module-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--pmf-editorial-line); border-radius: 50%; font: 600 15px/1 var(--font-sans); color: var(--pmf-editorial-ink); flex: none; }
+.pmf-module-dates { flex: 1; font-size: 14px; letter-spacing: .04em; color: var(--pmf-editorial-muted); white-space: nowrap; }
 .pmf-week-price { font: 600 15px/1 var(--font-sans); letter-spacing: .06em; color: var(--pmf-editorial-muted); white-space: nowrap; }
+.pmf-replay-note { max-width: 670px; font-size: 17px; line-height: 1.6; color: var(--pmf-editorial-muted); margin: 26px 0 0; }
 .pmf-value-line { max-width: 690px; font-size: 17px; line-height: 1.6; margin: 18px 0 0; color: var(--pmf-editorial-muted); }
 .pmf-inviting-weeks h3 { font: 600 28px/1.2 var(--font-sans); margin: 12px 0; }
 .pmf-inviting-weeks p { font-size: 18px; line-height: 1.6; max-width: 670px; margin: 0; }
