@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
 import PmfSessionRequest from '@/components/pmf-session-request';
-import { PMF_PROGRAM, pmfWeekDate } from '@/lib/pmf-program';
+import { PMF_PROGRAM, pmfWeekRange } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
 
 export default function PmfMarketing() {
@@ -23,7 +23,7 @@ export default function PmfMarketing() {
       <h2 id="pmf-fit-title">5 modules.</h2>
       <p className="pmf-simple-lead">At the intersection of business fundamentals and energy.</p>
       <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(week => <li key={week.step}>
-        <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{week.step}</span><span className="pmf-module-dates">Live {pmfWeekDate(week.date)}–{pmfWeekDate(week.endDate)}</span><span className="pmf-week-price">${week.price}</span></div>
+        <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{week.step}</span><span className="pmf-module-dates">Live {pmfWeekRange(week.date, week.endDate)}</span><span className="pmf-week-price">${week.price}</span></div>
         <h3>{week.title}</h3>
         <p>{week.energy}</p>
         {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map(skill => (

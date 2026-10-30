@@ -15,3 +15,10 @@ export const MEMBERSHIP_SUBSCRIBE_URL = 'https://midlifemystic.substack.com/subs
 export function pmfWeekDate(date: string) {
   return new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).format(new Date(`${date}T12:00:00Z`));
 }
+export function pmfWeekRange(start: string, end: string) {
+  const a = new Date(`${start}T12:00:00Z`);
+  const b = new Date(`${end}T12:00:00Z`);
+  const month = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
+  if (a.getUTCMonth() === b.getUTCMonth()) return `${month.format(a)} ${a.getUTCDate()}–${b.getUTCDate()}`;
+  return `${pmfWeekDate(start)}–${pmfWeekDate(end)}`;
+}
