@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Simplify PMF after The Mystic Method headline: concise positioning, class logistics, audience, PMF connection and existing enrollment; verify page and daily-call rules.
 - [x] Keep PMF loading progress moving during stalled transfers and decoding, with a matching startup ramp; ten tests passed and delayed phone loading advanced beyond 20% before revealing the ready scene without errors.
 - [x] Complete PMF design-thinking explanation, Elliott introduction, five-week curriculum/mechanics, proposed dates and shared membership enrollment; 15 tests passed, all disclosures and both signup sheets verified on phone/desktop, no overflow/page errors and preview clean.
 - [ ] Add Elliott's portrait to PMF when he supplies the photo.
