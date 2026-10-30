@@ -79,7 +79,7 @@
 @media (prefers-reduced-motion: reduce) { .pmf-flame img { animation: none; } }
 
 /* The advertising chapter lives outside the measured cinematic journey. */
-.pmf-marketing { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font-family: var(--font-sans); letter-spacing: 0; overflow: clip; }
+.pmf-marketing { display: flow-root; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font-family: var(--font-sans); letter-spacing: 0; overflow: clip; }
 .pmf-manifesto, .pmf-method-intro { max-width: 1200px; margin: auto; padding: 72px 60px 90px; }
 .pmf-editorial-rule { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--pmf-editorial-ink); padding-top: 16px; font: 10px/1.5 'Space Mono', monospace; text-transform: uppercase; }
 .pmf-manifesto h2 { max-width: 1020px; margin: 76px 0 64px; font: 700 86px/1.04 var(--font-sans); text-wrap: pretty; }
@@ -305,7 +305,10 @@
 .pmf-value-line { max-width: 690px; font-size: 17px; line-height: 1.6; margin: 18px 0 0; color: var(--pmf-editorial-muted); }
 .pmf-inviting-weeks h3 { font: 600 28px/1.2 var(--font-sans); margin: 12px 0; }
 .pmf-inviting-weeks p { font-size: 18px; line-height: 1.6; max-width: 670px; margin: 0; }
-.pmf-simple-program { padding-top: 12px; }
+.pmf-simple-program { padding-top: 56px; padding-bottom: 64px; }
+.pmf-simple-program .pmf-inline-join { margin-top: 30px; }
+.pmf-simple-lead .pmf-based-on { display: block; margin-top: 6px; }
+.pmf-program-faq details .pmf-time-request { padding: 6px 0 28px; border-bottom: 0; }
 .pmf-simple-program h2 { font-size: 96px; margin-top: 26px; margin-bottom: 30px; }
 .pmf-simple-program h2 > span { color: var(--pmf-cyan); }
 .pmf-simple-program h2 > em { color: var(--pmf-coral); font-style: normal; }
@@ -334,7 +337,7 @@
 .pmf-time-form > .pmf-time-consent { margin: 14px 0 0; font-size: 12px; }
 .pmf-compact-join:has(#pmf-elite-title) h2 { margin-top: 38px; }
 @media (max-width: 600px) {
-  .pmf-simple-program { padding-top: 0; }
+  .pmf-simple-program { padding-top: 44px; padding-bottom: 48px; }
   .pmf-simple-program h2 { font-size: 54px; margin-top: 22px; }
   .pmf-simple-lead { font-size: 21px; }
   .pmf-simple-copy { font-size: 18px; }
