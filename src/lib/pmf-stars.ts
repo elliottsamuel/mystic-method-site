@@ -14,12 +14,18 @@ export function pmfStarTrail(progress: number) {
 
 export const PMF_STAR_POLE = { x: 423, y: 173 };
 // One photographic catalog, transformed continuously—not re-detected at each
-// integer sprite frame. The head keeps moving while its trailing arc grows.
+// integer sprite frame. Trails begin at the entry position and extend in the
+// direction of travel; they never grow into positions ahead of that history.
 export function pmfStarGeometry(x: number, y: number, progress: number) {
   const radius = Math.hypot(x - PMF_STAR_POLE.x, y - PMF_STAR_POLE.y);
   const angle = Math.atan2(y - PMF_STAR_POLE.y, x - PMF_STAR_POLE.x)
     - pmfStarFrame(progress) / (PMF_STAR_FRAMES - 1) * .9;
-  return { radius, angle, tailAngle: angle + pmfStarTrail(progress) * .32 };
+  const travelled = Math.max(0, (pmfStarFrame(progress) - pmfStarFrame(.38)) / (PMF_STAR_FRAMES - 1) * .9);
+  return { radius, angle, tailAngle: angle + Math.min(travelled, pmfStarTrail(progress) * .24) };
+}
+
+export function pmfStarPointOpacity(progress: number) {
+  return (1 - pmfStarTrail(progress)) ** 3;
 }
 
 export function pmfStarPairReady(frame: number, ready: (sheet: number) => boolean) {

@@ -1,7 +1,6 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
-import energySketch from '@/assets/pmf/energy-pencil.jpg';
 import { Button } from '@/components/ui/button';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
 import { PMF_PROGRAM } from '@/lib/pmf-program';
@@ -11,31 +10,6 @@ export default function PmfMarketing() {
   const [joinOpen, setJoinOpen] = useState(false);
   const join = () => { setJoinOpen(true); track('membership_join_open', { source: 'pmf' }); };
   return <div className="pmf-marketing">
-    <section className="pmf-manifesto" aria-labelledby="pmf-mechanics-heading">
-      <div className="pmf-editorial-rule"><span>The Mystic Method</span><span>A different school of thought</span></div>
-      <h2 id="pmf-mechanics-heading">Most business advice focuses exclusively on <span className="pmf-mechanics-word">mechanics.</span></h2>
-      <div className="pmf-energy-row">
-        <span className="pmf-pencil-note" aria-hidden="true">Something is missing.</span>
-        <p>But if you're reading these words, you understand that business is about <em>energy.</em></p>
-      </div>
-      <p className="pmf-problem">The problem is, no one's ever taught it to you that way before.</p>
-      <figure className="pmf-energy-figure">
-        <img src={energySketch} width={1536} height={1024} loading="lazy" alt="A pencil-drawn mechanical gear transforming into a radiant sun with an eye, surrounded by stars and diagram arcs." />
-        <figcaption><span>Mechanics + a little magic</span><span>Fig. 03</span></figcaption>
-      </figure>
-    </section>
-    <section className="pmf-until" aria-labelledby="pmf-until-heading">
-      <span className="pmf-until-mark" aria-hidden="true">✳</span>
-      <h2 id="pmf-until-heading">Until now.</h2>
-      <span className="pmf-pencil-note" aria-hidden="true">A change of perspective.</span>
-    </section>
-    <section className="pmf-method-intro" aria-labelledby="pmf-method-heading">
-      <div className="pmf-editorial-rule"><span>Introducing</span><span>Imagination. Optimism. Passion.</span></div>
-      <h2 id="pmf-method-heading">The Mystic<br />Method<span className="pmf-method-star" aria-hidden="true">✳</span></h2>
-      <div className="pmf-method-body">
-        <p>A new approach to life and business.</p>
-      </div>
-    </section>
     <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
       <span className="pmf-index">The program / Five weeks</span>
       <h2 id="pmf-program-title">Purpose,<br /><span>motion,</span> <em>fire.</em></h2>
