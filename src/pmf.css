@@ -57,10 +57,14 @@
 .pmf-v2 .pmf-fallback { opacity: 0; }
 .pmf-loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: var(--pmf-paper); color: var(--pmf-ink); }
 .pmf-load-percent { font: 500 80px/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 240px; text-align: center; }
-.pmf-loader progress { width: 180px; height: 2px; appearance: none; border: 0; background: var(--pmf-line); }
-.pmf-loader progress::-webkit-progress-bar { background: var(--pmf-line); }
-.pmf-loader progress::-webkit-progress-value { background: var(--pmf-ink); }
-.pmf-loader progress::-moz-progress-bar { background: var(--pmf-ink); }
+.pmf-load-bar { position: relative; display: block; width: 180px; height: 2px; overflow: hidden; background: var(--pmf-line); }
+.pmf-load-bar > span { position: absolute; inset: 0; background: var(--pmf-ink); transform-origin: left; transform: scaleX(0); }
+/* Before the page script starts, CSS alone counts 0→20% so there is motion immediately. */
+@property --pmf-load-n { syntax: '<integer>'; inherits: false; initial-value: 0; }
+@keyframes pmf-load-ramp { from { --pmf-load-n: 0; } to { --pmf-load-n: 20; } }
+@keyframes pmf-load-bar-ramp { from { transform: scaleX(0); } to { transform: scaleX(.2); } }
+.pmf-load-percent.pmf-load-pre::after { content: counter(pmf-load) '%'; counter-reset: pmf-load var(--pmf-load-n); animation: pmf-load-ramp 1.4s linear forwards; }
+.pmf-load-bar.pmf-load-pre > span { animation: pmf-load-bar-ramp 1.4s linear forwards; }
 .pmf-history-page { min-height: 100svh; background: var(--pmf-paper); color: var(--pmf-ink); padding: 32px 6% 80px; }
 .pmf-history-nav { display: flex; justify-content: space-between; gap: 20px; font: 13px var(--font-sans); }
 .pmf-history-nav a { display: flex; align-items: center; gap: 8px; text-decoration: none; }

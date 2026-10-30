@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import lake from '@/assets/pmf-lake.jpg';
 import office from '@/assets/pmf-river-office.jpg';
 import night from '@/assets/pmf/v2-night.jpg';
@@ -19,8 +19,33 @@ import stars6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
 
 const starSheets = [stars0, stars1, stars2, stars3, stars4, stars5, stars6];
 
-export function usePmfPreload() {
+// The pre-hydration loader runs a CSS 0→20% ramp over the first 1.4s after
+// navigation; JS continues the same curve, then eases toward real progress.
+const rampAt = (now: number) => Math.min(20, now / 1400 * 20);
+
+export function usePmfPreload(finished = false) {
   const [state, setState] = useState({ percent: 0, complete: false, video: '', error: false });
+  const [shown, setShown] = useState(-1);
+  const target = useRef(0);
+  const finishedRef = useRef(finished);
+  finishedRef.current = finished;
+  useEffect(() => {
+    let frame = 0;
+    let value = rampAt(performance.now());
+    let last = performance.now();
+    const tick = (now: number) => {
+      const dt = Math.min(100, now - last); last = now;
+      const goal = finishedRef.current ? 100 : Math.max(target.current, rampAt(now));
+      const gap = goal - value;
+      // Exponential approach for big gaps plus a steady minimum speed, so
+      // real progress arrives as smooth counting rather than a jump.
+      if (gap > 0) value += Math.min(gap, Math.max(gap * (1 - Math.exp(-dt / 320)), dt * .03));
+      setShown(Math.floor(value));
+      if (value < 100) frame = requestAnimationFrame(tick);
+    };
+    frame = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(frame);
+  }, []);
   useEffect(() => {
     const controller = new AbortController();
     const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
@@ -29,18 +54,12 @@ export function usePmfPreload() {
     const totals = urls.map((url) => url === clip.url ? clip.size : starSheets.find(s => s.url === url)?.size ?? 250000);
     let completed = 0;
     let blobUrl = '';
-    const started = performance.now();
     const report = () => {
       const bytes = counts.reduce((a, b) => a + b, 0);
       const total = totals.reduce((a, b) => a + b, 0);
       const real = Math.min(98, Math.floor(bytes / Math.max(1, total) * 98));
-      const ramp = Math.min(20, Math.floor((performance.now() - started) / 1400 * 20));
-      setState(s => ({ ...s, percent: Math.max(s.percent, real, ramp) }));
+      target.current = Math.max(target.current, real);
     };
-    const ticker = window.setInterval(() => {
-      report();
-      if (performance.now() - started > 3200) window.clearInterval(ticker);
-    }, 60);
     const load = async (url: string, index: number) => {
       const response = await fetch(url, { signal: controller.signal });
       if (!response.ok) throw new Error('Asset unavailable');
@@ -70,9 +89,10 @@ export function usePmfPreload() {
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
-      if (!controller.signal.aborted && completed === urls.length) setState({ percent: 99, complete: true, video: blobUrl, error: false });
+      if (!controller.signal.aborted && completed === urls.length) setState({ percent: 98, complete: true, video: blobUrl, error: false });
     }).catch(() => { if (!controller.signal.aborted) setState(s => ({ ...s, error: true })); });
-    return () => { controller.abort(); window.clearInterval(ticker); if (blobUrl) URL.revokeObjectURL(blobUrl); };
+    return () => { controller.abort(); if (blobUrl) URL.revokeObjectURL(blobUrl); };
   }, []);
-  return state;
+  // shown is -1 until mounted so SSR markup can keep the CSS ramp.
+  return { ...state, shown, done: shown >= 100 };
 }
