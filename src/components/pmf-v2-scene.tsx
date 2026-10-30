@@ -8,6 +8,11 @@ import { pmfV2Timeline } from '@/lib/pmf-v2-timeline';
 
 type Props = { progress: React.RefObject<number>; reduced: boolean; onReady: () => void };
 
+function smoothStep(a: number, b: number, x: number) {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+}
+
 function tokenColor(name: string, root: HTMLElement) {
   const canvas = document.createElement('canvas');
   canvas.width = canvas.height = 1;
@@ -111,6 +116,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         scene.add(group);
         worlds.push({ group, letters });
       });
+      const pmfMap = worlds[1]?.letters.map(letter => ({ x: letter.x, row: letter.row })) ?? [];
       const fireGlow = new THREE.PointLight(tokenColor('--pmf-fire', element), 0, 16, 1.5);
       scene.add(fireGlow);
       const fireXs = worlds[0]?.letters.filter(letter => letter.row === 2).map(letter => letter.x) ?? [-2, 2];
