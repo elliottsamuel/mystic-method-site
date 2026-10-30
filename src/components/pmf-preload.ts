@@ -16,12 +16,12 @@ import stars3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
 import stars4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
 import stars5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
 import stars6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
+import { advancePmfLoad, pmfLoadRamp } from '@/lib/pmf-load-progress';
 
 const starSheets = [stars0, stars1, stars2, stars3, stars4, stars5, stars6];
 
-// The pre-hydration loader runs a CSS 0→20% ramp over the first 1.4s after
-// navigation; JS continues the same curve, then eases toward real progress.
-const rampAt = (now: number) => Math.min(20, now / 1400 * 20);
+// Continue the pre-hydration ramp, then combine measured bytes with gentle
+// estimated progress while the connection or decoding is waiting.
 
 export function usePmfPreload(finished = false) {
   const [state, setState] = useState({ percent: 0, complete: false, video: '', error: false });
@@ -31,16 +31,12 @@ export function usePmfPreload(finished = false) {
   finishedRef.current = finished;
   useEffect(() => {
     let frame = 0;
-    let value = rampAt(performance.now());
+    let value = pmfLoadRamp(performance.now());
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(100, now - last); last = now;
-      const goal = finishedRef.current ? 100 : Math.max(target.current, rampAt(now));
-      const gap = goal - value;
-      // Exponential approach for big gaps plus a steady minimum speed, so
-      // real progress arrives as smooth counting rather than a jump.
-      if (gap > 0) value += Math.min(gap, Math.max(gap * (1 - Math.exp(-dt / 320)), dt * .03));
-      setShown(Math.floor(value));
+      value = advancePmfLoad(value, target.current, now, dt, finishedRef.current);
+      setShown(value);
       if (value < 100) frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
