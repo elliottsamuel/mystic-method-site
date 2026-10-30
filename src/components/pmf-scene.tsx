@@ -43,7 +43,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
     fill.position.set(8, -4, 6);
     scene.add(fill);
-    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial>; x: number; index: number; row: number; scale: number; base: THREE.Color }[] }[] = [];
+    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial>; x: number; index: number; row: number; scale: number; base: THREE.Color; width: number; height: number; rest: Float32Array }[] }[] = [];
     let worldHeight = 12;
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -83,41 +83,124 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             mesh.position.x = cursor;
             cursor += (widths[index] ?? 1) * scale;
             group.add(mesh);
-            letters.push({ mesh, x: mesh.position.x, index, row, scale, base: material.color.clone() });
+            const box = geometry.boundingBox;
+            letters.push({ mesh, x: mesh.position.x, index, row, scale, base: material.color.clone(), width: box ? box.max.x - box.min.x : 1, height: box ? box.max.y - box.min.y : 1, rest: Float32Array.from(geometry.attributes['position']!.array as Float32Array) });
           });
         });
         scene.add(group);
         worlds.push({ group, letters });
       });
+      // One letter at a time performs an antic: melt, dangle from a nail, or fall into a whale.
+      type Antic = { kind: 'melt' | 'swing' | 'fall'; letter: number; start: number; duration: number; caught?: boolean };
+      let antic: Antic | null = null;
+      let nextAntic = 4000;
+      let lastKind = '';
+      const lake = () => worlds[0]?.letters ?? [];
+      const restore = (index: number) => {
+        const item = lake()[index];
+        if (!item) return;
+        const position = item.mesh.geometry.attributes['position'] as THREE.BufferAttribute;
+        (position.array as Float32Array).set(item.rest);
+        position.needsUpdate = true;
+        item.mesh.geometry.computeVertexNormals();
+      };
+      const ease = (v: number) => v * v * (3 - 2 * v);
       const render = (time: number) => {
         if (disposed) return;
         const timeline = pmfTimeline(progress.current);
         const t = timeline.turn;
         const scatter = reduced ? 0 : Math.sin(t * Math.PI);
         const spacing = Math.min(3.05, worldHeight * .205);
+        const groupY = worldHeight * .095;
+        if (antic && (t > .03 || time - antic.start > antic.duration)) {
+          if (antic.kind === 'melt') restore(antic.letter);
+          antic = null;
+          nextAntic = time + 5000 + Math.random() * 5000;
+        }
+        if (!antic && !reduced && t < .02 && time > nextAntic && !document.hidden) {
+          const options = (['melt', 'swing', 'fall'] as const).filter(kind => kind !== lastKind);
+          const kind = options[Math.floor(Math.random() * options.length)] ?? 'melt';
+          lastKind = kind;
+          antic = { kind, letter: Math.floor(Math.random() * lake().length), start: time, duration: kind === 'melt' ? 5200 : kind === 'swing' ? 6500 : 7600 };
+          const item = lake()[antic.letter];
+          if (kind === 'fall' && item) {
+            // Tell the whale where the letter will be at the moment of capture.
+            const width = element.clientWidth || 1;
+            const cx = (item.x + item.width * item.scale / 2 + 8) / 16 * 100;
+            const catchY = -worldHeight * .02;
+            const yPct = (worldHeight / 2 - catchY) / worldHeight * 100;
+            window.dispatchEvent(new CustomEvent('pmf-catch', { detail: { x: Math.max(8, Math.min(92, cx)), y: yPct, apexMs: 1500, width } }));
+          }
+        }
         worlds.forEach(({ group, letters }, world) => {
           const opacity = world === 0 ? 1 - timeline.technical : timeline.technical;
           group.visible = opacity > .002;
-          group.position.y = worldHeight * .095;
+          group.position.y = groupY;
           group.rotation.z = reduced ? 0 : (world === 0 ? -.035 : 0) * (1 - t) + scatter * .18;
-          letters.forEach(({ mesh, x, index, row, scale, base }) => {
+          letters.forEach(({ mesh, x, index, row, scale, base, width, height, rest }, letterIndex) => {
             mesh.material.opacity = opacity;
-            // Rare idle glitch: long staggered periods, but a strong jolt when one fires.
-            const period = 11000 + ((index * 613 + row * 1777 + world * 911) % 9000);
-            const phase = (time + index * 887 + row * 2347 + world * 5000) % period;
-            const glitch = reduced || phase > 200 ? 0 : (1 - phase / 200) * opacity;
-            mesh.position.x = x + scatter * Math.sin(index * 2.3 + row) * 2 + glitch * Math.sin(time * .83 + index * 3.1) * .5;
-            mesh.position.y = (1 - row) * spacing - .65 + scatter * Math.cos(index * 1.9) * 1.7 + glitch * Math.cos(time * 1.07 + index * 1.7) * .3;
-            mesh.position.z = scatter * Math.sin(index + row) * 3 + scatter * Math.sin(time * .004 + index * 1.7) * 1.6;
-            const warp = 1 + scatter * .3 * Math.sin(time * .009 + index * 2.1) + glitch * .5 * Math.sin(time * .5 + index * 7);
-            mesh.scale.set(scale * warp, scale * (warp + glitch * .6 * Math.sin(time * .6 + index)), scale);
+            mesh.visible = true;
+            let dx = 0, dy = 0, spin = 0;
+            const active = world === 0 && antic?.letter === letterIndex ? antic : null;
+            if (active) {
+              const elapsed = time - active.start;
+              if (active.kind === 'melt') {
+                // Sag from the top, spread at the base, drip unevenly, then snap back.
+                const amount = elapsed < 3400 ? ease(Math.min(1, elapsed / 3000)) : Math.max(0, 1 - (elapsed - 3400) / 260) * (1 + Math.sin((elapsed - 3400) * .05) * .1);
+                const position = mesh.geometry.attributes['position'] as THREE.BufferAttribute;
+                const array = position.array as Float32Array;
+                const mid = width / 2;
+                for (let i = 0; i < array.length; i += 3) {
+                  const px = rest[i] ?? 0, py = rest[i + 1] ?? 0;
+                  const k = Math.max(0, py / height);
+                  const drip = Math.max(0, Math.sin(px * 3.1 + index) ) ** 3;
+                  array[i] = px + (px - mid) * amount * (.35 * (1 - k)) + Math.sin(py * 2 + elapsed * .002) * amount * .06;
+                  array[i + 1] = py - amount * height * (.5 * k * k + .12 * drip * (1 - k));
+                }
+                position.needsUpdate = true;
+                mesh.geometry.computeVertexNormals();
+                if (elapsed > 3700) { restore(letterIndex); }
+              } else if (active.kind === 'swing') {
+                // Nail through the bottom-left corner: tip over, dangle, pop back up.
+                if (elapsed < 5400) {
+                  const s = elapsed / 1000;
+                  spin = -Math.PI * (1 - Math.exp(-2.2 * s) * Math.cos(3.4 * s)) * Math.min(1, s * 4);
+                  spin += Math.sin(s * 2.1) * .12 * Math.min(1, s);
+                } else {
+                  const p = Math.min(1, (elapsed - 5400) / 420);
+                  const back = 1 - p;
+                  spin = -Math.PI * back * back + Math.sin(p * Math.PI) * .25;
+                  dy = Math.sin(p * Math.PI) * .5;
+                }
+              } else {
+                // Drop toward the lake; the whale swallows it at 1.5s; it returns from above later.
+                const restY = (1 - row) * spacing - .65;
+                const catchY = -worldHeight * .02 - groupY - height * scale / 2;
+                if (elapsed < 1500) {
+                  const p = elapsed / 1500;
+                  dy = (catchY - restY) * p * p;
+                  spin = -p * p * .9;
+                } else if (elapsed < 6200) {
+                  mesh.visible = false;
+                } else {
+                  const p = Math.min(1, (elapsed - 6200) / 1200);
+                  const bounce = p < .7 ? 1 - (p / .7) ** 2 : -Math.sin((p - .7) / .3 * Math.PI) * .08;
+                  dy = bounce * worldHeight * .6;
+                }
+              }
+            }
+            mesh.position.x = x + scatter * Math.sin(index * 2.3 + row) * 2 + dx;
+            mesh.position.y = (1 - row) * spacing - .65 + scatter * Math.cos(index * 1.9) * 1.7 + dy;
+            mesh.position.z = scatter * Math.sin(index + row) * 3 + scatter * Math.sin(time * .004 + index * 1.7) * 1.6 + (active ? .5 : 0);
+            const warp = 1 + scatter * .3 * Math.sin(time * .009 + index * 2.1);
+            mesh.scale.set(scale * warp, scale * warp, scale);
             const float = reduced ? 0 : Math.sin(time * .0007 + row * 2) * .045 * (1 - t);
             mesh.rotation.set(
-              (world === 0 ? .12 * (1 - t) : 0) + float + scatter * Math.sin(index) * 1.2 + glitch * Math.sin(time * .7 + index) * .5,
+              (world === 0 ? .12 * (1 - t) : 0) + float + scatter * Math.sin(index) * 1.2,
               (reduced ? 0 : (world === 0 ? -.12 * (1 - t) : 0) + t * Math.PI * 2) + scatter * Math.sin(index * 3) * .7 + scatter * Math.sin(time * .006 + index) * .8,
-              scatter * Math.cos(index) * .5 + glitch * Math.cos(time * .9 + index * 2) * .4);
-            // Psychedelic hue cycle peaks mid-turn; glitches add a quick color flash.
-            const cycle = Math.min(1, scatter * .85 + glitch * .95);
+              scatter * Math.cos(index) * .5 + spin);
+            // Psychedelic hue cycle peaks mid-turn.
+            const cycle = Math.min(1, scatter * .85);
             if (cycle > .01) mesh.material.color.setHSL((time * .00012 + index * .09 + row * .21) % 1, .85, .62).lerp(base, 1 - cycle);
             else mesh.material.color.copy(base);
           });
