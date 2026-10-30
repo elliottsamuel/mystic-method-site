@@ -30,15 +30,19 @@
 .pmf-drafting::after { top: 50%; left: -10px; right: -10px; height: 1px; }
 .pmf-drafting span { position: absolute; top: -22px; right: 0; font: 9px 'Space Mono', monospace; }
 @keyframes pmf-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-.pmf-animals { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: max(0, calc(1 - var(--pmf-river) * 1.6)); }
-.pmf-jump { position: absolute; transform: translate(-50%, -92%); }
-.pmf-animal { display: block; height: auto; animation: pmf-leap var(--pmf-jump-duration, 1400ms) cubic-bezier(.3, .6, .4, 1) both; }
-.pmf-animal.pmf-flip { animation-name: pmf-leap-flip; }
-.pmf-splash { position: absolute; left: 50%; bottom: -10%; height: auto; opacity: 0; transform: translateX(-50%); animation: pmf-splash-pop 620ms ease-out both; }
-.pmf-splash-out { animation-delay: calc(var(--pmf-jump-duration, 1400ms) * .76); }
-@keyframes pmf-leap { 0% { transform: translateY(55%) rotate(-18deg) scale(.85); opacity: 0; } 6% { opacity: 1; } 20% { transform: translateY(-62%) rotate(-6deg) scale(1); } 36% { transform: translateY(-108%) rotate(3deg); } 50% { transform: translateY(-102%) rotate(11deg); } 66% { transform: translateY(-42%) rotate(19deg); } 86% { transform: translateY(32%) rotate(27deg); opacity: 1; } 100% { transform: translateY(60%) rotate(30deg) scale(.9); opacity: 0; } }
-@keyframes pmf-leap-flip { 0% { transform: translateY(55%) rotate(18deg) scale(.85); opacity: 0; } 6% { opacity: 1; } 20% { transform: translateY(-62%) rotate(6deg) scale(1); } 36% { transform: translateY(-108%) rotate(-3deg); } 50% { transform: translateY(-102%) rotate(-11deg); } 66% { transform: translateY(-42%) rotate(-19deg); } 86% { transform: translateY(32%) rotate(-27deg); opacity: 1; } 100% { transform: translateY(60%) rotate(-30deg) scale(.9); opacity: 0; } }
-@keyframes pmf-splash-pop { 0% { transform: translateX(-50%) scale(.25) rotate(-6deg); opacity: 0; } 18% { opacity: .95; } 55% { transform: translateX(-50%) translateY(-14%) scale(1) rotate(3deg); opacity: .9; } 100% { transform: translateX(-50%) translateY(-24%) scale(1.18) rotate(6deg); opacity: 0; } }
+.pmf-animals { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: max(0, calc(1 - var(--pmf-river) * 1.8)); }
+.pmf-leap { position: absolute; transform: translateX(-50%); overflow: hidden; }
+.pmf-leap.pmf-flip { transform: translateX(-50%) scaleX(-1); }
+.pmf-leap:not(.pmf-front) { filter: sepia(.25) saturate(.8) blur(.4px); opacity: .9; }
+.pmf-front { z-index: 3; }
+.pmf-pivot { position: absolute; left: 50%; width: 0; height: 0; animation: pmf-arc var(--pmf-duration) linear both; }
+.pmf-front .pmf-pivot { animation-timing-function: cubic-bezier(.33, .1, .67, .9); }
+.pmf-pivot img { position: absolute; left: 0; top: calc(var(--pmf-radius) * -1); height: auto; transform: translate(-50%, -50%); }
+.pmf-ripple { position: absolute; bottom: 0; width: 46px; height: 10px; border-radius: 50%; border: 1.5px solid var(--pmf-light); opacity: 0; transform: translateX(-50%) scale(.3); }
+.pmf-ripple-in { left: calc(50% - var(--pmf-radius) * .866); animation: pmf-ripple 1.6s ease-out calc(var(--pmf-duration) * .07) both; }
+.pmf-ripple-out { left: calc(50% + var(--pmf-radius) * .866); animation: pmf-ripple 1.6s ease-out calc(var(--pmf-duration) * .93) both; }
+@keyframes pmf-arc { from { transform: rotate(-70deg); } to { transform: rotate(70deg); } }
+@keyframes pmf-ripple { 0% { opacity: .8; transform: translateX(-50%) scale(.3); } 100% { opacity: 0; transform: translateX(-50%) scale(2.2); } }
 @media (min-aspect-ratio: 1.5/1) { .pmf-bottom { bottom: 65px; } .pmf-copy { max-width: 400px; } }
 @media (max-width: 600px) { .pmf-top { inset: 20px 20px auto; } .pmf-edition { max-width: 120px; text-align: right; font-size: 9px; } .pmf-bottom { left: 24px; right: 24px; bottom: 62px; gap: 10px; } .pmf-copy { max-width: 270px; } .pmf-copy p { font-size: 16px; } .pmf-scroll span { display: none; } .pmf-bottom-line { left: 24px; right: 24px; font-size: 8px; } .pmf-fallback h1, .pmf-fallback h2 { font-size: 62px; } .pmf-fallback { top: 24%; } .pmf-drafting { inset: 24% 6% 37%; } }
 @media (prefers-reduced-motion: reduce) { .pmf-scroll svg { animation: none; } .pmf-lake, .pmf-office { transform: none; } .pmf-animals { display: none; } }
