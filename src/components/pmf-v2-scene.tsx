@@ -109,6 +109,25 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         scene.add(group);
         worlds.push({ group, letters });
       });
+      const fireGlow = new THREE.PointLight(tokenColor('--pmf-fire', element), 0, 16, 1.5);
+      scene.add(fireGlow);
+      const fireXs = worlds[0]?.letters.filter(letter => letter.row === 2).map(letter => letter.x) ?? [-2, 2];
+      const fireMinX = Math.min(...fireXs);
+      const fireMaxX = Math.max(...fireXs);
+      const sparkCount = 34;
+      const sparkPositions = new Float32Array(sparkCount * 3);
+      const sparkAttribute = new THREE.BufferAttribute(sparkPositions, 3);
+      const sparkGeometry = new THREE.BufferGeometry();
+      sparkGeometry.setAttribute('position', sparkAttribute);
+      const sparkMaterial = new THREE.PointsMaterial({ color: tokenColor('--pmf-fire', element), size: 3.4, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      const sparkPoints = new THREE.Points(sparkGeometry, sparkMaterial);
+      sparkPoints.frustumCulled = false;
+      scene.add(sparkPoints);
+      const sparks = Array.from({ length: sparkCount }, (_, i) => ({
+        speed: .55 + ((i * 37) % 13) / 13 * .85,
+        seed: ((i * 53) % 29) / 29,
+        drift: (((i * 71) % 17) / 17 - .5) * 1.1,
+      }));
       const render = (time: number) => {
         if (disposed) return;
         const timeline = pmfV2Timeline(progress.current);
