@@ -16,7 +16,7 @@ import stars3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
 import stars4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
 import stars5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
 import stars6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
-import { advancePmfLoad, pmfLoadRamp } from '@/lib/pmf-load-progress';
+import { advancePmfLoad } from '@/lib/pmf-load-progress';
 
 const starSheets = [stars0, stars1, stars2, stars3, stars4, stars5, stars6];
 
@@ -31,11 +31,15 @@ export function usePmfPreload(finished = false) {
   finishedRef.current = finished;
   useEffect(() => {
     let frame = 0;
-    let value = pmfLoadRamp(performance.now());
+    const loader = document.querySelector('.pmf-loader');
+    const startupValue = loader ? Number.parseFloat(getComputedStyle(loader).getPropertyValue('--pmf-load-n')) : NaN;
+    const start = performance.now();
+    let value = Number.isFinite(startupValue) ? startupValue : 0;
+    const startupElapsed = value / 20 * 1400;
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(100, now - last); last = now;
-      value = advancePmfLoad(value, target.current, now, dt, finishedRef.current);
+      value = advancePmfLoad(value, target.current, now - start + startupElapsed, dt, finishedRef.current);
       setShown(value);
       if (value < 100) frame = requestAnimationFrame(tick);
     };
