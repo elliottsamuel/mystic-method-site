@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Simplify PMF into a short enrollment-first invitation, five-week details, optional questions and repeated shared membership enrollment; verify page and sheet.
 - [x] Revise PMF introduction and explanation, add existing free-session signup with closeable confirmation, and show five inviting steps; ten tests passed, real owner signup read back, send function returned success, phone/desktop and Keep reading verified. Inbox delivery unverified: no new managed email log (existing idempotent welcome reused).
 - [x] Synchronize PMF loader number/bar, reverse MOTION wheels, add scroll-driven star trails and continue sky movement through its exit; eight tests passed, startup and delayed loading synchronized, phone reverse sky matched exactly, desktop checked and preview clean.
 - [x] Simplify PMF after The Mystic Method headline: concise positioning, class logistics, audience, PMF connection and existing enrollment; seven tests passed, phone/desktop layout and enrollment dialog verified with no overflow or page errors.

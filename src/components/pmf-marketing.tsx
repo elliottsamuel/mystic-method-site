@@ -1,10 +1,10 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, Plus } from 'lucide-react';
+import { Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import energySketch from '@/assets/pmf/energy-pencil.jpg';
 import { Button } from '@/components/ui/button';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
 import { PMF_PROGRAM } from '@/lib/pmf-program';
-import PmfFreeSession from '@/components/pmf-free-session';
 import { track } from '@/lib/track';
 
 export default function PmfMarketing() {
@@ -36,32 +36,16 @@ export default function PmfMarketing() {
         <p>A new approach to life and business.</p>
       </div>
     </section>
-    <section className="pmf-editorial-section pmf-class" aria-labelledby="pmf-class-title">
-      <div className="pmf-editorial-rule"><span>Purpose, Movement, Fire</span><span>Five weeks. Five steps.</span></div>
-      <h2 id="pmf-class-title" className="pmf-course-promise">Over the course of five weeks, starting <time dateTime={PMF_PROGRAM.weeks[0].date}>November 16th</time>, you’ll learn a proven process for achieving product-market fit.</h2>
-      <p className="pmf-class-dates">Proposed start · Five weeks, through the week of December 14.</p>
-      <div className="pmf-pmf-questions">
-        <h3>What is product-market fit—and why spend five weeks working on it?</h3>
-        <p>It’s when what you offer meets a real need for the right people. They get it. They want it. They come back—and tell others.</p>
-        <p>For the work you care about most, that connection changes everything. Instead of pushing harder, you learn who you’re here to serve and what genuinely matters to them.</p>
-        <h3>Can’t I just learn this in business school?</h3>
-        <p>You could. But business school is a big investment. Here, we focus on your actual work: five weeks of listening, imagining, and testing new ways to connect.</p>
-        <p>Because the success you most enjoy isn’t about becoming someone else. It’s about being yourself, bringing something valuable, and remembering that business is about people.</p>
-      </div>
-      <div className="pmf-class-logistics"><p>Live calls every day at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} a.m.</p><p>One step each week. The same material each day.<br />Come any day—or come back for more.</p></div>
+    <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
+      <span className="pmf-index">The program / Five weeks</span>
+      <h2 id="pmf-program-title">Purpose,<br /><span>motion,</span> <em>fire.</em></h2>
+      <p className="pmf-simple-lead">A five-week program exploring the elements that help you naturally find product-market fit in your business. Based on <Link to="/">The Mystic Method</Link>.</p>
+      <p className="pmf-simple-copy">Connect with not just any audience, but the people who most value your most valuable work. And step into the next level of your success.</p>
+      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>I’m in.<ArrowUpRight size={19} /></Button><span>Included with Mystic Method membership.</span></div>
     </section>
-    <PmfFreeSession />
-    <section className="pmf-editorial-section pmf-fit" aria-labelledby="pmf-fit-title">
-      <div className="pmf-editorial-rule"><span>The process</span><span>Energy meets business practice</span></div>
-      <h2 id="pmf-fit-title">A different way<br />to find your <em>fit.</em></h2>
-      <dl className="pmf-acronym">
-        <div><dt><span aria-hidden="true">P</span>Purpose</dt><dd>Know what you’re here to do.</dd></div>
-        <div><dt><span aria-hidden="true">M</span>Movement</dt><dd>Try new ways to reach your people.</dd></div>
-        <div><dt><span aria-hidden="true">F</span>Fire</dt><dd>Bring the energy only you can bring.</dd></div>
-      </dl>
-      <p className="pmf-fit-equation"><strong>P</strong>roduct <strong>M</strong>arket <strong>F</strong>it<span>Your meaningful work. A real need. A human connection.</span></p>
-      <p className="pmf-process-copy">Mysticism makes room for intuition. Design thinking turns it into experiments: listen to people, shape your offer, and learn what connects.</p>
-      <h3 className="pmf-curriculum-heading">Five weeks. Five shifts.</h3>
+    <section className="pmf-editorial-section pmf-simple-curriculum" aria-labelledby="pmf-fit-title">
+      <div className="pmf-editorial-rule"><span>The five Mystic Method steps</span><span>Your next chapter</span></div>
+      <h2 id="pmf-fit-title">Five weeks.<br />A new way forward.</h2>
       <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(week => <li key={week.step}>
         <span className="pmf-index">Week {week.step} / Step {week.step}</span>
         <h3>{[
@@ -78,12 +62,22 @@ export default function PmfMarketing() {
           'Use design thinking to turn intuition into a small experiment. Put a fresh idea in front of real people and learn what resonates.',
           'Recognize the people who value what only you can bring. Refine your direction around those connections—and build success that feels like you.'
         ][week.step - 1]}</p>
+        <details className="pmf-week-mechanics"><summary>The business practice<Plus size={17} /></summary><div><ul>{week.mechanics.map(item => <li key={item}>{item}</li>)}</ul></div></details>
       </li>)}</ol>
-      <p className="pmf-guide-credit">With Elliott, The Mystic.<br />Design thinking educator at Stanford University.<br />Over 25 years in creative leadership.</p>
+      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>Five steps. One membership.</span></div>
+    </section>
+    <section className="pmf-editorial-section pmf-program-faq" aria-labelledby="pmf-questions-title">
+      <div className="pmf-editorial-rule"><span>A few more things</span><span>If you’re curious</span></div>
+      <h2 id="pmf-questions-title">Your questions,<br />answered.</h2>
+      <details><summary>When does it start?<Plus size={18} /></summary><p>Proposed start: <time dateTime={PMF_PROGRAM.weeks[0].date}>November 16</time>, with five weekly steps through December 14. Live calls every day at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} a.m. The same material repeats each week—join any day, or come back for more.</p></details>
+      <details><summary>Is this for me?<Plus size={18} /></summary><p>You’ve built a successful career. Now you want to bring your experience to work that feels more like you. This is a place to clarify that next chapter—and find the people it matters to.</p></details>
+      <details><summary>How is this different?<Plus size={18} /></summary><p>We pair the imagination, intuition, and energy of mysticism with design thinking: listening to real people, trying new ideas, and learning what connects. Your own business is the work.</p></details>
+      <details><summary>Who’s teaching?<Plus size={18} /></summary><p>Elliott, The Mystic. He taught design thinking at Stanford University and brings over 25 years of creative leadership.</p></details>
+      <details><summary>How do I enroll?<Plus size={18} /></summary><p>The program is included with Mystic Method membership. Become a premium Midlife Mystic subscriber on Substack, then receive your access details by email. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
     </section>
     <section className="pmf-membership-band" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
-      <h2 id="pmf-membership-title">Bring your heart.<br />Find your people.</h2>
-      <p>Purpose, Movement, Fire is included with Mystic Method membership. Join as a premium Midlife Mystic subscriber to take part.</p>
+      <h2 id="pmf-membership-title">Your work.<br />Your people.<br />Your next level.</h2>
+      <p>Purpose, Motion, Fire. Included with Mystic Method membership.</p>
       <Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button>
       <p className="pmf-membership-small">Already a premium member? You’re included.</p>
     </div></section>
