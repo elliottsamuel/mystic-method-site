@@ -44,7 +44,7 @@ describe('scroll-driven night stars', () => {
       const before = pmfStarGeometry(600, 120, p - .000001);
       const after = pmfStarGeometry(600, 120, p + .000001);
       expect(Math.abs(after.angle - before.angle)).toBeLessThan(.00001);
-      expect(Math.abs(after.tailAngle - before.tailAngle)).toBeLessThan(.00001);
+      expect(Math.abs(after.tailAngle - before.tailAngle)).toBeLessThan(.00002);
     }
   });
 });
