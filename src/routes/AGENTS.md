@@ -1,0 +1,9 @@
+# Route-specific rules
+
+## Social Content (`social-media.tsx`)
+
+- Keep Social Content as a lightweight full-screen stained-glass environment made from six broad angular CSS panes with restrained shared texture; do not use rendered glass-piece images or floating inner panes.
+- Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with tactile translucent glass, visible overlap mixing, and paper-like choice controls.
+- Reassemble the same six glass panes into a distinct palette when a focus choice changes; on close, pull each pane rapidly through its nearest side edge with no crossing or full-field overlay.
+- Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
+- Build Social Content's first step as a progressive persona journey over the stationary glass field: manually page through three opening copy frames, then reveal age, inclusive gender, name, work, avatar, and voice-capable description with full-screen contextual guidance for each selected attribute.

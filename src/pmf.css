@@ -30,6 +30,15 @@
 .pmf-drafting::after { top: 50%; left: -10px; right: -10px; height: 1px; }
 .pmf-drafting span { position: absolute; top: -22px; right: 0; font: 9px 'Space Mono', monospace; }
 @keyframes pmf-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
+.pmf-animals { position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: max(0, calc(1 - var(--pmf-river) * 1.6)); }
+.pmf-jump { position: absolute; transform: translate(-50%, -92%); }
+.pmf-animal { display: block; height: auto; animation: pmf-leap var(--pmf-jump-duration, 1400ms) cubic-bezier(.3, .6, .4, 1) both; }
+.pmf-animal.pmf-flip { animation-name: pmf-leap-flip; }
+.pmf-splash { position: absolute; left: 50%; bottom: -10%; height: auto; opacity: 0; transform: translateX(-50%); animation: pmf-splash-pop 620ms ease-out both; }
+.pmf-splash-out { animation-delay: calc(var(--pmf-jump-duration, 1400ms) * .76); }
+@keyframes pmf-leap { 0% { transform: translateY(55%) rotate(-18deg) scale(.85); opacity: 0; } 6% { opacity: 1; } 22% { transform: translateY(-58%) rotate(-6deg) scale(1); } 38% { transform: translateY(-88%) rotate(4deg); } 52% { transform: translateY(-82%) rotate(12deg); } 68% { transform: translateY(-38%) rotate(20deg); } 86% { transform: translateY(32%) rotate(27deg); opacity: 1; } 100% { transform: translateY(60%) rotate(30deg) scale(.9); opacity: 0; } }
+@keyframes pmf-leap-flip { 0% { transform: translateY(55%) rotate(18deg) scale(.85); opacity: 0; } 6% { opacity: 1; } 22% { transform: translateY(-58%) rotate(6deg) scale(1); } 38% { transform: translateY(-88%) rotate(-4deg); } 52% { transform: translateY(-82%) rotate(-12deg); } 68% { transform: translateY(-38%) rotate(-20deg); } 86% { transform: translateY(32%) rotate(-27deg); opacity: 1; } 100% { transform: translateY(60%) rotate(-30deg) scale(.9); opacity: 0; } }
+@keyframes pmf-splash-pop { 0% { transform: translateX(-50%) scale(.25) rotate(-6deg); opacity: 0; } 18% { opacity: .95; } 55% { transform: translateX(-50%) translateY(-14%) scale(1) rotate(3deg); opacity: .9; } 100% { transform: translateX(-50%) translateY(-24%) scale(1.18) rotate(6deg); opacity: 0; } }
 @media (min-aspect-ratio: 1.5/1) { .pmf-bottom { bottom: 65px; } .pmf-copy { max-width: 400px; } }
 @media (max-width: 600px) { .pmf-top { inset: 20px 20px auto; } .pmf-edition { max-width: 120px; text-align: right; font-size: 9px; } .pmf-bottom { left: 24px; right: 24px; bottom: 62px; gap: 10px; } .pmf-copy { max-width: 270px; } .pmf-copy p { font-size: 16px; } .pmf-scroll span { display: none; } .pmf-bottom-line { left: 24px; right: 24px; font-size: 8px; } .pmf-fallback h1, .pmf-fallback h2 { font-size: 62px; } .pmf-fallback { top: 24%; } .pmf-drafting { inset: 24% 6% 37%; } }
-@media (prefers-reduced-motion: reduce) { .pmf-scroll svg { animation: none; } .pmf-lake, .pmf-office { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pmf-scroll svg { animation: none; } .pmf-lake, .pmf-office { transform: none; } .pmf-animals { display: none; } }

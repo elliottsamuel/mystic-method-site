@@ -13,11 +13,7 @@
 - Load practice styling with its route module and preserve homepage scroll until practice mounts, then reset before paint; this prevents unstyled frames and the burning opening flashing during navigation.
 - Cover homepage-to-practice navigation with a viewport-pinned outgoing snapshot carrying the original playing cloud video until destination art is ready; use opacity-only practice copy transitions with persistent crossfading scenery and reset scroll while copy is hidden to avoid competing movement.
 
-- Keep Social Content as a lightweight full-screen stained-glass environment made from six broad angular CSS panes with restrained shared texture; do not use rendered glass-piece images or floating inner panes.
-- Use joyful 1980s cyan, magenta, coral, amber, lime, and violet for Social Content, with tactile translucent glass, visible overlap mixing, and paper-like choice controls.
-- Reassemble the same six glass panes into a distinct palette when a focus choice changes; on close, pull each pane rapidly through its nearest side edge with no crossing or full-field overlay.
-- Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
-- Build Social Content’s first step as a progressive persona journey over the stationary glass field: manually page through three opening copy frames, then reveal age, inclusive gender, name, work, avatar, and voice-capable description with full-screen contextual guidance for each selected attribute.
+- Subdirectories may have their own AGENTS.md to read before changing files there; Social Content rules live in `src/routes/AGENTS.md`.
 - Isolate `/show` as a photographic 1980s game-show world; preserve the prairie.
 - Keep `/show` native audio in its fixed top bar; no autoplay.
 - Serve the current magical homepage at `/`, the prairie at `/5`, and frozen numbered archives at `/home_NNN` with isolated snapshot CSS and verbatim prompt records; avoid a duplicate `/home` route.
@@ -52,4 +48,4 @@
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
-- Isolate /pmf CSS and lazy Three.js; one reversible scroll timeline drives worlds and letters, with readable fallback and reduced motion.
+- Isolate /pmf CSS and lazy Three.js; one reversible scroll timeline drives worlds and letters, with readable fallback and reduced motion. Paper cut-out animals leap randomly from the lake; letters get subtle time-based glitches and a psychedelic hue cycle at mid-turn, all gated by reduced motion.

@@ -7,6 +7,7 @@ import { pmfTimeline } from '@/lib/pmf-timeline';
 import '@/pmf.css';
 
 const PmfScene = lazy(() => import('@/components/pmf-scene'));
+const PmfAnimals = lazy(() => import('@/components/pmf-animals'));
 
 export const Route = createFileRoute('/pmf')({
   head: () => ({ meta: [
@@ -58,7 +59,7 @@ function PmfPage() {
       <img className="pmf-world pmf-office" src={office} width={1536} height={1024} alt="A surreal concrete office standing in a rushing river, with a chrome table and an architectural model." />
       <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">An inquiry into business<br />01 / 02</span></header>
       <div className="pmf-fallback"><h1>Passion,<br />magnetism,<br />fire.</h1><h2>Product<br />market<br />fit.</h2></div>
-      <ClientOnly fallback={null}><Suspense fallback={null}><PmfScene progress={progress} reduced={reduced} onReady={onReady} /></Suspense></ClientOnly>
+      <ClientOnly fallback={null}><Suspense fallback={null}><PmfScene progress={progress} reduced={reduced} onReady={onReady} /><PmfAnimals progress={progress} reduced={reduced} /></Suspense></ClientOnly>
       <div className="pmf-drafting" aria-hidden="true"><span>FIG. 02 — PRODUCT / MARKET / FIT</span></div>
       <div className="pmf-bottom">
         <div className="pmf-copy">
