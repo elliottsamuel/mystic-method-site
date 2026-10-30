@@ -30,10 +30,10 @@
 .pmf-drafting::after { top: 50%; left: -10px; right: -10px; height: 1px; }
 .pmf-drafting span { position: absolute; top: -22px; right: 0; font: 9px 'Space Mono', monospace; }
 @keyframes pmf-arrow { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(6px); } }
-.pmf-animals { position: absolute; inset: 0; z-index: 1; pointer-events: none; opacity: max(0, calc(1 - var(--pmf-river) * 1.8)); }
-.pmf-leap { position: absolute; transform: translateX(-50%); overflow: hidden; }
+.pmf-animals { position: absolute; inset: 0; pointer-events: none; }
+.pmf-leap { position: absolute; z-index: 1; transform: translateX(-50%); overflow: hidden; opacity: max(0, calc(1 - var(--pmf-river) * 1.8)); }
 .pmf-leap.pmf-flip { transform: translateX(-50%) scaleX(-1); }
-.pmf-leap:not(.pmf-front) { filter: sepia(.25) saturate(.8) blur(.4px); opacity: .9; }
+.pmf-leap:not(.pmf-front) { filter: sepia(.25) saturate(.8) blur(.4px); }
 .pmf-front { z-index: 3; }
 .pmf-pivot { position: absolute; left: 50%; width: 0; height: 0; animation: pmf-arc var(--pmf-duration) linear both; }
 .pmf-front .pmf-pivot { animation-timing-function: cubic-bezier(.33, .1, .67, .9); }
