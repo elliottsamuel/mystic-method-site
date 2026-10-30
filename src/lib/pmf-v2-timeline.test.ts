@@ -23,7 +23,10 @@ describe('Purpose / Motion / Fire match journey', () => {
     expect(pmfV2Timeline(.7)).toMatchObject({ matchAngle: 360, flame: 1, night: 1, river: 0, turn: 0 });
   });
   it('keeps Fire at strike height then raises it with the final upright rotation', () => {
-    expect(pmfV2Timeline(.315)).toMatchObject({ fire: 1, fireRise: 0 });
+    expect(pmfV2Timeline(.308)).toMatchObject({ fire: 0, fireRise: 0 });
+    expect(pmfV2Timeline(.322).fire).toBeGreaterThan(0);
+    expect(pmfV2Timeline(.322).fire).toBeLessThan(1);
+    expect(pmfV2Timeline(.33)).toMatchObject({ fire: 1, fireRise: 0 });
     expect(pmfV2Timeline(.33).fireRise).toBe(0);
     const halfway = pmfV2Timeline(.38);
     expect(halfway.fireRise).toBeCloseTo(.5);
@@ -35,5 +38,10 @@ describe('Purpose / Motion / Fire match journey', () => {
     const before = pmfV2Timeline(.51);
     pmfV2Timeline(.98);
     expect(pmfV2Timeline(.51)).toEqual(before);
+  });
+  it('keeps the lake questions visible until the second image arrives', () => {
+    expect(pmfV2Timeline(.7)).toMatchObject({ lakeCopy: 1, river: 0 });
+    expect(pmfV2Timeline(.8).lakeCopy).toBeCloseTo(1 - pmfV2Timeline(.8).river);
+    expect(pmfV2Timeline(.9)).toMatchObject({ lakeCopy: 0, river: 1 });
   });
 });
