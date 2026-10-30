@@ -197,6 +197,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       worlds.forEach(({ letters }) => letters.forEach(({ mesh }) => { mesh.geometry.dispose(); mesh.material.forEach(m => m.dispose()); }));
+      sparkGeometry.dispose();
+      sparkMaterial.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
