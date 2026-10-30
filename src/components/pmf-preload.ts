@@ -4,7 +4,6 @@ import office from '@/assets/pmf-river-office.jpg';
 import night from '@/assets/pmf/v2-night.jpg';
 import match from '@/assets/pmf/v2-rough-match.png';
 import flame from '@/assets/pmf/v2-flame.png';
-import energySketch from '@/assets/pmf/energy-pencil.jpg';
 import lakeLoop from '@/assets/pmf/lake-loop.mp4.asset.json';
 import lakeWebm from '@/assets/pmf/v2-lake-loop.webm.asset.json';
 import block from '@/assets/pmf/block.typeface.json?url';
@@ -41,7 +40,7 @@ export function usePmfPreload(finished = false) {
   useEffect(() => {
     const controller = new AbortController();
     const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
-    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight, energySketch];
+    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight];
     const counts = urls.map(() => 0);
     const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
@@ -77,7 +76,7 @@ export function usePmfPreload(finished = false) {
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
       if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
-      if (index < 5 || url === energySketch || url === starlessNight) { const image = new Image(); image.src = url; await image.decode(); }
+      if (index < 5 || url === starlessNight) { const image = new Image(); image.src = url; await image.decode(); }
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {

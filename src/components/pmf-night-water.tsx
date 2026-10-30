@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 import night from '@/assets/pmf/v2-night.jpg';
 import starlessNight from '@/assets/pmf/v2-starless-night.jpg';
 import stars from '@/assets/pmf/night-stars.json';
-import { PMF_STAR_POLE, pmfStarGeometry, pmfStarTrail } from '@/lib/pmf-stars';
+import { PMF_STAR_POLE, pmfStarGeometry, pmfStarPointOpacity, pmfStarTrail } from '@/lib/pmf-stars';
 
 const FRAME_W = 1024, FRAME_H = 683;
 
@@ -53,8 +53,8 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
         if (trail > .001) {
           starsCtx.beginPath();
           for (const point of points) {
-            starsCtx.moveTo(point.x, point.y);
-            starsCtx.arc(px, py, point.radius, point.angle, point.tailAngle);
+            starsCtx.moveTo(px + Math.cos(point.tailAngle) * point.radius, py + Math.sin(point.tailAngle) * point.radius);
+            starsCtx.arc(px, py, point.radius, point.tailAngle, point.angle, true);
           }
           starsCtx.lineWidth = Math.max(.8, scale * 1.6);
           starsCtx.globalAlpha = brightness * .10;
@@ -63,7 +63,7 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
           starsCtx.globalAlpha = brightness * .40;
           starsCtx.stroke();
         }
-        starsCtx.globalAlpha = brightness * (1 - trail * .35);
+        starsCtx.globalAlpha = brightness * pmfStarPointOpacity(progress);
         starsCtx.beginPath();
         for (const point of points) {
           const size = Math.max(.45, scale * (.35 + point.strength * .6));
