@@ -9,16 +9,8 @@ import lakeLoop from '@/assets/pmf/lake-loop.mp4.asset.json';
 import lakeWebm from '@/assets/pmf/v2-lake-loop.webm.asset.json';
 import block from '@/assets/pmf/block.typeface.json?url';
 import technical from '@/assets/pmf/technical.typeface.json?url';
-import stars0 from '@/assets/pmf/pmf-stars-0.jpg.asset.json';
-import stars1 from '@/assets/pmf/pmf-stars-1.jpg.asset.json';
-import stars2 from '@/assets/pmf/pmf-stars-2.jpg.asset.json';
-import stars3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
-import stars4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
-import stars5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
-import stars6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
+import starlessNight from '@/assets/pmf/v2-starless-night.jpg';
 import { advancePmfLoad } from '@/lib/pmf-load-progress';
-
-const starSheets = [stars0, stars1, stars2, stars3, stars4, stars5, stars6];
 
 // Continue the pre-hydration ramp, then combine measured bytes with gentle
 // estimated progress while the connection or decoding is waiting.
@@ -49,9 +41,9 @@ export function usePmfPreload(finished = false) {
   useEffect(() => {
     const controller = new AbortController();
     const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
-    const urls = [lake, office, night, match, flame, block, technical, clip.url, ...starSheets.map(s => s.url), energySketch];
+    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight, energySketch];
     const counts = urls.map(() => 0);
-    const totals = urls.map((url) => url === clip.url ? clip.size : starSheets.find(s => s.url === url)?.size ?? 250000);
+    const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
     let blobUrl = '';
     const report = () => {
@@ -85,7 +77,7 @@ export function usePmfPreload(finished = false) {
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
       if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
-      if (index < 5 || url === energySketch) { const image = new Image(); image.src = url; await image.decode(); }
+      if (index < 5 || url === energySketch || url === starlessNight) { const image = new Image(); image.src = url; await image.decode(); }
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
