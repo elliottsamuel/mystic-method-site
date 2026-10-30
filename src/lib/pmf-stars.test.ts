@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { pmfStarFrame, pmfStarPairReady, pmfStarTrail } from './pmf-stars';
+import { pmfStarFrame, pmfStarGeometry, pmfStarPairReady, pmfStarTrail } from './pmf-stars';
 
 describe('scroll-driven night stars', () => {
   it('uses the full sweep during the visible night chapter', () => {
@@ -27,5 +27,24 @@ describe('scroll-driven night stars', () => {
     expect(pmfStarPairReady(9.5, sheet => sheet === 0)).toBe(false);
     expect(pmfStarPairReady(9.5, sheet => sheet === 0 || sheet === 1)).toBe(true);
     expect(pmfStarPairReady(69, sheet => sheet === 6)).toBe(true);
+  });
+  it('extends graceful lines and contracts them fully into the same moving star', () => {
+    const start = pmfStarGeometry(600, 120, .3);
+    const middle = pmfStarGeometry(600, 120, .58);
+    const end = pmfStarGeometry(600, 120, .8);
+    expect(start.tailAngle - start.angle).toBe(0);
+    expect(middle.tailAngle - middle.angle).toBeCloseTo(.32);
+    expect(end.tailAngle - end.angle).toBe(0);
+    expect(end.angle).toBeLessThan(middle.angle);
+    expect(end.radius).toBe(middle.radius);
+  });
+  it('has no position or trail jumps at former sprite-frame boundaries', () => {
+    for (let frame = 1; frame < 69; frame++) {
+      const p = .18 + frame / 69 * .72;
+      const before = pmfStarGeometry(600, 120, p - .000001);
+      const after = pmfStarGeometry(600, 120, p + .000001);
+      expect(Math.abs(after.angle - before.angle)).toBeLessThan(.00001);
+      expect(Math.abs(after.tailAngle - before.tailAngle)).toBeLessThan(.00002);
+    }
   });
 });
