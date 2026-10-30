@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Extend PMF after its existing scene with a classic advertising chapter, pencil interlude, Mystic Method introduction and showroom/home link; verify phone/desktop and reverse scroll.
 - [x] Add subtle PURPOSE vibration, MOTION road bounce/lean and faster staggered O wheels, FIRE front flicker and swipe-synchronized left entrance; seven tests passed, phone/desktop entrance and reverse/night questions verified, reduced-motion canvas remained static, and preview clean. Real-device motion remains unverified.
 - [x] Refine V2 questions and edition indicator, center and tighten the word stack, synchronize FIRE’s strike-height rise, and try irregular spinning O wheels; six timeline tests and phone/desktop forward/reverse layouts passed with no page errors and a clean preview. Real-device motion remains unverified.
 - [x] Refine V2 monumental lettering, rugged scroll-only match, synchronized snappy strike/ignition, cohesive office handoff and complete percentage preload; original corner copy restored. Eight tests passed; phone/desktop forward/reverse screenshots and playing day-water checked with no page errors. Real-device feel remains unverified.

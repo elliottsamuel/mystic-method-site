@@ -49,3 +49,4 @@
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
 - Isolate PMF editions: /pmf is current V2, /pmf-v1 has frozen scene/timeline/scoped snapshot CSS, and /pmf-history links both and home. V2 preloads image decodes, full video blob, fonts and scene module behind byte-progress loading before revealing rendered letters; one pure scroll timeline drives synchronized match/words/ignition and cohesive office dissolve, with native day water and canvas night ripples. Never alter V1 from V2 edits.
+- Keep PMF's marketing chapter outside the cinematic element's measured height and scope its styles independently; extending the offer must not retime the existing reversible scene.

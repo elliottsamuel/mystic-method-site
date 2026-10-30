@@ -72,3 +72,68 @@
 .pmf-version-row:hover h2 { text-decoration: underline; text-underline-offset: 5px; }
 @media (max-width: 600px) { .pmf-history-content { margin-top: 70px; } .pmf-history-content h1 { font-size: 48px; } .pmf-version-row { grid-template-columns: 36px 1fr 20px; gap: 12px; } .pmf-version-row h2 { font-size: 25px; } }
 @media (prefers-reduced-motion: reduce) { .pmf-flame img { animation: none; } }
+
+/* The advertising chapter lives outside the measured cinematic journey. */
+.pmf-marketing { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font-family: var(--font-sans); letter-spacing: 0; overflow: clip; }
+.pmf-manifesto, .pmf-method-intro { max-width: 1200px; margin: auto; padding: 72px 60px 90px; }
+.pmf-editorial-rule { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--pmf-editorial-ink); padding-top: 16px; font: 10px/1.5 'Space Mono', monospace; text-transform: uppercase; }
+.pmf-manifesto h2 { max-width: 1020px; margin: 76px 0 64px; font: 700 86px/1.04 var(--font-sans); text-wrap: pretty; }
+.pmf-mechanics-word { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 10px; }
+.pmf-energy-row { display: grid; grid-template-columns: 1fr 2fr; align-items: center; gap: 48px; }
+.pmf-pencil-note { font: 22px/1.4 var(--font-hand); }
+.pmf-energy-row > .pmf-pencil-note { transform: rotate(-7deg); color: var(--pmf-editorial-muted); }
+.pmf-energy-row p { margin: 0; font-size: 32px; line-height: 1.35; font-weight: 500; text-wrap: pretty; }
+.pmf-energy-row em { font-family: var(--font-display); font-size: 44px; font-weight: 600; }
+.pmf-problem { max-width: 600px; margin: 34px 0 0 auto; font-size: 20px; line-height: 1.55; text-wrap: pretty; }
+.pmf-energy-figure { max-width: 830px; margin: 72px auto 0; }
+.pmf-energy-figure img { width: 100%; height: auto; mix-blend-mode: multiply; }
+.pmf-energy-figure figcaption { display: flex; justify-content: space-between; gap: 20px; border-top: 1px solid var(--pmf-editorial-line); padding-top: 12px; font: 10px/1.5 'Space Mono', monospace; text-transform: uppercase; }
+.pmf-until { position: relative; background: var(--pmf-yellow); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; padding: 85px 24px 90px; text-align: center; }
+.pmf-until-mark { font: 80px/1 var(--font-sans); }
+.pmf-until h2 { margin: 0; font: 700 142px/1 var(--font-sans); }
+.pmf-until > .pmf-pencil-note { transform: rotate(-3deg); }
+.pmf-method-intro { padding-top: 88px; padding-bottom: 70px; }
+.pmf-method-intro h2 { position: relative; margin: 64px 0 48px; font: 700 112px/1 var(--font-sans); }
+.pmf-method-star { display: inline-block; margin-left: 20px; font-size: 80px; color: var(--pmf-coral); vertical-align: top; }
+.pmf-method-body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 900px; margin-left: auto; }
+.pmf-method-body p { margin: 0; font-size: 23px; line-height: 1.5; text-wrap: pretty; }
+.pmf-method-body p + p { font-size: 19px; color: var(--pmf-editorial-muted); }
+.pmf-showroom { margin-top: 90px; border-top: 1px solid var(--pmf-editorial-line); padding-top: 32px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+.pmf-showroom > .pmf-pencil-note { transform: rotate(-4deg); }
+.pmf-showroom p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 380px; }
+.pmf-showroom a { color: inherit; display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
+.pmf-showroom a:hover { color: var(--pmf-coral); }
+.pmf-showroom a:focus-visible { outline: 2px solid var(--pmf-editorial-ink); outline-offset: 5px; }
+@media (max-width: 900px) {
+  .pmf-manifesto, .pmf-method-intro { padding-left: 36px; padding-right: 36px; }
+  .pmf-manifesto h2 { font-size: 68px; }
+  .pmf-energy-row { grid-template-columns: 1fr 2fr; gap: 24px; }
+  .pmf-method-intro h2 { font-size: 88px; }
+  .pmf-until h2 { font-size: 112px; }
+  .pmf-method-body, .pmf-showroom { gap: 32px; }
+}
+@media (max-width: 600px) {
+  .pmf-manifesto, .pmf-method-intro { padding: 40px 24px 54px; }
+  .pmf-editorial-rule { font-size: 8px; gap: 18px; }
+  .pmf-editorial-rule > span:last-child { text-align: right; max-width: 150px; }
+  .pmf-manifesto h2 { font-size: 43px; margin: 46px 0 36px; }
+  .pmf-mechanics-word { text-underline-offset: 6px; }
+  .pmf-energy-row { grid-template-columns: 1fr; gap: 24px; }
+  .pmf-pencil-note { font-size: 19px; }
+  .pmf-energy-row > .pmf-pencil-note { margin-left: 10px; }
+  .pmf-energy-row p { font-size: 25px; }
+  .pmf-energy-row em { font-size: 34px; }
+  .pmf-problem { font-size: 17px; margin-top: 24px; }
+  .pmf-energy-figure { margin-top: 42px; }
+  .pmf-energy-figure figcaption { font-size: 8px; }
+  .pmf-until { padding: 56px 24px 62px; gap: 22px; }
+  .pmf-until-mark { font-size: 55px; }
+  .pmf-until h2 { font-size: 62px; }
+  .pmf-method-intro { padding-top: 48px; }
+  .pmf-method-intro h2 { font-size: 52px; margin: 42px 0 32px; }
+  .pmf-method-star { font-size: 36px; margin-left: 10px; }
+  .pmf-method-body, .pmf-showroom { grid-template-columns: 1fr; gap: 20px; }
+  .pmf-method-body p { font-size: 21px; }
+  .pmf-method-body p + p { font-size: 17px; }
+  .pmf-showroom { margin-top: 48px; padding-top: 28px; gap: 24px; }
+}
