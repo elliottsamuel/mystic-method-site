@@ -64,7 +64,7 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
           if (found < 0 && candidate?.complete && candidate.naturalWidth) found = i;
         }
         if (found < 0) return;
-        image = images[found];
+        image = images[found]!;
         drawBase = found < sheet ? (found + 1) * PER_SHEET - 1 : found * PER_SHEET;
       }
       starsCtx.clearRect(0, 0, w, h);
