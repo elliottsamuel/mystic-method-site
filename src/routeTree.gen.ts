@@ -26,6 +26,7 @@ import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
+import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -115,6 +116,11 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
   path: '/social-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TestimonialsRoute = TestimonialsRouteImport.update({
+  id: '/testimonials',
+  path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
   id: '/practice_/confirmed',
   path: '/practice/confirmed',
@@ -150,6 +156,7 @@ export interface FileRoutesByFullPath {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/testimonials': typeof TestimonialsRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -172,6 +179,7 @@ export interface FileRoutesByTo {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/testimonials': typeof TestimonialsRoute
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -195,6 +203,7 @@ export interface FileRoutesById {
   '/relax': typeof RelaxRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/testimonials': typeof TestimonialsRoute
   '/practice_/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -219,6 +228,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/testimonials'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -241,6 +251,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/testimonials'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -263,6 +274,7 @@ export interface FileRouteTypes {
     | '/relax'
     | '/show'
     | '/social-media'
+    | '/testimonials'
     | '/practice_/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -286,6 +298,7 @@ export interface RootRouteChildren {
   RelaxRoute: typeof RelaxRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
+  TestimonialsRoute: typeof TestimonialsRoute
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -412,6 +425,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SocialMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/testimonials': {
+      id: '/testimonials'
+      path: '/testimonials'
+      fullPath: '/testimonials'
+      preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice_/confirmed': {
       id: '/practice_/confirmed'
       path: '/practice/confirmed'
@@ -454,6 +474,7 @@ const rootRouteChildren: RootRouteChildren = {
   RelaxRoute: RelaxRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
+  TestimonialsRoute: TestimonialsRoute,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
