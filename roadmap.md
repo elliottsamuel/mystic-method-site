@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Reverse PMF stars clockwise without retiming; sharpen five named lessons and concise business skills, update Pacific/flexible schedule with email-linked time requests, and simplify Elite; verify tests and real request capture.
 - [x] Simplify PMF into a short enrollment-first invitation, five-week details, optional questions and repeated shared membership enrollment; phone/desktop sheet and disclosures checked, seven program tests pass, no overflow or page errors. External Substack purchase not performed.
 - [x] Revise PMF introduction and explanation, add existing free-session signup with closeable confirmation, and show five inviting steps; ten tests passed, real owner signup read back, send function returned success, phone/desktop and Keep reading verified. Inbox delivery unverified: no new managed email log (existing idempotent welcome reused).
 - [x] Synchronize PMF loader number/bar, reverse MOTION wheels, add scroll-driven star trails and continue sky movement through its exit; eight tests passed, startup and delayed loading synchronized, phone reverse sky matched exactly, desktop checked and preview clean.
