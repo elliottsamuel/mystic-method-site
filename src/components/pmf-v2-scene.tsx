@@ -162,7 +162,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
           group.position.y = 0;
           group.rotation.set(0, 0, 0);
-          letters.forEach(({ mesh, x, index, row, wheel, top, scale }) => {
+          letters.forEach(({ mesh, x, index, row, wheel, top, scale }, letterIndex) => {
             const baseY = ((row === 0 && world === 0 ? .88 : 1 - row) - (world === 0 && row === 1 ? .1 : 0)) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
@@ -181,23 +181,27 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const breathe = row === 0 ? ambient * .012 * Math.sin(seconds * 1.1 + index * .8) : 0;
             const fireVibeX = row === 2 ? ambient * (.006 * Math.sin(seconds * 31 + index) + .003 * Math.sin(seconds * 47)) : 0;
             const fireVibeY = row === 2 ? ambient * .005 * Math.sin(seconds * 39 + index * 1.3) : 0;
-            const driftX = reduced ? 0 : Math.sin(index * 1.7 + row * 2.3) * timeline.night * .3;
-            const driftY = reduced ? 0 : Math.cos(index * 2.1 + row * 1.9) * timeline.night * .22;
-            const melt = reduced ? 0 : Math.pow(timeline.technical, 3);
-            const flingX = Math.sin(index * 2.39 + row * 1.71) * melt * 10;
-            const flingY = (Math.cos(index * 1.93 + row * 2.13) * .5 - .8) * melt * 10;
-            const tumble = Math.sin(index * 3.07 + row * 1.3) * melt * 2.6;
-            const endShrink = 1 - Math.pow(timeline.technical, 8) * .55;
+            const wander = reduced ? 0 : smoothStep(.45, .8, timeline.progress) * entry;
+            const driftX = Math.sin(index * 1.7 + row * 2.3) * wander * .3;
+            const driftY = Math.cos(index * 2.1 + row * 1.9) * wander * .22;
+            const melt = reduced ? 0 : Math.pow(timeline.technical, 2) * entry;
+            const scatterX = Math.sin(index * 2.39 + row * 1.71) * melt * 3.2;
+            const scatterY = Math.cos(index * 1.93 + row * 2.13) * melt * 2.2;
+            const tumble = Math.sin(index * 3.07 + row * 1.3) * melt * 1.4;
+            const mapT = world === 0 ? smoothStep(.88, .975, timeline.progress) : 0;
+            const target = world === 0 ? pmfMap[letterIndex] : undefined;
             mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical); });
             const front = mesh.material[0];
             if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.03 + .018 * Math.sin(seconds * 11.7) + .013 * Math.sin(seconds * 19.3 + index * .6));
-            mesh.scale.setScalar(scale * (1 + .05 * pulse) * endShrink);
+            mesh.scale.setScalar(scale * (1 + .05 * pulse));
+            const driftedX = x * Math.cos(lean) + fireVibeX + driftX + scatterX + (1 - entry) * (row === 1 ? 17 : -17);
+            const driftedY = (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + breathe + .06 * pulse + fireVibeY + driftY + scatterY;
             mesh.position.set(
-              x * Math.cos(lean) + fireVibeX + driftX + flingX + (1 - entry) * (row === 1 ? 17 : -17),
-              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + breathe + .06 * pulse + fireVibeY + driftY + flingY,
+              target ? THREE.MathUtils.lerp(driftedX, target.x, mapT) : driftedX,
+              target ? THREE.MathUtils.lerp(driftedY, (1 - target.row) * spacing - .65, mapT) : driftedY,
               1.2 - t * 1.2
             );
-            mesh.rotation.set(.2 * (1 - t) + melt * Math.cos(index * 2.7 + row) * 1.8, melt * Math.sin(index * 1.3 + row * .7) * 1.2, lean + tumble + (wheel && !reduced ? -seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
+            mesh.rotation.set((.2 * (1 - t) + melt * Math.cos(index * 2.7 + row) * 1.8) * (1 - mapT), melt * Math.sin(index * 1.3 + row * .7) * 1.2 * (1 - mapT), (lean + tumble) * (1 - mapT) + (wheel && !reduced ? -seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
           });
         });
         renderer.render(scene, camera);
