@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
-import { Sheet, SheetContent, SheetDescription, SheetTitle } from "@/components/ui/sheet";
+import { MembershipJoinSheet } from "@/components/membership-join-sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { addPending, addVoted, avatars, emptyDraft, programs, readLoopEmail, readPending, readVoted, removePending, saveLoopEmail, shuffled, type NoteDraft, type ProgramId } from "@/lib/membership";
 import { NEXT_FREE_CALL, practiceEmailSchema } from "@/lib/practice";
@@ -25,7 +25,6 @@ export const Route = createFileRoute("/membership")({
 });
 
 const ELITE_LINK = "https://form.jotform.com/252987984518075";
-const SUBSTACK_LINK = "https://midlifemystic.substack.com/subscribe";
 type Modal = { program: ProgramId; step: "main" | "confirm" | "email" };
 
 function MembershipPage() {
@@ -201,14 +200,6 @@ function MembershipPage() {
       </DialogContent>
     </Dialog>
 
-    <Sheet open={joinOpen} onOpenChange={setJoinOpen}>
-      <SheetContent side="bottom" className="mm-join-sheet">
-        <SheetTitle>Become a Mystic Method member</SheetTitle>
-        <SheetDescription className="sr-only">How to become a Mystic Method member.</SheetDescription>
-        <p>To become a member and enroll in the programs listed on this page, please subscribe on the Substack platform and upgrade your subscription to premium. You will then receive an email about how to access all of your membership perks.</p>
-        <p className="mm-join-bonus">For a limited time, you’ll also get a free 25-minute private coaching session with Mystic.</p>
-        <a className="mm-join-link" href={SUBSTACK_LINK} target="_blank" rel="noopener noreferrer" onClick={() => track("membership_subscribe_tap")}>Continue<ArrowRight size={16} /></a>
-      </SheetContent>
-    </Sheet>
+    <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} />
   </div>;
 }
