@@ -68,7 +68,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
         const letters: typeof worlds[number]['letters'] = [];
         words.forEach((word, row) => {
           const geometries = [...word].map(letter => {
-            const geometry = new TextGeometry(letter, { font: world === 0 ? (row === 1 ? technicalFont : blockFont) : font, size: 1.65, depth: world === 0 ? 1.45 : .12, curveSegments: 8, bevelEnabled: true, bevelThickness: world === 0 ? .018 : .015, bevelSize: world === 0 ? .015 : .012, bevelSegments: 3 });
+            const geometry = new TextGeometry(letter, { font: world === 0 ? blockFont : font, size: 1.65, depth: world === 0 ? 1.45 : .12, curveSegments: 8, bevelEnabled: true, bevelThickness: world === 0 ? .018 : .015, bevelSize: world === 0 ? .015 : .012, bevelSegments: 3 });
+            if (world === 0 && row === 1) geometry.applyMatrix4(new THREE.Matrix4().makeShear(.18, 0, 0, 0, 0, 0));
             geometry.computeBoundingBox();
             return geometry;
           });
@@ -118,7 +119,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
               (row === 0 ? liftedY : initialY),
               1.2 - t * 1.2
             );
-            mesh.rotation.set(.1 * (1 - t), (row === 1 ? -.18 : .13) * (1 - t), row === 1 ? -.055 * (1 - t) : 0);
+            mesh.rotation.set(.2 * (1 - t), (row === 1 ? -.28 : .23) * (1 - t), row === 1 ? -.055 * (1 - t) : 0);
           });
         });
         renderer.render(scene, camera);

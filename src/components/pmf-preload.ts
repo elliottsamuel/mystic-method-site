@@ -5,6 +5,7 @@ import night from '@/assets/pmf/v2-night.jpg';
 import match from '@/assets/pmf/v2-rough-match.png';
 import flame from '@/assets/pmf/v2-flame.png';
 import lakeLoop from '@/assets/pmf/lake-loop.mp4.asset.json';
+import lakeWebm from '@/assets/pmf/v2-lake-loop.webm.asset.json';
 import block from '@/assets/pmf/block.typeface.json?url';
 import technical from '@/assets/pmf/technical.typeface.json?url';
 
@@ -12,9 +13,10 @@ export function usePmfPreload() {
   const [state, setState] = useState({ percent: 0, complete: false, video: '', error: false });
   useEffect(() => {
     const controller = new AbortController();
-    const urls = [lake, office, night, match, flame, block, technical, lakeLoop.url];
+    const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
+    const urls = [lake, office, night, match, flame, block, technical, clip.url];
     const counts = urls.map(() => 0);
-    const totals = urls.map((url) => url === lakeLoop.url ? lakeLoop.size : 250000);
+    const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
     let blobUrl = '';
     const report = () => {
@@ -47,7 +49,7 @@ export function usePmfPreload() {
       const bytes = new Uint8Array(counts[index] ?? 0);
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
-      if (url === lakeLoop.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: 'video/mp4' }));
+      if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
       if (index < 5) { const image = new Image(); image.src = url; await image.decode(); }
       completed++; report();
     };
