@@ -7,7 +7,7 @@ import sheet3 from '@/assets/pmf/pmf-stars-3.jpg.asset.json';
 import sheet4 from '@/assets/pmf/pmf-stars-4.jpg.asset.json';
 import sheet5 from '@/assets/pmf/pmf-stars-5.jpg.asset.json';
 import sheet6 from '@/assets/pmf/pmf-stars-6.jpg.asset.json';
-import { pmfStarFrame, pmfStarPairReady } from '@/lib/pmf-stars';
+import { pmfStarFrame, pmfStarPairReady, pmfStarTrail } from '@/lib/pmf-stars';
 
 // Scroll-driven star rotation: 70 frames rendered from the real night still,
 // its actual stars wheeling counterclockwise around Polaris. 7 sheets x 10
@@ -36,6 +36,11 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
     let target = 0, current = 0;
     const decoded = SHEETS.map(() => false);
     const loading = SHEETS.map(() => false);
+    const catalog = new Map<number, { x: number; y: number; strength: number }[]>();
+    const analysis = document.createElement('canvas');
+    analysis.width = FRAME_W; analysis.height = SKY_H;
+    const analysisCtx = analysis.getContext('2d', { willReadFrequently: true });
+    const starColor = getComputedStyle(canvas).getPropertyValue('--pmf-light').trim();
     const isReady = (index: number) => decoded[index] === true;
     const prepare = () => {
       const sheet = Math.floor(target / PER_SHEET);
@@ -93,6 +98,44 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
         if (following?.complete && following.naturalWidth && next !== base) paint(following, next, current - base);
       }
       starsCtx.globalAlpha = 1;
+      const trail = pmfStarTrail(lastProgress);
+      if (trail > .001 && analysisCtx) {
+        if (!catalog.has(drawBase)) {
+          const local = drawBase % PER_SHEET;
+          analysisCtx.drawImage(image, (local % COLS) * FRAME_W, Math.floor(local / COLS) * FRAME_H, FRAME_W, SKY_H, 0, 0, FRAME_W, SKY_H);
+          const pixels = analysisCtx.getImageData(0, 0, FRAME_W, SKY_H).data;
+          const light = (x: number, y: number) => {
+            const i = (y * FRAME_W + x) * 4;
+            return ((pixels[i] ?? 0) + (pixels[i + 1] ?? 0) + (pixels[i + 2] ?? 0)) / 3;
+          };
+          const points: { x: number; y: number; strength: number }[] = [];
+          for (let y = 4; y < 260; y += 2) for (let x = 4; x < FRAME_W - 4; x += 2) {
+            // Small bright peaks, not the moon, clouds, or mountain edges.
+            if (x > 780 && y > 38 && y < 130) continue;
+            const peak = light(x, y);
+            const background = (light(x - 4, y) + light(x + 4, y) + light(x, y - 4) + light(x, y + 4)) / 4;
+            if (peak > 65 && peak - background > 22 && peak >= light(x - 2, y) && peak >= light(x + 2, y)) {
+              points.push({ x, y, strength: Math.min(1, (peak - background) / 100) });
+            }
+          }
+          catalog.set(drawBase, points);
+        }
+        starsCtx.save();
+        starsCtx.beginPath();
+        starsCtx.rect(dx, dy, FRAME_W * scale, 280 * scale);
+        starsCtx.clip();
+        starsCtx.strokeStyle = starColor;
+        starsCtx.lineWidth = Math.max(.65, scale * .75);
+        for (const point of catalog.get(drawBase) ?? []) {
+          const radius = Math.hypot(point.x - POLE_X, point.y - POLE_Y) * scale;
+          const angle = Math.atan2(point.y - POLE_Y, point.x - POLE_X);
+          starsCtx.globalAlpha = trail * point.strength * .65;
+          starsCtx.beginPath();
+          starsCtx.arc(dx + POLE_X * scale, dy + POLE_Y * scale, radius, angle, angle + trail * .3);
+          starsCtx.stroke();
+        }
+        starsCtx.restore();
+      }
       // Polaris itself: a soft bright point that never moves while others wheel.
       const px = dx + POLE_X * scale, py = dy + POLE_Y * scale;
       starsCtx.fillStyle = 'rgba(255,255,255,.28)';
