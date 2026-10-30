@@ -49,6 +49,6 @@
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
 - Isolate PMF editions: /pmf is current V2, /pmf-v1 has frozen scene/timeline/scoped snapshot CSS, and /pmf-history links both and home. V2 preloads image decodes, full video blob, fonts and scene module behind byte-progress loading before revealing rendered letters; one pure scroll timeline drives synchronized match/words/ignition and cohesive office dissolve, with native day water and canvas night ripples. Never alter V1 from V2 edits.
-- Keep PMF marketing outside the cinematic measured height with scoped styles; extend it without retiming the reversible scene. Share the membership join sheet across PMF and membership so premium enrollment stays consistent.
+- Keep PMF marketing outside cinematic height with scoped styles. Reuse membership enrollment and existing live signup/email functions for PMF’s free-session form; never retime the scene.
 - Advance PMF star sprites until the office covers the sky; hold decoded pairs in a nearby window. Scroll-derived trails use sprite peaks around the shared pole for reversible motion.
 - Keep PMF loading in a tested helper with estimated creep; bar and number inherit one startup CSS property, adopted on hydration. Reserve 100% for readiness.

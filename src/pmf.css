@@ -235,7 +235,7 @@
 @media (prefers-reduced-motion: reduce) { .pmf-enroll-button:hover { transform: none; } }
 
 /* Concise, people-first invitation after the preserved opening chapter. */
-.pmf-class { border-top: 1px solid var(--pmf-editorial-line); }
+.pmf-class { padding-top: 24px; }
 .pmf-class h2 { margin-bottom: 24px; }
 .pmf-class-dates { font-size: 17px; line-height: 1.6; color: var(--pmf-editorial-muted); }
 .pmf-class-logistics { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; border-top: 1px solid var(--pmf-editorial-line); padding-top: 24px; }
@@ -276,4 +276,34 @@
   .pmf-fit-equation span { font-size: 14px; }
   .pmf-process-copy, .pmf-compact-join > p { font-size: 17px; }
   .pmf-compact-join .pmf-enroll-button { width: 100%; }
+}
+.pmf-class .pmf-course-promise { font-size: 48px; line-height: 1.15; margin-top: 0; max-width: 1000px; }
+.pmf-class > .pmf-editorial-rule { border-top: 0; }
+.pmf-pmf-questions { max-width: 740px; margin-top: 44px; }
+.pmf-pmf-questions h3 { font: 600 28px/1.25 var(--font-sans); margin: 32px 0 20px; }
+.pmf-pmf-questions p { font-size: 19px; line-height: 1.6; margin: 0 0 20px; }
+.pmf-free-session { background: var(--pmf-yellow); }
+.pmf-free-session h2 { margin-top: 0; }
+.pmf-free-date { font-size: 20px; font-weight: 600; margin-bottom: 28px; }
+.pmf-free-form { max-width: 760px; }
+.pmf-free-form label { display: block; font-size: 13px; margin-bottom: 10px; }
+.pmf-free-form > div { display: flex; gap: 12px; }
+.pmf-free-form input { flex: 1; min-width: 0; min-height: 54px; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); border-color: var(--pmf-editorial-line); font-size: 17px; }
+.pmf-free-form > p { font-size: 12px; margin: 14px 0 0; }
+.pmf-free-form [role=alert] { font-size: 15px; font-weight: 600; }
+.pmf-free-confirmation { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); border-color: var(--pmf-editorial-line); width: calc(100% - 32px); border-radius: 6px; padding: 32px; }
+.pmf-free-confirmation h2 { font-size: 30px; line-height: 1.2; }
+.pmf-free-confirmation p { color: inherit; font-size: 17px; line-height: 1.5; }
+.pmf-curriculum-heading { font: 600 32px/1.2 var(--font-sans); margin: 48px 0 24px; }
+.pmf-inviting-weeks { list-style: none; margin: 0; padding: 0; max-width: 800px; }
+.pmf-inviting-weeks li { border-top: 1px solid var(--pmf-editorial-line); padding: 26px 0; }
+.pmf-inviting-weeks h3 { font: 600 28px/1.2 var(--font-sans); margin: 12px 0; }
+.pmf-inviting-weeks p { font-size: 18px; line-height: 1.6; max-width: 670px; margin: 0; }
+@media (max-width: 600px) {
+  .pmf-class .pmf-course-promise { font-size: 32px; }
+  .pmf-pmf-questions h3, .pmf-inviting-weeks h3 { font-size: 24px; }
+  .pmf-pmf-questions p, .pmf-inviting-weeks p { font-size: 17px; }
+  .pmf-free-form > div { flex-direction: column; }
+  .pmf-free-form .pmf-enroll-button { width: 100%; }
+  .pmf-free-date { font-size: 18px; }
 }
