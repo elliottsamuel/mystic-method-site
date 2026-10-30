@@ -85,10 +85,11 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
       starsCtx.beginPath();
       starsCtx.arc(px, py, 1.4, 0, Math.PI * 2);
       starsCtx.fill();
-      // Keep the Polaris ring glued to the actual pole through cover-fit crops.
-      if (stage) {
-        (stage as HTMLElement).style.setProperty('--pmf-pole-x', `${px}px`);
-        (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${py}px`);
+      // Keep the Polaris ring glued to the actual pole through cover-fit crops
+      // and the canvas's bleed offset within the stage.
+      if (stage && starsCanvas) {
+        (stage as HTMLElement).style.setProperty('--pmf-pole-x', `${starsCanvas.offsetLeft + px}px`);
+        (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${starsCanvas.offsetTop + py}px`);
       }
     };
     const step = () => {
