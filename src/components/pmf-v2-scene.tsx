@@ -27,6 +27,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     let disposed = false;
     let frame = 0;
     let renderer: THREE.WebGLRenderer;
+    let sparkGeometry: THREE.BufferGeometry | undefined;
+    let sparkMaterial: THREE.PointsMaterial | undefined;
     try { renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true }); }
     catch { onReady(); return; }
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.75));
@@ -43,7 +45,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
     const fill = new THREE.DirectionalLight(tokenColor('--pmf-cyan', element), 2);
     fill.position.set(8, -4, 6);
     scene.add(fill);
-    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number; wheel: boolean; top: number }[] }[] = [];
+    const worlds: { group: THREE.Group; letters: { mesh: THREE.Mesh<TextGeometry, THREE.MeshStandardMaterial[]>; x: number; index: number; row: number; wheel: boolean; top: number; scale: number }[] }[] = [];
     let worldHeight = 12;
     const resize = () => {
       const { width, height } = element.getBoundingClientRect();
@@ -75,7 +77,7 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
               const positions = geometry.getAttribute('position');
               for (let i = 0; i < positions.count; i++) {
                 const x = positions.getX(i), y = positions.getY(i);
-                positions.setXY(i, x * (1 + .035 * Math.sin(y * 4)), y * .94);
+                positions.setXY(i, x * (1 + .015 * Math.sin(y * 4)), y * .99);
               }
               geometry.computeVertexNormals();
             }
@@ -103,22 +105,58 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             mesh.position.x = cursor + halfWidth * scale;
             cursor += (widths[index] ?? 1) * scale;
             group.add(mesh);
-            letters.push({ mesh, x: mesh.position.x, index, row, wheel, top });
+            letters.push({ mesh, x: mesh.position.x, index, row, wheel, top, scale });
           });
         });
         scene.add(group);
         worlds.push({ group, letters });
       });
+      const fireGlow = new THREE.PointLight(tokenColor('--pmf-fire', element), 0, 16, 1.5);
+      scene.add(fireGlow);
+      const fireXs = worlds[0]?.letters.filter(letter => letter.row === 2).map(letter => letter.x) ?? [-2, 2];
+      const fireMinX = Math.min(...fireXs);
+      const fireMaxX = Math.max(...fireXs);
+      const sparkCount = 34;
+      const sparkPositions = new Float32Array(sparkCount * 3);
+      const sparkAttribute = new THREE.BufferAttribute(sparkPositions, 3);
+      sparkGeometry = new THREE.BufferGeometry();
+      sparkGeometry.setAttribute('position', sparkAttribute);
+      sparkMaterial = new THREE.PointsMaterial({ color: tokenColor('--pmf-fire', element), size: 3.4, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      const sparkPoints = new THREE.Points(sparkGeometry, sparkMaterial);
+      sparkPoints.frustumCulled = false;
+      scene.add(sparkPoints);
+      const sparks = Array.from({ length: sparkCount }, (_, i) => ({
+        speed: .55 + ((i * 37) % 13) / 13 * .85,
+        seed: ((i * 53) % 29) / 29,
+        drift: (((i * 71) % 17) / 17 - .5) * 1.1,
+      }));
       const render = (time: number) => {
         if (disposed) return;
         const timeline = pmfV2Timeline(progress.current);
         const t = timeline.turn;
+        const seconds = time / 1000;
         const spacing = Math.min(3.05, worldHeight * .16);
+        const fireRestY = -spacing - .65;
+        const fireY = THREE.MathUtils.lerp(worldHeight * (.02 + .21 * Math.cos(168 * Math.PI / 180)) - 1.55, fireRestY, timeline.fireRise);
+        const fireEnergy = reduced ? 0 : timeline.fire * (1 - timeline.technical);
+        fireGlow.intensity = fireEnergy * (7 + 2.4 * Math.sin(seconds * 11.7) + 1.6 * Math.sin(seconds * 19.3));
+        fireGlow.position.set(0, fireY + .9, 3.5);
+        sparkPoints.visible = fireEnergy > .03;
+        if (sparkPoints.visible) {
+          sparks.forEach((spark, i) => {
+            const phase = (seconds * spark.speed + spark.seed) % 1;
+            sparkPositions[i * 3] = fireMinX + (fireMaxX - fireMinX) * spark.seed + spark.drift * phase;
+            sparkPositions[i * 3 + 1] = fireY + .5 + phase * 2.8;
+            sparkPositions[i * 3 + 2] = 1.5 - t * 1.2;
+          });
+          sparkAttribute.needsUpdate = true;
+          if (sparkMaterial) sparkMaterial.opacity = .8 * fireEnergy;
+        }
         worlds.forEach(({ group, letters }, world) => {
           group.visible = world === 0 ? t < 1 : timeline.technical > .002;
           group.position.y = 0;
           group.rotation.set(0, 0, 0);
-          letters.forEach(({ mesh, x, index, row, wheel, top }) => {
+          letters.forEach(({ mesh, x, index, row, wheel, top, scale }) => {
             const baseY = (row === 0 && world === 0 ? .88 : 1 - row) * spacing - .65;
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
@@ -130,21 +168,23 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const strikeY = worldHeight * (.02 + .21 * Math.cos(168 * Math.PI / 180)) - top;
             const initialY = row === 2 ? THREE.MathUtils.lerp(strikeY, baseY, timeline.fireRise) : baseY;
             const liftedY = -.65 + timeline.purposeRise * spacing * .88;
-            const seconds = time / 1000;
             const ambient = reduced ? 0 : entry * (1 - timeline.technical);
-            const lean = row === 1 ? ambient * (.012 * Math.sin(seconds * 2.8) + .006 * Math.sin(seconds * 6.7)) : 0;
-            const bounce = row === 1 ? ambient * (.035 * Math.sin(seconds * 8) + .017 * Math.sin(seconds * 13.1)) : 0;
-            const vibrationX = row === 0 ? ambient * .007 * Math.sin(seconds * 39) : 0;
-            const vibrationY = row === 0 ? ambient * .006 * Math.sin(seconds * 47) : 0;
+            const lean = row === 1 ? ambient * (.02 * Math.sin(seconds * 2.8) + .009 * Math.sin(seconds * 6.7)) : 0;
+            const bounce = row === 1 ? ambient * (.05 * Math.sin(seconds * 8) + .024 * Math.sin(seconds * 13.1) + .011 * Math.sin(seconds * 17.3)) : 0;
+            const pulse = row === 0 ? ambient * Math.pow(.5 + .5 * Math.sin(seconds * 1.7 + index * .4), 8) : 0;
+            const breathe = row === 0 ? ambient * .012 * Math.sin(seconds * 1.1 + index * .8) : 0;
+            const fireVibeX = row === 2 ? ambient * (.006 * Math.sin(seconds * 31 + index) + .003 * Math.sin(seconds * 47)) : 0;
+            const fireVibeY = row === 2 ? ambient * .005 * Math.sin(seconds * 39 + index * 1.3) : 0;
             mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical); });
             const front = mesh.material[0];
-            if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.025 + .014 * Math.sin(seconds * 11.7) + .011 * Math.sin(seconds * 19.3 + index * .6));
+            if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.03 + .018 * Math.sin(seconds * 11.7) + .013 * Math.sin(seconds * 19.3 + index * .6));
+            mesh.scale.setScalar(scale * (1 + .05 * pulse));
             mesh.position.set(
-              x * Math.cos(lean) + vibrationX + (1 - entry) * (row === 1 ? 17 : -17),
-              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + vibrationY,
+              x * Math.cos(lean) + fireVibeX + (1 - entry) * (row === 1 ? 17 : -17),
+              (row === 0 ? liftedY : initialY) + (wheel ? top / 2 : 0) + x * Math.sin(lean) + bounce + breathe + .06 * pulse + fireVibeY,
               1.2 - t * 1.2
             );
-            mesh.rotation.set(.2 * (1 - t), 0, lean + (wheel && !reduced ? -seconds * (index === 1 ? 4.8 : 5.25) + (index === 1 ? 0 : .7) : 0));
+            mesh.rotation.set(.2 * (1 - t), 0, lean + (wheel && !reduced ? -seconds * (index === 1 ? 8.6 : 9.4) + (index === 1 ? 0 : .9) : 0));
           });
         });
         renderer.render(scene, camera);
@@ -159,6 +199,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       worlds.forEach(({ letters }) => letters.forEach(({ mesh }) => { mesh.geometry.dispose(); mesh.material.forEach(m => m.dispose()); }));
+      sparkGeometry?.dispose();
+      sparkMaterial?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
