@@ -37,7 +37,7 @@
 .pmf-front { z-index: 3; }
 .pmf-pivot { position: absolute; left: 50%; width: 0; height: 0; animation: pmf-arc var(--pmf-duration) linear both; }
 .pmf-front .pmf-pivot { animation-timing-function: cubic-bezier(.33, .1, .67, .9); }
-.pmf-pivot img { position: absolute; left: 0; top: calc(var(--pmf-radius) * -1); height: auto; transform: translate(-50%, -50%); }
+.pmf-pivot img { position: absolute; max-width: none; left: 0; top: calc(var(--pmf-radius) * -1); height: auto; transform: translate(-50%, -50%); }
 .pmf-ripple { position: absolute; bottom: 0; width: 46px; height: 10px; border-radius: 50%; border: 1.5px solid var(--pmf-light); opacity: 0; transform: translateX(-50%) scale(.3); }
 .pmf-ripple-in { left: calc(50% - var(--pmf-radius) * .866); animation: pmf-ripple 1.6s ease-out calc(var(--pmf-duration) * .07) both; }
 .pmf-ripple-out { left: calc(50% + var(--pmf-radius) * .866); animation: pmf-ripple 1.6s ease-out calc(var(--pmf-duration) * .93) both; }
