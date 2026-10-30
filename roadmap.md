@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Strengthen PMF star rotation and eliminate sprite-boundary pauses; verify forward/reverse scrolling and decoded-frame readiness.
+- [x] Strengthen PMF star rotation across the visible night chapter and hold the last sky across decoding boundaries; ten tests passed, phone forward/reverse canvas pixels matched exactly, visible star displacement verified, no page errors and clean preview.
 - [x] Extend PMF with a classic advertising chapter, pencil interlude, drafted Mystic Method introduction and showroom/home link; phone/desktop artwork, layouts, home navigation and reverse reset verified, seven timeline tests pass and preview clean.
 - [x] Add subtle PURPOSE vibration, MOTION road bounce/lean and faster staggered O wheels, FIRE front flicker and swipe-synchronized left entrance; seven tests passed, phone/desktop entrance and reverse/night questions verified, reduced-motion canvas remained static, and preview clean. Real-device motion remains unverified.
 - [x] Refine V2 questions and edition indicator, center and tighten the word stack, synchronize FIRE’s strike-height rise, and try irregular spinning O wheels; six timeline tests and phone/desktop forward/reverse layouts passed with no page errors and a clean preview. Real-device motion remains unverified.
