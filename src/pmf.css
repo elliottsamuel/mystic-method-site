@@ -99,13 +99,13 @@
 .pmf-method-intro { padding-top: 88px; padding-bottom: 70px; }
 .pmf-method-intro h2 { position: relative; margin: 64px 0 48px; font: 700 112px/1 var(--font-sans); }
 .pmf-method-star { display: inline-block; margin-left: 20px; font-size: 80px; color: var(--pmf-coral); vertical-align: top; }
-.pmf-method-body { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; max-width: 900px; margin-left: auto; }
+.pmf-method-body { max-width: 720px; }
 .pmf-method-body p { margin: 0; font-size: 23px; line-height: 1.5; text-wrap: pretty; }
 .pmf-method-body p + p { font-size: 19px; color: var(--pmf-editorial-muted); }
-.pmf-showroom { margin-top: 90px; border-top: 1px solid var(--pmf-editorial-line); padding-top: 32px; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 64px; }
+.pmf-showroom { margin-top: 24px; font-size: 13px; color: var(--pmf-editorial-muted); }
 .pmf-showroom > .pmf-pencil-note { transform: rotate(-4deg); }
 .pmf-showroom p { margin: 0; font-size: 17px; line-height: 1.6; max-width: 380px; }
-.pmf-showroom a { color: inherit; display: inline-flex; align-items: center; gap: 4px; text-decoration: underline; text-underline-offset: 5px; font-weight: 700; }
+.pmf-showroom a { color: inherit; text-decoration: underline; text-underline-offset: 4px; font-weight: 400; }
 .pmf-showroom a:hover { color: var(--pmf-coral); }
 .pmf-showroom a:focus-visible { outline: 2px solid var(--pmf-editorial-ink); outline-offset: 5px; }
 @media (max-width: 900px) {
@@ -139,7 +139,7 @@
   .pmf-method-body, .pmf-showroom { grid-template-columns: 1fr; gap: 20px; }
   .pmf-method-body p { font-size: 21px; }
   .pmf-method-body p + p { font-size: 17px; }
-  .pmf-showroom { margin-top: 48px; padding-top: 28px; gap: 24px; }
+  .pmf-showroom { margin-top: 20px; }
 }
 
 .pmf-editorial-section { max-width: 1200px; margin: auto; padding: 80px 60px; }
@@ -232,3 +232,47 @@
   .pmf-join-sheet h2 { font-size: 26px; }
 }
 @media (prefers-reduced-motion: reduce) { .pmf-enroll-button:hover { transform: none; } }
+
+/* Concise, people-first invitation after the preserved opening chapter. */
+.pmf-class { border-top: 1px solid var(--pmf-editorial-line); }
+.pmf-class h2 { margin-bottom: 24px; }
+.pmf-class-dates { font-size: 17px; line-height: 1.6; color: var(--pmf-editorial-muted); }
+.pmf-class-logistics { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 32px; border-top: 1px solid var(--pmf-editorial-line); padding-top: 24px; }
+.pmf-class-logistics p { font-size: 19px; line-height: 1.6; margin: 0; }
+.pmf-class-logistics p:first-child { font-weight: 600; }
+.pmf-next-chapter { padding-top: 32px; padding-bottom: 32px; }
+.pmf-next-chapter .pmf-editorial-columns p { font-size: 23px; line-height: 1.5; }
+.pmf-fit h2 em { font-family: var(--font-display); }
+.pmf-acronym { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; }
+.pmf-acronym > div { border-top: 1px solid var(--pmf-editorial-ink); padding-top: 20px; }
+.pmf-acronym dt { font: 600 28px/1.1 var(--font-sans); white-space: nowrap; }
+.pmf-acronym dt span { display: block; font-size: 90px; font-weight: 700; margin-bottom: 12px; }
+.pmf-acronym > div:nth-child(2) dt span { color: var(--pmf-cyan); }
+.pmf-acronym > div:nth-child(3) dt span { color: var(--pmf-coral); }
+.pmf-acronym dd { margin: 16px 0 0; font-size: 17px; line-height: 1.5; max-width: 240px; }
+.pmf-fit-equation { margin: 36px 0 24px; font-size: 30px; line-height: 1.4; padding-top: 24px; border-top: 1px solid var(--pmf-editorial-line); }
+.pmf-fit-equation span { display: block; font-size: 16px; margin-top: 12px; }
+.pmf-process-copy { max-width: 680px; font-size: 19px; line-height: 1.6; margin: 0; }
+.pmf-compact-curriculum { max-width: 760px; margin-top: 28px; }
+.pmf-compact-curriculum ol { list-style: none; padding: 0; margin: 0; }
+.pmf-compact-curriculum li { border-top: 1px solid var(--pmf-editorial-line); padding: 18px 0; }
+.pmf-compact-curriculum li > span { font: 10px/1.5 'Space Mono', monospace; display: block; margin-bottom: 6px; text-transform: uppercase; }
+.pmf-compact-curriculum strong { font-size: 20px; }
+.pmf-compact-curriculum p { margin: 8px 0 0; font-size: 16px; line-height: 1.5; }
+.pmf-guide-credit { margin: 36px 0 0; font-size: 13px; line-height: 1.7; color: var(--pmf-editorial-muted); }
+.pmf-compact-join h2 { margin-top: 0; }
+.pmf-compact-join > p { max-width: 580px; font-size: 19px; line-height: 1.6; margin: 0 0 28px; }
+.pmf-compact-join > .pmf-membership-small { font-size: 13px; margin: 20px 0 0; }
+@media (max-width: 600px) {
+  .pmf-class-logistics { grid-template-columns: 1fr; gap: 16px; }
+  .pmf-class-logistics p { font-size: 17px; }
+  .pmf-next-chapter .pmf-editorial-columns p { font-size: 20px; }
+  .pmf-acronym { gap: 12px; }
+  .pmf-acronym dt { font-size: 14px; }
+  .pmf-acronym dt span { font-size: 66px; }
+  .pmf-acronym dd { font-size: 14px; }
+  .pmf-fit-equation { font-size: 25px; }
+  .pmf-fit-equation span { font-size: 14px; }
+  .pmf-process-copy, .pmf-compact-join > p { font-size: 17px; }
+  .pmf-compact-join .pmf-enroll-button { width: 100%; }
+}

@@ -17,4 +17,16 @@ describe('PMF membership program', () => {
   it('enrolls through the existing premium Substack destination', () => {
     expect(MEMBERSHIP_SUBSCRIBE_URL).toBe('https://midlifemystic.substack.com/subscribe');
   });
+  it('starts the live call at 10:00 a.m.', () => {
+    expect([PMF_PROGRAM.calls.hour, PMF_PROGRAM.calls.minute]).toEqual([10, 0]);
+  });
+  it('offers a call every day of each program week', () => {
+    expect(PMF_PROGRAM.calls.frequency).toBe('daily');
+  });
+  it('repeats the same material within each week', () => {
+    expect(PMF_PROGRAM.calls.sameMaterialWithinWeek).toBe(true);
+  });
+  it('allows people to attend multiple days', () => {
+    expect(PMF_PROGRAM.calls.multipleDaysAllowed).toBe(true);
+  });
 });

@@ -1,6 +1,7 @@
 export const PMF_PROGRAM = {
   title: 'Purpose, Movement, Fire',
   tentative: true,
+  calls: { hour: 10, minute: 0, frequency: 'daily', sameMaterialWithinWeek: true, multipleDaysAllowed: true },
   weeks: [
     { step: 1, date: '2026-11-16', title: 'Clarify your purpose.', energy: 'Before you find your market, find your reason. Get clear on what you want to create, why it matters, and the kind of success you actually want to live with.', mechanics: ['Define the problem you want to solve—and why it matters to someone else.', 'Explore your ideal customer: their world, unmet needs, and what they are trying to change.', 'Draft a purpose-led value proposition: a useful promise, not just a clever pitch.'] },
     { step: 2, date: '2026-11-23', title: 'Notice how you’re moving.', energy: 'Take a curious look at your habits, assumptions, and momentum. What is carrying you forward? What is keeping you busy without bringing you closer?', mechanics: ['Map your current customer journey, from first encounter to lasting value.', 'Separate evidence from assumptions about your audience, offer, and channels.', 'Spot friction and choose the questions worth testing before you do more.'] },
