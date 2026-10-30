@@ -188,9 +188,12 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             const scatterX = Math.sin(index * 2.39 + row * 1.71) * melt * 3.2;
             const scatterY = Math.cos(index * 1.93 + row * 2.13) * melt * 2.2;
             const tumble = Math.sin(index * 3.07 + row * 1.3) * melt * 1.4;
-            const mapT = world === 0 ? smoothStep(.88, .975, timeline.progress) : 0;
+            const mapT = world === 0 ? smoothStep(.86, .905, timeline.progress) : 0;
             const target = world === 0 ? pmfMap[letterIndex] : undefined;
-            mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical); });
+            // Fade glides to exactly 0 as the turn completes (.91), so the
+            // letters keep moving until their last visible frame — no pop.
+            const exitFade = 1 - smoothStep(.845, .908, timeline.progress);
+            mesh.material.forEach(m => { m.opacity = entry * (1 - timeline.technical) * exitFade; });
             const front = mesh.material[0];
             if (front && row === 2) front.emissiveIntensity = reduced ? .045 : .045 + ambient * (.03 + .018 * Math.sin(seconds * 11.7) + .013 * Math.sin(seconds * 19.3 + index * .6));
             mesh.scale.setScalar(scale * (1 + .05 * pulse));
