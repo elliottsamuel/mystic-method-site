@@ -40,7 +40,7 @@ export default function PmfMarketing() {
     <section className="pmf-editorial-section pmf-class" aria-labelledby="pmf-class-title">
       <div className="pmf-editorial-rule"><span>Purpose, Movement, Fire</span><span>Five weeks. Five steps.</span></div>
       <h2 id="pmf-class-title">Class starts<br /><time dateTime={PMF_PROGRAM.weeks[0].date}>November 16.</time></h2>
-      <p className="pmf-class-dates">November 16–December 18, 2026 · Proposed dates</p>
+      <p className="pmf-class-dates">Five weeks, through the week of December 14, 2026.<br />Proposed dates.</p>
       <div className="pmf-class-logistics"><p>Live calls every day at {PMF_PROGRAM.calls.hour}:{String(PMF_PROGRAM.calls.minute).padStart(2, '0')} a.m.</p><p>One step each week. The same material each day.<br />Come any day—or come back for more.</p></div>
     </section>
     <section className="pmf-editorial-section pmf-next-chapter" aria-labelledby="pmf-audience-title">
