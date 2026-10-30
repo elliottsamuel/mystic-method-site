@@ -37,7 +37,7 @@ export const Route = createFileRoute('/testimonials')({
 function TestimonialsPage() {
   return <main className="testimonials-page">
     <div className="testimonials-shell">
-      <nav className="testimonials-nav" aria-label="Site"><Link to="/"><ArrowLeft size={14} />Home</Link><Link to="/pmf">The program<ArrowUpRight size={14} /></Link></nav>
+      <nav className="testimonials-nav" aria-label="Site"><Link to="/"><ArrowLeft size={14} />Home</Link><Link to="/pmf">Purpose, Movement, Fire<ArrowUpRight size={14} /></Link></nav>
       <header className="testimonials-head">
         <div className="testimonials-rule"><span>The Mystic Method / Kind words</span><span>In their words</span></div>
         <h1>What people say<br /><em>about Mystic.</em></h1>
