@@ -56,6 +56,14 @@ export default function PmfMarketing() {
       <Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button>
       <p className="pmf-membership-small">Already a premium member? You’re included.</p>
     </div></section>
+    <section className="pmf-editorial-section pmf-compact-join" aria-labelledby="pmf-elite-title">
+      <div className="pmf-editorial-rule"><span>Elite tier</span><span>Only {PMF_PROGRAM.elite.places} places</span></div>
+      <h2 id="pmf-elite-title">One on one.<br />One clear outcome.</h2>
+      <p>Alongside the five-week group program, work one-on-one with Mystic toward a specific outcome we define together for your business or creative venture.</p>
+      <p>I’ll be having conversations with people joining the call about what I could offer their business. If you’re curious, let’s have a no-obligation conversation.</p>
+      <Button asChild className="pmf-enroll-button"><a href={PMF_PROGRAM.elite.conversationUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('elite_conversation', { source: 'pmf' })}>Interview me<ArrowUpRight size={19} /></a></Button>
+      <p className="pmf-membership-small">Only {PMF_PROGRAM.elite.places} one-on-one places.</p>
+    </section>
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
   </div>;
 }
