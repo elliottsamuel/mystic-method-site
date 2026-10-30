@@ -117,9 +117,9 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       const sparkCount = 34;
       const sparkPositions = new Float32Array(sparkCount * 3);
       const sparkAttribute = new THREE.BufferAttribute(sparkPositions, 3);
-      const sparkGeometry = new THREE.BufferGeometry();
+      sparkGeometry = new THREE.BufferGeometry();
       sparkGeometry.setAttribute('position', sparkAttribute);
-      const sparkMaterial = new THREE.PointsMaterial({ color: tokenColor('--pmf-fire', element), size: 3.4, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
+      sparkMaterial = new THREE.PointsMaterial({ color: tokenColor('--pmf-fire', element), size: 3.4, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false });
       const sparkPoints = new THREE.Points(sparkGeometry, sparkMaterial);
       sparkPoints.frustumCulled = false;
       scene.add(sparkPoints);
@@ -197,8 +197,8 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       cancelAnimationFrame(frame);
       observer.disconnect();
       worlds.forEach(({ letters }) => letters.forEach(({ mesh }) => { mesh.geometry.dispose(); mesh.material.forEach(m => m.dispose()); }));
-      sparkGeometry.dispose();
-      sparkMaterial.dispose();
+      sparkGeometry?.dispose();
+      sparkMaterial?.dispose();
       renderer.dispose();
       renderer.domElement.remove();
     };
