@@ -2,7 +2,6 @@ import { createFileRoute, Link, ClientOnly } from '@tanstack/react-router';
 import { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowDown } from 'lucide-react';
 import lake from '@/assets/pmf-lake.jpg';
-import lakeLoop from '@/assets/pmf/lake-loop.mp4.asset.json';
 import office from '@/assets/pmf-river-office.jpg';
 import match from '@/assets/pmf/v2-rough-match.png';
 import flame from '@/assets/pmf/v2-flame.png';
@@ -30,10 +29,12 @@ function PmfPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
-  const [ready, setReady] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const [videoReady, setVideoReady] = useState(false);
   const [reduced, setReduced] = useState(false);
   const loaded = usePmfPreload();
-  const onReady = useCallback(() => setReady(true), []);
+  const ready = sceneReady && (reduced || videoReady);
+  const onReady = useCallback(() => setSceneReady(true), []);
   useEffect(() => {
     if (ready) return;
     const previous = document.body.style.overflow;
@@ -76,7 +77,7 @@ function PmfPage() {
   return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span><span className="pmf-load-percent">{loaded.percent}%</span><progress value={loaded.percent} max={100} aria-label="Page loading" />{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
     <div ref={stageRef} className="pmf-stage">
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
-      {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" aria-hidden="true" />}
+      {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
       <PmfNightWater reduced={reduced} />
       <img className="pmf-world pmf-office" src={office} width={1536} height={1024} alt="A surreal concrete office standing in a rushing river, with a chrome table and an architectural model." />
       <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">An inquiry into business<br />01 / 02</span></header>
