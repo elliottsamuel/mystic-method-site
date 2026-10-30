@@ -62,6 +62,7 @@ function PmfPage() {
     preference.addEventListener('change', updatePreference);
     let frame = 0;
     let duration = 1;
+    const endHold = .81; // the final frame holds for the last ~19% of scroll before the marketing section arrives
     const measure = () => { duration = Math.max(1, (pageRef.current?.offsetHeight ?? 1) - (stageRef.current?.offsetHeight ?? 0)); };
     const observer = new ResizeObserver(measure);
     if (pageRef.current) observer.observe(pageRef.current);
@@ -70,7 +71,7 @@ function PmfPage() {
       const page = pageRef.current;
       const stage = stageRef.current;
       if (page && stage) {
-        const timeline = pmfV2Timeline(-page.getBoundingClientRect().top / duration);
+        const timeline = pmfV2Timeline(Math.min(1, -page.getBoundingClientRect().top / duration / endHold));
         progress.current = timeline.progress;
         stage.style.setProperty('--pmf-turn', String(timeline.turn));
         stage.style.setProperty('--pmf-river', String(timeline.river));
