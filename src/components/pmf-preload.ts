@@ -31,11 +31,14 @@ export function usePmfPreload(finished = false) {
   finishedRef.current = finished;
   useEffect(() => {
     let frame = 0;
-    let value = pmfLoadRamp(performance.now());
+    const loader = document.querySelector('.pmf-loader');
+    const startupValue = loader ? Number.parseFloat(getComputedStyle(loader).getPropertyValue('--pmf-load-n')) : NaN;
+    const start = performance.now();
+    let value = Number.isFinite(startupValue) ? startupValue : 0;
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(100, now - last); last = now;
-      value = advancePmfLoad(value, target.current, now, dt, finishedRef.current);
+      value = advancePmfLoad(value, target.current, now - start + value / 20 * 1400, dt, finishedRef.current);
       setShown(value);
       if (value < 100) frame = requestAnimationFrame(tick);
     };
