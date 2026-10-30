@@ -43,6 +43,13 @@
       "when": 1793059460989,
       "tag": "0005_membership_votes",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1793341792622,
+      "tag": "0006_pmf_session_time_requests",
+      "breakpoints": true
     }
   ]
 }

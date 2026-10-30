@@ -1,14 +1,14 @@
 export const PMF_PROGRAM = {
-  title: 'Purpose, Movement, Fire',
+  title: 'Purpose, Motion, Fire',
   tentative: true,
-  calls: { hour: 10, minute: 0, frequency: 'daily', sameMaterialWithinWeek: true, multipleDaysAllowed: true },
+  calls: { hour: 10, minute: 0, timeZone: 'America/Los_Angeles', flexibleTimes: true, frequency: 'daily', sameMaterialWithinWeek: true, multipleDaysAllowed: true },
   elite: { places: 5, conversationUrl: 'https://form.jotform.com/252987984518075' },
   weeks: [
-    { step: 1, date: '2026-11-16', title: 'Clarify your purpose.', energy: 'Before you find your market, find your reason. Get clear on what you want to create, why it matters, and the kind of success you actually want to live with.', mechanics: ['Define the problem you want to solve—and why it matters to someone else.', 'Explore your ideal customer: their world, unmet needs, and what they are trying to change.', 'Draft a purpose-led value proposition: a useful promise, not just a clever pitch.'] },
-    { step: 2, date: '2026-11-23', title: 'Notice how you’re moving.', energy: 'Take a curious look at your habits, assumptions, and momentum. What is carrying you forward? What is keeping you busy without bringing you closer?', mechanics: ['Map your current customer journey, from first encounter to lasting value.', 'Separate evidence from assumptions about your audience, offer, and channels.', 'Spot friction and choose the questions worth testing before you do more.'] },
-    { step: 3, date: '2026-11-30', title: 'Find your fire.', energy: 'Reconnect with the work that gives you energy instead of only taking it. Find the spark that makes showing up feel natural—and gives other people something real to respond to.', mechanics: ['Clarify what makes your offer meaningfully different.', 'Explore the role your brand plays in your customer’s life: practical, emotional, and social.', 'Shape a message that connects your genuine enthusiasm with a real customer need.'] },
-    { step: 4, date: '2026-12-07', title: 'Move in a new way.', energy: 'You don’t need a more elaborate version of the same plan. Try a different approach. Make something small, put it into the world, and let what happens teach you.', mechanics: ['Build a simple prototype of your offer, experience, or message.', 'Design small experiments and customer conversations that test your biggest assumptions.', 'Use feedback to refine your offer, not just defend the first idea.'] },
-    { step: 5, date: '2026-12-14', title: 'Be yourself.', energy: 'Remember what it feels like to stop performing and start connecting. Meet the people who resonate with what only you can bring—and build a way forward that still feels like you.', mechanics: ['Look for signals of fit: people choosing, using, returning, and recommending.', 'Refine your positioning around the people who respond most deeply.', 'Choose a sustainable next step, with measures that tell you whether value is really landing.'] },
+    { step: 1, date: '2026-11-16', title: 'Clarify your destination.', energy: 'Define your ideal customer for your next stage of growth—and what you would most enjoy offering them.', skills: 'Branding and marketing.' },
+    { step: 2, date: '2026-11-23', title: 'Visualize the path.', energy: 'Explore creative avenues for reaching your goals and developing what comes next.', skills: 'Design and product development.' },
+    { step: 3, date: '2026-11-30', title: 'Feel the transformation.', energy: 'Identify the deeper transformation your work offers the people you serve.', skills: 'Customer research and user experience design.' },
+    { step: 4, date: '2026-12-07', title: 'Follow your strategy.', energy: 'Find a path to greater impact that flows naturally—and focus on the moves that matter most.', skills: 'Planning and prioritization.' },
+    { step: 5, date: '2026-12-14', title: 'Be yourself.', energy: 'Discover how natural your next level of success can feel when you’re aligned with the people you’re here to serve.', skills: null },
   ],
 } as const;
 export const MEMBERSHIP_SUBSCRIBE_URL = 'https://midlifemystic.substack.com/subscribe';

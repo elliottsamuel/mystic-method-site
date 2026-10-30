@@ -19,9 +19,9 @@ export const PMF_STAR_POLE = { x: 423, y: 173 };
 export function pmfStarGeometry(x: number, y: number, progress: number) {
   const radius = Math.hypot(x - PMF_STAR_POLE.x, y - PMF_STAR_POLE.y);
   const angle = Math.atan2(y - PMF_STAR_POLE.y, x - PMF_STAR_POLE.x)
-    - pmfStarFrame(progress) / (PMF_STAR_FRAMES - 1) * .9;
+    + pmfStarFrame(progress) / (PMF_STAR_FRAMES - 1) * .9;
   const travelled = Math.max(0, (pmfStarFrame(progress) - pmfStarFrame(.38)) / (PMF_STAR_FRAMES - 1) * .9);
-  return { radius, angle, tailAngle: angle + Math.min(travelled, pmfStarTrail(progress) * .24) };
+  return { radius, angle, tailAngle: angle - Math.min(travelled, pmfStarTrail(progress) * .24) };
 }
 
 export function pmfStarPointOpacity(progress: number) {

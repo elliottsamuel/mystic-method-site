@@ -140,6 +140,30 @@ export type Database = {
         }
         Relationships: []
       }
+      pmf_session_time_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          preferred_time: string
+          time_zone: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          preferred_time: string
+          time_zone: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          preferred_time?: string
+          time_zone?: string
+        }
+        Relationships: []
+      }
       show_contestant_applications: {
         Row: {
           challenge: string
