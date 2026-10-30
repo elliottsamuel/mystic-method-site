@@ -75,10 +75,20 @@ export default function PmfNightWater({ reduced }: { reduced: boolean }) {
         if (following?.complete && following.naturalWidth && next !== base) paint(following, next, current - base);
       }
       starsCtx.globalAlpha = 1;
+      // Polaris itself: a soft bright point that never moves while others wheel.
+      const px = dx + POLE_X * scale, py = dy + POLE_Y * scale;
+      starsCtx.fillStyle = 'rgba(255,255,255,.28)';
+      starsCtx.beginPath();
+      starsCtx.arc(px, py, 3.2, 0, Math.PI * 2);
+      starsCtx.fill();
+      starsCtx.fillStyle = 'rgba(255,255,255,.95)';
+      starsCtx.beginPath();
+      starsCtx.arc(px, py, 1.4, 0, Math.PI * 2);
+      starsCtx.fill();
       // Keep the Polaris ring glued to the actual pole through cover-fit crops.
       if (stage) {
-        (stage as HTMLElement).style.setProperty('--pmf-pole-x', `${dx + POLE_X * scale}px`);
-        (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${dy + POLE_Y * scale}px`);
+        (stage as HTMLElement).style.setProperty('--pmf-pole-x', `${px}px`);
+        (stage as HTMLElement).style.setProperty('--pmf-pole-y', `${py}px`);
       }
     };
     const step = () => {
