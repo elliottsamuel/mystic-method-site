@@ -40,14 +40,14 @@ function PmfPage() {
   const [sceneReady, setSceneReady] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [reduced, setReduced] = useState(false);
-  const loaded = usePmfPreload();
   const [ready, setReady] = useState(false);
   const assetsReady = sceneReady && (reduced || videoReady);
+  const loaded = usePmfPreload(assetsReady);
   useEffect(() => {
-    if (!assetsReady) return;
+    if (!loaded.done) return;
     const timer = window.setTimeout(() => setReady(true), 180);
     return () => window.clearTimeout(timer);
-  }, [assetsReady]);
+  }, [loaded.done]);
   const onReady = useCallback(() => setSceneReady(true), []);
   useEffect(() => {
     if (ready) return;
@@ -91,7 +91,7 @@ function PmfPage() {
     return () => { cancelAnimationFrame(frame); observer.disconnect(); preference.removeEventListener('change', updatePreference); };
   }, []);
 
-  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span><span className="pmf-load-percent">{assetsReady ? 100 : loaded.percent}%</span><progress value={assetsReady ? 100 : loaded.percent} max={100} aria-label="Page loading" />{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
+  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span>{loaded.shown < 0 ? <><span className="pmf-load-percent pmf-load-pre" /><span className="pmf-load-bar pmf-load-pre" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100}><span /></span></> : <><span className="pmf-load-percent">{loaded.shown}%</span><span className="pmf-load-bar" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={loaded.shown}><span style={{ transform: `scaleX(${loaded.shown / 100})` }} /></span></>}{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
     <div ref={stageRef} className="pmf-stage">
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
       {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
