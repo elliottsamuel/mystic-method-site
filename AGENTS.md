@@ -48,4 +48,4 @@
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
-- Isolate /pmf CSS and lazy Three.js; one reversible scroll timeline drives worlds and letters, with readable fallback and reduced motion. A looping lake video sits over the still lake image (skipped for reduced motion).
+- Isolate PMF editions: /pmf is current V2, /pmf-v1 has frozen scene/timeline/scoped snapshot CSS, and /pmf-history links both and home. One pure scroll timeline drives V2 match, words, night and office, with a native day-water loop, canvas night ripples, a photographed match/flame and readable reduced-motion fallback; isolate snapshots so future edits cannot alter V1.
