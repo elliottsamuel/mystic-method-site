@@ -285,6 +285,8 @@
 .pmf-free-session { background: var(--pmf-yellow); }
 .pmf-free-session h2 { margin-top: 0; }
 .pmf-free-date { font-size: 20px; font-weight: 600; margin-bottom: 28px; }
+.pmf-free-subtitle { font-size: 24px; margin-bottom: 20px; }
+.pmf-free-confirmation audio { display: block; width: 100%; margin: 24px 0; }
 .pmf-free-form { max-width: 760px; }
 .pmf-free-form label { display: block; font-size: 13px; margin-bottom: 10px; }
 .pmf-free-form > div { display: flex; gap: 12px; }
