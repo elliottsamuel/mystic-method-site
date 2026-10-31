@@ -9,10 +9,10 @@ import strategy from '@/assets/pmf/cutout-strategy.png';
 import yourself from '@/assets/pmf/cutout-yourself.png';
 
 const steps = [
-  { title: 'Clarify Your Destination', skill: "clarifying where you are and where you're going.", body: "Name exactly what you're building toward and what has to change to get there. With the destination clear, every decision gets easier.", image: destination, alt: 'An enormous red pencil draws a doorway to a future garden city above a turquoise sea.' },
+  { title: 'Clarify Your Destination', skill: "clarifying where you are and where you're going.", body: "Name exactly what you're building toward and what has to change to get there. With the destination clear, every decision gets easier.", image: destination, alt: 'A giant red pencil beside a doorway into a garden city, with a tiny architect.' },
   { title: 'Chart the Course', skill: 'tapping universal resourcefulness.', body: 'See the many paths to your goal, and the people and resources ready to help. Nothing big gets built alone.', image: course, alt: 'A handmade world of floating islands, where people build colorful ribbon bridges together.' },
-  { title: 'Feel the Transformation', skill: 'identifying the deeper transformation.', body: "Get past what you're making to the real change it creates, for you and the people you serve. That change is what people actually buy.", image: transformation, alt: 'A luminous glass butterfly emerges from a giant cocoon, reflected in a tranquil pool.' },
-  { title: 'Follow Your Strategy', skill: 'acting intuitively.', body: 'Move toward big goals with your intuition leading. The work gets lighter, and your timing gets sharper.', image: strategy, alt: 'A woodblock-print sailboat follows an emerald river through mountains shaped like a sleeping fox.' },
+  { title: 'Feel the Transformation', skill: 'identifying the deeper transformation.', body: "Get past what you're making to the real change it creates, for you and the people you serve. That change is what people actually buy.", image: transformation, alt: 'A coral glass butterfly emerging from a broken turquoise cocoon.' },
+  { title: 'Follow Your Strategy', skill: 'acting intuitively.', body: 'Move toward big goals with your intuition leading. The work gets lighter, and your timing gets sharper.', image: strategy, alt: 'A woodblock-print river and sailboat winding through the silhouette of a fox.' },
   { title: 'Be Yourself', skill: 'following your bliss.', body: 'Build your next chapter around what lights you up. Enjoying the work is what makes it last.', image: yourself, alt: 'A barefoot dancer in a pink suit celebrates on a giant sunflower stage surrounded by musical flowers.' },
 ];
 

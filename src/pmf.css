@@ -401,7 +401,7 @@
 .pmf-step-sheet[data-step='2'] .pmf-step-composition { grid-template-columns: 1fr 1.2fr 1fr; grid-template-areas: 'title title title' 'skill art lead' 'resolution art lead' 'action action action'; }
 .pmf-step-sheet[data-step='2'] h2 { font-family: var(--font-display); text-align: center; }
 .pmf-step-sheet[data-step='2'] .pmf-step-index { display: inline; }
-.pmf-step-sheet[data-step='2'] .pmf-step-resolution { color: var(--pmf-cyan); }
+.pmf-step-sheet[data-step='2'] .pmf-step-resolution { color: color-mix(in oklab, var(--pmf-cyan) 65%, var(--pmf-editorial-ink)); }
 .pmf-step-sheet[data-step='3'] .pmf-step-composition { grid-template-areas: 'title title' 'lead art' 'skill art' 'resolution resolution' 'action action'; }
 .pmf-step-sheet[data-step='3'] h2 { font-family: var(--font-display); font-weight: 500; }
 .pmf-step-sheet[data-step='3'] .pmf-step-cutout { transform: rotate(-7deg); }
@@ -411,7 +411,7 @@
 .pmf-step-sheet[data-step='4'] .pmf-step-resolution { font-family: var(--font-hand); font-size: 34px; transform: rotate(-3deg); }
 .pmf-step-sheet[data-step='5'] .pmf-step-composition { grid-template-areas: 'title skill' 'art lead' 'art resolution' 'action action'; }
 .pmf-step-sheet[data-step='5'] h2 { font-family: var(--font-hand); font-size: 64px; transform: rotate(-4deg); }
-.pmf-step-sheet[data-step='5'] .pmf-step-resolution { color: var(--brand-pink); font-size: 36px; }
+.pmf-step-sheet[data-step='5'] .pmf-step-resolution { color: color-mix(in oklab, var(--brand-pink) 75%, var(--pmf-editorial-ink)); font-size: 36px; }
 .pmf-step-sheet > button { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); width: 34px; height: 34px; display: grid; place-items: center; opacity: 1; border-radius: 50%; }
 .pmf-dialog .pmf-enroll-button { width: 100%; }
 .pmf-modules-dialog { width: min(900px, calc(100% - 48px)); max-width: 900px; }
