@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
+import { PMF_SKILL_DETAILS } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
 import destination from '@/assets/pmf/cutout-destination.png';
 import course from '@/assets/pmf/cutout-course.png';
@@ -23,9 +24,9 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
   return <Sheet open={step !== null} onOpenChange={open => { if (!open) onClose(); }}>
     <SheetContent side="bottom" className={`pmf-info-sheet${detail ? ' pmf-step-sheet' : ''}`} data-step={detail ? step : undefined} onOpenAutoFocus={event => event.preventDefault()}>
       {detail ? <div className="pmf-step-composition">
+        <figure className="pmf-step-cutout"><img src={detail.image} alt={detail.alt} width={1024} height={1024} /></figure>
         <SheetTitle className="pmf-step-heading"><span className="pmf-step-index">{String(step).padStart(2, '0')} · </span>{detail.title}</SheetTitle>
         <SheetDescription className="pmf-step-skill"><strong>The skill:</strong> {detail.skill}</SheetDescription>
-        <figure className="pmf-step-cutout"><img src={detail.image} alt={detail.alt} width={1024} height={1024} loading="lazy" /></figure>
         <p className="pmf-step-lead">{sentences[0]}</p>
         <p className="pmf-step-resolution">{sentences.slice(1).join(' ')}</p>
         <div className="pmf-step-action">{experience}</div>
@@ -34,6 +35,20 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
         <SheetDescription>A new approach to life and business.</SheetDescription>
         <p>The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.</p>
         {experience}
+      </div>}
+    </SheetContent>
+  </Sheet>;
+}
+
+export function PmfSkillSheet({ skill, onClose }: { skill: string | null; onClose: () => void }) {
+  const detail = skill ? PMF_SKILL_DETAILS[skill] : undefined;
+  return <Sheet open={skill !== null} onOpenChange={open => { if (!open) onClose(); }}>
+    <SheetContent side="bottom" className="pmf-info-sheet pmf-skill-sheet" onOpenAutoFocus={event => event.preventDefault()}>
+      {detail && <div className="pmf-info-sheet-inner">
+        <SheetTitle>{skill}.</SheetTitle>
+        <SheetDescription className="sr-only">What {skill} is and why it helps.</SheetDescription>
+        <p className="pmf-dialog-subhead">{detail.blurb}</p>
+        <p>{detail.why}</p>
       </div>}
     </SheetContent>
   </Sheet>;

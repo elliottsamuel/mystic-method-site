@@ -9,6 +9,11 @@ import lakeWebm from '@/assets/pmf/v2-lake-loop.webm.asset.json';
 import block from '@/assets/pmf/block.typeface.json?url';
 import technical from '@/assets/pmf/technical.typeface.json?url';
 import starlessNight from '@/assets/pmf/v2-starless-night.jpg';
+import cutoutDestination from '@/assets/pmf/cutout-destination.png';
+import cutoutCourse from '@/assets/pmf/cutout-course.png';
+import cutoutTransformation from '@/assets/pmf/cutout-transformation.png';
+import cutoutStrategy from '@/assets/pmf/cutout-strategy.png';
+import cutoutYourself from '@/assets/pmf/cutout-yourself.png';
 import { advancePmfLoad } from '@/lib/pmf-load-progress';
 
 // Continue the pre-hydration ramp, then combine measured bytes with gentle
@@ -40,7 +45,7 @@ export function usePmfPreload(finished = false) {
   useEffect(() => {
     const controller = new AbortController();
     const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
-    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight];
+    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight, cutoutDestination, cutoutCourse, cutoutTransformation, cutoutStrategy, cutoutYourself];
     const counts = urls.map(() => 0);
     const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
@@ -76,7 +81,7 @@ export function usePmfPreload(finished = false) {
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
       if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
-      if (index < 5 || url === starlessNight) { const image = new Image(); image.src = url; await image.decode(); }
+      if (url !== clip.url && url !== block && url !== technical) { const image = new Image(); image.src = url; await image.decode(); }
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
