@@ -323,7 +323,7 @@
 .pmf-skill-pills { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0; }
 .pmf-inviting-weeks li:nth-child(1) { --pmf-skill-accent: var(--pmf-coral); }
 .pmf-inviting-weeks li:nth-child(2) { --pmf-skill-accent: var(--pmf-cyan); }
-.pmf-inviting-weeks li:nth-child(3) { --pmf-skill-accent: oklch(.62 .16 145); }
+.pmf-inviting-weeks li:nth-child(3) { --pmf-skill-accent: var(--pmf-skill-green); }
 .pmf-inviting-weeks li:nth-child(4) { --pmf-skill-accent: var(--pmf-v2-motion); }
 .pmf-inviting-weeks li:nth-child(5) { --pmf-skill-accent: var(--pmf-fire); }
 .pmf-skill-pill { display: inline-block; padding: 6px 15px; border: 1px solid color-mix(in oklab, var(--pmf-skill-accent, var(--pmf-editorial-muted)) 55%, var(--pmf-editorial-paper)); border-radius: 999px; background: color-mix(in oklab, var(--pmf-skill-accent, var(--pmf-editorial-muted)) 12%, var(--pmf-editorial-paper)); color: color-mix(in oklab, var(--pmf-skill-accent, var(--pmf-editorial-ink)) 78%, var(--pmf-editorial-ink)); font-size: 15px; line-height: 1.3; font-weight: 600; white-space: nowrap; }
@@ -350,4 +350,80 @@
   .pmf-skill-pill { font-size: 13px; padding: 5px 13px; }
   .pmf-time-fields { grid-template-columns: 1fr; }
   .pmf-time-form > .pmf-enroll-button { width: 100%; }
+}
+
+/* Independent reading hold: the cinematic timeline remains unchanged. */
+.pmf-program-hold { height: 300svh; }
+.pmf-program-hold .pmf-simple-program { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding-block: 64px; }
+.pmf-simple-program h2 { line-height: 1.15; }
+.pmf-simple-program h2 .pmf-title-purpose { display: inline-block; color: var(--pmf-editorial-ink); transform-origin: 45% 100%; animation: pmf-title-puff 4.8s ease-in-out infinite; }
+.pmf-title-motion { display: inline-block; color: var(--pmf-cyan); animation: pmf-title-drift 6s ease-in-out infinite; }
+.pmf-title-motion > span { display: inline-block; animation: pmf-title-vibrate .32s ease-in-out infinite; }
+.pmf-title-fire { position: relative; display: inline-block; color: var(--pmf-coral); }
+.pmf-word-flames { position: absolute; bottom: 77%; left: 0; width: 76%; height: .34em; pointer-events: none; }
+.pmf-word-flames i { position: absolute; bottom: 0; width: 12%; height: 70%; background: currentColor; border-radius: 75% 0 70% 30%; transform: rotate(-18deg); transform-origin: center bottom; animation: pmf-solid-flame 1.6s ease-in-out infinite alternate; }
+.pmf-word-flames i:nth-child(1) { left: 4%; height: 85%; }
+.pmf-word-flames i:nth-child(2) { left: 20%; height: 60%; animation-delay: -.8s; }
+.pmf-word-flames i:nth-child(3) { left: 35%; height: 100%; animation-delay: -.4s; }
+.pmf-word-flames i:nth-child(4) { left: 51%; height: 55%; animation-delay: -1.2s; }
+.pmf-word-flames i:nth-child(5) { left: 66%; height: 85%; animation-delay: -.6s; }
+.pmf-word-flames i:nth-child(6) { left: 81%; height: 60%; animation-delay: -1s; }
+.pmf-program-hold:not(.pmf-intro-visible) .pmf-title-purpose,
+.pmf-program-hold:not(.pmf-intro-visible) .pmf-title-motion,
+.pmf-program-hold:not(.pmf-intro-visible) .pmf-title-motion > span,
+.pmf-program-hold:not(.pmf-intro-visible) .pmf-word-flames i { animation-play-state: paused; }
+@keyframes pmf-title-puff { 0%, 50%, 100% { transform: scale(1); } 25% { transform: scale(1.035, 1.085); } }
+@keyframes pmf-title-drift { 0%, 100% { transform: translate(0,0); } 35% { transform: translate(4px,-3px); } 70% { transform: translate(-3px,2px); } }
+@keyframes pmf-title-vibrate { 0%, 100% { transform: translate(0,0); } 25% { transform: translate(.5px,-.5px); } 75% { transform: translate(-.5px,.5px); } }
+@keyframes pmf-solid-flame { from { transform: rotate(-18deg) scaleY(.7); } to { transform: rotate(12deg) scaleY(1.15); } }
+.pmf-method-pill { display: inline-block; width: fit-content; max-width: 100%; border: 1px solid var(--brand-pink); border-radius: 999px; padding: 7px 15px; font-size: 13px; line-height: 1.5; color: var(--pmf-editorial-ink); margin: 0; }
+.pmf-method-pill a { color: inherit; text-underline-offset: 3px; }
+.pmf-inviting-weeks .pmf-method-pill { margin-bottom: 18px; }
+.pmf-module-num { background: color-mix(in oklab, var(--pmf-skill-accent) 24%, var(--pmf-editorial-paper)); border-color: var(--pmf-skill-accent); }
+.pmf-module-dates, .pmf-week-price { letter-spacing: 0; }
+.pmf-select-button { background: transparent; color: var(--pmf-editorial-ink); }
+.pmf-select-button:hover { background: var(--pmf-yellow); }
+.pmf-time-button { background: var(--brand-pink); border-color: var(--brand-pink); color: var(--pmf-light); }
+.pmf-membership-band .pmf-membership-subhead { font-size: 25px; margin-top: -20px; max-width: 800px; }
+.pmf-dialog { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); border-color: var(--pmf-editorial-line); font-family: var(--font-sans); display: block; max-height: 90svh; overflow-y: auto; padding: 48px 36px 36px; }
+.pmf-dialog h2 { font: 600 32px/1.2 var(--font-sans); margin-bottom: 20px; padding-right: 20px; letter-spacing: 0; }
+.pmf-dialog p { font-size: 17px; line-height: 1.65; margin: 0 0 22px; color: inherit; }
+.pmf-dialog p.pmf-dialog-subhead { font-size: 24px; }
+.pmf-membership-dialog { width: min(680px, calc(100% - 32px)); max-width: 680px; }
+.pmf-dialog .pmf-enroll-button { width: 100%; }
+.pmf-modules-dialog { width: min(900px, calc(100% - 48px)); max-width: 900px; }
+.pmf-module-choices { margin-top: 28px; }
+.pmf-module-choice { display: flex; gap: 18px; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--pmf-editorial-line); cursor: pointer; }
+.pmf-module-choice input { width: 22px; height: 22px; flex: none; accent-color: var(--brand-pink); }
+.pmf-module-choice > span:first-of-type { flex: 1; }
+.pmf-module-choice strong { font-size: 22px; }
+.pmf-module-choice small { display: block; font-size: 13px; margin-top: 5px; color: var(--pmf-editorial-muted); }
+.pmf-selection-total { display: flex; justify-content: space-between; align-items: baseline; padding: 28px 0; font-size: 22px; }
+.pmf-selection-total strong { font-size: 32px; }
+.pmf-selector-membership { border-top: 1px solid var(--pmf-editorial-line); margin-top: 30px; padding-top: 24px; }
+.pmf-membership-alternative { padding: 0; height: auto; white-space: normal; text-align: left; font-size: 18px; line-height: 1.5; color: var(--pmf-editorial-ink); justify-content: space-between; width: 100%; margin-bottom: 20px; }
+.pmf-cart-notice { background: var(--pmf-yellow); padding: 18px; margin-top: 18px !important; }
+.pmf-time-dialog { inset: 0; width: 100%; height: 100dvh; max-height: none; max-width: none; transform: none; border-radius: 0; display: flex; align-items: center; }
+.pmf-dialog-inner { width: 100%; max-width: 700px; margin: auto; }
+.pmf-time-dialog .pmf-time-request { padding-bottom: 0; border: 0; }
+.pmf-time-form select { width: 100%; min-width: 0; height: 54px; border: 1px solid var(--pmf-editorial-line); border-radius: 4px; padding: 0 12px; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font: 16px var(--font-sans); }
+.pmf-time-form select:focus-visible { outline: 2px solid var(--brand-pink); outline-offset: 2px; }
+.pmf-hour-selects { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.pmf-time-form .pmf-time-email-note { font-size: 13px; line-height: 1.6; margin-top: 12px; }
+@media (max-width: 600px) {
+  .pmf-program-hold .pmf-simple-program { padding: 48px 24px; }
+  .pmf-simple-program h2 { font-size: 54px; margin-top: 0; }
+  .pmf-method-pill { font-size: 11px; padding: 6px 12px; }
+  .pmf-dialog { padding: 54px 24px 30px; }
+  .pmf-dialog h2 { font-size: 27px; }
+  .pmf-modules-dialog { width: 100%; height: 100dvh; max-height: none; inset: 0; transform: none; border-radius: 0; }
+  .pmf-module-choice { gap: 12px; padding: 18px 0; }
+  .pmf-module-choice strong { font-size: 19px; }
+  .pmf-membership-band .pmf-membership-subhead { font-size: 22px; margin-top: -12px; }
+  .pmf-time-dialog { align-items: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pmf-title-purpose, .pmf-title-motion, .pmf-title-motion > span, .pmf-word-flames i { animation: none !important; }
+  .pmf-program-hold { height: auto; }
+  .pmf-program-hold .pmf-simple-program { position: relative; min-height: 100svh; }
 }
