@@ -37,6 +37,7 @@ function PmfPage() {
   const pageRef = useRef<HTMLDivElement>(null);
   const stageRef = useRef<HTMLDivElement>(null);
   const progress = useRef(0);
+  const officeSpread = useRef(0);
   const [sceneReady, setSceneReady] = useState(false);
   const [videoReady, setVideoReady] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -71,7 +72,9 @@ function PmfPage() {
       const page = pageRef.current;
       const stage = stageRef.current;
       if (page && stage) {
-        const timeline = pmfV2Timeline(Math.min(1, -page.getBoundingClientRect().top / duration / endHold));
+        const rawProgress = -page.getBoundingClientRect().top / duration;
+        const timeline = pmfV2Timeline(Math.min(1, rawProgress / endHold));
+        officeSpread.current = Math.min(1, Math.max(0, (rawProgress - .74) / (1 + stage.offsetHeight / duration - .74)));
         progress.current = timeline.progress;
         stage.style.setProperty('--pmf-turn', String(timeline.turn));
         stage.style.setProperty('--pmf-river', String(timeline.river));
@@ -102,7 +105,7 @@ function PmfPage() {
       <header className="pmf-top"><Link to="/">The Mystic Method</Link><span className="pmf-edition">Duality in business<br /><span data-pmf-edition>01 / 02</span></span></header>
       <div className="pmf-match-field" aria-hidden="true"><div className="pmf-match"><img src={match} className="pmf-match-image" width={115} height={1460} alt="" /><div className="pmf-flame"><img src={flame} width={262} height={1053} alt="" /><img src={flame} width={262} height={1053} alt="" /></div></div></div>
       <div className="pmf-fallback"><h1>Purpose<br />Motion<br />Fire</h1><h2>Product<br />market<br />fit.</h2></div>
-      <ClientOnly fallback={null}><Suspense fallback={null}>{loaded.complete && <PmfScene progress={progress} reduced={reduced} onReady={onReady} />}</Suspense></ClientOnly>
+      <ClientOnly fallback={null}><Suspense fallback={null}>{loaded.complete && <PmfScene progress={progress} officeSpread={officeSpread} reduced={reduced} onReady={onReady} />}</Suspense></ClientOnly>
       <div className="pmf-drafting" aria-hidden="true"><span>FIG. 02 — PRODUCT / MARKET / FIT</span></div>
       <div className="pmf-bottom">
         <div className="pmf-copy">

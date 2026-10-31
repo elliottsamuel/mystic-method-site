@@ -50,7 +50,7 @@ describe('PMF membership program', () => {
       ['Creativity', 'Product development'],
       ['Customer research', 'UX design'],
       ['Planning', 'Prioritization'],
-      ['Joy'],
+      ['Joy', 'Assertiveness'],
     ]);
     expect(PMF_PROGRAM.weeks.every(w => w.skills && !w.skills.some(s => s.includes('&')))).toBe(true);
   });

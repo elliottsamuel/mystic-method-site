@@ -6,7 +6,7 @@ import fontUrl from '@/assets/pmf/block.typeface.json?url';
 import technicalFontUrl from '@/assets/pmf/technical.typeface.json?url';
 import { pmfV2Timeline } from '@/lib/pmf-v2-timeline';
 
-type Props = { progress: React.RefObject<number>; reduced: boolean; onReady: () => void };
+type Props = { progress: React.RefObject<number>; officeSpread: React.RefObject<number>; reduced: boolean; onReady: () => void };
 
 function smoothStep(a: number, b: number, x: number) {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
@@ -24,7 +24,7 @@ function tokenColor(name: string, root: HTMLElement) {
   return new THREE.Color().setRGB((pixel[0] ?? 0) / 255, (pixel[1] ?? 0) / 255, (pixel[2] ?? 0) / 255, THREE.SRGBColorSpace);
 }
 
-export default function PmfScene({ progress, reduced, onReady }: Props) {
+export default function PmfScene({ progress, officeSpread, reduced, onReady }: Props) {
   const host = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const element = host.current;
@@ -170,7 +170,9 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
             if (world === 1) {
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
               mesh.scale.setScalar(scale);
-              mesh.position.set(x, baseY, 0);
+              const rowLength = row === 2 ? 4 : row === 0 ? 7 : 6;
+              const gap = reduced ? 0 : officeSpread.current * .12 * fit;
+              mesh.position.set(x + (index - (rowLength - 1) / 2) * gap, baseY, 0);
               mesh.rotation.set(0, 0, 0);
               return;
             }
@@ -228,6 +230,6 @@ export default function PmfScene({ progress, reduced, onReady }: Props) {
       renderer.dispose();
       renderer.domElement.remove();
     };
-  }, [progress, reduced, onReady]);
+  }, [progress, officeSpread, reduced, onReady]);
   return <div ref={host} className="pmf-three" aria-hidden="true" />;
 }
