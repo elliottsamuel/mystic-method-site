@@ -2,6 +2,7 @@ import * as React from 'react'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 import { Signature, SignatureFont } from './signature'
+import { NEXT_CALL_LABEL } from '../callprep'
 
 interface Props {
   toward?: string
@@ -14,7 +15,7 @@ interface Props {
 const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://mysticmethod.com' }: Props) => (
   <Html lang="en" dir="ltr">
     <Head><SignatureFont /></Head>
-    <Preview>You did step one. Here’s everything for the free workshop, October 26–30.</Preview>
+    <Preview>You did step one. Your next free call: {NEXT_CALL_LABEL}.</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>THE MYSTIC METHOD</Text>
@@ -24,14 +25,14 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         {feeling ? <Section style={card}><Text style={label}>How it will feel</Text><Text style={answer}>{feeling}</Text></Section> : null}
         {present ? <Section style={card}><Text style={label}>Where you are right now</Text><Text style={answer}>{present}</Text></Section> : null}
         <Hr style={hr} />
-        <Heading as="h2" style={h2}>Join the free Mystic Method workshop</Heading>
-        <Text style={text}>Block out one hour every day, October 26–30, to work toward your goal. You’re going to make more progress than you thought possible in a single week.</Text>
-        <Text style={text}>• It starts with a 50-minute live call on Friday, October 30 at 10:30 a.m. Pacific.<br />• Can’t make it live? You’ll get the replay.<br />• Details about other calls will arrive in your email.<br />• Steps 2–5 will arrive in your inbox every morning.</Text>
+        <Heading as="h2" style={h2}>Join the free Mystic Method call</Heading>
+        <Text style={text}>The Mystic Method is a simple 5-step process for navigating a challenge or moving toward a goal in your life or business. Join Mystic to gain clarity, explore new possibilities, and see a path forward.</Text>
+        <Text style={text}>Our next call is {NEXT_CALL_LABEL}. Can’t make it live? Become a Mystic Method member for access to the replays.</Text>
         <Hr style={hr} />
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>
         <Text style={{ ...text, marginTop: '18px' }}><a href={`${siteUrl}/callprep`} style={{ color: '#ED248E', textDecoration: 'underline' }}>Click here for information about preparing for a Mystic Method session.</a></Text>
-        <Signature lead="See you Friday," />
+        <Signature lead="See you Monday," />
       </Container>
     </Body>
   </Html>
@@ -39,7 +40,7 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
 
 export const template = {
   component: PracticeWelcome,
-  subject: 'You did step one — your Mystic Method workshop details',
+  subject: 'You did step one—your Mystic Method call details',
   displayName: 'Practice welcome',
   previewData: { toward: 'landing five private clients', goal: 'Land five private clients this month.', feeling: 'Confident and free.', present: 'I have two clients and a clear offer.' },
 } satisfies TemplateEntry

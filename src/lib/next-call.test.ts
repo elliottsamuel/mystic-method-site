@@ -3,18 +3,14 @@ import { NEXT_CALL_LABEL } from "./callprep";
 import { NEXT_FREE_CALL, PROGRAM_START_LABEL } from "./practice";
 
 describe("next live call labels", () => {
-  it("all point to Friday, October 30 at 10:30 — never Monday or the old time", () => {
-    expect(NEXT_CALL_LABEL).toContain("Friday, October 30");
-    expect(NEXT_CALL_LABEL).toContain("10:30");
-    expect(NEXT_FREE_CALL).toContain("Friday, Oct 30");
-    expect(NEXT_FREE_CALL).toContain("10:30");
-    expect(PROGRAM_START_LABEL).toContain("Friday, October 30");
+  it("all point to Monday, November 2 at 10 a.m. Pacific", () => {
+    expect(NEXT_CALL_LABEL).toBe("Monday, November 2, 2026 at 10:00 a.m. Pacific Time");
+    expect(NEXT_FREE_CALL).toBe("Monday, Nov 2, 10:00am PT");
+    expect(PROGRAM_START_LABEL).toBe("Monday, November 2");
     for (const label of [NEXT_CALL_LABEL, NEXT_FREE_CALL, PROGRAM_START_LABEL]) {
-      expect(label).not.toContain("Monday");
-      expect(label).not.toContain("Tuesday");
-      expect(label).not.toContain("Wednesday");
-      expect(label).not.toContain("Thursday");
-      expect(label).not.toContain("10:00");
+      expect(label).not.toContain("October 30");
+      expect(label).not.toContain("Oct 30");
+      expect(label).not.toContain("10:30");
     }
   });
 });

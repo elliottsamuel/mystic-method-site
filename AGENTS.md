@@ -49,7 +49,7 @@
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
 - Isolate PMF: /pmf is current; retired V1/history routes are removed. Preload images, video blob, fonts and scene before reveal. One pure scroll timeline synchronizes match, words, ignition and office dissolve; native day water and canvas night ripples preserve motion.
-- Keep PMF editorial holds separate from cinema; retain sheet content through swipe/close/outside-tap exits with isolated fading overlays. Close selection on membership handoff; shared data/totals preserve pricing.
+- Keep PMF holds separate from cinema; use minmax(0, 1fr) module tracks to prevent full-width cards shifting right. Retain sheet content through fading exits. Close selection on membership handoff; share pricing data.
 - Capture PMF time/zone/email privately insert-only, including follow-up email requests; never allow public updates. Trigger captures supplied emails; analytics excludes emails.
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading in a tested helper with estimated creep; bar and number inherit one startup CSS property, adopted on hydration. Reserve 100% for readiness.

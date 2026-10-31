@@ -12,7 +12,7 @@ import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/li
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { sendPracticeWelcome } from "@/lib/practice-email.functions";
 import { confirmationDestination } from "@/lib/practice-journey";
@@ -288,8 +288,8 @@ function PracticePage() {
             <SheetTitle>About the free call</SheetTitle>
             <SheetDescription className="sr-only">Details about the free Mystic Method call.</SheetDescription>
             <ul className="practice-event-facts">
-              <li>Instructions arrive in your inbox every morning.</li>
-              <li>Live call at {PROGRAM_CALL_TIME}. Can’t make it? You’ll get the replay.</li>
+              <li>Explore The Mystic Method, a simple 5-step process for moving toward your goals with greater ease.</li>
+              <li>Our next call is {NEXT_FREE_CALL}. Can’t make it? Members can access the replay.</li>
               <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
               <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
             </ul>

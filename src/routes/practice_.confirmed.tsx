@@ -14,10 +14,10 @@ import { MembershipCard, MembershipInviteLink } from "@/components/membership-ca
 
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
-    { title: "You’re In — The Mystic Method Workshop" },
-    { name: "description", content: "Your spot in the free five-day Mystic Method workshop, October 26–30, is saved." },
-    { property: "og:title", content: "You’re In — The Mystic Method Workshop" },
-    { property: "og:description", content: "Block out an hour a day, October 26–30, and make more progress than you thought possible." },
+    { title: "You’re In—The Mystic Method Live Call" },
+    { name: "description", content: `Your place in the next free Mystic Method call is saved: ${NEXT_FREE_CALL}.` },
+    { property: "og:title", content: "You’re In—The Mystic Method Live Call" },
+    { property: "og:description", content: "Explore a new perspective and find your own path forward with The Mystic Method." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
     { name: "robots", content: "noindex" },
@@ -42,11 +42,10 @@ function ConfirmedPage() {
     <main className="practice-main">
       {!ready ? <PracticeLoading label="Preparing your congratulations" /> : <div className="practice-page practice-final">
         <h1>Congratulations. You’re already on your way toward {goal.person ? `the relationship you want with ${goal.person}` : toward}.</h1>
-        <p className="practice-guidance">Naming where you want to go is the first step, and you’ve taken it. During the week of October 26–30, you’re going to make more progress toward {goal.person ? `your goal for your relationship with ${goal.person}` : toward} than you thought possible in a single week.</p>
+        <p className="practice-guidance">Naming where you want to go is the first step, and you’ve taken it. Join Mystic live to gain clarity, discover new possibilities, and find your own path toward {goal.person ? `your goal for your relationship with ${goal.person}` : toward}.</p>
         <section className="practice-event" aria-labelledby="plan-title">
-          <h2 id="plan-title">Block out one hour every day.</h2>
+          <h2 id="plan-title">Make space for a new perspective.</h2>
           <ul className="practice-event-facts">
-            <li>Set aside an hour each day, October 26–30, to work toward your goal.</li>
             <li>Our next call is {NEXT_FREE_CALL}.</li>
             <li>Can’t make it live? <MembershipInviteLink from="confirmed-replays" className="practice-replays-link">Become a Mystic Method member for all the replays.</MembershipInviteLink></li>
           </ul>

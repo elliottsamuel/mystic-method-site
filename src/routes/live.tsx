@@ -18,9 +18,9 @@ export const Route = createFileRoute("/live")({
   }),
   head: () => ({ meta: [
     { title: "Join Mystic Live | The Mystic Method" },
-    { name: "description", content: "Success without pretending. Join a free live call with Mystic on step five of The Mystic Method: be yourself." },
+    { name: "description", content: "Explore The Mystic Method, a 5-step process for moving toward your goals with greater ease. Next free call: Monday, November 2 at 10:00 a.m. Pacific Time." },
     { property: "og:title", content: "Join Mystic Live—The Mystic Method" },
-    { property: "og:description", content: "The path to your goals is the one where you get to be yourself. Join a free live call with Mystic." },
+    { property: "og:description", content: "Join Mystic for a free introduction to The Mystic Method on Monday, November 2 at 10:00 a.m. Pacific Time." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -77,15 +77,15 @@ function LivePage() {
       {status !== "ready" ? <>
         {fromNewsletter ? <>
           <p className="live-eyebrow">A free live call with Mystic</p>
-          <h2>Succeed by<br /><em>being yourself.</em></h2>
-          <p className="live-intro">The path to your goals is the path where you get to be who you are.</p>
-          <p className="live-personal">Step five of The Mystic Method is simple: be yourself. Join me live to explore a life where you don’t have to be inauthentic to be successful.</p>
+          <h2>A new path<br /><em>forward.</em></h2>
+          <p className="live-intro">Move toward what matters to you with greater clarity, imagination, and ease.</p>
+          <p className="live-personal">The Mystic Method is a simple 5-step process for navigating a challenge or moving toward a goal in your life or business. Join me live to explore a new perspective and see what’s possible.</p>
           <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free on Zoom</span></div>
         </> : <>
           <p className="live-eyebrow">A free live call with Mystic</p>
-          <h2>You don’t have to<br /><em>be someone else.</em></h2>
-          <p className="live-intro">What if the way to your goals was simply showing up as yourself?</p>
-          <p className="live-personal">For decades I chased success by being who I thought I had to be. The Mystic Method is how I found my way back to being me.<br />On this call, step five: be yourself.</p>
+          <h2>Your next chapter.<br /><em>A new approach.</em></h2>
+          <p className="live-intro">What if there’s a more natural way to move toward your goals?</p>
+          <p className="live-personal">The Mystic Method brings design thinking and mysticism together in a simple 5-step process for life and business. Join me live to gain clarity, discover new possibilities, and find your own path forward.</p>
           <div className="live-call"><strong>Join me for The Mystic Method.</strong><span>{NEXT_FREE_CALL} · Free</span></div>
         </>}
         <form className="live-form" onSubmit={join} noValidate>
