@@ -3,46 +3,49 @@ import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { supabase } from '@/integrations/supabase/client';
-import { pmfSessionRequestSchema } from '@/lib/pmf-session-request';
+import { pmfSessionRequestSchema, pmfLocalHour, PMF_TIME_ZONES } from '@/lib/pmf-session-request';
 import { optOutIfOwner, track } from '@/lib/track';
 
 export default function PmfSessionRequest() {
   const [email, setEmail] = useState('');
-  const [time, setTime] = useState('');
-  const [zone, setZone] = useState('');
+  const [hour, setHour] = useState('10');
+  const [period, setPeriod] = useState('AM');
+  const [zoneChoice, setZoneChoice] = useState('auto');
+  const [detectedZone, setDetectedZone] = useState('');
   const [saving, setSaving] = useState(false);
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState('');
+  const zone = zoneChoice === 'auto' ? detectedZone : zoneChoice;
   useEffect(() => {
-    setZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    setDetectedZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
     try { setEmail(localStorage.getItem('mm-email') || ''); } catch { /* Optional convenience. */ }
   }, []);
   const submit = async (event: FormEvent) => {
     event.preventDefault();
     if (saving) return;
-    const parsed = pmfSessionRequestSchema.safeParse({ email, preferred_time: time, time_zone: zone });
-    if (!parsed.success) { setError('Please enter your email, preferred time, and time zone.'); return; }
-    setSaving(true); setError(''); optOutIfOwner(parsed.data.email);
+    const parsed = pmfSessionRequestSchema.safeParse({ email: email.trim(), preferred_time: pmfLocalHour(hour, period), time_zone: zone });
+    if (!parsed.success) { setError('Please choose a valid time and time zone, and check your email if provided.'); return; }
+    setSaving(true); setError('');
+    if (parsed.data.email) optOutIfOwner(parsed.data.email);
     try {
       const { error: saveError } = await supabase.from('pmf_session_time_requests').insert(parsed.data);
       if (saveError) throw saveError;
-      try { localStorage.setItem('mm-email', parsed.data.email); } catch { /* Optional convenience. */ }
-      track('signup_completed', { source: 'pmf_session_time_request' });
+      if (parsed.data.email) { try { localStorage.setItem('mm-email', parsed.data.email); } catch { /* Optional convenience. */ } }
+      track('pmf_time_request_saved', { hour: parsed.data.preferred_time, time_zone: parsed.data.time_zone, email_provided: Boolean(parsed.data.email) });
       setSaved(true);
-    } catch { setError('We couldn’t save your request. Please try again.'); }
+    } catch { setError('We couldn’t save your request. Please try again.'); track('pmf_time_request_error'); }
     finally { setSaving(false); }
   };
-  return <section className="pmf-time-request" aria-labelledby="pmf-time-title">
-    <h3 id="pmf-time-title">What time works for you?</h3>
-    {saved ? <p role="status">Your request is saved. You’re in the loop for session times.</p> : <form className="pmf-time-form" onSubmit={submit}>
+  return <section className="pmf-time-request">
+    {saved ? <p role="status">Your request is saved.{email.trim() ? ' We’ll email you if your requested session time is announced.' : ''}</p> : <form className="pmf-time-form" onSubmit={submit}>
       <div className="pmf-time-fields">
-        <div><label htmlFor="pmf-preferred-time">Preferred time</label><Input id="pmf-preferred-time" type="time" value={time} onChange={e => setTime(e.target.value)} required disabled={saving} /></div>
-        <div><label htmlFor="pmf-time-zone">Your time zone</label><Input id="pmf-time-zone" value={zone} placeholder="e.g. Europe/London" onChange={e => setZone(e.target.value)} maxLength={100} required disabled={saving} /></div>
+        <div><label htmlFor="pmf-preferred-hour">Preferred time</label><div className="pmf-hour-selects"><select id="pmf-preferred-hour" value={hour} onChange={e => { setHour(e.target.value); track('pmf_time_hour_change', { hour: e.target.value }); }} disabled={saving}>{Array.from({length:12},(_,i) => <option key={i+1} value={i+1}>{i+1}:00</option>)}</select><select aria-label="AM or PM" value={period} onChange={e => { setPeriod(e.target.value); track('pmf_time_period_change', { period: e.target.value }); }} disabled={saving}><option>AM</option><option>PM</option></select></div></div>
+        <div><label htmlFor="pmf-time-zone">Your time zone</label><select id="pmf-time-zone" value={zoneChoice} onChange={e => { setZoneChoice(e.target.value); track('pmf_time_zone_change', { time_zone: e.target.value === 'auto' ? detectedZone : e.target.value }); }} disabled={saving}><option value="auto">Auto-detect{detectedZone ? ` (${detectedZone.replaceAll('_', ' ')})` : ''}</option>{PMF_TIME_ZONES.map(([value,label]) => <option key={value} value={value}>{label}</option>)}</select></div>
       </div>
-      <label htmlFor="pmf-time-email">Your email</label><Input id="pmf-time-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} maxLength={255} required disabled={saving} />
+      <label htmlFor="pmf-time-email">Your email (optional)</label><Input id="pmf-time-email" type="email" autoComplete="email" placeholder="you@example.com" value={email} onChange={e => setEmail(e.target.value)} maxLength={255} disabled={saving} />
+      <p className="pmf-time-email-note">Add your email and we’ll let you know if your requested session time is announced.</p>
       {error && <p role="alert">{error}</p>}
       <Button className="pmf-enroll-button" type="submit" disabled={saving}>{saving ? <><LoaderCircle size={18} className="animate-spin" />Saving…</> : <>Request a time<ArrowUpRight size={18} /></>}</Button>
-      <p className="pmf-time-consent">Session details and updates from Mystic. Unsubscribe anytime.</p>
     </form>}
   </section>;
 }
