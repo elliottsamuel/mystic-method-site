@@ -81,7 +81,7 @@ export function usePmfPreload(finished = false) {
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
       if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
-      if (url !== clip.url) { const image = new Image(); image.src = url; await image.decode(); }
+      if (url !== clip.url && url !== block && url !== technical) { const image = new Image(); image.src = url; await image.decode(); }
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
