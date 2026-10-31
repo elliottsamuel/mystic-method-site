@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
-import { PmfMethodSheet } from '@/components/pmf-method-sheet';
+import { PmfMethodSheet, PmfSkillSheet } from '@/components/pmf-method-sheet';
 import { PmfMembershipDialog, PmfModuleSelector, type PmfMembershipView } from '@/components/pmf-enrollment-dialogs';
 import PmfSessionRequest from '@/components/pmf-session-request';
 import { PMF_PROGRAM, pmfWeekRange } from '@/lib/pmf-program';
@@ -15,7 +15,9 @@ export default function PmfMarketing() {
   const [modulesOpen, setModulesOpen] = useState(false);
   const [timeOpen, setTimeOpen] = useState(false);
   const [methodStep, setMethodStep] = useState<number | null>(null);
+  const [skillOpen, setSkillOpen] = useState<string | null>(null);
   const method = (step: number) => { setMethodStep(step); track('pmf_method_open', { step }); };
+  const skill = (name: string) => { setSkillOpen(name); track('pmf_skill_open', { skill: name }); };
   const introRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const join = (placement: string) => { setJoinOpen(true); track('membership_join_open', { source: 'pmf', placement }); };
@@ -26,9 +28,14 @@ export default function PmfMarketing() {
     const root = rootRef.current;
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.target === intro) intro?.classList.toggle('pmf-intro-visible', entry.isIntersecting);
+      if (entry.target.classList.contains('pmf-module-card')) entry.target.classList.toggle('pmf-card-visible', entry.isIntersecting);
       if (entry.isIntersecting) track('pmf_section_view', { section: entry.target.getAttribute('data-pmf-section') || 'intro' }, true);
     }), { threshold: .15 });
     root?.querySelectorAll('[data-pmf-section]').forEach(section => observer.observe(section));
+    const cardObserver = new IntersectionObserver(entries => entries.forEach(entry => {
+      entry.target.classList.toggle('pmf-card-visible', entry.isIntersecting);
+    }), { threshold: .35 });
+    root?.querySelectorAll('.pmf-module-card').forEach(card => cardObserver.observe(card));
     let frame = 0;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const sample = () => {
@@ -40,27 +47,27 @@ export default function PmfMarketing() {
       frame = requestAnimationFrame(sample);
     };
     sample();
-    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+    return () => { observer.disconnect(); cardObserver.disconnect(); cancelAnimationFrame(frame); };
   }, []);
   return <div className="pmf-marketing" ref={rootRef}>
     <div className="pmf-program-hold" ref={introRef} data-pmf-section="intro">
       <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
         <h2 id="pmf-program-title"><span className="pmf-title-purpose">Purpose,</span><br /><span className="pmf-title-motion">motion,</span> <em className="pmf-title-fire">fire.</em></h2>
-        <p className="pmf-simple-lead">Discover the elements that help you naturally find product-market fit.</p>
+        <p className="pmf-simple-lead">Discover the elements that help you naturally find product-market fit with your soul tribe.</p>
         <Button variant="ghost" className="pmf-method-pill pmf-method-intro-badge" onClick={() => method(0)}>Based on The Mystic Method.</Button>
         <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={() => join('intro')}>I’m in.<ArrowUpRight size={19} /></Button></div>
       </section>
     </div>
     <section className="pmf-editorial-section pmf-simple-curriculum" data-pmf-section="modules" aria-labelledby="pmf-fit-title">
       <div className="pmf-editorial-rule"><span>The Mystic Method</span><span>Purpose, Motion, Fire</span></div>
-      <h2 id="pmf-fit-title">5 modules.</h2>
-      <p className="pmf-simple-lead">At the intersection of business fundamentals and energy.</p>
-      <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(module => <li key={module.step}>
+      <h2 id="pmf-fit-title" className="pmf-modules-title"><span className="pmf-title-purpose">Purpose,</span> <span className="pmf-title-motion">motion,</span> <em className="pmf-title-fire">fire.</em></h2>
+      <p className="pmf-simple-lead">This is for those of you who know the best business strategy evolves naturally out of energetic alignment.</p>
+      <ol className="pmf-module-stage">{PMF_PROGRAM.weeks.map(module => <li key={module.step} className="pmf-module-card" data-step={module.step} data-pmf-section={`module-${module.step}`}>
         <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{module.step}</span><span className="pmf-module-dates">{pmfWeekRange(module.date, module.endDate)}</span><span className="pmf-week-price">${module.price}</span></div>
         <h3>{module.title}</h3>
         <Button variant="ghost" className="pmf-method-pill" onClick={() => method(module.step)}>Based on <strong>Step {module.step} of The Mystic Method</strong></Button>
-        <p>{module.energy}</p>
-        <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{module.skills.map(skill => <span key={skill} className="pmf-skill-pill">{skill}</span>)}</p></div>
+        <p className="pmf-module-energy">{module.energy}</p>
+        <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{module.skills.map(name => <button key={name} type="button" className="pmf-skill-pill" onClick={() => skill(name)}>{name}</button>)}</p></div>
       </li>)}</ol>
       <div className="pmf-inline-join"><Button variant="outline" className="pmf-enroll-button pmf-select-button" onClick={() => { setModulesOpen(true); track('pmf_select_modules_tap', { placement: 'curriculum' }); }}>Select Modules<ArrowUpRight size={19} /></Button><Button className="pmf-enroll-button" onClick={() => membership('whole', 'curriculum')}>Get the whole program<ArrowUpRight size={19} /></Button></div>
     </section>
@@ -87,6 +94,7 @@ export default function PmfMarketing() {
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
     <PmfMembershipDialog view={membershipView} onClose={() => setMembershipView(null)} />
     <PmfMethodSheet step={methodStep} onClose={() => setMethodStep(null)} />
+    <PmfSkillSheet skill={skillOpen} onClose={() => setSkillOpen(null)} />
     <PmfModuleSelector open={modulesOpen} onOpenChange={setModulesOpen} onMembership={() => { setModulesOpen(false); membership('whole', 'module_selector'); }} />
     <Dialog open={timeOpen} onOpenChange={open => { setTimeOpen(open); if (!open) track('pmf_time_request_close'); }}><DialogContent className="pmf-dialog pmf-time-dialog" onOpenAutoFocus={event => event.preventDefault()}><div className="pmf-dialog-inner"><DialogTitle>What time works for you?</DialogTitle><DialogDescription>Request a session time in your time zone.</DialogDescription><PmfSessionRequest /></div></DialogContent></Dialog>
   </div>;
