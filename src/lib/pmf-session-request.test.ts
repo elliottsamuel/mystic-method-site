@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { pmfSessionRequestSchema, pmfLocalHour } from './pmf-session-request';
+import { pmfSessionRequestSchema, pmfLocalHour, pmfRequestPhase } from './pmf-session-request';
 
 describe('preferred PMF session time', () => {
+  it('offers follow-up email capture only after an email-free request', () => {
+    expect(pmfRequestPhase(null)).toBe('email');
+    expect(pmfRequestPhase('')).toBe('email');
+    expect(pmfRequestPhase('participant@example.com')).toBe('complete');
+  });
   const request = { email: 'participant@example.com', preferred_time: '10:00', time_zone: 'America/Los_Angeles' };
   it('saves time requests without an email', () => {
     expect(pmfSessionRequestSchema.parse({ ...request, email: '' }).email).toBeNull();

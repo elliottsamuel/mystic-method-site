@@ -40,7 +40,7 @@ describe('PMF membership program', () => {
   });
   it('has a different lesson for each of the five method steps', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.title)).toEqual([
-      'Creativity', 'Communication', 'Empathy', 'Operations', 'Confidence',
+      'Creativity', 'Communication', 'Empathy', 'Prioritization', 'Confidence',
     ]);
     expect(new Set(PMF_PROGRAM.weeks.map(w => w.title)).size).toBe(5);
   });

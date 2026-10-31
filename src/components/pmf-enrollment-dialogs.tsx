@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
@@ -8,12 +8,15 @@ import { track } from '@/lib/track';
 
 export type PmfMembershipView = 'whole' | 'details';
 export function PmfMembershipDialog({ view, onClose }: { view: PmfMembershipView | null; onClose: () => void }) {
+  const lastView = useRef<PmfMembershipView>('whole');
+  if (view !== null) lastView.current = view;
+  const visibleView = view ?? lastView.current;
   return <Sheet open={view !== null} onOpenChange={open => { if (!open) { track('pmf_membership_close', { view: view || 'whole' }); onClose(); } }}>
-    <SheetContent side="bottom" className="pmf-info-sheet" onOpenAutoFocus={event => event.preventDefault()}>
+    <SheetContent side="bottom" overlayClassName="pmf-modal-backdrop" className="pmf-info-sheet" onOpenAutoFocus={event => event.preventDefault()}>
       <div className="pmf-info-sheet-inner">
-      <SheetTitle>{view === 'details' ? 'Mystic Method Membership.' : 'Get the whole program.'}</SheetTitle>
+      <SheetTitle>{visibleView === 'details' ? 'Mystic Method Membership.' : 'Get the whole program.'}</SheetTitle>
       <SheetDescription className="sr-only">Membership includes all five modules for $1,000 per month.</SheetDescription>
-      {view === 'details' ? <>
+      {visibleView === 'details' ? <>
         <p className="pmf-dialog-subhead">A conscious business mastermind.</p>
         <p>Everything is energy—including your business. Work with Mystic toward your most ambitious goals, grounded in business fundamentals, with space to transform, learn, and evolve.</p>
         <p>${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')}/month includes all five modules, every live call, and your member perks.</p>
@@ -35,7 +38,7 @@ export function PmfModuleSelector({ open, onOpenChange, onMembership }: { open: 
     track('pmf_module_toggle', { module: step, selected: next.includes(step), modules: [...next].sort().join(','), total: pmfModuleTotal(next) });
   };
   return <Dialog open={open} onOpenChange={value => { if (!value) track('pmf_modules_close', selectionProps); onOpenChange(value); }}>
-    <DialogContent className="pmf-dialog pmf-modules-dialog" onOpenAutoFocus={event => event.preventDefault()}>
+    <DialogContent overlayClassName="pmf-modal-backdrop" className="pmf-dialog pmf-modules-dialog" onOpenAutoFocus={event => event.preventDefault()}>
       <div className="pmf-dialog-inner">
         <DialogTitle>Select modules.</DialogTitle>
         <DialogDescription className="sr-only">Module selection and total.</DialogDescription>
