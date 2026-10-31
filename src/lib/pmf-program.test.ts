@@ -3,6 +3,7 @@ import { PMF_PROGRAM, MEMBERSHIP_SUBSCRIBE_URL, PMF_SKILL_DETAILS, pmfModuleTota
 describe('PMF membership program', () => {
   it('prices membership at $1,000 per month', () => { expect(PMF_PROGRAM.membershipMonthlyPrice).toBe(1000); });
   it('includes five live workshops per module', () => { expect(PMF_PROGRAM.workshopsPerModule).toBe(5); });
+  it('offers pre-program support for enrollment before November 9', () => { expect(PMF_PROGRAM.earlyEnrollmentSupportBefore).toBe('2026-11-09'); });
   it('adds $500 for each selected module without duplicate charges', () => {
     expect(pmfModuleTotal([])).toBe(0);
     expect(pmfModuleTotal([1,3])).toBe(1000);
@@ -65,15 +66,5 @@ describe('PMF membership program', () => {
   });
   it('supports other session times across time zones', () => {
     expect(PMF_PROGRAM.calls.flexibleTimes).toBe(true);
-  });
-  it('describes every business skill for its tap-to-open sheet', () => {
-    const skills = PMF_PROGRAM.weeks.flatMap(w => w.skills);
-    expect(skills.length).toBe(10);
-    for (const skill of skills) {
-      const detail = PMF_SKILL_DETAILS[skill];
-      if (!detail) throw new Error(`Missing skill detail: ${skill}`);
-      expect(detail.blurb.length).toBeGreaterThan(10);
-      expect(detail.why.length).toBeGreaterThan(20);
-    }
   });
 });

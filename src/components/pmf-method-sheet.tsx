@@ -39,7 +39,7 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
         <div className="pmf-step-action">{experience}</div>
       </div> : <div className="pmf-info-sheet-inner">
         <SheetTitle>The Mystic Method.</SheetTitle>
-        <SheetDescription>A new approach to life and business.</SheetDescription>
+        <SheetDescription className="sr-only">About The Mystic Method.</SheetDescription>
         <p>The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.</p>
         {experience}
       </div>}
@@ -55,10 +55,9 @@ export function PmfSkillSheet({ skill, onClose }: { skill: string | null; onClos
   return <Sheet open={skill !== null} onOpenChange={open => { if (!open) onClose(); }}>
     <SheetContent side="bottom" overlayClassName="pmf-modal-backdrop" className="pmf-info-sheet pmf-skill-sheet" onOpenAutoFocus={event => event.preventDefault()}>
       {detail && <div className="pmf-info-sheet-inner">
-        <SheetTitle>{visibleSkill}.</SheetTitle>
+        <SheetTitle>{detail.title}.</SheetTitle>
         <SheetDescription className="sr-only">What {skill} is and why it helps.</SheetDescription>
-        <p className="pmf-dialog-subhead">{detail.blurb}</p>
-        <p>{detail.why}</p>
+        <p>{detail.body}</p>
       </div>}
     </SheetContent>
   </Sheet>;
