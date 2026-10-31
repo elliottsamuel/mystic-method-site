@@ -1,9 +1,9 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
-import { Link } from '@tanstack/react-router';
 import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
+import { PmfMethodSheet } from '@/components/pmf-method-sheet';
 import { PmfMembershipDialog, PmfModuleSelector, type PmfMembershipView } from '@/components/pmf-enrollment-dialogs';
 import PmfSessionRequest from '@/components/pmf-session-request';
 import { PMF_PROGRAM, pmfWeekRange } from '@/lib/pmf-program';
@@ -14,6 +14,8 @@ export default function PmfMarketing() {
   const [membershipView, setMembershipView] = useState<PmfMembershipView | null>(null);
   const [modulesOpen, setModulesOpen] = useState(false);
   const [timeOpen, setTimeOpen] = useState(false);
+  const [methodStep, setMethodStep] = useState<number | null>(null);
+  const method = (step: number) => { setMethodStep(step); track('pmf_method_open', { step }); };
   const introRef = useRef<HTMLDivElement>(null);
   const rootRef = useRef<HTMLDivElement>(null);
   const join = (placement: string) => { setJoinOpen(true); track('membership_join_open', { source: 'pmf', placement }); };
@@ -27,14 +29,25 @@ export default function PmfMarketing() {
       if (entry.isIntersecting) track('pmf_section_view', { section: entry.target.getAttribute('data-pmf-section') || 'intro' }, true);
     }), { threshold: .15 });
     root?.querySelectorAll('[data-pmf-section]').forEach(section => observer.observe(section));
-    return () => observer.disconnect();
+    let frame = 0;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const sample = () => {
+      if (intro) {
+        const distance = Math.max(1, intro.offsetHeight - window.innerHeight);
+        const fraction = Math.min(1, Math.max(0, -intro.getBoundingClientRect().top / distance));
+        intro.style.setProperty('--pmf-intro-drift', `${reduced.matches ? 0 : fraction * -18}px`);
+      }
+      frame = requestAnimationFrame(sample);
+    };
+    sample();
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
   }, []);
   return <div className="pmf-marketing" ref={rootRef}>
     <div className="pmf-program-hold" ref={introRef} data-pmf-section="intro">
       <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
-        <h2 id="pmf-program-title"><span className="pmf-title-purpose">Purpose,</span><br /><span className="pmf-title-motion"><span>motion,</span></span> <em className="pmf-title-fire">fire.<span className="pmf-word-flames" aria-hidden="true">{[0,1,2,3,4,5].map(n => <i key={n} />)}</span></em></h2>
+        <h2 id="pmf-program-title"><span className="pmf-title-purpose">Purpose,</span><br /><span className="pmf-title-motion">motion,</span> <em className="pmf-title-fire">fire.</em></h2>
         <p className="pmf-simple-lead">Discover the elements that help you naturally find product-market fit.</p>
-        <p className="pmf-method-pill">Based on <Link to="/">The Mystic Method</Link>.</p>
+        <Button variant="ghost" className="pmf-method-pill pmf-method-intro-badge" onClick={() => method(0)}>Based on The Mystic Method.</Button>
         <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={() => join('intro')}>I’m in.<ArrowUpRight size={19} /></Button></div>
       </section>
     </div>
@@ -45,11 +58,10 @@ export default function PmfMarketing() {
       <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(module => <li key={module.step}>
         <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{module.step}</span><span className="pmf-module-dates">{pmfWeekRange(module.date, module.endDate)}</span><span className="pmf-week-price">${module.price}</span></div>
         <h3>{module.title}</h3>
-        <div className="pmf-method-pill">Based on Step {module.step} of The Mystic Method</div>
+        <Button variant="ghost" className="pmf-method-pill" onClick={() => method(module.step)}>Based on <strong>Step {module.step} of The Mystic Method</strong></Button>
         <p>{module.energy}</p>
         <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{module.skills.map(skill => <span key={skill} className="pmf-skill-pill">{skill}</span>)}</p></div>
       </li>)}</ol>
-      <p className="pmf-replay-note">Every module includes a replay and interactive exercises.</p>
       <div className="pmf-inline-join"><Button variant="outline" className="pmf-enroll-button pmf-select-button" onClick={() => { setModulesOpen(true); track('pmf_select_modules_tap', { placement: 'curriculum' }); }}>Select Modules<ArrowUpRight size={19} /></Button><Button className="pmf-enroll-button" onClick={() => membership('whole', 'curriculum')}>Get the whole program<ArrowUpRight size={19} /></Button></div>
     </section>
     <section className="pmf-editorial-section pmf-program-faq" data-pmf-section="questions" aria-labelledby="pmf-questions-title">
@@ -68,13 +80,14 @@ export default function PmfMarketing() {
     </div></section>
     <section className="pmf-editorial-section pmf-compact-join" data-pmf-section="elite" aria-labelledby="pmf-elite-title">
       <div className="pmf-editorial-rule"><span>Elite mastermind</span></div>
-      <h2 id="pmf-elite-title">Have really big dreams?</h2>
-      <p>The elite mastermind has only five members. For people doing their life’s most meaningful work, ready to move confidently toward their biggest dreams without letting anything hold them back.</p>
+      <h2 id="pmf-elite-title">Ready to have your biggest impact?</h2>
+      <p>The elite mastermind has only five members. For those doing their life’s most meaningful work, ready to move confidently towards your biggest dreams without letting anything hold you back.</p>
       <Button asChild className="pmf-enroll-button"><a href={PMF_PROGRAM.elite.conversationUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('elite_conversation', { source: 'pmf' })}>Let’s have a conversation<ArrowUpRight size={19} /></a></Button>
     </section>
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
     <PmfMembershipDialog view={membershipView} onClose={() => setMembershipView(null)} />
-    <PmfModuleSelector open={modulesOpen} onOpenChange={setModulesOpen} onMembership={() => { setModulesOpen(false); membership('details', 'module_selector'); }} />
+    <PmfMethodSheet step={methodStep} onClose={() => setMethodStep(null)} />
+    <PmfModuleSelector open={modulesOpen} onOpenChange={setModulesOpen} onMembership={() => { setModulesOpen(false); membership('whole', 'module_selector'); }} />
     <Dialog open={timeOpen} onOpenChange={open => { setTimeOpen(open); if (!open) track('pmf_time_request_close'); }}><DialogContent className="pmf-dialog pmf-time-dialog" onOpenAutoFocus={event => event.preventDefault()}><div className="pmf-dialog-inner"><DialogTitle>What time works for you?</DialogTitle><DialogDescription>Request a session time in your time zone.</DialogDescription><PmfSessionRequest /></div></DialogContent></Dialog>
   </div>;
 }

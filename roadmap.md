@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Refine PMF scroll motion, explanatory method/step sheets, membership sheet handoff and requested curriculum/Elite copy; 23 tests pass, phone/desktop sheets and new-window link verified, static title and scroll-only drift checked, preview clean.
 - [x] Update PMF intro hold and word motion, module copy, membership and purchase-intent dialogs, optional time requests, tracking, and remove retired PMF pages. 45 tests pass; phone/desktop dialogs, $1,000 selection total, checkout notice, Substack links and events verified; anonymous 7 PM London request saved and read back. Checkout intentionally unavailable; external Substack payment not performed.
 - [x] Reverse PMF stars clockwise without retiming; sharpen five named lessons and concise business skills, update Pacific/flexible schedule with email-linked time requests, and simplify Elite. 25 tests passed; phone/desktop checked without overflow or errors; owner time request saved and waitlist capture read back; preview clean.
 - [x] Simplify PMF into a short enrollment-first invitation, five-week details, optional questions and repeated shared membership enrollment; phone/desktop sheet and disclosures checked, seven program tests pass, no overflow or page errors. External Substack purchase not performed.
