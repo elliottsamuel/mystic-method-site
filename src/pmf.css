@@ -429,6 +429,8 @@
 .pmf-method-signup h3 { font: 600 28px/1.2 var(--font-sans); margin: 0 0 18px; }
 .pmf-method-signup .pmf-free-subtitle { font-size: 17px; line-height: 1.6; }
 .pmf-method-signup .pmf-free-form { max-width: none; }
+.pmf-method-signup .pmf-free-form > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.pmf-method-signup .pmf-free-form .pmf-enroll-button { width: auto; }
 .pmf-info-sheet .pmf-method-signup .pmf-free-form > p { font-size: 12px; margin-top: 12px; margin-bottom: 0; }
 .pmf-info-sheet:not(.pmf-step-sheet):not(.pmf-skill-sheet) { padding-bottom: 0; }
 .pmf-info-sheet:not(.pmf-step-sheet) .pmf-method-signup { margin: 28px -24px 0; }
@@ -478,6 +480,8 @@
   .pmf-step-composition { display: flex; flex-direction: column; padding: 38px 22px 24px; gap: 14px; }
   .pmf-step-cutout { height: 250px; flex: none; }
   .pmf-method-signup { padding: 24px 22px 28px; }
+  .pmf-method-signup .pmf-free-form > div { grid-template-columns: minmax(0, 1fr); }
+  .pmf-method-signup .pmf-free-form .pmf-enroll-button { width: 100%; }
   .pmf-testimonials { grid-template-columns: minmax(0, 1fr); }
   .pmf-step-composition h2 { font-size: 27px; }
   .pmf-step-composition p { font-size: 14px; line-height: 1.5; }
