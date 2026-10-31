@@ -19,7 +19,7 @@ export function PmfMembershipDialog({ view, onClose }: { view: PmfMembershipView
       {visibleView === 'details' ? <>
         <p className="pmf-dialog-subhead">A conscious business mastermind.</p>
         <p>Everything is energy—including your business. Work with Mystic toward your most ambitious goals, grounded in business fundamentals, with space to transform, learn, and evolve.</p>
-        <p>${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')}/month includes all five modules, every live call, and your member perks.</p>
+        <p>${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')}/month includes all five modules, five live calls every week for five weeks, and additional surprises and support from Mystic leading up to the program if you enroll before November 9.</p>
       </> : <p>Get the full program when you become a Mystic Method member for ${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')} per month. All five modules are included, with live access to every call and all existing member perks.</p>}
       <Button asChild className="pmf-enroll-button"><a href={MEMBERSHIP_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('membership_subscribe_tap', { source: 'pmf', view: view || 'whole' })}>Become a Mystic Method member<ArrowUpRight size={18} /></a></Button>
       </div>

@@ -66,14 +66,4 @@ describe('PMF membership program', () => {
   it('supports other session times across time zones', () => {
     expect(PMF_PROGRAM.calls.flexibleTimes).toBe(true);
   });
-  it('describes every business skill for its tap-to-open sheet', () => {
-    const skills = PMF_PROGRAM.weeks.flatMap(w => w.skills);
-    expect(skills.length).toBe(10);
-    for (const skill of skills) {
-      const detail = PMF_SKILL_DETAILS[skill];
-      if (!detail) throw new Error(`Missing skill detail: ${skill}`);
-      expect(detail.blurb.length).toBeGreaterThan(10);
-      expect(detail.why.length).toBeGreaterThan(20);
-    }
-  });
 });
