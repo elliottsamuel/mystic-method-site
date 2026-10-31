@@ -71,7 +71,7 @@ describe('PMF membership program', () => {
     expect(skills.length).toBe(10);
     for (const skill of skills) {
       const detail = PMF_SKILL_DETAILS[skill];
-      expect(detail, skill).toBeDefined();
+      if (!detail) throw new Error(`Missing skill detail: ${skill}`);
       expect(detail.blurb.length).toBeGreaterThan(10);
       expect(detail.why.length).toBeGreaterThan(20);
     }
