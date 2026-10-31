@@ -383,6 +383,17 @@
 .pmf-info-sheet p { font-size: 17px; line-height: 1.6; color: inherit; margin: 0 0 22px; }
 .pmf-info-sheet .pmf-dialog-subhead { font-size: 22px; }
 .pmf-info-sheet .pmf-enroll-button { width: 100%; }
+.pmf-step-sheet { padding: 0; max-height: 94svh; }
+.pmf-step-art { width: 100%; height: 340px; overflow: hidden; }
+.pmf-step-art img { width: 100%; height: 100%; object-fit: cover; object-position: center 48%; }
+.pmf-step-copy { padding: 32px 24px calc(30px + env(safe-area-inset-bottom)); max-width: 800px; }
+.pmf-step-copy h2 { text-wrap: balance; }
+.pmf-step-copy .pmf-step-index { color: var(--brand-pink); font: 500 18px/1.5 'Space Mono', monospace; vertical-align: middle; }
+.pmf-step-sheet[data-step='2'] .pmf-step-copy h2 { font-family: var(--font-display); font-size: 38px; }
+.pmf-step-sheet[data-step='3'] .pmf-step-copy h2 { font-family: var(--font-display); font-weight: 500; }
+.pmf-step-sheet[data-step='4'] .pmf-step-copy h2 { font-family: var(--font-condensed); text-transform: uppercase; }
+.pmf-step-sheet[data-step='5'] .pmf-step-copy h2 { font-family: var(--font-hand); font-size: 40px; }
+.pmf-step-sheet > button { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); width: 34px; height: 34px; display: grid; place-items: center; opacity: 1; border-radius: 50%; }
 .pmf-dialog .pmf-enroll-button { width: 100%; }
 .pmf-modules-dialog { width: min(900px, calc(100% - 48px)); max-width: 900px; }
 .pmf-module-choices { margin-top: 28px; }
@@ -409,6 +420,11 @@
   .pmf-method-pill { font-size: 11px; padding: 6px 12px; }
   .pmf-method-pill.pmf-method-intro-badge { font-size: 13px; padding: 8px 16px; }
   .pmf-info-sheet h2 { font-size: 27px; }
+  .pmf-step-art { height: 250px; }
+  .pmf-step-copy { padding-top: 26px; }
+  .pmf-step-copy h2 { font-size: 27px; }
+  .pmf-step-sheet[data-step='2'] .pmf-step-copy h2 { font-size: 31px; }
+  .pmf-step-sheet[data-step='5'] .pmf-step-copy h2 { font-size: 34px; }
   .pmf-dialog { padding: 54px 24px 30px; }
   .pmf-dialog h2 { font-size: 27px; }
   .pmf-modules-dialog { width: 100%; height: 100dvh; max-height: none; inset: 0; transform: none; translate: none !important; border-radius: 0; }
