@@ -16,6 +16,9 @@ import cutoutStrategy from '@/assets/pmf/cutout-strategy.png';
 import cutoutYourself from '@/assets/pmf/cutout-yourself.png';
 import { advancePmfLoad } from '@/lib/pmf-load-progress';
 
+// Retain decoded artwork, not just its downloaded bytes, for immediate sheet rendering.
+const decodedArtwork = new Map<string, HTMLImageElement>();
+
 // Continue the pre-hydration ramp, then combine measured bytes with gentle
 // estimated progress while the connection or decoding is waiting.
 
@@ -81,7 +84,7 @@ export function usePmfPreload(finished = false) {
       let offset = 0;
       chunks.forEach(chunk => { bytes.set(chunk, offset); offset += chunk.length; });
       if (url === clip.url) blobUrl = URL.createObjectURL(new Blob([bytes], { type: clip === lakeLoop ? 'video/mp4' : 'video/webm' }));
-      if (url !== clip.url && url !== block && url !== technical) { const image = new Image(); image.src = url; await image.decode(); }
+      if (url !== clip.url && url !== block && url !== technical) { const image = new Image(); image.src = url; await image.decode(); decodedArtwork.set(url, image); }
       completed++; report();
     };
     void Promise.all([...urls.map(load), import('./pmf-v2-scene'), document.fonts.ready]).then(() => {
