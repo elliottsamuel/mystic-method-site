@@ -394,7 +394,7 @@
 .pmf-info-sheet .pmf-dialog-subhead { font-size: 22px; }
 .pmf-info-sheet .pmf-enroll-button { width: 100%; }
 /* Each step opens as a square, self-contained tile with its own color world. */
- .pmf-step-sheet { inset: 50% auto auto 50%; bottom: auto; translate: -50% -50%; width: min(92vw, 620px); max-width: 620px; max-height: 88svh; border: 1px solid var(--pmf-editorial-line); border-radius: 28px; padding: 0; overflow-y: auto; transform: none; }
+ .pmf-step-sheet { inset: 50% auto auto 50%; bottom: auto; translate: -50% -50% !important; width: min(92vw, 620px); max-width: 620px; max-height: 88svh; border: 1px solid var(--pmf-editorial-line); border-radius: 28px; padding: 0; overflow-y: auto; transform: none; }
 .pmf-step-sheet[data-state=open] { animation: pmf-tile-in .55s cubic-bezier(.16,1,.3,1) both; }
 .pmf-step-sheet[data-state=closed] { animation: pmf-tile-out .4s cubic-bezier(.4,0,.6,1) both; }
 @keyframes pmf-tile-in { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -417,7 +417,7 @@
 .pmf-step-sheet[data-step='2'] h2 { font-family: var(--font-display); }
 .pmf-step-sheet[data-step='2'] .pmf-step-resolution { color: color-mix(in oklab, var(--pmf-cyan) 65%, var(--pmf-editorial-ink)); }
 .pmf-step-sheet[data-step='3'] h2 { font-family: var(--font-display); font-weight: 500; }
-.pmf-step-sheet[data-step='3'] .pmf-step-cutout { transform: rotate(-6deg); }
+.pmf-step-sheet[data-step='3'] .pmf-step-cutout img { transform: rotate(-6deg) scale(.85); }
 .pmf-step-sheet[data-step='4'] h2 { font-family: var(--font-condensed); text-transform: uppercase; font-size: 42px; }
 .pmf-step-sheet[data-step='4'] .pmf-step-resolution { font-family: var(--font-hand); font-size: 24px; transform: rotate(-2deg); }
 .pmf-step-sheet[data-step='5'] h2 { font-family: var(--font-hand); font-size: 46px; transform: rotate(-3deg); }
