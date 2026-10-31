@@ -56,7 +56,7 @@
 .pmf-v2.pmf-loading .pmf-stage { visibility: hidden; }
 .pmf-v2 .pmf-fallback { opacity: 0; }
 .pmf-loader { position: fixed; inset: 0; z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; background: var(--pmf-paper); color: var(--pmf-ink); }
-.pmf-load-percent { font: 500 80px/1 var(--font-display); font-variant-numeric: tabular-nums; min-width: 240px; text-align: center; }
+.pmf-load-percent { font: 500 80px/1 Georgia, serif; font-variant-numeric: tabular-nums; min-width: 240px; text-align: center; position: relative; }
 .pmf-load-bar { position: relative; display: block; width: 180px; height: 2px; overflow: hidden; background: var(--pmf-line); }
 .pmf-load-bar > span { position: absolute; inset: 0; background: var(--pmf-ink); transform-origin: left; transform: scaleX(0); }
 /* Before the page script starts, CSS alone counts 0→20% so there is motion immediately. */
@@ -65,6 +65,8 @@
 @keyframes pmf-load-bar-ramp { 0% { transform: scaleX(0); } .46667% { transform: scaleX(.2); } 3.8% { transform: scaleX(.35); } 10.4667% { transform: scaleX(.56); } 20.4667% { transform: scaleX(.75); } 40.4667% { transform: scaleX(.9); } 100% { transform: scaleX(.94); } }
 .pmf-loader:has(.pmf-load-pre) { animation: pmf-load-ramp 300s linear forwards; }
 .pmf-load-percent.pmf-load-pre::after { content: counter(pmf-load) '%'; counter-reset: pmf-load var(--pmf-load-n); }
+.pmf-load-fallback { position: absolute; inset: 0; }
+@supports (counter-reset: pmf-load var(--pmf-load-n)) { .pmf-load-fallback { visibility: hidden; } }
 .pmf-load-bar.pmf-load-pre > span { transform: scaleX(calc(var(--pmf-load-n) / 100)); }
 .pmf-history-page { min-height: 100svh; background: var(--pmf-paper); color: var(--pmf-ink); padding: 32px 6% 80px; }
 .pmf-history-nav { display: flex; justify-content: space-between; gap: 20px; font: 13px var(--font-sans); }
@@ -403,7 +405,7 @@
 .pmf-info-sheet .pmf-dialog-subhead { font-size: 22px; }
 .pmf-info-sheet .pmf-enroll-button { width: 100%; }
 /* Each step opens as a square, self-contained tile with its own color world. */
- .pmf-step-sheet { inset: 50% auto auto 50%; bottom: auto; translate: -50% -50% !important; width: min(92vw, 620px); max-width: 620px; max-height: 88svh; border: 1px solid var(--pmf-editorial-line); border-radius: 28px; padding: 0; overflow-y: auto; transform: none; }
+ .pmf-step-sheet { inset: 50% auto auto 50%; bottom: auto; translate: -50% -50% !important; width: min(94vw, 960px); max-width: 960px; max-height: 92svh; border: 1px solid var(--pmf-editorial-line); border-radius: 28px; padding: 0; overflow-y: auto; transform: none; }
 .pmf-step-sheet[data-state=open] { animation: pmf-tile-in .55s cubic-bezier(.16,1,.3,1) both; }
 .pmf-step-sheet[data-state=closed] { animation: pmf-tile-out .4s cubic-bezier(.4,0,.6,1) both; }
 @keyframes pmf-tile-in { from { opacity: 0; transform: translateY(28px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
@@ -413,8 +415,8 @@
 .pmf-step-sheet[data-step='3'] { background: color-mix(in oklab, var(--pmf-skill-green) 15%, var(--pmf-editorial-paper)); }
 .pmf-step-sheet[data-step='4'] { background: color-mix(in oklab, var(--pmf-v2-motion) 15%, var(--pmf-editorial-paper)); }
 .pmf-step-sheet[data-step='5'] { background: color-mix(in oklab, var(--pmf-fire) 13%, var(--pmf-editorial-paper)); }
-.pmf-step-composition { display: flex; flex-direction: column; min-height: min(620px, 92vw); padding: 44px 30px 24px; gap: 12px; }
-.pmf-step-cutout { margin: 0; height: 160px; flex: none; display: grid; place-items: center; overflow: hidden; }
+.pmf-step-composition { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-content: center; padding: 48px 40px 32px; gap: 18px 30px; }
+.pmf-step-cutout { margin: 0; grid-row: 1 / span 4; height: 380px; display: grid; place-items: center; overflow: hidden; }
 .pmf-step-cutout img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; min-height: 0; }
 .pmf-step-heading { text-wrap: balance; }
 .pmf-step-composition h2 { font-size: 34px; line-height: 1.05; margin: 0; }
@@ -422,6 +424,20 @@
 .pmf-step-composition p { margin: 0; font-size: 15px; line-height: 1.5; }
 .pmf-step-composition .pmf-step-resolution { font: 500 20px/1.3 var(--font-display); }
 .pmf-step-action { margin-top: auto; padding-top: 8px; }
+.pmf-method-signup { border-top: 1px solid var(--pmf-editorial-line); padding: 28px 40px 32px; background: color-mix(in oklab, var(--pmf-editorial-paper) 72%, transparent); }
+.pmf-method-signup-inner { max-width: 760px; margin: auto; }
+.pmf-method-signup h3 { font: 600 28px/1.2 var(--font-sans); margin: 0 0 18px; }
+.pmf-method-signup .pmf-free-subtitle { font-size: 17px; line-height: 1.6; }
+.pmf-method-signup .pmf-free-form { max-width: none; }
+.pmf-info-sheet .pmf-method-signup .pmf-free-form > p { font-size: 12px; margin-top: 12px; margin-bottom: 0; }
+.pmf-info-sheet:not(.pmf-step-sheet):not(.pmf-skill-sheet) { padding-bottom: 0; }
+.pmf-info-sheet:not(.pmf-step-sheet) .pmf-method-signup { margin: 28px -24px 0; }
+.pmf-inline-confirmation audio { width: 100%; margin-bottom: 18px; }
+.pmf-testimonials { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; }
+.pmf-testimonials li { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 16px; align-items: start; }
+.pmf-testimonials img { width: 64px; height: 64px; object-fit: cover; border-radius: 8px; }
+.pmf-testimonials blockquote { margin: 0 0 12px; font-size: 16px; line-height: 1.6; }
+.pmf-program-faq .pmf-testimonials p { font-size: 13px; font-weight: 600; margin: 0; }
 .pmf-step-sheet[data-step='1'] .pmf-step-heading { border-left: 3px solid var(--brand-pink); padding-left: 16px; }
 .pmf-step-sheet[data-step='2'] h2 { font-family: var(--font-display); }
 .pmf-step-sheet[data-step='2'] .pmf-step-resolution { color: color-mix(in oklab, var(--pmf-cyan) 65%, var(--pmf-editorial-ink)); }
@@ -458,9 +474,11 @@
   .pmf-method-pill { font-size: 11px; padding: 6px 12px; }
   .pmf-method-pill.pmf-method-intro-badge { font-size: 13px; padding: 8px 16px; }
   .pmf-info-sheet h2 { font-size: 27px; }
-  .pmf-step-sheet { width: calc(100vw - 28px); max-height: 88svh; border-radius: 22px; }
-  .pmf-step-composition { padding: 42px 22px 22px; gap: 10px; }
-  .pmf-step-cutout { height: 92px; }
+  .pmf-step-sheet { width: calc(100vw - 16px); max-height: 94svh; border-radius: 22px; }
+  .pmf-step-composition { display: flex; flex-direction: column; padding: 38px 22px 24px; gap: 14px; }
+  .pmf-step-cutout { height: 250px; flex: none; }
+  .pmf-method-signup { padding: 24px 22px 28px; }
+  .pmf-testimonials { grid-template-columns: minmax(0, 1fr); }
   .pmf-step-composition h2 { font-size: 27px; }
   .pmf-step-composition p { font-size: 14px; line-height: 1.5; }
 

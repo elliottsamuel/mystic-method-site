@@ -52,7 +52,7 @@ export default function PmfFreeSession({ inline = false }: { inline?: boolean })
     <div className={inline ? 'pmf-method-signup-inner' : 'pmf-editorial-section'}>
       {inline && joined ? confirmation : <>
       {inline ? <h3 id={`${id}-title`}>Learn The Mystic Method for free.</h3> : <h2 id={`${id}-title`}>Learn The Mystic Method for free.</h2>}
-      <p className="pmf-free-subtitle">The Mystic Method is the foundational framework {inline ? 'behind' : 'that'} this whole program {inline ? '' : 'is based on'}. Learn The Mystic Method now for a head start on the material, on a live call with Mystic.</p>
+      <p className="pmf-free-subtitle">The Mystic Method is the foundational framework behind this whole program. Learn The Mystic Method now for a head start on the material, on a live call with Mystic.</p>
       <p className="pmf-free-date">{NEXT_FREE_CALL}</p>
       {joined ? <><p>You’re in the loop for the next call.</p><Button variant="link" onClick={() => setOpen(true)}>View confirmation</Button></> : <form onSubmit={submit} noValidate className="pmf-free-form">
         <label htmlFor={`${id}-email`}>Your email address</label>
