@@ -1,9 +1,7 @@
-import { ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
-import { Button } from '@/components/ui/button';
+import PmfFreeSession from '@/components/pmf-free-session';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { PMF_SKILL_DETAILS } from '@/lib/pmf-program';
-import { track } from '@/lib/track';
 import destination from '@/assets/pmf/cutout-destination.png';
 import course from '@/assets/pmf/cutout-course.png';
 import transformation from '@/assets/pmf/cutout-transformation.png';
@@ -25,7 +23,6 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
   const visibleStep = step ?? lastStep.current;
   const detail = visibleStep ? steps[visibleStep - 1] : undefined;
   const sentences = detail?.body.split(/(?<=\.)\s+/) ?? [];
-  const experience = <Button asChild className="pmf-enroll-button"><a href="/" target="_blank" rel="noopener noreferrer" onClick={() => track('pmf_method_experience', { step: step ?? 0 })}>Experience the Mystic Method<ArrowUpRight size={18} /></a></Button>;
   return <Sheet open={step !== null} onOpenChange={open => { if (!open) onClose(); }}>
     <SheetContent side="bottom" overlayClassName="pmf-modal-backdrop" className={`pmf-info-sheet${detail ? ' pmf-step-sheet' : ''}`} data-step={detail ? visibleStep : undefined} onOpenAutoFocus={event => event.preventDefault()}
       onTouchStart={event => { const touch = event.touches[0]; if (touch) touchStart.current = { x: touch.clientX, y: touch.clientY }; }}
@@ -36,13 +33,12 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
         <SheetDescription className="pmf-step-skill"><strong>The skill:</strong> {detail.skill}</SheetDescription>
         <p className="pmf-step-lead">{sentences[0]}</p>
         <p className="pmf-step-resolution">{sentences.slice(1).join(' ')}</p>
-        <div className="pmf-step-action">{experience}</div>
       </div> : <div className="pmf-info-sheet-inner">
         <SheetTitle>The Mystic Method.</SheetTitle>
         <SheetDescription className="sr-only">About The Mystic Method.</SheetDescription>
         <p>The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.</p>
-        {experience}
       </div>}
+      <PmfFreeSession inline />
     </SheetContent>
   </Sheet>;
 }

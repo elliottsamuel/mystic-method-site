@@ -1,6 +1,11 @@
 import { describe, expect, it } from 'vitest';
 import { advancePmfLoad, pmfLoadRamp } from './pmf-load-progress';
 describe('PMF loading progress', () => {
+  it('advances from the very first animation frame', () => {
+    const first = advancePmfLoad(0, 0, 16, 16, false);
+    expect(first).toBeGreaterThan(0);
+    expect(advancePmfLoad(first, 0, 32, 16, false)).toBeGreaterThan(first);
+  });
   it('reaches twenty in 1.4 seconds then continues during stalled downloads', () => {
     expect(pmfLoadRamp(1400)).toBe(20);
     expect(pmfLoadRamp(3400)).toBeGreaterThan(20);

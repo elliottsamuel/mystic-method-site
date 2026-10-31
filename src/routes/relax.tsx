@@ -70,7 +70,7 @@ function RelaxPage() {
           <a className="relax-kumara-link" href="https://whatiskumara.com" target="_blank" rel="noopener noreferrer">What is Kumara? <ArrowUpRight size={14} /></a>
         </div>
       </section>
-      <section className="mystic-agency relax-projects" aria-label="More from the Mystic Method">
+      <section className="mystic-agency relax-projects" aria-label="More from The Mystic Method">
         <div className="relax-project-stage">
         <h2 className="mystic-agency-headline relax-projects-headline"><em><span>Also from</span><span>The Mystic Method</span></em></h2>
         <a href="https://www.takeadipinthelake.com" target="_blank" rel="noopener noreferrer" className="mystic-currents-card relax-lake-card" aria-label="Take a Dip in The Lake">

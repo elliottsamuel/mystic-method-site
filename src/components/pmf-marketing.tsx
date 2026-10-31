@@ -9,6 +9,7 @@ import PmfSessionRequest from '@/components/pmf-session-request';
 import PmfFreeSession from '@/components/pmf-free-session';
 import { PMF_PROGRAM, pmfWeekRange } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
+import { TESTIMONIALS } from '@/lib/testimonials';
 
 export default function PmfMarketing() {
   const [joinOpen, setJoinOpen] = useState(false);
@@ -83,7 +84,7 @@ export default function PmfMarketing() {
       <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>How many participants are there?<Plus size={18} /></summary><p>Attendance will be limited. My goal is to make sure everyone gets the full benefit of every lesson, with room for individual attention, connection, and camaraderie. A private group chat will keep us connected between sessions—with other surprises to be announced.</p></details>
       <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>Is this for me if my business is already successful?<Plus size={18} /></summary><p>Yes. This is for people with an already impressive career who are ready to write their next chapter. You’ll explore what success could look like now, find fresh paths forward, and build the emotional tools and creative confidence to walk them.</p></details>
       <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>What is The Mystic Method?<Plus size={18} /></summary><p>The Mystic Method is a 5-step process for helping you clarify your purpose, identify meaningful opportunities for growth, and take intuitive action toward your most ambitious dreams.</p></details>
-      <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>What is The Mystic Method based on?<Plus size={18} /></summary><p>A 25-year design career working with companies of all sizes across a variety of industries: playing a pivotal role in building a tech company to a billion-dollar acquisition, leading creative teams at some of the world’s biggest companies, and teaching design at Stanford University.</p></details>
+      <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>What have others said about working with Mystic?<Plus size={18} /></summary><ul className="pmf-testimonials">{TESTIMONIALS.map(item => <li key={item.name}><img src={item.photo.url} alt={item.alt} width={80} height={80} loading="lazy" /><div><blockquote>{item.quote}</blockquote><p>{item.name}</p></div></li>)}</ul></details>
       <details onToggle={event => track('pmf_faq_toggle', { question: event.currentTarget.querySelector('summary')?.textContent || '', open: event.currentTarget.open })}><summary>How do I enroll?<Plus size={18} /></summary><p>Modules can be purchased individually for $500 each, or you can access the full program with Mystic Method membership for $1,000 per month. Enrollment takes place on the Substack platform.</p><Button className="pmf-enroll-button" onClick={() => join('faq')}>Enroll<ArrowUpRight size={19} /></Button></details>
     </section>
     <section className="pmf-membership-band" data-pmf-section="membership" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
@@ -92,7 +93,7 @@ export default function PmfMarketing() {
     </div></section>
     <section className="pmf-editorial-section pmf-compact-join" data-pmf-section="elite" aria-labelledby="pmf-elite-title">
       <div className="pmf-editorial-rule"><span>Elite mastermind</span></div>
-      <h2 id="pmf-elite-title">Ready to move quickly and powerfully.</h2>
+      <h2 id="pmf-elite-title">Ready to move quickly and powerfully?</h2>
       <p>The Elite Mastermind will have only 5 members, who I’ll work with personally through the 5 weeks of the group program—including private coaching and business strategy calls—to help you attain big breakthroughs, profound clarity in your business, and rapid results.</p>
       <Button asChild className="pmf-enroll-button"><a href={PMF_PROGRAM.elite.conversationUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('elite_conversation', { source: 'pmf' })}>Have a conversation<ArrowUpRight size={19} /></a></Button>
     </section>

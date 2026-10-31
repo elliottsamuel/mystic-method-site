@@ -17,7 +17,7 @@ import { sessionId, track } from "@/lib/track";
 export const Route = createFileRoute("/callprep")({
   head: () => ({ meta: [
     { title: "Prepare for a Mystic Method Session" },
-    { name: "description", content: "Prepare for the Mystic Method's simple 5-step process for navigating an obstacle or moving towards a goal in your life or business." },
+    { name: "description", content: "Prepare for The Mystic Method's simple 5-step process for navigating an obstacle or moving towards a goal in your life or business." },
     { property: "og:title", content: "Prepare for a Mystic Method Session" },
     { property: "og:description", content: "Gain greater clarity on your challenge or goal and see a new path forward. Prepare for your Mystic Method session." },
     { property: "og:type", content: "website" },
