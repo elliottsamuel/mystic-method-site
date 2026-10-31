@@ -1,57 +1,80 @@
 import { ArrowUpRight, Plus } from 'lucide-react';
 import { Link } from '@tanstack/react-router';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
 import { MembershipJoinSheet } from '@/components/membership-join-sheet';
+import { PmfMembershipDialog, PmfModuleSelector, type PmfMembershipView } from '@/components/pmf-enrollment-dialogs';
 import PmfSessionRequest from '@/components/pmf-session-request';
 import { PMF_PROGRAM, pmfWeekRange } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
 
 export default function PmfMarketing() {
   const [joinOpen, setJoinOpen] = useState(false);
-  const join = () => { setJoinOpen(true); track('membership_join_open', { source: 'pmf' }); };
-  return <div className="pmf-marketing">
-    <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
-      <h2 id="pmf-program-title">Purpose,<br /><span>motion,</span> <em>fire.</em></h2>
-      <p className="pmf-simple-lead">Explores the elements that help you naturally find product-market fit in your business. <span className="pmf-based-on">Based on <Link to="/">The Mystic Method</Link>.</span></p>
-      <p className="pmf-simple-copy">Connect with not just any audience, but the people who most value your deepest gifts. And step into the next level of your success.</p>
-      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>I’m in.<ArrowUpRight size={19} /></Button></div>
-    </section>
-    <section className="pmf-editorial-section pmf-simple-curriculum" aria-labelledby="pmf-fit-title">
-      <div className="pmf-editorial-rule"><span>The 5-step Mystic Method</span><span>Your next level</span></div>
+  const [membershipView, setMembershipView] = useState<PmfMembershipView | null>(null);
+  const [modulesOpen, setModulesOpen] = useState(false);
+  const [timeOpen, setTimeOpen] = useState(false);
+  const introRef = useRef<HTMLDivElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
+  const join = (placement: string) => { setJoinOpen(true); track('membership_join_open', { source: 'pmf', placement }); };
+  const membership = (view: PmfMembershipView, placement: string) => { setMembershipView(view); track('pmf_membership_open', { view, placement }); };
+  useEffect(() => {
+    track('pmf_page_view', {}, true);
+    const intro = introRef.current;
+    const root = rootRef.current;
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => {
+      if (entry.target === intro) intro?.classList.toggle('pmf-intro-visible', entry.isIntersecting);
+      if (entry.isIntersecting) track('pmf_section_view', { section: entry.target.getAttribute('data-pmf-section') || 'intro' }, true);
+    }), { threshold: .15 });
+    root?.querySelectorAll('[data-pmf-section]').forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+  return <div className="pmf-marketing" ref={rootRef}>
+    <div className="pmf-program-hold" ref={introRef} data-pmf-section="intro">
+      <section className="pmf-editorial-section pmf-simple-program" aria-labelledby="pmf-program-title">
+        <h2 id="pmf-program-title"><span className="pmf-title-purpose">Purpose,</span><br /><span className="pmf-title-motion"><span>motion,</span></span> <em className="pmf-title-fire">fire.<span className="pmf-word-flames" aria-hidden="true">{[0,1,2,3,4,5].map(n => <i key={n} />)}</span></em></h2>
+        <p className="pmf-simple-lead">Discover the elements that help you naturally find product-market fit.</p>
+        <p className="pmf-method-pill">Based on <Link to="/">The Mystic Method</Link>.</p>
+        <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={() => join('intro')}>I’m in.<ArrowUpRight size={19} /></Button></div>
+      </section>
+    </div>
+    <section className="pmf-editorial-section pmf-simple-curriculum" data-pmf-section="modules" aria-labelledby="pmf-fit-title">
+      <div className="pmf-editorial-rule"><span>The Mystic Method</span><span>Purpose, Motion, Fire</span></div>
       <h2 id="pmf-fit-title">5 modules.</h2>
       <p className="pmf-simple-lead">At the intersection of business fundamentals and energy.</p>
-      <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(week => <li key={week.step}>
-        <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{week.step}</span><span className="pmf-module-dates">Live {pmfWeekRange(week.date, week.endDate)}</span><span className="pmf-week-price">${week.price}</span></div>
-        <h3>{week.title}</h3>
-        <p>{week.energy}</p>
-        {week.skills && week.skills.length > 0 && <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{week.skills.map(skill => (
-          <span key={skill} className="pmf-skill-pill">{skill}</span>
-        ))}</p></div>}
+      <ol className="pmf-inviting-weeks">{PMF_PROGRAM.weeks.map(module => <li key={module.step}>
+        <div className="pmf-week-head"><span className="pmf-module-num" aria-hidden="true">{module.step}</span><span className="pmf-module-dates">{pmfWeekRange(module.date, module.endDate)}</span><span className="pmf-week-price">${module.price}</span></div>
+        <h3>{module.title}</h3>
+        <div className="pmf-method-pill">Based on Step {module.step} of The Mystic Method</div>
+        <p>{module.energy}</p>
+        <div className="pmf-business-skills"><span className="pmf-index">Business skills</span><p className="pmf-skill-pills">{module.skills.map(skill => <span key={skill} className="pmf-skill-pill">{skill}</span>)}</p></div>
       </li>)}</ol>
-      <p className="pmf-replay-note">$2,000 when you purchase the whole program, over two monthly payments.</p>
-      <div className="pmf-inline-join"><Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button><span>$2,500 taken separately. Included with membership.</span></div>
+      <p className="pmf-replay-note">Every module includes a replay and interactive exercises.</p>
+      <div className="pmf-inline-join"><Button variant="outline" className="pmf-enroll-button pmf-select-button" onClick={() => { setModulesOpen(true); track('pmf_select_modules_tap', { placement: 'curriculum' }); }}>Select Modules<ArrowUpRight size={19} /></Button><Button className="pmf-enroll-button" onClick={() => membership('whole', 'curriculum')}>Get the whole program<ArrowUpRight size={19} /></Button></div>
     </section>
-    <section className="pmf-editorial-section pmf-program-faq" aria-labelledby="pmf-questions-title">
-      <div className="pmf-editorial-rule"><span>A few more things</span><span>If you’re curious</span></div>
+    <section className="pmf-editorial-section pmf-program-faq" data-pmf-section="questions" aria-labelledby="pmf-questions-title" onToggleCapture={event => { const details = event.target; if (details instanceof HTMLDetailsElement) track('pmf_faq_toggle', { question: details.querySelector('summary')?.textContent || '', open: details.open }); }}>
+      <div className="pmf-editorial-rule"><span>The Mystic Method</span><span>Purpose, Movement, Fire</span></div>
       <h2 id="pmf-questions-title">Your questions,<br />answered.</h2>
-      <details><summary>What will I come away with?<Plus size={18} /></summary><p>A 5-step process for the next level of your business: clarify who you serve, develop your offer, and make decisions that strengthen your impact. Apply it during the program, then bring it to your next venture, leadership decision, or creative challenge.</p></details>
+      <details><summary>How is the program structured?<Plus size={18} /></summary><p>Each module includes a teaching section, written lessons, and {PMF_PROGRAM.workshopsPerModule} live workshops where Mystic helps you develop ideas for the aspects of your business connected to that week’s module. Attend the one or ones that work for you.</p><p>Attendance will be limited. Mystic will foster connection and camaraderie among the group, including through a private chat for members—and other surprises to be announced.</p></details>
       <details><summary>Is this for me if my business is already successful?<Plus size={18} /></summary><p>Yes. This is for experienced business owners and creative leaders deciding what comes next—not a course in getting started. Refine the work you most want to do and connect it with the people who value it most.</p></details>
-      <details><summary>What is the Mystic Method based on?<Plus size={18} /></summary><p>Over 25 years of helping creative people do their best work. Mystic helped build an IoT company, led creative teams across continents, ran creative teams at some of the biggest companies in the world, and taught design thinking at Stanford University.</p><p>That experience became a 5-step method for achieving goals with greater ease—combining creative leadership, design thinking, and the energy people bring to their work.</p></details>
-      <details><summary>When are the classes?<Plus size={18} /></summary><p>Each week focuses on one core lesson, repeated every day of that week. Join every day if you want to keep going deeper, join at a time that works for you, or watch the replay. Classes begin <time dateTime={PMF_PROGRAM.weeks[0].date}>November 9</time>, with the fifth and final module the week of December 7.</p></details>
-      <details><summary>What time are the live classes?<Plus size={18} /></summary><p>Mystic will offer each lesson all five days of the week, at different times to accommodate people in different time zones.</p><PmfSessionRequest /></details>
-      <details><summary>How do I enroll?<Plus size={18} /></summary><p>Each module is $500 on its own. Mystic Method membership includes all five modules, live access to every call, and all of your existing member perks. Become a premium Midlife Mystic subscriber on Substack to enroll. Already a premium member? You’re included.</p><Button className="pmf-enroll-button" onClick={join}>Enroll through membership<ArrowUpRight size={19} /></Button></details>
+      <details><summary>What is The Mystic Method?<Plus size={18} /></summary><p>The Mystic Method is a 5-step process for helping you clarify your purpose, identify meaningful opportunities for growth, and take intuitive action toward your most ambitious dreams.</p></details>
+      <details><summary>What is The Mystic Method based on?<Plus size={18} /></summary><p>The core skills behind uniquely successful businesses, identified over a 25-year design career working with companies of different types and sizes across a variety of industries. Mystic helped build an IoT company, led creative teams across continents and at some of the biggest companies in the world, and taught design thinking at Stanford University.</p></details>
+      <details><summary>When are the classes?<Plus size={18} /></summary><p>Each week focuses on one core lesson, repeated in five live workshops at different times. Join every day to go deeper, attend the one or ones that work for you, or watch the replay. Some sessions will be at 10:00 AM Pacific Time; other times are being explored. Classes begin November 9, with the final module the week of December 7.</p><Button className="pmf-enroll-button pmf-time-button" onClick={() => { setTimeOpen(true); track('pmf_time_request_open'); }}>Request a time<ArrowUpRight size={18} /></Button></details>
+      <details><summary>How do I enroll?<Plus size={18} /></summary><p>Enrollment takes place on Substack. Mystic membership is $1,000 per month and includes all five modules.</p><Button className="pmf-enroll-button" onClick={() => join('faq')}>Enroll now<ArrowUpRight size={19} /></Button></details>
     </section>
-    <section className="pmf-membership-band" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
-      <h2 id="pmf-membership-title">Purpose, Motion, Fire is included with Mystic Method membership.</h2>
-      <Button className="pmf-enroll-button" onClick={join}>Join the program<ArrowUpRight size={19} /></Button>
+    <section className="pmf-membership-band" data-pmf-section="membership" aria-labelledby="pmf-membership-title"><div className="pmf-editorial-section pmf-compact-join">
+      <h2 id="pmf-membership-title">Purpose, Motion, Fire</h2><p className="pmf-membership-subhead">is included with Mystic Method membership.</p>
+      <Button className="pmf-enroll-button" onClick={() => membership('details', 'membership_band')}>Learn about membership<ArrowUpRight size={19} /></Button>
     </div></section>
-    <section className="pmf-editorial-section pmf-compact-join" aria-labelledby="pmf-elite-title">
-      <div className="pmf-editorial-rule"><span>Elite tier</span></div>
-      <h2 id="pmf-elite-title">Work one-on-one<br />with Mystic.</h2>
-      <p>Mystic will take on {PMF_PROGRAM.elite.places === 5 ? 'five' : PMF_PROGRAM.elite.places} clients to work one-on-one during the five weeks of the program, helping you achieve a specific business outcome with measurable impact.</p>
-      <Button asChild className="pmf-enroll-button"><a href={PMF_PROGRAM.elite.conversationUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('elite_conversation', { source: 'pmf' })}>Explore<ArrowUpRight size={19} /></a></Button>
+    <section className="pmf-editorial-section pmf-compact-join" data-pmf-section="elite" aria-labelledby="pmf-elite-title">
+      <div className="pmf-editorial-rule"><span>Elite mastermind</span></div>
+      <h2 id="pmf-elite-title">Have really big dreams?</h2>
+      <p>The elite mastermind has only five members. For people doing their life’s most meaningful work, ready to move confidently toward their biggest dreams without letting anything hold them back.</p>
+      <Button asChild className="pmf-enroll-button"><a href={PMF_PROGRAM.elite.conversationUrl} target="_blank" rel="noopener noreferrer" onClick={() => track('elite_conversation', { source: 'pmf' })}>Let’s have a conversation<ArrowUpRight size={19} /></a></Button>
     </section>
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
+    <PmfMembershipDialog view={membershipView} onClose={() => setMembershipView(null)} />
+    <PmfModuleSelector open={modulesOpen} onOpenChange={setModulesOpen} onMembership={() => { setModulesOpen(false); membership('details', 'module_selector'); }} />
+    <Dialog open={timeOpen} onOpenChange={open => { setTimeOpen(open); if (!open) track('pmf_time_request_close'); }}><DialogContent className="pmf-dialog pmf-time-dialog" onOpenAutoFocus={event => event.preventDefault()}><div className="pmf-dialog-inner"><DialogTitle>What time works for you?</DialogTitle><DialogDescription>Request a session time in your time zone.</DialogDescription><PmfSessionRequest /></div></DialogContent></Dialog>
   </div>;
 }

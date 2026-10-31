@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { PMF_PROGRAM, MEMBERSHIP_SUBSCRIBE_URL } from './pmf-program';
+import { PMF_PROGRAM, MEMBERSHIP_SUBSCRIBE_URL, pmfModuleTotal } from './pmf-program';
 describe('PMF membership program', () => {
+  it('prices membership at $1,000 per month', () => { expect(PMF_PROGRAM.membershipMonthlyPrice).toBe(1000); });
+  it('includes five live workshops per module', () => { expect(PMF_PROGRAM.workshopsPerModule).toBe(5); });
+  it('adds $500 for each selected module without duplicate charges', () => {
+    expect(pmfModuleTotal([])).toBe(0);
+    expect(pmfModuleTotal([1,3])).toBe(1000);
+    expect(pmfModuleTotal([1,2,3,4,5])).toBe(2500);
+    expect(pmfModuleTotal([2,2,99])).toBe(500);
+  });
   it('teaches five sequential steps over five weeks', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.step)).toEqual([1, 2, 3, 4, 5]);
   });
@@ -32,11 +40,7 @@ describe('PMF membership program', () => {
   });
   it('has a different lesson for each of the five method steps', () => {
     expect(PMF_PROGRAM.weeks.map(w => w.title)).toEqual([
-      'Clarify your destination.',
-      'Visualize the path.',
-      'Feel the transformation.',
-      'Follow your strategy.',
-      'Be yourself.',
+      'Creativity', 'Communication', 'Empathy', 'Operations', 'Confidence',
     ]);
     expect(new Set(PMF_PROGRAM.weeks.map(w => w.title)).size).toBe(5);
   });

@@ -48,8 +48,8 @@
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
 - Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
-- Isolate PMF: /pmf is V2, /pmf-v1 stays frozen, /pmf-history links both/home. Preload images, video blob, fonts and scene before reveal. One pure scroll timeline synchronizes match, words, ignition and office dissolve; native day water and canvas night ripples preserve motion.
-- Keep scoped PMF marketing outside cinematic height; never retime the scene. Use shared membership/live signup flows and render curriculum from the shared program definition to avoid copy divergence.
-- Capture PMF time, zone and email privately insert-only; a trigger atomically adds waitlist email so returning signups can request times without public reads/updates. Exclude personal fields from analytics.
+- Isolate PMF: /pmf is current; retired V1/history routes are removed. Preload images, video blob, fonts and scene before reveal. One pure scroll timeline synchronizes match, words, ignition and office dissolve; native day water and canvas night ripples preserve motion.
+- Keep the PMF sticky intro hold outside cinematic height; pause word motion offscreen/reduced-motion. Use shared module data and pure selection totals for consistent pricing.
+- Capture PMF time, zone and optional email privately insert-only; trigger captures only supplied email. Track selections and time/zone without email in analytics.
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading in a tested helper with estimated creep; bar and number inherit one startup CSS property, adopted on hydration. Reserve 100% for readiness.

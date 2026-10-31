@@ -113,5 +113,5 @@ function PmfPage() {
       </div>
       <footer className="pmf-bottom-line"><div className="pmf-progress" aria-hidden="true"><span /></div></footer>
     </div>
-  </main><PmfMarketing /><footer className="pmf-history-tail"><Link to="/pmf-history">Version history</Link></footer></>;
+  </main><PmfMarketing /></>;
 }
