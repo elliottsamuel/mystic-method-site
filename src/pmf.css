@@ -403,7 +403,7 @@
 .pmf-selector-membership { border-top: 1px solid var(--pmf-editorial-line); margin-top: 30px; padding-top: 24px; }
 .pmf-membership-alternative { padding: 0; height: auto; white-space: normal; text-align: left; font-size: 18px; line-height: 1.5; color: var(--pmf-editorial-ink); justify-content: space-between; width: 100%; margin-bottom: 20px; }
 .pmf-cart-notice { background: var(--pmf-yellow); padding: 18px; margin-top: 18px !important; }
-.pmf-time-dialog { inset: 0; width: 100%; height: 100dvh; max-height: none; max-width: none; transform: none; border-radius: 0; display: flex; align-items: center; }
+.pmf-time-dialog { inset: 0; width: 100%; height: 100dvh; max-height: none; max-width: none; transform: none; translate: none; border-radius: 0; display: flex; align-items: center; }
 .pmf-dialog-inner { width: 100%; max-width: 700px; margin: auto; }
 .pmf-time-dialog .pmf-time-request { padding-bottom: 0; border: 0; }
 .pmf-time-form select { width: 100%; min-width: 0; height: 54px; border: 1px solid var(--pmf-editorial-line); border-radius: 4px; padding: 0 12px; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font: 16px var(--font-sans); }
@@ -416,7 +416,7 @@
   .pmf-method-pill { font-size: 11px; padding: 6px 12px; }
   .pmf-dialog { padding: 54px 24px 30px; }
   .pmf-dialog h2 { font-size: 27px; }
-  .pmf-modules-dialog { width: 100%; height: 100dvh; max-height: none; inset: 0; transform: none; border-radius: 0; }
+  .pmf-modules-dialog { width: 100%; height: 100dvh; max-height: none; inset: 0; transform: none; translate: none; border-radius: 0; }
   .pmf-module-choice { gap: 12px; padding: 18px 0; }
   .pmf-module-choice strong { font-size: 19px; }
   .pmf-membership-band .pmf-membership-subhead { font-size: 22px; margin-top: -12px; }
