@@ -28,7 +28,6 @@ export default function PmfMarketing() {
     const root = rootRef.current;
     const observer = new IntersectionObserver(entries => entries.forEach(entry => {
       if (entry.target === intro) intro?.classList.toggle('pmf-intro-visible', entry.isIntersecting);
-      if (entry.target.classList.contains('pmf-module-card')) entry.target.classList.toggle('pmf-card-visible', entry.isIntersecting);
       if (entry.isIntersecting) track('pmf_section_view', { section: entry.target.getAttribute('data-pmf-section') || 'intro' }, true);
     }), { threshold: .15 });
     root?.querySelectorAll('[data-pmf-section]').forEach(section => observer.observe(section));
