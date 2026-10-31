@@ -12,7 +12,7 @@ import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/li
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, PROGRAM_CALL_TIME, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { sendPracticeWelcome } from "@/lib/practice-email.functions";
 import { confirmationDestination } from "@/lib/practice-journey";
