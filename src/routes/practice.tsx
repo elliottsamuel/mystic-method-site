@@ -277,7 +277,7 @@ function PracticePage() {
         </>}
         <section className="practice-event" aria-labelledby="event-title">
           <div className="practice-call-card">
-            <h2 id="event-title">Learn the Mystic Method on a free call.</h2>
+            <h2 id="event-title">Learn The Mystic Method on a free call.</h2>
             <p><span>Next call</span>{NEXT_FREE_CALL}</p>
           </div>
           {signupForm("main")}
