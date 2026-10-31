@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Refine PMF skill copy, immediate loader numbers, larger predecoded step art, in-sheet live signup, and shared testimonial FAQ; verify phone/desktop and signup confirmation.
 - [x] Refine PMF color accents, module copy/motion and seamless backgrounds, skill sheets, FAQs/membership/time messages, and bottom live signup; all five pinned modules align with colored wrappers on phone/desktop, sheets/time follow-up verified, owner signup and immediate meditation work, welcome function reports sent, 30 tests pass. Inbox receipt not independently verified.
 - [x] Update the next free call to November 2 at 10:00 a.m. Pacific across the invitation, welcome emails and current-site references; all five modules align edge-to-edge on phone/desktop, signup and preparation verified, managed email send confirmed, 28 tests pass.
 - [x] Refine PMF next-chapter copy, pinned modules, step-tile layout/gestures, compact selection, FAQs/Elite, office spread, and follow-up email; phone/desktop tiles and dismissal verified, real anonymous and owner-email requests read back, 32 tests pass, preview clean. Final schedule notification delivery remains future work.
