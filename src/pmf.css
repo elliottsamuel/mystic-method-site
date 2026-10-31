@@ -302,6 +302,8 @@
 .pmf-module-card { position: relative; width: 100vw; margin-left: calc(50% - 50vw); min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: 20px; padding: 9svh max(6vw, 24px); border-top: 1px solid var(--pmf-skill-accent, var(--pmf-editorial-line)); background: color-mix(in oklab, var(--pmf-skill-accent, var(--pmf-editorial-muted)) 9%, var(--pmf-editorial-paper)); opacity: 0; transform: translateY(70px) scale(.97); transition: opacity .8s ease, transform .8s cubic-bezier(.16,.8,.24,1); }
 .pmf-module-card.pmf-card-visible { opacity: 1; transform: none; }
 .pmf-module-card > * { width: min(100%, 880px); margin-inline: auto; }
+.pmf-module-card .pmf-module-num { width: 46px; height: 46px; font-size: 19px; }
+.pmf-module-card .pmf-module-dates, .pmf-module-card .pmf-week-price { font-size: 16px; }
 .pmf-week-head { display: flex; align-items: center; gap: 14px; }
 .pmf-module-num { display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border: 1px solid var(--pmf-editorial-line); border-radius: 50%; font: 600 15px/1 var(--font-sans); color: var(--pmf-editorial-ink); flex: none; }
 .pmf-module-dates { flex: 1; font-size: 14px; letter-spacing: .04em; color: var(--pmf-editorial-muted); white-space: nowrap; }
