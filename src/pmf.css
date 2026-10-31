@@ -406,7 +406,7 @@
 .pmf-step-sheet[data-step='5'] { background: color-mix(in oklab, var(--pmf-fire) 13%, var(--pmf-editorial-paper)); }
 .pmf-step-composition { display: flex; flex-direction: column; min-height: min(620px, 92vw); padding: 44px 30px 24px; gap: 12px; }
 .pmf-step-cutout { margin: 0; height: 160px; flex: none; display: grid; place-items: center; overflow: hidden; }
-.pmf-step-cutout img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; }
+.pmf-step-cutout img { display: block; width: 100%; height: 100%; max-width: 100%; object-fit: contain; min-height: 0; }
 .pmf-step-heading { text-wrap: balance; }
 .pmf-step-composition h2 { font-size: 34px; line-height: 1.05; margin: 0; }
 .pmf-step-index { color: var(--brand-pink); font: 500 13px/1.5 'Space Mono', monospace; }
@@ -420,7 +420,7 @@
 .pmf-step-sheet[data-step='3'] .pmf-step-cutout img { transform: rotate(-6deg) scale(.85); }
 .pmf-step-sheet[data-step='4'] h2 { font-family: var(--font-condensed); text-transform: uppercase; font-size: 42px; }
 .pmf-step-sheet[data-step='4'] .pmf-step-resolution { font-family: var(--font-hand); font-size: 24px; transform: rotate(-2deg); }
-.pmf-step-sheet[data-step='5'] h2 { font-family: var(--font-hand); font-size: 46px; transform: rotate(-3deg); }
+.pmf-step-sheet[data-step='5'] h2 { font-family: var(--font-hand); font-size: 46px; }
 .pmf-step-sheet[data-step='5'] .pmf-step-resolution { color: color-mix(in oklab, var(--brand-pink) 75%, var(--pmf-editorial-ink)); }
 .pmf-step-sheet > button { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); width: 34px; height: 34px; display: grid; place-items: center; opacity: 1; border-radius: 50%; }
 .pmf-dialog .pmf-enroll-button { width: 100%; }
