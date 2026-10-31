@@ -171,7 +171,7 @@ export default function PmfScene({ progress, officeSpread, reduced, onReady }: P
               mesh.material.forEach(m => { m.opacity = timeline.technical; });
               mesh.scale.setScalar(scale);
               const rowLength = row === 2 ? 4 : row === 0 ? 7 : 6;
-              const gap = reduced ? 0 : officeSpread.current * .12 * fit;
+              const gap = reduced ? 0 : officeSpread.current * .3 * fit;
               mesh.position.set(x + (index - (rowLength - 1) / 2) * gap, baseY, 0);
               mesh.rotation.set(0, 0, 0);
               return;

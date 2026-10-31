@@ -6,7 +6,7 @@ import { track } from '@/lib/track';
 
 export function MembershipJoinSheet({ open, onOpenChange, className = 'mm-join-sheet', source = 'membership' }: { open: boolean; onOpenChange: (open: boolean) => void; className?: string; source?: string }) {
   return <Sheet open={open} onOpenChange={onOpenChange}>
-    <SheetContent side="bottom" className={className} onOpenAutoFocus={event => event.preventDefault()}>
+    <SheetContent side="bottom" overlayClassName={source === 'pmf' ? 'pmf-modal-backdrop' : undefined} className={className} onOpenAutoFocus={event => event.preventDefault()}>
       <SheetTitle>{source === 'pmf' ? 'Great! Can’t wait to help you through the program.' : 'Become a Mystic Method member'}</SheetTitle>
       <SheetDescription className="sr-only">Enrollment through Substack.</SheetDescription>
       <p>{source === 'pmf' ? 'Signup is through the Substack platform. Click below to get started.' : 'To become a member and enroll in the programs listed on this page, please subscribe on the Substack platform and upgrade your subscription to premium. You will then receive an email about how to access all of your membership perks.'}</p>

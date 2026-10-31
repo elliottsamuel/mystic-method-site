@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Refine PMF next-chapter copy, pinned modules, step-tile layout/gestures, compact selection, FAQs/Elite, office spread, and follow-up email; phone/desktop tiles and dismissal verified, real anonymous and owner-email requests read back, 32 tests pass, preview clean. Final schedule notification delivery remains future work.
 - [x] PMF overhaul: soul-tribe lead copy, fading modal backdrops, square step tiles with preloaded cutout art, tap-to-open business-skill sheets, colored "Purpose, motion, fire." curriculum header with energetic-alignment subhead, and full-screen immersive module cards with scroll entrance/exit; 17 tests pass, phone/desktop verified, build OK.
 - [x] Replace step-sheet header graphics with five individual cutout-and-text compositions; all five sheets checked on phone/desktop, images load, exact copy and links retained, no overflow or page errors.
 - [x] Use exact supplied five-step explanations and distinct immersive artwork for each step sheet; all five images, skills, links and sheet layouts verified on phone/desktop, 16 tests pass, preview clean.

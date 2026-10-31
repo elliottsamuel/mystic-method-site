@@ -13,6 +13,10 @@ export function pmfLocalHour(hour: string, period: string) {
   return `${String(value % 12 + (period === 'PM' ? 12 : 0)).padStart(2, '0')}:00`;
 }
 
+export function pmfRequestPhase(email: string | null | undefined): 'email' | 'complete' {
+  return email?.trim() ? 'complete' : 'email';
+}
+
 export const PMF_TIME_ZONES = [
   ['America/Los_Angeles', 'Pacific Time'], ['America/Denver', 'Mountain Time'],
   ['America/Chicago', 'Central Time'], ['America/New_York', 'Eastern Time'],
