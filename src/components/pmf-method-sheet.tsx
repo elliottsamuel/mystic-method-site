@@ -2,11 +2,11 @@ import { ArrowUpRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { track } from '@/lib/track';
-import destination from '@/assets/pmf/step-destination.jpg';
-import course from '@/assets/pmf/step-course.jpg';
-import transformation from '@/assets/pmf/step-transformation.jpg';
-import strategy from '@/assets/pmf/step-strategy.jpg';
-import yourself from '@/assets/pmf/step-yourself.jpg';
+import destination from '@/assets/pmf/cutout-destination.png';
+import course from '@/assets/pmf/cutout-course.png';
+import transformation from '@/assets/pmf/cutout-transformation.png';
+import strategy from '@/assets/pmf/cutout-strategy.png';
+import yourself from '@/assets/pmf/cutout-yourself.png';
 
 const steps = [
   { title: 'Clarify Your Destination', skill: "clarifying where you are and where you're going.", body: "Name exactly what you're building toward and what has to change to get there. With the destination clear, every decision gets easier.", image: destination, alt: 'An enormous red pencil draws a doorway to a future garden city above a turquoise sea.' },
@@ -18,15 +18,23 @@ const steps = [
 
 export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose: () => void }) {
   const detail = step ? steps[step - 1] : undefined;
+  const sentences = detail?.body.split(/(?<=\.)\s+/) ?? [];
+  const experience = <Button asChild className="pmf-enroll-button"><a href="/" target="_blank" rel="noopener noreferrer" onClick={() => track('pmf_method_experience', { step: step ?? 0 })}>Experience the Mystic Method<ArrowUpRight size={18} /></a></Button>;
   return <Sheet open={step !== null} onOpenChange={open => { if (!open) onClose(); }}>
     <SheetContent side="bottom" className={`pmf-info-sheet${detail ? ' pmf-step-sheet' : ''}`} data-step={detail ? step : undefined} onOpenAutoFocus={event => event.preventDefault()}>
-      {detail && <div className="pmf-step-art"><img src={detail.image} alt={detail.alt} width={1536} height={1024} loading="lazy" /></div>}
-      <div className={`pmf-info-sheet-inner${detail ? ' pmf-step-copy' : ''}`}>
-        <SheetTitle>{detail ? <><span className="pmf-step-index">{String(step).padStart(2, '0')} · </span>{detail.title}</> : 'The Mystic Method.'}</SheetTitle>
-        <SheetDescription>{detail ? <><strong>The skill:</strong> {detail.skill}</> : 'A new approach to life and business.'}</SheetDescription>
-        <p>{detail ? detail.body : 'The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.'}</p>
-        <Button asChild className="pmf-enroll-button"><a href="/" target="_blank" rel="noopener noreferrer" onClick={() => track('pmf_method_experience', { step: step ?? 0 })}>Experience the Mystic Method<ArrowUpRight size={18} /></a></Button>
-      </div>
+      {detail ? <div className="pmf-step-composition">
+        <SheetTitle className="pmf-step-heading"><span className="pmf-step-index">{String(step).padStart(2, '0')} · </span>{detail.title}</SheetTitle>
+        <SheetDescription className="pmf-step-skill"><strong>The skill:</strong> {detail.skill}</SheetDescription>
+        <figure className="pmf-step-cutout"><img src={detail.image} alt={detail.alt} width={1024} height={1024} loading="lazy" /></figure>
+        <p className="pmf-step-lead">{sentences[0]}</p>
+        <p className="pmf-step-resolution">{sentences.slice(1).join(' ')}</p>
+        <div className="pmf-step-action">{experience}</div>
+      </div> : <div className="pmf-info-sheet-inner">
+        <SheetTitle>The Mystic Method.</SheetTitle>
+        <SheetDescription>A new approach to life and business.</SheetDescription>
+        <p>The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.</p>
+        {experience}
+      </div>}
     </SheetContent>
   </Sheet>;
 }
