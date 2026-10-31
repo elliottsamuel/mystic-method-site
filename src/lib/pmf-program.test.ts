@@ -3,6 +3,7 @@ import { PMF_PROGRAM, MEMBERSHIP_SUBSCRIBE_URL, PMF_SKILL_DETAILS, pmfModuleTota
 describe('PMF membership program', () => {
   it('prices membership at $1,000 per month', () => { expect(PMF_PROGRAM.membershipMonthlyPrice).toBe(1000); });
   it('includes five live workshops per module', () => { expect(PMF_PROGRAM.workshopsPerModule).toBe(5); });
+  it('offers pre-program support for enrollment before November 9', () => { expect(PMF_PROGRAM.earlyEnrollmentSupportBefore).toBe('2026-11-09'); });
   it('adds $500 for each selected module without duplicate charges', () => {
     expect(pmfModuleTotal([])).toBe(0);
     expect(pmfModuleTotal([1,3])).toBe(1000);

@@ -2,6 +2,7 @@ export const PMF_PROGRAM = {
   title: 'Purpose, Motion, Fire',
   membershipMonthlyPrice: 1000,
   workshopsPerModule: 5,
+  earlyEnrollmentSupportBefore: '2026-11-09',
   tentative: true,
   calls: { hour: 10, minute: 0, timeZone: 'America/Los_Angeles', flexibleTimes: true, frequency: 'daily', sameMaterialWithinWeek: true, multipleDaysAllowed: true },
   elite: { places: 5, conversationUrl: 'https://form.jotform.com/252987984518075' },
