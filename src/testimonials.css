@@ -39,3 +39,5 @@
   .testimonials-cta { transition: none; }
   .testimonials-cta:hover { transform: none; }
 }
+
+.testimonial-role { display: block; margin-top: 4px; font: 11px/1.5 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .1em; color: var(--pmf-editorial-muted); opacity: .75; }
