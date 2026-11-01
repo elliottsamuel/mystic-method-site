@@ -15,11 +15,13 @@ const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 const BONUS_DEADLINE = Date.UTC(2026, 10, 3, 8, 0, 0);
 
 function BonusCountdown() {
-  const [now, setNow] = useState(() => Date.now());
+  const [now, setNow] = useState<number | null>(null);
   useEffect(() => {
+    setNow(Date.now());
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
+  if (now === null) return <>for the next few enrollees</>;
   const left = BONUS_DEADLINE - now;
   if (left <= 0) return <>for the next few enrollees</>;
   const hours = Math.floor(left / 3_600_000);
