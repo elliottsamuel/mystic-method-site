@@ -18,6 +18,11 @@ export const submitPresenterApplication = createServerFn({ method: "POST" })
         return fetch(input, { ...init, headers });
       } },
     });
-    const { error } = await client.from("live_presenter_applications").insert(presenterApplicationRecord(data));
+    const record = presenterApplicationRecord(data);
+    const { error } = await client.from("live_presenter_applications").insert(record);
+    if (!error) {
+      const { notifyOwner } = await import("./owner-alert.server");
+      await notifyOwner({ kind: "presenter", email: record.email, name: record.name, message: record.message, source: "/live presenter application" });
+    }
     return { saved: !error };
   });
