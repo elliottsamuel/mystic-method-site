@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Replace /live with Monday’s hour-long story-led showcase, circular portrait, signup and private presenter application; verify phone/desktop and real submissions.
+- [x] Replace /live with Monday’s hour-long story-led showcase, circular portrait, signup and private presenter application; phone/desktop checked without overflow or field autofocus, real owner application saved and confirmed, signup/managed welcome confirmed, 14 tests pass. Inbox receipt and higher conversion remain unverified.
 - [x] Refine PMF skill copy, immediate system-font loader numbers, larger retained decoded step art, in-sheet live signup, and shared testimonial FAQ; phone/desktop all five sheets and eight testimonials verified, owner signup confirms in place with welcome sent, 26 tests pass. Inbox receipt unverified.
 - [x] Refine PMF color accents, module copy/motion and seamless backgrounds, skill sheets, FAQs/membership/time messages, and bottom live signup; all five pinned modules align with colored wrappers on phone/desktop, sheets/time follow-up verified, owner signup and immediate meditation work, welcome function reports sent, 30 tests pass. Inbox receipt not independently verified.
 - [x] Update the next free call to November 2 at 10:00 a.m. Pacific across the invitation, welcome emails and current-site references; all five modules align edge-to-edge on phone/desktop, signup and preparation verified, managed email send confirmed, 28 tests pass.
