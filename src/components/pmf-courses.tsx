@@ -2,7 +2,8 @@ import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { useServerFn } from '@tanstack/react-start';
 import { ArrowDown, ArrowUpRight, Check, Info, LoaderCircle, Plus, ShoppingBag, X } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
-import wizardCar from '@/assets/pmf/craft/wizard-car.webp';
+import wizardCar from '@/assets/pmf/craft/wizard-car-real.png';
+import carWheel from '@/assets/pmf/craft/car-wheel.png';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { PMF_BONUSES, PMF_BONUS_DEADLINE_LABEL, PMF_COURSE_FULL_PRICE, PMF_COURSE_PREORDER_PRICE, PMF_FUTURE_COURSES, PMF_PROGRAM, pmfBonusValue, pmfCartTotals, pmfWeekRange } from '@/lib/pmf-program';
@@ -10,12 +11,30 @@ import { submitPmfPreorder } from '@/lib/pmf-preorder.functions';
 import { optOutIfOwner, track } from '@/lib/track';
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
+/** End of November 2, Pacific time — the same moment for every visitor. */
+const BONUS_DEADLINE = Date.UTC(2026, 10, 3, 8, 0, 0);
+
+function BonusCountdown() {
+  const [now, setNow] = useState<number | null>(null);
+  useEffect(() => {
+    setNow(Date.now());
+    const timer = window.setInterval(() => setNow(Date.now()), 1000);
+    return () => window.clearInterval(timer);
+  }, []);
+  if (now === null) return <>for the next few enrollees</>;
+  const left = BONUS_DEADLINE - now;
+  if (left <= 0) return <>for the next few enrollees</>;
+  const hours = Math.floor(left / 3_600_000);
+  const minutes = Math.floor((left % 3_600_000) / 60_000);
+  const seconds = Math.floor((left % 60_000) / 1000);
+  return <>for the next {hours} {hours === 1 ? 'hour' : 'hours'}, {minutes} {minutes === 1 ? 'minute' : 'minutes'}, {seconds} {seconds === 1 ? 'second' : 'seconds'}</>;
+}
 
 function BonusCard({ placement }: { placement: string }) {
   const [info, setInfo] = useState<(typeof PMF_BONUSES)[number] | null>(null);
   return <aside className="pmf-bonus" data-pmf-section={`bonus-${placement}`} aria-labelledby={`pmf-bonus-${placement}`}>
     <p className="pmf-bonus-flag">Limited time · Free bonuses</p>
-    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses for the next few enrollees.</h3>
+    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses <BonusCountdown />.</h3>
     <p className="pmf-bonus-deadline">{PMF_BONUS_DEADLINE_LABEL}. Enroll now and you’ll also get:</p>
     <ul>{PMF_BONUSES.map(bonus => <li key={bonus.title}><span>{bonus.title}{'info' in bonus && <Button type="button" variant="ghost" size="icon" className="pmf-bonus-info" aria-label={`About: ${bonus.title}`} onClick={() => { setInfo(bonus); track('pmf_bonus_info', { bonus: bonus.title }); }}><Info size={16} /></Button>}</span><s>{money(bonus.value)}</s><strong>Free</strong></li>)}</ul>
     <Dialog open={Boolean(info)} onOpenChange={open => { if (!open) setInfo(null); }}><DialogContent overlayClassName="pmf-modal-backdrop" className="pmf-dialog pmf-bonus-dialog" onOpenAutoFocus={event => event.preventDefault()}>
@@ -41,7 +60,13 @@ function WizardDrive() {
     sample();
     return () => cancelAnimationFrame(frame);
   }, []);
-  return <div ref={ref} className="pmf-wizard-drive" aria-hidden="true"><img src={wizardCar} alt="" width={900} height={444} loading="lazy" /></div>;
+  return <div ref={ref} className="pmf-wizard-drive" aria-hidden="true">
+    <div className="pmf-wizard-car">
+      <img src={wizardCar} alt="" width={1536} height={768} loading="lazy" />
+      <img className="pmf-wizard-wheel pmf-wizard-wheel-front" src={carWheel} alt="" width={248} height={248} loading="lazy" />
+      <img className="pmf-wizard-wheel pmf-wizard-wheel-back" src={carWheel} alt="" width={248} height={248} loading="lazy" />
+    </div>
+  </div>;
 }
 
 export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMethod: (step: number) => void; onSkill: (skill: string) => void; onMembership: (placement: string) => void }) {
@@ -76,13 +101,15 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
   const selected = PMF_PROGRAM.weeks.filter(week => cart.includes(week.step));
   return <>
     <section className="pmf-agency" data-pmf-section="agency" aria-labelledby="pmf-agency-title">
-      <p className="pmf-agency-kicker">San Francisco, California</p>
-      <h2 id="pmf-agency-title">The Mystic Method is a creative agency with roots in tech, startups and advertising.</h2>
-      <p className="pmf-agency-body">We create courses for businesses and individuals.</p>
-      <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>View our courses<ArrowDown size={18} /></a></Button>
+      <div className="pmf-agency-inner">
+        <p className="pmf-agency-kicker">San Francisco, California</p>
+        <h2 id="pmf-agency-title">The Mystic Method is a creative agency with roots in tech, startups and advertising.</h2>
+        <p className="pmf-agency-body">We create programs for those driven to have a positive impact, without the grind of traditional business building.</p>
+        <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore upcoming programs<ArrowDown size={18} /></a></Button>
+      </div>
     </section>
     <section id="pmf-courses" className="pmf-courses" data-pmf-section="courses" aria-labelledby="pmf-courses-title">
-      <div className="pmf-courses-head"><span className="pmf-index">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title">Our lessons blend business best practices with the teachings of the ancient mystics.</h2></div>
+      <div className="pmf-courses-head"><span className="pmf-index">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title">Our lessons blend business &amp; design best practices with the teachings of the ancient mystics.</h2></div>
       <WizardDrive />
       <ol className="pmf-course-list">{PMF_PROGRAM.weeks.map(course => {
         const inCart = cart.includes(course.step);
@@ -116,17 +143,17 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
           {error && <p className="pmf-cart-error" role="alert">{error}</p>}
           <p className="pmf-cart-fine">No payment today. Mystic will email you to complete your pre-order.</p>
         </form>}
-      </> : <p className="pmf-cart-empty">Add a lesson above, or get every one of them with membership.</p>}
+      </> : <p className="pmf-cart-empty">Add a lesson above, or get them all with membership.</p>}
     </section>
     <section className="pmf-member-pitch" data-pmf-section="membership" aria-labelledby="pmf-member-title">
       <span className="pmf-index">Or become a member</span>
       <h2 id="pmf-member-title">All lessons are included.</h2>
       <p className="pmf-member-price"><strong>{money(PMF_PROGRAM.membershipMonthlyPrice)}</strong>/month</p>
       <ul className="pmf-member-perks">
-        <li>All five lessons</li>
-        <li>Live access: attend the live workshops of every lesson, starting November 9</li>
-        <li>Future lessons we’re building on the topics our community requests most</li>
-        <li>{money(pmfBonusValue())} in free bonuses for the next few members. This offer ends November 2</li>
+        <li><strong>All five lessons</strong>—you’ll join the live sessions for every lesson before they’re compiled into the final course material, and you’ll have access to that material when it’s ready</li>
+        <li><strong>Be in the room as they’re made</strong>—ask questions and have your own challenges workshopped live</li>
+        <li><strong>Future lessons</strong> we’re building on the topics our community requests most</li>
+        <li><strong>{money(pmfBonusValue())} in free bonuses</strong> for the next few members. This offer ends November 2</li>
         <li><strong>A live workshop with Mystic every week</strong>, where we work through your ideas, business challenges, goals or life, together</li>
       </ul>
       <div className="pmf-member-schedule"><span className="pmf-index">Live workshop schedule</span><ol>{PMF_PROGRAM.weeks.map(course => <li key={course.step}><span>{pmfWeekRange(course.date, course.endDate)}</span><span>{course.title}</span></li>)}</ol></div>
