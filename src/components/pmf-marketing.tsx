@@ -6,6 +6,7 @@ import { MembershipJoinSheet } from '@/components/membership-join-sheet';
 import { PmfMethodSheet, PmfSkillSheet } from '@/components/pmf-method-sheet';
 import PmfSessionRequest from '@/components/pmf-session-request';
 import PmfCourses from '@/components/pmf-courses';
+import PmfFreeSession from '@/components/pmf-free-session';
 import { PMF_PROGRAM } from '@/lib/pmf-program';
 import { track } from '@/lib/track';
 import { TESTIMONIALS } from '@/lib/testimonials';
@@ -67,6 +68,7 @@ export default function PmfMarketing() {
       <h2 id="pmf-testimonials-title">What others say about working with Mystic.</h2>
       <ul className="pmf-testimonials">{TESTIMONIALS.map(item => <li key={item.name}><img src={item.photo.url} alt={item.alt} width={80} height={80} loading="lazy" /><div><blockquote>{item.quote}</blockquote><p>{item.name}<span className="pmf-testimonial-role">{item.role}</span></p></div></li>)}</ul>
     </section>
+    <PmfFreeSession />
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
     <PmfMethodSheet step={methodStep} onClose={() => setMethodStep(null)} />
     <PmfSkillSheet skill={skillOpen} onClose={() => setSkillOpen(null)} />
