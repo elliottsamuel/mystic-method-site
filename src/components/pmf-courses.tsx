@@ -72,9 +72,9 @@ function WizardDrive() {
   return <div ref={ref} className="pmf-wizard-drive" aria-hidden="true">
     <div className="pmf-wizard-road" />
     <div className="pmf-wizard-car">
-      <img src={wizardCar} alt="" width={1536} height={768} loading="lazy" />
-      <img className="pmf-wizard-wheel pmf-wizard-wheel-front" src={carWheel} alt="" width={248} height={248} loading="lazy" />
-      <img className="pmf-wizard-wheel pmf-wizard-wheel-back" src={carWheel} alt="" width={248} height={248} loading="lazy" />
+      <img src={wizardCar} alt="" width={1536} height={640} />
+      <img className="pmf-wizard-wheel pmf-wizard-wheel-front" src={carWheel} alt="" width={248} height={248} />
+      <img className="pmf-wizard-wheel pmf-wizard-wheel-back" src={carWheel} alt="" width={248} height={248} />
     </div>
   </div>;
 }

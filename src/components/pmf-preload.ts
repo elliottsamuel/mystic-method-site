@@ -14,6 +14,8 @@ import cutoutCourse from '@/assets/pmf/cutout-course.png';
 import cutoutTransformation from '@/assets/pmf/cutout-transformation.png';
 import cutoutStrategy from '@/assets/pmf/cutout-strategy.png';
 import cutoutYourself from '@/assets/pmf/cutout-yourself.png';
+import wizardCar from '@/assets/pmf/craft/wizard-car-real.png';
+import carWheel from '@/assets/pmf/craft/car-wheel.png';
 import { advancePmfLoad } from '@/lib/pmf-load-progress';
 
 // Retain decoded artwork, not just its downloaded bytes, for immediate sheet rendering.
@@ -50,7 +52,7 @@ export function usePmfPreload(finished = false) {
   useEffect(() => {
     const controller = new AbortController();
     const clip = document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"') ? lakeLoop : lakeWebm;
-    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight, cutoutDestination, cutoutCourse, cutoutTransformation, cutoutStrategy, cutoutYourself];
+    const urls = [lake, office, night, match, flame, block, technical, clip.url, starlessNight, cutoutDestination, cutoutCourse, cutoutTransformation, cutoutStrategy, cutoutYourself, wizardCar, carWheel];
     const counts = urls.map(() => 0);
     const totals = urls.map((url) => url === clip.url ? clip.size : 250000);
     let completed = 0;
