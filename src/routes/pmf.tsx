@@ -16,6 +16,9 @@ import '@/pmf.css';
 
 const PmfScene = lazy(() => import('@/components/pmf-v2-scene'));
 
+// Runs during HTML parsing so the number moves before the app hydrates; mirrors pmfLoadRamp.
+const PMF_LOADER_BOOT = `(function(){var l=document.currentScript&&document.currentScript.parentElement;if(!l)return;function r(e){return e<=1400?e/1400*20:20+75*(1-Math.exp(-(e-1400)/45000))}function f(){var p=l.isConnected&&l.querySelector('.pmf-load-pre .pmf-load-fallback');if(!p)return;var v=r(performance.now());l.style.setProperty('--pmf-load-n',v.toFixed(2));p.textContent=(Math.floor(v*10)/10).toFixed(1)+'%';requestAnimationFrame(f)}f()})()`;
+
 export const Route = createFileRoute('/pmf')({
   head: () => {
     const shareImage = `https://mysticmethod.com${pmfOg.url}`;
@@ -96,7 +99,7 @@ function PmfPage() {
     return () => { cancelAnimationFrame(frame); observer.disconnect(); preference.removeEventListener('change', updatePreference); };
   }, []);
 
-  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span>{loaded.shown < 0 ? <><span className="pmf-load-percent pmf-load-pre"><span className="pmf-load-fallback">0%</span></span><span className="pmf-load-bar pmf-load-pre" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100}><span /></span></> : <><span className="pmf-load-percent">{loaded.shown >= 100 ? '100' : (Math.floor(loaded.shown * 10) / 10).toFixed(1)}%</span><span className="pmf-load-bar" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(loaded.shown)}><span style={{ transform: `scaleX(${loaded.shown / 100})` }} /></span></>}{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
+  return <>{!ready && <div className="pmf-loader" role="status" aria-live="polite"><span className="pmf-index">The Mystic Method</span>{loaded.shown < 0 ? <><span className="pmf-load-percent pmf-load-pre"><span className="pmf-load-fallback" suppressHydrationWarning>0.0%</span></span><span className="pmf-load-bar pmf-load-pre" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100}><span /></span><script dangerouslySetInnerHTML={{ __html: PMF_LOADER_BOOT }} /></> : <><span className="pmf-load-percent">{loaded.shown >= 100 ? '100' : (Math.floor(loaded.shown * 10) / 10).toFixed(1)}%</span><span className="pmf-load-bar" role="progressbar" aria-label="Page loading" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.floor(loaded.shown)}><span style={{ transform: `scaleX(${loaded.shown / 100})` }} /></span></>}{loaded.error && <><p>The scene couldn’t load.</p><Button variant="outline" onClick={() => window.location.reload()}>Retry</Button></>}</div>}<main ref={pageRef} aria-busy={!ready} className={`pmf-v2 pmf-page${ready ? ' pmf-ready' : ' pmf-loading'}`}>
     <div ref={stageRef} className="pmf-stage">
       <img className="pmf-world pmf-lake" src={lake} width={1536} height={1024} alt="A shimmering alpine lake with playful oversized sculptures floating in the water." fetchPriority="high" />
       {!reduced && loaded.complete && <video className="pmf-world pmf-lake" src={loaded.video} poster={lake} autoPlay muted loop playsInline preload="auto" onLoadedData={() => setVideoReady(true)} onError={() => setVideoReady(true)} aria-hidden="true" />}
