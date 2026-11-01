@@ -64,6 +64,13 @@
       "when": 1793509343992,
       "tag": "0008_create_live_presenter_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "7",
+      "when": 1793509512392,
+      "tag": "0009_restrict_live_presenter_application_grants",
+      "breakpoints": true
     }
   ]
 }
