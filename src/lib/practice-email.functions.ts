@@ -24,6 +24,8 @@ export const sendPracticeWelcome = createServerFn({ method: "POST" })
       const { error: refreshError } = await supabaseAdmin.from("waitlist_signups").update({ created_at: new Date().toISOString() }).eq("id", row.id);
       if (refreshError) return { sent: false as const };
     }
+    const { notifyOwner } = await import("./owner-alert.server");
+    await notifyOwner({ kind: "signup", email, source: "Practice journey" }, `owner-signup-${row.id}`);
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
       const result = await sendTemplateEmail("practice-welcome", email, {

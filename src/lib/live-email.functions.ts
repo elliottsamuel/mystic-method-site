@@ -8,6 +8,8 @@ export const sendLiveWelcome = createServerFn({ method: "POST" })
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: signup, error } = await supabaseAdmin.from("waitlist_signups").select("id").eq("email", data.email).limit(1).maybeSingle();
     if (error || !signup) return { sent: false };
+    const { notifyOwner } = await import("./owner-alert.server");
+    await notifyOwner({ kind: "signup", email: data.email, source: "Free live call" }, `owner-signup-${signup.id}-${NEXT_CALL_LABEL}`);
     // Registered addresses only; one welcome per signup per scheduled call, including retries.
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
