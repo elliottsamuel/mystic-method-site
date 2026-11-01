@@ -95,6 +95,33 @@ export type Database = {
         }
         Relationships: []
       }
+      live_presenter_applications: {
+        Row: {
+          call_date: string
+          created_at: string
+          email: string
+          id: string
+          message: string
+          name: string
+        }
+        Insert: {
+          call_date?: string
+          created_at?: string
+          email: string
+          id?: string
+          message: string
+          name: string
+        }
+        Update: {
+          call_date?: string
+          created_at?: string
+          email?: string
+          id?: string
+          message?: string
+          name?: string
+        }
+        Relationships: []
+      }
       membership_votes: {
         Row: {
           anonymous: boolean
