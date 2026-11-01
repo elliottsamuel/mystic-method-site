@@ -32,7 +32,7 @@ export const submitPmfPreorder = createServerFn({ method: "POST" })
       const { notifyOwner } = await import("./owner-alert.server");
       const { PMF_PROGRAM } = await import("./pmf-program");
       const names = PMF_PROGRAM.weeks.filter(w => courses.includes(w.step)).map(w => w.title).join(", ");
-      await notifyOwner({ kind: "signup", email: data.email, source: "Course pre-order", message: `${names} — $${totals.preorder}` });
+      await notifyOwner({ kind: "preorder", email: data.email, source: "Purpose, Motion, Fire courses", message: `${names} — $${totals.preorder}` });
     }
     return { saved: !error };
   });
