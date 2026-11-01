@@ -21,21 +21,30 @@ function BonusCountdown() {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
-  if (now === null) return <>for the next few enrollees</>;
-  const left = BONUS_DEADLINE - now;
-  if (left <= 0) return <>for the next few enrollees</>;
+  const left = now === null ? 0 : BONUS_DEADLINE - now;
+  if (left <= 0) return <p className="pmf-bonus-countdown">Ends Nov 2 · while supplies last</p>;
   const hours = Math.floor(left / 3_600_000);
   const minutes = Math.floor((left % 3_600_000) / 60_000);
   const seconds = Math.floor((left % 60_000) / 1000);
-  return <>for the next {hours} {hours === 1 ? 'hour' : 'hours'}, {minutes} {minutes === 1 ? 'minute' : 'minutes'}, {seconds} {seconds === 1 ? 'second' : 'seconds'}</>;
+  return <p className="pmf-bonus-countdown">Ends in {hours}h {String(minutes).padStart(2, '0')}m {String(seconds).padStart(2, '0')}s</p>;
+}
+
+/** Lesson copy: `**bold**` marks emphasis, a `>>` prefix marks a callout paragraph. */
+function LessonBody({ text }: { text: string }) {
+  return <div className="pmf-course-body">{text.split(/\n\n/).map(paragraph => {
+    const callout = paragraph.startsWith('>>');
+    const parts = (callout ? paragraph.slice(2) : paragraph).split('**');
+    return <p key={paragraph} className={callout ? 'pmf-course-callout' : undefined}>{parts.map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</p>;
+  })}</div>;
 }
 
 function BonusCard({ placement }: { placement: string }) {
   const [info, setInfo] = useState<(typeof PMF_BONUSES)[number] | null>(null);
   return <aside className="pmf-bonus" data-pmf-section={`bonus-${placement}`} aria-labelledby={`pmf-bonus-${placement}`}>
     <p className="pmf-bonus-flag">Limited time · Free bonuses</p>
-    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses <BonusCountdown />.</h3>
-    <p className="pmf-bonus-deadline">{PMF_BONUS_DEADLINE_LABEL}. Enroll now and you’ll also get:</p>
+    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses for the next few enrollees.</h3>
+    <BonusCountdown />
+    <p className="pmf-bonus-deadline">{PMF_BONUS_DEADLINE_LABEL}.</p>
     <ul>{PMF_BONUSES.map(bonus => <li key={bonus.title}><span>{bonus.title}{'info' in bonus && <Button type="button" variant="ghost" size="icon" className="pmf-bonus-info" aria-label={`About: ${bonus.title}`} onClick={() => { setInfo(bonus); track('pmf_bonus_info', { bonus: bonus.title }); }}><Info size={16} /></Button>}</span><s>{money(bonus.value)}</s><strong>Free</strong></li>)}</ul>
     <Dialog open={Boolean(info)} onOpenChange={open => { if (!open) setInfo(null); }}><DialogContent overlayClassName="pmf-modal-backdrop" className="pmf-dialog pmf-bonus-dialog" onOpenAutoFocus={event => event.preventDefault()}>
       <DialogTitle>{info?.title}</DialogTitle>
@@ -61,6 +70,7 @@ function WizardDrive() {
     return () => cancelAnimationFrame(frame);
   }, []);
   return <div ref={ref} className="pmf-wizard-drive" aria-hidden="true">
+    <div className="pmf-wizard-road" />
     <div className="pmf-wizard-car">
       <img src={wizardCar} alt="" width={1536} height={768} loading="lazy" />
       <img className="pmf-wizard-wheel pmf-wizard-wheel-front" src={carWheel} alt="" width={248} height={248} loading="lazy" />
@@ -105,7 +115,7 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
         <p className="pmf-agency-kicker">San Francisco, California</p>
         <h2 id="pmf-agency-title">The Mystic Method is a creative agency with roots in tech, startups and advertising.</h2>
         <p className="pmf-agency-body">We create programs for those driven to have a positive impact, without the grind of traditional business building.</p>
-        <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore upcoming programs<ArrowDown size={18} /></a></Button>
+        <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore upcoming offerings<ArrowDown size={18} /></a></Button>
       </div>
     </section>
     <section id="pmf-courses" className="pmf-courses" data-pmf-section="courses" aria-labelledby="pmf-courses-title">
@@ -118,7 +128,7 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
             <div className="pmf-course-top"><span className="pmf-course-lesson">Lesson <span className="pmf-course-num">{course.step}</span></span><span className="pmf-course-dates">{pmfWeekRange(course.date, course.endDate)}</span></div>
             <h3 id={`${id}-course-${course.step}`}>{course.title}</h3>
             <Button variant="ghost" className="pmf-method-pill" onClick={() => onMethod(course.step)}>Based on <strong>Step {course.step} of The Mystic Method</strong></Button>
-            <div className="pmf-course-body">{course.energy.split(/\n\n/).map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+            <LessonBody text={course.energy} />
             <p className="pmf-skill-pills">{course.skills.map(name => <Button variant="ghost" key={name} className="pmf-skill-pill" onClick={() => onSkill(name)}>{name}</Button>)}</p>
             <div className="pmf-course-buy">
               <p className="pmf-course-price"><s aria-label={`Regular price ${money(PMF_COURSE_FULL_PRICE)}`}>{money(PMF_COURSE_FULL_PRICE)}</s><span><strong>{money(PMF_COURSE_PREORDER_PRICE)}</strong> pre-order</span></p>
@@ -153,8 +163,8 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
         <li><strong>All five lessons</strong>—you’ll join the live sessions for every lesson before they’re compiled into the final course material, and you’ll have access to that material when it’s ready</li>
         <li><strong>Be in the room as they’re made</strong>—ask questions and have your own challenges workshopped live</li>
         <li><strong>Future lessons</strong> we’re building on the topics our community requests most</li>
-        <li><strong>{money(pmfBonusValue())} in free bonuses</strong> for the next few members. This offer ends November 2</li>
-        <li><strong>A live workshop with Mystic every week</strong>, where we work through your ideas, business challenges, goals or life, together</li>
+        <li><strong>{money(pmfBonusValue())} in free bonuses</strong> for the next few enrollees. {PMF_BONUS_DEADLINE_LABEL}</li>
+        <li><strong>Live workshops with Mystic every week</strong>, where we work through your ideas, business challenges, goals or life, together</li>
       </ul>
       <div className="pmf-member-schedule"><span className="pmf-index">Live workshop schedule</span><ol>{PMF_PROGRAM.weeks.map(course => <li key={course.step}><span>{pmfWeekRange(course.date, course.endDate)}</span><span>{course.title}</span></li>)}</ol></div>
       <div className="pmf-member-future"><span className="pmf-index">Coming next, as requested</span><ul>{PMF_FUTURE_COURSES.map(title => <li key={title}>{title}</li>)}</ul></div>
