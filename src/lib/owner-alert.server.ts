@@ -5,7 +5,7 @@ export async function notifyOwner(data: { kind: "signup" | "presenter"; email: s
   if (data.email.toLowerCase() === OWNER_EMAIL) return;
   try {
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
-    await sendTemplateEmail("owner-alert", "guide@midlife-mystic.com", { senderName: "The Mystic Method", templateData: data, idempotencyKey });
+    await sendTemplateEmail("owner-alert", "guide@midlife-mystic.com", { senderName: "The Mystic Method", templateData: data, ...(idempotencyKey ? { idempotencyKey } : {}) });
   } catch (error) {
     console.error("owner alert failed", error);
   }
