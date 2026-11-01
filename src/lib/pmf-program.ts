@@ -51,11 +51,13 @@ export const PMF_COURSE_THOUGHTS: Record<number, string> = {
   4: 'Less than half the work? Tell me more.',
   5: 'Swagger as a choice. I need that.',
 };
-export const PMF_BONUS_DEADLINE_LABEL = 'Enroll before November 2, or while supplies last';
+export const PMF_BONUS_DEADLINE_LABEL = 'This offer ends November 2. Supplies are extremely limited';
+/** Future lessons shown on /pmf, most requested by the community. */
+export const PMF_FUTURE_COURSES = ['Transcending the midlife crisis', 'Business strategy in the creator economy', 'The modern office worker’s guide to spiritual awakening', 'How to master your energy', 'How to follow your bliss and have it pay the bills'] as const;
 export const PMF_BONUSES = [
   { title: 'A 25-minute private session with Mystic', value: 2500 },
-  { title: 'A full Human Design chart reading', value: 500 },
-  { title: 'A private breathwork session with a certified breathwork facilitator', value: 500 },
+  { title: 'A detailed Human Design chart reading with a certified analyst', value: 500, info: 'Your chart reading maps your unique energetic blueprint: how you’re designed to make decisions, use your energy and connect with others. It’s something you’ll be able to leverage in every lesson.' },
+  { title: 'A private breathwork session with a certified breathwork facilitator', value: 500, info: 'Lesson 3 features a group breathwork session. You’ll also receive a private two-hour virtual breathwork session tailored to your specific needs.' },
 ] as const;
 export const pmfBonusValue = () => PMF_BONUSES.reduce((sum, bonus) => sum + bonus.value, 0);
 export function pmfCartTotals(selected: readonly number[]) {
