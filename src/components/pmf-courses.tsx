@@ -21,21 +21,30 @@ function BonusCountdown() {
     const timer = window.setInterval(() => setNow(Date.now()), 1000);
     return () => window.clearInterval(timer);
   }, []);
-  if (now === null) return <>for the next few enrollees</>;
-  const left = BONUS_DEADLINE - now;
-  if (left <= 0) return <>for the next few enrollees</>;
+  const left = now === null ? 0 : BONUS_DEADLINE - now;
+  if (left <= 0) return <p className="pmf-bonus-countdown">Ends Nov 2 · while supplies last</p>;
   const hours = Math.floor(left / 3_600_000);
   const minutes = Math.floor((left % 3_600_000) / 60_000);
   const seconds = Math.floor((left % 60_000) / 1000);
-  return <>for the next {hours} {hours === 1 ? 'hour' : 'hours'}, {minutes} {minutes === 1 ? 'minute' : 'minutes'}, {seconds} {seconds === 1 ? 'second' : 'seconds'}</>;
+  return <p className="pmf-bonus-countdown">Ends in {hours}h {String(minutes).padStart(2, '0')}m {String(seconds).padStart(2, '0')}s</p>;
+}
+
+/** Lesson copy: `**bold**` marks emphasis, a `>>` prefix marks a callout paragraph. */
+function LessonBody({ text }: { text: string }) {
+  return <div className="pmf-course-body">{text.split(/\n\n/).map(paragraph => {
+    const callout = paragraph.startsWith('>>');
+    const parts = (callout ? paragraph.slice(2) : paragraph).split('**');
+    return <p key={paragraph} className={callout ? 'pmf-course-callout' : undefined}>{parts.map((part, index) => index % 2 ? <strong key={index}>{part}</strong> : part)}</p>;
+  })}</div>;
 }
 
 function BonusCard({ placement }: { placement: string }) {
   const [info, setInfo] = useState<(typeof PMF_BONUSES)[number] | null>(null);
   return <aside className="pmf-bonus" data-pmf-section={`bonus-${placement}`} aria-labelledby={`pmf-bonus-${placement}`}>
     <p className="pmf-bonus-flag">Limited time · Free bonuses</p>
-    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses <BonusCountdown />.</h3>
-    <p className="pmf-bonus-deadline">{PMF_BONUS_DEADLINE_LABEL}. Enroll now and you’ll also get:</p>
+    <h3 id={`pmf-bonus-${placement}`}>{money(pmfBonusValue())} in bonuses for the next few enrollees.</h3>
+    <BonusCountdown />
+    <p className="pmf-bonus-deadline">{PMF_BONUS_DEADLINE_LABEL}.</p>
     <ul>{PMF_BONUSES.map(bonus => <li key={bonus.title}><span>{bonus.title}{'info' in bonus && <Button type="button" variant="ghost" size="icon" className="pmf-bonus-info" aria-label={`About: ${bonus.title}`} onClick={() => { setInfo(bonus); track('pmf_bonus_info', { bonus: bonus.title }); }}><Info size={16} /></Button>}</span><s>{money(bonus.value)}</s><strong>Free</strong></li>)}</ul>
     <Dialog open={Boolean(info)} onOpenChange={open => { if (!open) setInfo(null); }}><DialogContent overlayClassName="pmf-modal-backdrop" className="pmf-dialog pmf-bonus-dialog" onOpenAutoFocus={event => event.preventDefault()}>
       <DialogTitle>{info?.title}</DialogTitle>
