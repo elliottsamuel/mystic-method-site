@@ -60,6 +60,7 @@
 .pmf-load-bar { position: relative; display: block; width: 180px; height: 2px; overflow: hidden; background: var(--pmf-line); }
 .pmf-load-bar > span { position: absolute; inset: 0; background: var(--pmf-ink); transform-origin: left; transform: scaleX(0); }
 /* Before the page script starts, CSS alone counts 0→20% so there is motion immediately. */
+.pmf-loader { --pmf-load-n: 0; }
 .pmf-load-bar.pmf-load-pre > span { transform: scaleX(calc(var(--pmf-load-n) / 100)); }
 .pmf-history-page { min-height: 100svh; background: var(--pmf-paper); color: var(--pmf-ink); padding: 32px 6% 80px; }
 .pmf-history-nav { display: flex; justify-content: space-between; gap: 20px; font: 13px var(--font-sans); }

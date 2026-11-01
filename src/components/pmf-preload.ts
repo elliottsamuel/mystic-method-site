@@ -32,9 +32,11 @@ export function usePmfPreload(finished = false) {
     let frame = 0;
     const loader = document.querySelector('.pmf-loader');
     const startupValue = loader ? Number.parseFloat(getComputedStyle(loader).getPropertyValue('--pmf-load-n')) : NaN;
-    const start = performance.now();
-    let value = Number.isFinite(startupValue) ? startupValue : 0;
-    const startupElapsed = value / 20 * 1400;
+    const booted = Number.isFinite(startupValue);
+    // The inline boot script ramps against page time, so keep that clock when it ran.
+    const start = booted ? 0 : performance.now();
+    let value = booted ? startupValue : 0;
+    const startupElapsed = 0;
     let last = performance.now();
     const tick = (now: number) => {
       const dt = Math.min(100, now - last); last = now;
