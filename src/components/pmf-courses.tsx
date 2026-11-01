@@ -83,7 +83,7 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
       {totals.count ? <>
         <ul className="pmf-cart-lines">{selected.map(course => <li key={course.step}><span className="pmf-course-num" aria-hidden="true">{course.step}</span><span>{course.title}</span><span className="pmf-cart-line-price">{money(PMF_COURSE_PREORDER_PRICE)}</span><Button type="button" variant="ghost" size="icon" className="pmf-cart-remove" aria-label={`Remove ${course.title}`} onClick={() => toggle(course.step)}><X size={16} /></Button></li>)}</ul>
         <p className="pmf-cart-total"><span>Pre-order total</span><span><s>{money(totals.full)}</s> <strong>{money(totals.preorder)}</strong></span></p>
-        <p className="pmf-cart-bonus">Includes {money(pmfBonusValue())} in free bonuses. {PMF_BONUS_DEADLINE_LABEL.toLowerCase().replace('enroll', 'Enroll')}.</p>
+        <p className="pmf-cart-bonus">Includes {money(pmfBonusValue())} in free bonuses. {PMF_BONUS_DEADLINE_LABEL}.</p>
         {status === 'done' ? <p className="pmf-cart-done" role="status"><Check size={18} />Your pre-order is reserved. Mystic will email you to complete it.</p> : <form className="pmf-cart-form" onSubmit={submit} noValidate>
           <label htmlFor={`${id}-email`} className="sr-only">Email address</label>
           <Input id={`${id}-email`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} value={email} onChange={event => setEmail(event.target.value)} aria-invalid={Boolean(error)} />
