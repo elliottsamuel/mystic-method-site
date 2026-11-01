@@ -683,3 +683,10 @@
 .pmf-bonus-dialog p, .pmf-bonus-dialog [data-slot='dialog-description'] { white-space: pre-line; }
 .pmf-testimonial-role { display: block; margin-top: 2px; font-weight: 400; opacity: .7; }
 @media (prefers-reduced-motion: reduce) { .pmf-wizard-car { transform: translateX(-50%); left: 50%; } .pmf-wizard-wheel { transform: none; } }
+
+/* Lesson copy emphasis and callouts */
+.pmf-course-body strong { font-weight: 700; }
+.pmf-course-callout { padding: 13px 15px; border-radius: 6px; background: color-mix(in oklab, var(--pmf-course-accent) 13%, var(--pmf-light)); border-left: 3px solid var(--pmf-course-accent); }
+
+/* Bonus countdown: abbreviated, on its own line */
+.pmf-bonus-countdown { display: inline-block; margin-top: 12px; padding: 7px 11px; background: var(--pmf-yellow); color: var(--pmf-ink); font: 700 13px/1 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .06em; transform: rotate(-1deg); box-shadow: 2px 3px 0 oklch(.15 .02 250 / .35); }
