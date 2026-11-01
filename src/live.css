@@ -33,3 +33,63 @@
 @media (max-width: 600px) { .live-header { padding-top: 1.5rem; } .live-brand { font-size: 1.75rem; } .live-content { width: min(100% - 2.5rem, 38rem); padding: 2rem 0 2.5rem; } .live-content h2 { font-size: 3.2rem; } .live-intro { font-size: 1rem; } .live-personal { font-size: .9rem; } .live-scenery { object-position: 50% 60%; } .live-veil { background: linear-gradient(to bottom, color-mix(in oklab, var(--live-light) 90%, transparent), color-mix(in oklab, var(--live-light) 83%, transparent) 70%, color-mix(in oklab, var(--live-light) 20%, transparent)); } }
 @media (min-width: 601px) and (max-height: 820px) { .live-header { padding-top: 1.25rem; } .live-content { padding: 1.5rem 0 2rem; } .live-content h2 { font-size: 3.5rem; margin-bottom: 1rem; } .live-personal { margin-bottom: 1rem; } .live-call { padding-top: 1rem; margin-bottom: 1rem; } }
 @media (prefers-reduced-motion: reduce) { .live-content { animation: none; } }
+
+.live-showcase .live-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; width: min(100%, 74rem); margin: 0 auto; padding: 2rem 2rem 0; }
+.live-edition { font-size: .75rem; color: var(--live-muted); }
+.live-showcase .live-content { width: min(100% - 3rem, 44rem); margin: 0 auto; padding-top: 4rem; }
+.live-showcase .live-veil { background: linear-gradient(to bottom, color-mix(in oklab, var(--live-light) 93%, transparent), color-mix(in oklab, var(--live-light) 88%, transparent) 65%, color-mix(in oklab, var(--live-light) 78%, transparent)); }
+.live-showcase-title { font: 400 4.6rem/1.02 var(--font-display); margin: 0 0 1.2rem; text-wrap: balance; }
+.live-showcase-title em { font-weight: 400; }
+.live-host { display: flex; align-items: center; justify-content: center; gap: 1.15rem; margin: 2rem auto; text-align: left; }
+.live-host img { width: 100px; height: 100px; border-radius: 50%; object-fit: cover; object-position: 50% 30%; box-shadow: var(--live-shadow); }
+.live-host div { display: grid; gap: .35rem; }
+.live-host strong { font: 600 1.75rem/1.1 var(--font-display); }
+.live-host span { max-width: 22ch; font-size: .8rem; line-height: 1.5; color: var(--live-muted); }
+.live-opening-quote { font: italic 400 2.25rem/1.2 var(--font-display); margin: 1.25rem auto 1.5rem; color: var(--live-accent); }
+.live-showcase .live-personal { max-width: 34rem; }
+.live-presenter-links { display: flex; align-items: center; justify-content: center; margin: 1rem 0 0; gap: .15rem; }
+.live-info-button { color: var(--live-muted); border-radius: 50%; flex-shrink: 0; }
+.live-story, .live-agenda, .live-closing { margin-top: 4rem; padding-top: 3.5rem; border-top: 1px solid var(--live-line); }
+.live-story > p:not(.live-eyebrow), .live-closing > p:not(.live-consent) { max-width: 34rem; margin: 0 auto 1.3rem; text-align: left; font-size: 1.02rem; line-height: 1.8; text-wrap: pretty; }
+.live-story blockquote { max-width: 33rem; font: italic 400 2.5rem/1.15 var(--font-display); margin: 2rem auto; color: var(--live-accent); }
+.live-showcase .live-story h2, .live-showcase .live-agenda h2, .live-showcase .live-closing h2 { font-size: 3.5rem; line-height: 1.05; }
+.live-agenda ol { list-style: none; padding: 0; margin: 2rem 0; text-align: left; }
+.live-agenda li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.5rem 0; border-bottom: 1px solid var(--live-line); }
+.live-agenda li > span { font: italic 400 1.65rem/1.2 var(--font-display); color: var(--live-accent); }
+.live-agenda h3 { font: 600 1.55rem/1.2 var(--font-display); margin: 0 0 .55rem; }
+.live-agenda li p { margin: 0; font-size: .95rem; line-height: 1.7; }
+.live-presenter-invitation { margin-top: 2rem; }
+.live-presenter-invitation p { font-size: .9rem; line-height: 1.8; margin-bottom: 1rem; }
+.live-apply-button { background: transparent; color: var(--live-ink); border-color: var(--live-line); }
+.live-closing .live-submit { width: min(100%, 29rem); }
+.live-closing > p:not(.live-consent) { text-align: center; }
+.live-showcase .live-footer a { color: var(--live-ink); text-shadow: none; }
+.live-presenter-overlay { background: color-mix(in oklab, var(--live-ink) 55%, transparent); backdrop-filter: blur(5px); }
+.live-presenter-sheet { color: var(--live-ink); background: var(--live-light); border-color: var(--live-line); width: min(100% - 2rem, 35rem); max-height: calc(100dvh - 2rem); overflow-y: auto; padding: 2rem; border-radius: 8px; gap: 1rem; box-shadow: var(--live-shadow); }
+.live-presenter-sheet h2 { font: 500 2.25rem/1.1 var(--font-display); letter-spacing: 0; padding-right: 1.5rem; }
+.live-presenter-sheet [id$="description"] { color: var(--live-muted); font-size: .88rem; line-height: 1.65; }
+.live-application-form { max-width: none; width: 100%; gap: .6rem; }
+.live-application-row { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; margin-bottom: .25rem; }
+.live-application-row > div { display: grid; gap: .4rem; min-width: 0; }
+.live-application-form input { min-height: 2.8rem; padding: .65rem .8rem; box-shadow: none; }
+.live-application-form textarea { width: 100%; resize: vertical; min-height: 6rem; padding: .8rem; border: 1px solid var(--live-line); border-radius: 4px; background: var(--live-light); color: var(--live-ink); font: .95rem/1.5 var(--font-sans); }
+.live-application-form textarea:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 3px; }
+.live-presenter-sheet .live-submit { background: var(--live-accent); color: var(--live-light); min-height: 2.8rem; border-radius: 4px; }
+.live-presenter-sheet .live-submit:hover { background: var(--live-accent-hover); }
+.live-application-note { font-size: .72rem; line-height: 1.55; color: var(--live-muted); margin: .15rem 0 0; }
+@media (max-width: 600px) {
+  .live-showcase .live-header { padding: 1.5rem 1.25rem 0; justify-content: center; }
+  .live-edition { display: none; }
+  .live-showcase .live-content { width: min(100% - 2.5rem, 44rem); padding-top: 2.5rem; }
+  .live-showcase-title { font-size: 3.1rem; }
+  .live-host { margin: 1.5rem 0; gap: 1rem; }
+  .live-host img { width: 85px; height: 85px; }
+  .live-opening-quote { font-size: 1.9rem; }
+  .live-story, .live-agenda, .live-closing { margin-top: 3rem; padding-top: 2.5rem; }
+  .live-showcase .live-story h2, .live-showcase .live-agenda h2, .live-showcase .live-closing h2 { font-size: 2.8rem; }
+  .live-story > p:not(.live-eyebrow) { font-size: .95rem; }
+  .live-story blockquote { font-size: 2.15rem; }
+  .live-presenter-sheet { padding: 1.4rem; gap: .75rem; }
+  .live-presenter-sheet h2 { font-size: 1.8rem; }
+  .live-presenter-sheet [id$="description"] { font-size: .82rem; line-height: 1.55; }
+}

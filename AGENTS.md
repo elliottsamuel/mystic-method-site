@@ -47,7 +47,7 @@
 
 - Keep practice membership discovery in a local dialog, with full details an explicit new-window link; use native expandable program details without changing the insert-only interest storage contract.
 - Kit sync: /api/public/kit-sync tags emails every 10 min with a 30-min overlap; tagging is idempotent.
-- Isolate /live styles; keep email-only Kit signup, managed welcome and independent native meditation. Resolve copy from validated route search during SSR to prevent text flashes.
+- Isolate /live styles; retain email-only Kit signup, managed welcome and native meditation. Validate presenter applications through unprivileged inserts to a separate private table; tag conversions by variant without personal data.
 - Isolate PMF: /pmf is current; retired V1/history routes are removed. Preload images, video blob, fonts and scene before reveal. One pure scroll timeline synchronizes match, words, ignition and office dissolve; native day water and canvas night ripples preserve motion.
 - Keep PMF holds separate from cinema with full-bleed wrappers and one moving group. Retain sheets through exits; close selection on membership handoff; reuse live signup with inline sheet confirmation and shared testimonials.
 - Capture PMF time/zone/email privately insert-only, including follow-up email requests; never allow public updates. Trigger captures supplied emails; analytics excludes emails.
