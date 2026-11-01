@@ -542,7 +542,7 @@
 .pmf-defs { position: relative; z-index: 5; height: 420svh; margin-top: -100svh; --pmf-def-swap: 0; }
 .pmf-defs-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; isolation: isolate; background: var(--pmf-editorial-paper); }
 .pmf-def { position: absolute; inset: 0; display: grid; place-items: center; padding: 48px 28px; }
-.pmf-def-dry { background: var(--pmf-light); color: var(--pmf-ink); box-shadow: 0 -24px 60px oklch(.15 .01 230 / .28); opacity: calc((1 - var(--pmf-def-swap) * .85) * (1 - var(--pmf-def-exit, 0))); transform: scale(calc(1 - var(--pmf-def-swap) * .12)); transform-origin: 50% 40%; }
+.pmf-def-dry { background: var(--pmf-light); color: var(--pmf-ink); box-shadow: 0 -24px 60px oklch(.15 .01 230 / .28); opacity: calc(1 - var(--pmf-def-swap)); transform: scale(calc(1 - var(--pmf-def-swap) * .12)); transform-origin: 50% 40%; }
 .pmf-def-dry-inner { width: min(560px, 100%); }
 .pmf-def-dry-meta { font: 10px/1.4 'Space Mono', monospace; text-transform: uppercase; color: var(--pmf-editorial-muted); border-bottom: 1px solid var(--pmf-editorial-line); padding-bottom: 14px; margin-bottom: 30px; }
 .pmf-def-dry h2 { font-family: 'Cormorant Infant', Georgia, serif; font-weight: 700; font-size: clamp(44px, 11vw, 82px); line-height: .95; letter-spacing: -.01em; }
