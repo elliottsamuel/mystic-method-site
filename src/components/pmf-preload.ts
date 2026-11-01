@@ -31,7 +31,7 @@ export function usePmfPreload(finished = false) {
   useEffect(() => {
     let frame = 0;
     const loader = document.querySelector('.pmf-loader');
-    const startupValue = loader ? Number.parseFloat(getComputedStyle(loader).getPropertyValue('--pmf-load-n')) : NaN;
+    const startupValue = loader ? Number.parseFloat((loader as HTMLElement).style.getPropertyValue('--pmf-load-n')) : NaN;
     const booted = Number.isFinite(startupValue);
     // The inline boot script ramps against page time, so keep that clock when it ran.
     const start = booted ? 0 : performance.now();
