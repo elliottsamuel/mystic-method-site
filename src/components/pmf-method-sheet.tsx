@@ -1,5 +1,4 @@
 import { useRef } from 'react';
-import PmfFreeSession from '@/components/pmf-free-session';
 import { Sheet, SheetContent, SheetDescription, SheetTitle } from '@/components/ui/sheet';
 import { PMF_SKILL_DETAILS } from '@/lib/pmf-program';
 import destination from '@/assets/pmf/cutout-destination.png';
@@ -38,7 +37,6 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
         <SheetDescription className="sr-only">About The Mystic Method.</SheetDescription>
         <p>The Mystic Method is a 5-step process for clarifying your purpose, finding meaningful opportunities for growth, and taking intuitive action toward your most ambitious dreams.</p>
       </div>}
-      <PmfFreeSession inline />
     </SheetContent>
   </Sheet>;
 }

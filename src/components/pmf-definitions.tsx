@@ -4,6 +4,12 @@ import { Button } from '@/components/ui/button';
 import poshVoice from '@/assets/pmf/pmf-definition-voice.mp3.asset.json';
 import edgyVoice from '@/assets/pmf/purpose-motion-fire-voice.mp3.asset.json';
 import { track } from '@/lib/track';
+import feltCircle from '@/assets/pmf/craft/felt-circle.webp';
+import cyanCardboard from '@/assets/pmf/craft/cyan-cardboard.webp';
+import feltStar from '@/assets/pmf/craft/felt-star.webp';
+import yarnSquiggle from '@/assets/pmf/craft/yarn-squiggle.webp';
+import creamStrip from '@/assets/pmf/craft/cream-strip.webp';
+import denim from '@/assets/pmf/craft/denim.jpg';
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const ease = (value: number) => value * value * (3 - 2 * value);
@@ -54,17 +60,17 @@ export default function PmfDefinitions() {
         </div>
       </article>
       <article className="pmf-def pmf-def-wild" aria-labelledby="pmf-def-wild-word">
-        <span className="pmf-wild-block pmf-wild-block-a" aria-hidden="true" />
-        <span className="pmf-wild-block pmf-wild-block-b" aria-hidden="true" />
-        <span className="pmf-wild-block pmf-wild-block-c" aria-hidden="true" />
-        <span className="pmf-wild-squiggle" aria-hidden="true">〰〰〰</span>
+        <img className="pmf-wild-denim" src={denim} alt="" aria-hidden="true" />
+        <img className="pmf-craft pmf-craft-circle" src={feltCircle} alt="" aria-hidden="true" />
+        <img className="pmf-craft pmf-craft-card" src={cyanCardboard} alt="" aria-hidden="true" />
+        <img className="pmf-craft pmf-craft-star" src={feltStar} alt="" aria-hidden="true" />
+        <img className="pmf-craft pmf-craft-yarn" src={yarnSquiggle} alt="" aria-hidden="true" />
         <span className="pmf-wild-sticker" aria-hidden="true">no.<br />2</span>
         <div className="pmf-def-wild-inner">
-          <h2 id="pmf-def-wild-word"><span className="pmf-wild-w1">purpose,</span> <span className="pmf-wild-w2">motion,</span> <span className="pmf-wild-w3">fire</span></h2>
+          <h2 id="pmf-def-wild-word"><span className="pmf-wild-w1">purpose,</span> <span className="pmf-wild-w2">motion,</span> <span className="pmf-wild-w3" style={{ backgroundImage: `url(${creamStrip})` }}>fire</span></h2>
           <p className="pmf-def-phonetic pmf-wild-phonetic"><span>/ˈpɜː.pəs ˈməʊ.ʃən ˈfaɪə/</span><SayIt src={edgyVoice.url} label="purpose, motion, fire" className="pmf-say-wild" /></p>
           <p className="pmf-def-pos pmf-wild-pos"><em>noun, plural</em></p>
           <p className="pmf-wild-sense">The critical ingredients of any meaningful act.</p>
-          <p className="pmf-wild-note" aria-hidden="true">see also: you, at full volume ↗</p>
         </div>
       </article>
     </div>

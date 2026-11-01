@@ -65,7 +65,7 @@ export default function PmfMarketing() {
     <section className="pmf-editorial-section pmf-testimonials-section" data-pmf-section="testimonials" aria-labelledby="pmf-testimonials-title">
       <div className="pmf-editorial-rule"><span>The Mystic Method</span><span>In their words</span></div>
       <h2 id="pmf-testimonials-title">What others say about working with Mystic.</h2>
-      <ul className="pmf-testimonials">{TESTIMONIALS.map(item => <li key={item.name}><img src={item.photo.url} alt={item.alt} width={80} height={80} loading="lazy" /><div><blockquote>{item.quote}</blockquote><p>{item.name}</p></div></li>)}</ul>
+      <ul className="pmf-testimonials">{TESTIMONIALS.map(item => <li key={item.name}><img src={item.photo.url} alt={item.alt} width={80} height={80} loading="lazy" /><div><blockquote>{item.quote}</blockquote><p>{item.name}<span className="pmf-testimonial-role">{item.role}</span></p></div></li>)}</ul>
     </section>
     <MembershipJoinSheet open={joinOpen} onOpenChange={setJoinOpen} className="pmf-join-sheet" source="pmf" />
     <PmfMethodSheet step={methodStep} onClose={() => setMethodStep(null)} />

@@ -60,13 +60,7 @@
 .pmf-load-bar { position: relative; display: block; width: 180px; height: 2px; overflow: hidden; background: var(--pmf-line); }
 .pmf-load-bar > span { position: absolute; inset: 0; background: var(--pmf-ink); transform-origin: left; transform: scaleX(0); }
 /* Before the page script starts, CSS alone counts 0→20% so there is motion immediately. */
-@property --pmf-load-n { syntax: '<integer>'; inherits: true; initial-value: 0; }
-@keyframes pmf-load-ramp { 0% { --pmf-load-n: 0; } .46667% { --pmf-load-n: 20; } 3.8% { --pmf-load-n: 35; } 10.4667% { --pmf-load-n: 56; } 20.4667% { --pmf-load-n: 75; } 40.4667% { --pmf-load-n: 90; } 100% { --pmf-load-n: 94; } }
-@keyframes pmf-load-bar-ramp { 0% { transform: scaleX(0); } .46667% { transform: scaleX(.2); } 3.8% { transform: scaleX(.35); } 10.4667% { transform: scaleX(.56); } 20.4667% { transform: scaleX(.75); } 40.4667% { transform: scaleX(.9); } 100% { transform: scaleX(.94); } }
-.pmf-loader:has(.pmf-load-pre) { animation: pmf-load-ramp 300s linear forwards; }
-.pmf-load-percent.pmf-load-pre::after { content: counter(pmf-load) '%'; counter-reset: pmf-load var(--pmf-load-n); }
-.pmf-load-fallback { position: absolute; inset: 0; }
-@supports (counter-reset: pmf-load var(--pmf-load-n)) { .pmf-load-fallback { visibility: hidden; } }
+.pmf-loader { --pmf-load-n: 0; }
 .pmf-load-bar.pmf-load-pre > span { transform: scaleX(calc(var(--pmf-load-n) / 100)); }
 .pmf-history-page { min-height: 100svh; background: var(--pmf-paper); color: var(--pmf-ink); padding: 32px 6% 80px; }
 .pmf-history-nav { display: flex; justify-content: space-between; gap: 20px; font: 13px var(--font-sans); }
@@ -561,12 +555,7 @@
 .pmf-def-dry-note { margin-top: 26px; font: 11px/1.5 'Space Mono', monospace; color: var(--pmf-editorial-muted); }
 
 .pmf-def-wild { overflow: hidden; background: var(--pmf-night); color: var(--pmf-light); transform: translateY(calc((1 - var(--pmf-def-swap)) * 104%)); box-shadow: 0 -30px 70px oklch(.1 .02 250 / .45); }
-.pmf-def-wild::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .22; background-image: radial-gradient(oklch(1 0 0 / .5) .6px, transparent .8px); background-size: 4px 4px; mix-blend-mode: overlay; }
-.pmf-wild-block { position: absolute; display: block; mix-blend-mode: screen; }
-.pmf-wild-block-a { width: 62vmin; height: 62vmin; border-radius: 50%; background: var(--pmf-coral); top: -14vmin; right: -18vmin; transform: rotate(calc(var(--pmf-def-swap) * 40deg)); }
-.pmf-wild-block-b { width: 46vmin; height: 30vmin; background: var(--pmf-cyan); bottom: 8%; left: -10vmin; transform: rotate(calc(-12deg + var(--pmf-def-swap) * 8deg)); clip-path: polygon(0 12%, 100% 0, 88% 100%, 6% 86%); }
-.pmf-wild-block-c { width: 22vmin; height: 22vmin; background: var(--pmf-yellow); bottom: 5%; right: 9%; clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%); transform: rotate(calc(var(--pmf-def-swap) * -70deg)); }
-.pmf-wild-squiggle { position: absolute; top: 12%; left: 7%; font-size: 34px; color: var(--pmf-yellow); transform: rotate(-9deg); letter-spacing: -.1em; }
+.pmf-def-wild::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .08; background-image: radial-gradient(oklch(1 0 0 / .5) .6px, transparent .8px); background-size: 4px 4px; mix-blend-mode: overlay; }
 .pmf-wild-sticker { position: absolute; top: 10%; right: 9%; z-index: 2; display: grid; place-items: center; width: 74px; height: 74px; border-radius: 50%; background: var(--pmf-yellow); color: var(--pmf-ink); font: 700 13px/1 'Space Mono', monospace; text-align: center; text-transform: uppercase; transform: rotate(14deg); box-shadow: 4px 4px 0 var(--pmf-ink); }
 .pmf-def-wild-inner { position: relative; z-index: 1; width: min(640px, 100%); }
 .pmf-def-wild h2 { font-family: 'Barlow Condensed', sans-serif; font-weight: 900; text-transform: uppercase; font-size: clamp(64px, 19vw, 150px); line-height: .82; letter-spacing: -.02em; }
@@ -579,7 +568,6 @@
 .pmf-say-wild[data-playing="true"] { background: var(--pmf-yellow); color: var(--pmf-ink); }
 .pmf-wild-pos { color: var(--pmf-cyan); font-family: 'Space Mono', monospace; font-size: 13px; }
 .pmf-wild-sense { margin-top: 10px; max-width: 15em; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: clamp(26px, 6.6vw, 40px); line-height: 1.08; }
-.pmf-wild-note { margin-top: 26px; font-family: 'Nothing You Could Do', cursive; font-size: 22px; color: var(--pmf-yellow); transform: rotate(-4deg); transform-origin: left; }
 
 /* Agency positioning */
 .pmf-agency { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); padding: 120px max(24px, 7vw) 110px; }
@@ -601,11 +589,6 @@
 .pmf-course[data-step="5"] { --pmf-course-accent: var(--pmf-fire); }
 .pmf-course-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; font: 11px/1.4 'Space Mono', monospace; text-transform: uppercase; }
 .pmf-course-num { display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; border: 1.5px solid currentColor; font: 700 14px/1 'Space Mono', monospace; flex: none; }
-.pmf-course-thought { position: relative; margin: 20px 0 6px auto; width: fit-content; max-width: 88%; padding: 12px 16px; border-radius: 22px; background: var(--pmf-course-accent); color: var(--pmf-ink); font-family: 'Nothing You Could Do', cursive; font-size: 17px; line-height: 1.35; transform: rotate(-1.5deg); }
-.pmf-course-thought-dots { position: absolute; right: 18px; bottom: -14px; width: 24px; height: 20px; }
-.pmf-course-thought-dots i { position: absolute; display: block; border-radius: 50%; background: var(--pmf-course-accent); }
-.pmf-course-thought-dots i:first-child { width: 12px; height: 12px; left: 8px; top: -2px; }
-.pmf-course-thought-dots i:last-child { width: 7px; height: 7px; left: -2px; top: 10px; }
 .pmf-course h3 { margin-top: 18px; font-family: 'Barlow Condensed', sans-serif; font-weight: 800; text-transform: uppercase; font-size: clamp(44px, 12vw, 72px); line-height: .9; overflow-wrap: anywhere; }
 .pmf-course .pmf-method-pill { margin-top: 12px; }
 .pmf-course-body { margin-top: 16px; display: grid; gap: 12px; font-size: 17px; line-height: 1.5; }
@@ -664,4 +647,29 @@
 .pmf-testimonials-section h2 { margin-top: 30px; }
 .pmf-testimonials-section .pmf-testimonials { margin-top: 26px; }
 @media (min-width: 900px) { .pmf-def { padding: 60px; } .pmf-course { padding: 34px 34px 28px; } }
-@media (prefers-reduced-motion: reduce) { .pmf-def-dry, .pmf-def-wild, .pmf-wild-block { transition: opacity .3s, transform .3s; } }
+@media (prefers-reduced-motion: reduce) { .pmf-def-dry, .pmf-def-wild, .pmf-craft { transition: opacity .3s, transform .3s; } }
+
+/* Tactile Purpose, Motion, Fire: denim ground and separate felt/cardboard pieces that settle as the card arrives. */
+.pmf-def-wild { --pmf-in: clamp(0, calc((var(--pmf-def-swap) - .3) / .7), 1); --pmf-out: calc(1 - var(--pmf-in)); }
+.pmf-wild-denim { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.pmf-craft { position: absolute; z-index: 0; display: block; pointer-events: none; filter: drop-shadow(5px 8px 6px oklch(.08 .03 260 / .55)); will-change: transform; }
+.pmf-craft-circle { width: 62vmin; top: -14vmin; right: -18vmin; transform: translate(calc(var(--pmf-out) * 40vmin), calc(var(--pmf-out) * -30vmin)) rotate(calc(var(--pmf-out) * 50deg)); }
+.pmf-craft-card { width: 44vmin; bottom: 4%; left: -12vmin; transform: translate(calc(var(--pmf-out) * -45vmin), calc(var(--pmf-out) * 20vmin)) rotate(calc(-8deg + var(--pmf-out) * -30deg)); }
+.pmf-craft-star { width: 24vmin; bottom: 7%; right: 8%; transform: translateY(calc(var(--pmf-out) * 60vmin)) rotate(calc(12deg + var(--pmf-out) * 120deg)); }
+.pmf-craft-yarn { width: 44vmin; top: 12%; left: 6%; transform: translateX(calc(var(--pmf-out) * -70vmin)) rotate(-8deg); }
+.pmf-wild-sticker { transform: translate(calc(var(--pmf-out) * 30vmin), calc(var(--pmf-out) * -24vmin)) rotate(calc(14deg + var(--pmf-out) * 90deg)); box-shadow: 3px 5px 0 oklch(.12 .03 260 / .7); background-image: radial-gradient(oklch(1 0 0 / .18) .7px, transparent 1px); background-size: 3px 3px; }
+.pmf-def-wild h2 span { filter: drop-shadow(3px 5px 0 oklch(.08 .03 260 / .55)); }
+.pmf-wild-w1 { transform: translateX(calc(var(--pmf-out) * -30vw)) rotate(-3deg); }
+.pmf-wild-w2 { transform: translateX(calc(.35em + var(--pmf-out) * 30vw)) rotate(2deg); }
+.pmf-wild-w3 { background-color: transparent; background-size: 100% 100%; background-repeat: no-repeat; padding: .02em .16em; transform: translateY(calc(.04em + var(--pmf-out) * 30vh)) rotate(-5deg); }
+.pmf-def-wild h2 + .pmf-wild-phonetic, .pmf-wild-pos, .pmf-wild-sense { text-shadow: 0 2px 10px oklch(.1 .03 260 / .6); }
+
+/* Lessons */
+.pmf-course-lesson { display: inline-flex; align-items: center; gap: 10px; font: 700 12px/1 'Space Mono', monospace; text-transform: uppercase; letter-spacing: .08em; }
+.pmf-method-pill, .pmf-skill-pill { border-radius: 6px; }
+.pmf-wizard-drive { position: relative; overflow: hidden; margin: 6px -24px 28px; height: clamp(150px, 42vw, 300px); }
+.pmf-wizard-drive img { position: absolute; bottom: 0; left: 0; height: 100%; width: auto; max-width: none; filter: drop-shadow(6px 10px 8px oklch(.15 .02 250 / .3)); transform: translateX(calc(100vw - var(--pmf-drive, 0) * (100vw + 100%))); will-change: transform; }
+.pmf-bonus-info { display: inline-grid; place-items: center; width: 26px; height: 26px; margin-left: 6px; vertical-align: middle; border-radius: 50%; color: inherit; }
+.pmf-bonus-info:hover { background: oklch(1 0 0 / .18); color: inherit; }
+.pmf-testimonial-role { display: block; margin-top: 2px; font-weight: 400; opacity: .7; }
+@media (prefers-reduced-motion: reduce) { .pmf-wizard-drive img { transform: translateX(-50%); left: 50%; } }
