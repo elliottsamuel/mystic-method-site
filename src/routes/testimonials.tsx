@@ -29,7 +29,7 @@ function TestimonialsPage() {
         {TESTIMONIALS.map(t => <li key={t.name} className="testimonial">
           <img className="testimonial-photo" src={t.photo.url} alt={t.alt} loading="lazy" width={320} height={320} />
           <blockquote>{t.quote}</blockquote>
-          <span className="testimonial-name">{t.name}</span>
+          <span className="testimonial-name">{t.name}</span><span className="testimonial-role">{t.role}</span>
         </li>)}
       </ul>
       <footer className="testimonials-footer">
