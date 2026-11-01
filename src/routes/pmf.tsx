@@ -11,6 +11,7 @@ import { pmfV2Timeline } from '@/lib/pmf-v2-timeline';
 import { usePmfPreload } from '@/components/pmf-preload';
 import { Button } from '@/components/ui/button';
 import PmfMarketing from '@/components/pmf-marketing';
+import PmfDefinitions from '@/components/pmf-definitions';
 import '@/pmf.css';
 
 const PmfScene = lazy(() => import('@/components/pmf-v2-scene'));
@@ -116,5 +117,5 @@ function PmfPage() {
       </div>
       <footer className="pmf-bottom-line"><div className="pmf-progress" aria-hidden="true"><span /></div></footer>
     </div>
-  </main><PmfMarketing /></>;
+  </main><PmfDefinitions /><PmfMarketing /></>;
 }

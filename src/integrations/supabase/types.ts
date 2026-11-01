@@ -167,6 +167,30 @@ export type Database = {
         }
         Relationships: []
       }
+      pmf_course_preorders: {
+        Row: {
+          courses: number[]
+          created_at: string
+          email: string
+          id: string
+          total: number
+        }
+        Insert: {
+          courses: number[]
+          created_at?: string
+          email: string
+          id?: string
+          total: number
+        }
+        Update: {
+          courses?: number[]
+          created_at?: string
+          email?: string
+          id?: string
+          total?: number
+        }
+        Relationships: []
+      }
       pmf_session_time_requests: {
         Row: {
           created_at: string

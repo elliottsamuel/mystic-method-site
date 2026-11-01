@@ -71,6 +71,13 @@
       "when": 1793509512392,
       "tag": "0009_restrict_live_presenter_application_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "7",
+      "when": 1793564643276,
+      "tag": "0010_create_pmf_course_preorders",
+      "breakpoints": true
     }
   ]
 }

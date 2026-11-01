@@ -40,3 +40,25 @@ export function pmfWeekRange(start: string, end: string) {
   if (a.getUTCMonth() === b.getUTCMonth()) return `${month.format(a)} ${a.getUTCDate()}–${b.getUTCDate()}`;
   return `${pmfWeekDate(start)}–${pmfWeekDate(end)}`;
 }
+/** Standalone course pricing: full price, with a pre-order price for individual purchases. */
+export const PMF_COURSE_FULL_PRICE = 1000;
+export const PMF_COURSE_PREORDER_PRICE = 500;
+/** What a curious reader might be thinking as they weigh each course. */
+export const PMF_COURSE_THOUGHTS: Record<number, string> = {
+  1: 'Hmm… I haven’t let myself dream this big in years.',
+  2: 'Okay, this is the one for how I talk about my work.',
+  3: 'Breathwork for business? I’m intrigued.',
+  4: 'Less than half the work? Tell me more.',
+  5: 'Swagger as a choice. I need that.',
+};
+export const PMF_BONUS_DEADLINE_LABEL = 'Enroll before November 2, or while supplies last';
+export const PMF_BONUSES = [
+  { title: 'A 25-minute private session with Mystic', value: 2500 },
+  { title: 'A full Human Design chart reading', value: 500 },
+  { title: 'A private breathwork session with a certified breathwork facilitator', value: 500 },
+] as const;
+export const pmfBonusValue = () => PMF_BONUSES.reduce((sum, bonus) => sum + bonus.value, 0);
+export function pmfCartTotals(selected: readonly number[]) {
+  const steps = PMF_PROGRAM.weeks.map(week => week.step).filter(step => selected.includes(step));
+  return { count: steps.length, full: steps.length * PMF_COURSE_FULL_PRICE, preorder: steps.length * PMF_COURSE_PREORDER_PRICE };
+}
