@@ -571,7 +571,7 @@
 
 /* Agency positioning */
 .pmf-agency { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); min-height: 125svh; }
-.pmf-agency-color { background: linear-gradient(90deg, var(--brand-pink), var(--pmf-coral) 45%, var(--pmf-fire) 75%, var(--pmf-cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.pmf-agency-color { background: linear-gradient(90deg, var(--brand-pink), var(--pmf-coral) 45%, var(--pmf-fire)); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
 .pmf-agency-inner { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-start; padding: max(56px, 14svh) max(24px, 7vw) 110px; }
 .pmf-agency-kicker { font: 11px/1.5 'Space Mono', monospace; text-transform: uppercase; border-top: 1px solid var(--pmf-editorial-ink); padding-top: 16px; }
 .pmf-agency h2 { max-width: 14em; margin-top: 34px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(42px, 9vw, 92px); line-height: .95; }
