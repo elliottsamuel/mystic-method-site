@@ -113,7 +113,7 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
     <section className="pmf-agency" data-pmf-section="agency" aria-labelledby="pmf-agency-title">
       <div className="pmf-agency-inner">
         <p className="pmf-agency-kicker">San Francisco, California</p>
-        <h2 id="pmf-agency-title">The Mystic Method is for those driven to have a positive impact without the grind of traditional business building.</h2>
+        <h2 id="pmf-agency-title">The Mystic Method is for those driven to have a positive impact <span className="pmf-agency-color">without the grind of traditional business building.</span></h2>
         <p className="pmf-agency-body">Our goal is to teach you how to do the best work you’ve ever done.</p>
         <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore offerings<ArrowDown size={18} /></a></Button>
       </div>
