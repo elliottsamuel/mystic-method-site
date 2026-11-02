@@ -108,8 +108,9 @@ export function MembershipInviteLink({ from, className, children }: { from: stri
 }
 
 /** Practice-flow membership teaser. The invitation stays in-flow; full details are an explicit choice. */
-export function MembershipCard({ from, detailsLink = false }: { from: string; detailsLink?: boolean }) {
+export function MembershipCard({ from, detailsLink = false, detailsTo }: { from: string; detailsLink?: boolean; detailsTo?: string }) {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   return <>
     <aside className="membership-card" aria-labelledby={`membership-card-${from}`}>
@@ -118,7 +119,7 @@ export function MembershipCard({ from, detailsLink = false }: { from: string; de
       </video>
       <div className="membership-card-body">
         <h2 id={`membership-card-${from}`}>Learn about Mystic Method Membership</h2>
-        <Button variant="secondary" className="membership-card-button" onClick={() => { setOpen(true); track("membership_card_tap", { from }); }}>Learn more<ArrowRight size={16} /></Button>
+        <Button variant="secondary" className="membership-card-button" onClick={() => { track("membership_card_tap", { from }); if (detailsTo) void navigate({ to: detailsTo }); else setOpen(true); }}>Learn more<ArrowRight size={16} /></Button>
       </div>
     </aside>
     <MembershipInvite open={open} onOpenChange={setOpen} from={from} detailsLink={detailsLink} />
