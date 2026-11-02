@@ -570,7 +570,7 @@
 .pmf-wild-sense { margin-top: 10px; max-width: 15em; font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: clamp(26px, 6.6vw, 40px); line-height: 1.08; }
 
 /* Agency positioning */
-.pmf-agency { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); min-height: 180svh; }
+.pmf-agency { position: relative; z-index: 6; margin-top: -100svh; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); min-height: 180svh; }
 .pmf-agency-inner { position: sticky; top: 0; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 120px max(24px, 7vw) 110px; }
 .pmf-agency-kicker { font: 11px/1.5 'Space Mono', monospace; text-transform: uppercase; border-top: 1px solid var(--pmf-editorial-ink); padding-top: 16px; }
 .pmf-agency h2 { max-width: 14em; margin-top: 34px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(42px, 9vw, 92px); line-height: .95; }
@@ -579,7 +579,7 @@
 
 /* Standalone courses */
 .pmf-courses { background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); padding: 20px max(18px, 5vw) 60px; }
-.pmf-courses-head { max-width: 760px; margin: 0 auto 40px; }
+.pmf-courses-head { max-width: 760px; margin: 0 auto 4px; }
 .pmf-courses-head h2 { margin-top: 16px; font-family: 'Barlow Condensed', sans-serif; font-weight: 700; font-size: clamp(38px, 8vw, 70px); line-height: .95; }
 .pmf-courses-head p { margin-top: 16px; font-size: 18px; color: var(--pmf-editorial-muted); }
 .pmf-course-list { display: grid; gap: 22px; max-width: 760px; margin: 0 auto; }
@@ -670,12 +670,15 @@
 .pmf-method-pill, .pmf-skill-pill { border-radius: 6px; }
 .pmf-course .pmf-method-pill { background: var(--brand-pink); border-color: transparent; color: var(--pmf-light); }
 .pmf-course .pmf-method-pill:hover { background: color-mix(in oklab, var(--brand-pink) 85%, var(--pmf-ink)); }
-.pmf-wizard-drive { position: relative; overflow: hidden; margin: 6px -24px 28px; height: clamp(150px, 42vw, 300px); }
-.pmf-wizard-car { position: absolute; bottom: 10px; left: 0; height: calc(100% - 10px); aspect-ratio: 2.4; filter: drop-shadow(6px 10px 8px oklch(.15 .02 250 / .3)); transform: translateX(calc(100vw - var(--pmf-drive, 0) * (100vw + 100%))); will-change: transform; }
+.pmf-wizard-drive { position: relative; overflow: hidden; margin: 0 -24px 28px; height: clamp(150px, 42vw, 300px); }
+.pmf-wizard-car { position: absolute; bottom: 6px; left: 0; height: calc(100% - 6px); aspect-ratio: 2.4; filter: drop-shadow(6px 10px 8px oklch(.15 .02 250 / .3)); transform: translateX(calc(100vw - var(--pmf-drive, 0) * (100vw + 100%))); will-change: transform; }
 .pmf-wizard-car > img:first-child { display: block; width: 100%; height: 100%; }
 .pmf-wizard-wheel { position: absolute; width: 16.2%; height: auto; aspect-ratio: 1; transform: rotate(calc(var(--pmf-drive, 0) * -1260deg)); will-change: transform; }
 .pmf-wizard-road { position: absolute; left: 0; right: 0; bottom: 0; height: 18px; background: linear-gradient(to top, oklch(.2 .02 250 / .16), transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
-.pmf-wizard-road::after { content: ''; position: absolute; left: 0; right: 0; top: 8px; border-top: 2px dashed var(--pmf-editorial-ink); opacity: .22; }
+.pmf-wizard-road::after { content: ''; position: absolute; left: 0; right: 0; top: 7px; height: 8px; opacity: .55; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='8' viewBox='0 0 400 8' preserveAspectRatio='none'%3E%3Cpath d='M0 3.2 C40 2.4 70 4.1 110 3 S190 2.2 230 3.6 S320 2.6 400 3.3' fill='none' stroke='%23332f2b' stroke-width='1.6' stroke-linecap='round' stroke-dasharray='26 5 14 4 38 6'/%3E%3Cpath d='M0 4.4 C60 3.6 120 5 180 4 S300 3.4 400 4.6' fill='none' stroke='%23332f2b' stroke-width='.8' opacity='.6' stroke-dasharray='12 9 30 7'/%3E%3C/svg%3E") repeat-x 0 0 / 400px 8px; }
+.pmf-member-subhead { margin-top: 10px; font-size: clamp(20px, 4.6vw, 26px); opacity: .8; }
+.pmf-free-subtitle-secondary { margin: -10px 0 20px; font-size: 18px; opacity: .7; }
+.pmf-method-signup .pmf-free-subtitle-secondary { font-size: 15px; }
 .pmf-wizard-wheel-front { left: 11%; top: 58.7%; }
 .pmf-wizard-wheel-back { left: 74.5%; top: 58.7%; }
 .pmf-bonus-info { display: inline-grid; place-items: center; width: 28px; height: 28px; margin-left: 6px; vertical-align: middle; border-radius: 50%; background: var(--pmf-light); color: var(--pmf-coral); box-shadow: 2px 2px 0 oklch(.15 .02 250 / .35); }

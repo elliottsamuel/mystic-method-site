@@ -15,12 +15,12 @@ export function PmfMembershipDialog({ view, onClose }: { view: PmfMembershipView
     <SheetContent side="bottom" overlayClassName="pmf-modal-backdrop" className="pmf-info-sheet" onOpenAutoFocus={event => event.preventDefault()}>
       <div className="pmf-info-sheet-inner">
       <SheetTitle>{visibleView === 'details' ? 'Mystic Method Membership.' : 'Get the whole program.'}</SheetTitle>
-      <SheetDescription className="sr-only">Membership includes all five modules for $1,000 per month.</SheetDescription>
+      <SheetDescription className="sr-only">Membership includes all 5 modules for $1,000 per month.</SheetDescription>
       {visibleView === 'details' ? <>
         <p className="pmf-dialog-subhead">A conscious business mastermind.</p>
         <p>Everything is energy—including your business. Work with Mystic toward your most ambitious goals, grounded in business fundamentals, with space to transform, learn, and evolve.</p>
-        <p>${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')}/month includes all five modules and {PMF_PROGRAM.workshopsPerModule} live calls every week for five weeks. Enroll before <time dateTime={PMF_PROGRAM.earlyEnrollmentSupportBefore}>November 9</time> for additional surprises and support from Mystic leading up to the program.</p>
-      </> : <p>Get the full program when you become a Mystic Method member for ${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')} per month. All five modules are included, with live access to every call and all existing member perks.</p>}
+        <p>${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')}/month includes all 5 modules and {PMF_PROGRAM.workshopsPerModule} live calls every week for 5 weeks. Enroll before <time dateTime={PMF_PROGRAM.earlyEnrollmentSupportBefore}>November 9</time> for additional surprises and support from Mystic leading up to the program.</p>
+      </> : <p>Get the full program when you become a Mystic Method member for ${PMF_PROGRAM.membershipMonthlyPrice.toLocaleString('en-US')} per month. All 5 modules are included, with live access to every call and all existing member perks.</p>}
       <Button asChild className="pmf-enroll-button"><a href={MEMBERSHIP_SUBSCRIBE_URL} target="_blank" rel="noopener noreferrer" onClick={() => track('membership_subscribe_tap', { source: 'pmf', view: view || 'whole' })}>Become a Mystic Method member<ArrowUpRight size={18} /></a></Button>
       </div>
     </SheetContent>

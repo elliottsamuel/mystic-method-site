@@ -113,13 +113,13 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
     <section className="pmf-agency" data-pmf-section="agency" aria-labelledby="pmf-agency-title">
       <div className="pmf-agency-inner">
         <p className="pmf-agency-kicker">San Francisco, California</p>
-        <h2 id="pmf-agency-title">The Mystic Method is a creative agency with roots in tech, startups and advertising.</h2>
-        <p className="pmf-agency-body">We create programs for those driven to have a positive impact, without the grind of traditional business building.</p>
-        <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore upcoming offerings<ArrowDown size={18} /></a></Button>
+        <h2 id="pmf-agency-title">The Mystic Method is for those driven to have a positive impact without the grind of traditional business building.</h2>
+        <p className="pmf-agency-body">We’re a different kind of creative agency. Instead of doing the work for you, we teach you how to do the best work you’ve ever done.</p>
+        <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore offerings<ArrowDown size={18} /></a></Button>
       </div>
     </section>
     <section id="pmf-courses" className="pmf-courses" data-pmf-section="courses" aria-labelledby="pmf-courses-title">
-      <div className="pmf-courses-head"><span className="pmf-index">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title">Our lessons blend business &amp; design best practices with the teachings of the ancient mystics.</h2></div>
+      <div className="pmf-courses-head"><span className="pmf-index">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title">Our lessons blend business &amp; design best practices with mystical teachings.</h2></div>
       <WizardDrive />
       <ol className="pmf-course-list">{PMF_PROGRAM.weeks.map(course => {
         const inCart = cart.includes(course.step);
@@ -157,10 +157,11 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
     </section>
     <section className="pmf-member-pitch" data-pmf-section="membership" aria-labelledby="pmf-member-title">
       <span className="pmf-index">Or become a member</span>
-      <h2 id="pmf-member-title">All lessons are included.</h2>
+      <h2 id="pmf-member-title">All lessons are included with membership.</h2>
+      <p className="pmf-member-subhead">And you can attend live.</p>
       <p className="pmf-member-price"><strong>{money(PMF_PROGRAM.membershipMonthlyPrice)}</strong>/month</p>
       <ul className="pmf-member-perks">
-        <li><strong>All five lessons</strong>—you’ll join the live sessions for every lesson before they’re compiled into the final course material, and you’ll have access to that material when it’s ready</li>
+        <li><strong>All 5 lessons</strong>—you’ll join the live sessions for every lesson before they’re compiled into the final course material, and you’ll have access to that material when it’s ready</li>
         <li><strong>Be in the room as they’re made</strong>—ask questions and have your own challenges workshopped live</li>
         <li><strong>Future lessons</strong> we’re building on the topics our community requests most</li>
         <li><strong>{money(pmfBonusValue())} in free bonuses</strong> for the next few enrollees. {PMF_BONUS_DEADLINE_LABEL}</li>
