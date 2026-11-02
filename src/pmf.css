@@ -75,7 +75,7 @@
 @media (prefers-reduced-motion: reduce) { .pmf-flame img { animation: none; } }
 
 /* The advertising chapter lives outside the measured cinematic journey. */
-.pmf-marketing { position: relative; z-index: 6; margin-top: -100svh; display: flow-root; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font-family: var(--font-sans); letter-spacing: 0; overflow: clip; }
+.pmf-marketing { position: relative; z-index: 6; margin-top: 0; display: flow-root; background: var(--pmf-editorial-paper); color: var(--pmf-editorial-ink); font-family: var(--font-sans); letter-spacing: 0; overflow: clip; }
 .pmf-manifesto, .pmf-method-intro { max-width: 1200px; margin: auto; padding: 72px 60px 90px; }
 .pmf-editorial-rule { display: flex; justify-content: space-between; gap: 24px; border-top: 1px solid var(--pmf-editorial-ink); padding-top: 16px; font: 10px/1.5 'Space Mono', monospace; text-transform: uppercase; }
 .pmf-manifesto h2 { max-width: 1020px; margin: 76px 0 64px; font: 700 86px/1.04 var(--font-sans); text-wrap: pretty; }
