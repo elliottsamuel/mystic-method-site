@@ -10,9 +10,7 @@ import feltStar from '@/assets/pmf/craft/felt-star.webp';
 import yarnSquiggle from '@/assets/pmf/craft/yarn-squiggle.webp';
 import creamStrip from '@/assets/pmf/craft/cream-strip.webp';
 import denim from '@/assets/pmf/craft/denim.jpg';
-
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
-const ease = (value: number) => value * value * (3 - 2 * value);
+import { pmfDefinitionTimeline } from '@/lib/pmf-definition-timeline';
 
 function SayIt({ src, label, className }: { src: string; label: string; className?: string }) {
   const audio = useRef<HTMLAudioElement | null>(null);
@@ -39,12 +37,9 @@ export default function PmfDefinitions() {
     let frame = 0;
     const sample = () => {
       const distance = Math.max(1, hold.offsetHeight - window.innerHeight);
-      const fraction = clamp(-hold.getBoundingClientRect().top / distance);
-      const swap = ease(clamp((fraction - .34) / .3));
-      const exitSpan = Math.min(.5, window.innerHeight / distance);
-      const exit = ease(clamp((fraction - (1 - exitSpan)) / exitSpan));
+      const { swap, drift, exit } = pmfDefinitionTimeline(-hold.getBoundingClientRect().top, distance, window.innerHeight);
       hold.style.setProperty('--pmf-def-swap', String(reduced.matches ? (swap > .5 ? 1 : 0) : swap));
-      hold.style.setProperty('--pmf-def-drift', fraction.toFixed(4));
+      hold.style.setProperty('--pmf-def-drift', drift.toFixed(4));
       hold.style.setProperty('--pmf-def-exit', String(reduced.matches ? 0 : exit));
       frame = requestAnimationFrame(sample);
     };
