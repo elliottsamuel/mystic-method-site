@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Preserve tactile handoff timing using measured pane travel, align exits with drift, add selective editorial fades to 25%, and refine bonus/lesson copy and spacing; repeated forward/reverse handoff and both pop-ups verified at 702×698 and 1280×1800, 26 tests pass, preview clean.
 - [x] Extend the tactile PMF frame hold, synchronize its exit with the agency entrance, and simplify agency copy; six tests pass, viewport-sized forward/reverse handoff has zero seam, no page errors, and preview clean.
 - [x] Replace /live with Monday’s hour-long story-led showcase, circular portrait, signup and private presenter application; phone/desktop checked without overflow or field autofocus, real owner application saved and confirmed, signup/managed welcome confirmed, 14 tests pass. Inbox receipt and higher conversion remain unverified.
 - [x] Refine PMF skill copy, immediate system-font loader numbers, larger retained decoded step art, in-sheet live signup, and shared testimonial FAQ; phone/desktop all five sheets and eight testimonials verified, owner signup confirms in place with welcome sent, 26 tests pass. Inbox receipt unverified.
