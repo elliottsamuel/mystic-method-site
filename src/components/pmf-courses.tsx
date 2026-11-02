@@ -9,10 +9,30 @@ import { Input } from '@/components/ui/input';
 import { PMF_BONUSES, PMF_BONUS_DEADLINE_LABEL, PMF_COURSE_FULL_PRICE, PMF_COURSE_PREORDER_PRICE, PMF_FUTURE_COURSES, PMF_PROGRAM, pmfBonusValue, pmfCartTotals, pmfWeekRange } from '@/lib/pmf-program';
 import { submitPmfPreorder } from '@/lib/pmf-preorder.functions';
 import { optOutIfOwner, track } from '@/lib/track';
+import { pmfEditorialOpacity } from '@/lib/pmf-definition-timeline';
 
 const money = (value: number) => `$${value.toLocaleString('en-US')}`;
 /** End of November 2, Pacific time — the same moment for every visitor. */
 const BONUS_DEADLINE = Date.UTC(2026, 10, 3, 8, 0, 0);
+
+function useEditorialFade() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const hold = ref.current;
+    const stage = hold?.firstElementChild;
+    if (!hold || !(stage instanceof HTMLElement)) return;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    let frame = 0;
+    const sample = () => {
+      const opacity = pmfEditorialOpacity(-hold.getBoundingClientRect().top, hold.offsetHeight - stage.offsetHeight);
+      hold.style.setProperty('--pmf-editorial-opacity', String(reduced.matches ? 1 : opacity));
+      frame = requestAnimationFrame(sample);
+    };
+    sample();
+    return () => cancelAnimationFrame(frame);
+  }, []);
+  return ref;
+}
 
 function BonusCountdown() {
   const [now, setNow] = useState<number | null>(null);
@@ -81,6 +101,8 @@ function WizardDrive() {
 
 export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMethod: (step: number) => void; onSkill: (skill: string) => void; onMembership: (placement: string) => void }) {
   const id = useId();
+  const agencyRef = useEditorialFade();
+  const offeringsRef = useEditorialFade();
   const [cart, setCart] = useState<number[]>([]);
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState<'idle' | 'saving' | 'done'>('idle');
@@ -110,17 +132,19 @@ export default function PmfCourses({ onMethod, onSkill, onMembership }: { onMeth
   };
   const selected = PMF_PROGRAM.weeks.filter(week => cart.includes(week.step));
   return <>
-    <section className="pmf-agency" data-pmf-section="agency" aria-labelledby="pmf-agency-title">
+    <section ref={agencyRef} className="pmf-agency" data-pmf-section="agency" aria-labelledby="pmf-agency-title">
       <div className="pmf-agency-inner">
         <p className="pmf-agency-kicker">San Francisco, California</p>
-        <h2 id="pmf-agency-title">The Mystic Method is for those driven to have a positive impact <span className="pmf-agency-color">without the grind of traditional business building.</span></h2>
+        <h2 id="pmf-agency-title"><span className="pmf-editorial-fade">The Mystic Method is for those driven to have a positive impact </span><span className="pmf-agency-color">without the grind of traditional business building.</span></h2>
         <p className="pmf-agency-body">Our goal is to teach you how to do the best work you’ve ever done.</p>
         <Button asChild className="pmf-enroll-button pmf-agency-cta"><a href="#pmf-courses" onClick={() => track('pmf_view_courses_tap')}>Explore offerings<ArrowDown size={18} /></a></Button>
       </div>
     </section>
     <section id="pmf-courses" className="pmf-courses" data-pmf-section="courses" aria-labelledby="pmf-courses-title">
-      <div className="pmf-courses-head"><span className="pmf-index">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title">Our lessons blend business &amp; design best practices with mystical teachings.</h2></div>
-      <WizardDrive />
+      <div ref={offeringsRef} className="pmf-offerings-hold"><div className="pmf-offerings-stage">
+        <div className="pmf-courses-head"><span className="pmf-index pmf-editorial-fade">Lessons · Based on The Mystic Method</span><h2 id="pmf-courses-title"><span className="pmf-editorial-fade">Our lessons blend business &amp; design best practices </span><span>with mystical teachings.</span></h2></div>
+        <WizardDrive />
+      </div></div>
       <ol className="pmf-course-list">{PMF_PROGRAM.weeks.map(course => {
         const inCart = cart.includes(course.step);
         return <li key={course.step} className="pmf-course-item">

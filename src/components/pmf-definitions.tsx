@@ -33,11 +33,14 @@ export default function PmfDefinitions() {
   useEffect(() => {
     const hold = holdRef.current;
     if (!hold) return;
+    const stage = hold.querySelector<HTMLElement>('.pmf-defs-stage');
+    if (!stage) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     let frame = 0;
     const sample = () => {
-      const distance = Math.max(1, hold.offsetHeight - window.innerHeight);
-      const { swap, drift, exit } = pmfDefinitionTimeline(-hold.getBoundingClientRect().top, distance, window.innerHeight);
+      const viewport = stage.offsetHeight;
+      const distance = Math.max(1, hold.offsetHeight - viewport);
+      const { swap, drift, exit } = pmfDefinitionTimeline(-hold.getBoundingClientRect().top, distance, viewport, -stage.getBoundingClientRect().top);
       hold.style.setProperty('--pmf-def-swap', String(reduced.matches ? (swap > .5 ? 1 : 0) : swap));
       hold.style.setProperty('--pmf-def-drift', drift.toFixed(4));
       hold.style.setProperty('--pmf-def-exit', String(reduced.matches ? 0 : exit));
