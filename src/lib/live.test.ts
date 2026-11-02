@@ -10,8 +10,8 @@ describe("live invitation signup", () => {
     expect(PROGRAM_START_LABEL).toBe("Monday, November 2");
     expect(PROGRAM_CALL_TIME).toBe("10:00 a.m. Pacific");
   });
-  it("keeps the joining link unavailable until a new link is supplied", () => {
-    expect(CALL_LINK).toBeNull();
+  it("supplies the joining link for the current call", () => {
+    expect(CALL_LINK).toMatch(/^https:\/\/us\d+web\.zoom\.us\/j\/\d+\?pwd=[\w.-]+$/);
   });
   it("saves only the normalized email and supported signup category, not personal answers", () => {
     expect(liveSignupRecord("  Visitor@Example.com  ")).toEqual({ email: "visitor@example.com", interest: "general" });
