@@ -41,7 +41,8 @@ export default function PmfDefinitions() {
       const distance = Math.max(1, hold.offsetHeight - window.innerHeight);
       const fraction = clamp(-hold.getBoundingClientRect().top / distance);
       const swap = ease(clamp((fraction - .34) / .3));
-      const exit = ease(clamp((fraction - .82) / .18));
+      const exitSpan = Math.min(.5, window.innerHeight / distance);
+      const exit = ease(clamp((fraction - (1 - exitSpan)) / exitSpan));
       hold.style.setProperty('--pmf-def-swap', String(reduced.matches ? (swap > .5 ? 1 : 0) : swap));
       hold.style.setProperty('--pmf-def-drift', fraction.toFixed(4));
       hold.style.setProperty('--pmf-def-exit', String(reduced.matches ? 0 : exit));
