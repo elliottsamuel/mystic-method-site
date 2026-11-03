@@ -121,23 +121,39 @@ export function toggleFeeling(list: string[], feeling: string, max: number = MAX
 }
 
 /** Returns a new list with the current added, or null when it cannot be added. */
-export function addCurrent(list: string[], text: string): string[] | null {
+export function addCurrent(list: Current[], text: string): Current[] | null {
   const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
   if (!value || list.length >= MAX_CURRENTS) return null;
-  return [...list, value];
+  return [...list, emptyCurrent(value)];
 }
 
-export function removeCurrent(list: string[], index: number): string[] {
+export function removeCurrent(list: Current[], index: number): Current[] {
   return list.filter((_, i) => i !== index);
 }
 
 /** Sets the current at a slot (0-4), returning a new list, or null when the text is empty. */
-export function setCurrent(list: string[], index: number, text: string): string[] | null {
+export function setCurrent(list: Current[], index: number, text: string): Current[] | null {
   const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
   if (!value || index < 0 || index >= MAX_CURRENTS) return null;
   const next = [...list];
-  next[index] = value;
+  next[index] = emptyCurrent(value);
   return next;
+}
+
+/** Patches one current, returning a new list. */
+export function updateCurrent(list: Current[], index: number, patch: Partial<Current>): Current[] {
+  return list.map((item, i) => (i === index ? { ...item, ...patch } : item));
+}
+
+/** Adds a block or drop to a small list, or null when it cannot be added. */
+export function addListItem(list: string[], text: string, max: number): string[] | null {
+  const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
+  if (!value || list.length >= max) return null;
+  return [...list, value];
+}
+
+export function removeListItem(list: string[], index: number): string[] {
+  return list.filter((_, i) => i !== index);
 }
 
 /** Joins picks into a natural list: "joy", "joy and passion", "joy, passion and adventure". */
