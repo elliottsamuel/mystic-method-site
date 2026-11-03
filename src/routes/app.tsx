@@ -527,7 +527,7 @@ function Keepsake({
       {journey?.lake && (
         <div className="keepsake">
           <p className="keepsake-line">
-            <span className="keepsake-label">the lake</span>
+            <span className="keepsake-label">The Lake</span>
             {journey.lake}
           </p>
           <button type="button" className="guide-skip keepsake-replay" onClick={onReplay}>

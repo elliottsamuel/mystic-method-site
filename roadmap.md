@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Restore subtle feeling categories, preload circle/lake/river art before reveal, capitalize The Lake/The River, and simplify/stabilize the goals screen; verify delayed loading and saved goals.
+- [x] Restore subtle feeling categories, decode circle/lake/river art before reveal, capitalize The Lake/The River, and simplify/stabilize goals; delayed loading, zero sideways scroll and saved goals verified on phone/desktop; 23 tests pass.
 - [x] Combine circle opening and compact mixed feeling pills; expand choices and add a persistent animated lake introduction/reflection; phone/desktop selections, navigation and saved choices verified; 22 tests pass.
 - [x] Preserve tactile handoff timing using measured pane travel, align exits with drift, add selective editorial fades to 25%, and refine bonus/lesson copy and spacing; repeated forward/reverse handoff and both pop-ups verified at 702×698 and 1280×1800, 26 tests pass, preview clean.
 - [x] Extend the tactile PMF frame hold, synchronize its exit with the agency entrance, and simplify agency copy; six tests pass, viewport-sized forward/reverse handoff has zero seam, no page errors, and preview clean.

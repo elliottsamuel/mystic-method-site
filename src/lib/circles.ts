@@ -233,7 +233,7 @@ export const REFLECTION_EXPLAINER =
   "Imagine these qualities woven into your everyday life. Stay with how that feels.";
 
 export const RIVER_EXPLAINER =
-  "The river is what it looks like in the world—what you're building, the outward things that reflect the inner quality you're cultivating.";
+  "The River is what it looks like in the world—what you're building, the outward things that reflect the inner quality you're cultivating.";
 
 export const CURRENTS_EXPLAINER =
   "Each current is a goal: a specific way your vision shows up in your life. Currents are the things that flow through your life.";
