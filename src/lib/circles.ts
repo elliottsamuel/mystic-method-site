@@ -172,6 +172,24 @@ export function buildReflection(circleId: string, feelings: string[]): string {
   return `${subject} that holds ${list}.`;
 }
 
+/** The lake reflection prompt, woven from the feelings they chose. */
+export function buildReflectPrompt(circleId: string, feelings: string[]): string {
+  const list = joinFeelings(feelings);
+  if (!list) return "How would it feel to have this today?";
+  switch (circleId) {
+    case "ohana":
+      return `Imagine your closest relationships holding more ${list}. How would that feel?`;
+    case "collective":
+      return `How will you feel when the world has more ${list}?`;
+    case "afterglow":
+      return `Imagine a world after you're gone that holds more ${list}. How does that feel?`;
+    case "kumara":
+      return `If your relationship to the universe included more ${list}, how would that feel?`;
+    default:
+      return `Imagine your everyday life holding more ${list}. How would it feel to have this today?`;
+  }
+}
+
 export function parseJourneys(raw: string | null): JourneyMap {
   if (!raw) return {};
   try {
@@ -191,10 +209,26 @@ export function parseJourneys(raw: string | null): JourneyMap {
             .slice(0, MAX_FEELINGS)
         : [];
       const rawCurrents = record["currents"];
-      const currents = Array.isArray(rawCurrents)
+      const currents: Current[] = Array.isArray(rawCurrents)
         ? rawCurrents
-            .map((item) => cleanText(item, MAX_CURRENT_LENGTH))
-            .filter((item) => item.length > 0)
+            .map((item): Current => {
+              // Legacy journeys stored currents as plain strings.
+              if (typeof item === "string") return emptyCurrent(cleanText(item, MAX_CURRENT_LENGTH));
+              if (!item || typeof item !== "object" || Array.isArray(item)) return emptyCurrent("");
+              const entry = item as Record<string, unknown>;
+              const cleanList = (value: unknown, max: number) =>
+                Array.isArray(value)
+                  ? value.map((v) => cleanText(v, MAX_CURRENT_LENGTH)).filter((v) => v.length > 0).slice(0, max)
+                  : [];
+              return {
+                text: cleanText(entry["text"], MAX_CURRENT_LENGTH),
+                pointA: cleanText(entry["pointA"], MAX_LAKE_LENGTH),
+                pointB: cleanText(entry["pointB"], MAX_LAKE_LENGTH),
+                blocks: cleanList(entry["blocks"], MAX_BLOCKS),
+                drops: cleanList(entry["drops"], MAX_DROPS),
+              };
+            })
+            .filter((item) => item.text.length > 0)
             .slice(0, MAX_CURRENTS)
         : [];
       if (!lake && feelings.length === 0 && currents.length === 0) continue;
