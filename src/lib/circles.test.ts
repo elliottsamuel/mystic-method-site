@@ -117,3 +117,48 @@ describe("nextOpenCircle", () => {
     expect(nextOpenCircle(journeys, "self")).toBeNull();
   });
 });
+
+describe("buildVisionSuggestions", () => {
+  it("weaves up to three lowercase picks into every template", () => {
+    const suggestions = buildVisionSuggestions("self", ["Physical fitness", "Deep rest", "Peace of mind", "Trust in myself"]);
+    expect(suggestions).toHaveLength(3);
+    for (const sentence of suggestions) {
+      expect(sentence).toContain("physical fitness, deep rest and peace of mind");
+    }
+  });
+
+  it("joins two picks with 'and' and falls back gracefully with none", () => {
+    expect(buildVisionSuggestions("ohana", ["More laughter"])[0]).toContain("more laughter");
+    expect(buildVisionSuggestions("self", [])[0]).toContain("what matters most");
+  });
+
+  it("returns nothing for an unknown circle", () => {
+    expect(buildVisionSuggestions("nope", ["x"])).toEqual([]);
+  });
+});
+
+describe("togglePick", () => {
+  it("adds and removes options", () => {
+    expect(togglePick([], "Calm", 3)).toEqual(["Calm"]);
+    expect(togglePick(["Calm"], "Calm", 3)).toEqual([]);
+  });
+
+  it("refuses to exceed the maximum", () => {
+    const full = ["a", "b", "c"];
+    expect(togglePick(full, "d", 3)).toBeNull();
+    expect(full).toHaveLength(3);
+  });
+});
+
+describe("CIRCLE_GUIDES", () => {
+  it("has a guide for every circle", () => {
+    for (const circle of CIRCLES) {
+      const guide = CIRCLE_GUIDES[circle.id];
+      expect(guide, circle.id).toBeDefined();
+      expect(guide!.wants.flatMap((group) => group.options).length).toBeGreaterThan(0);
+      expect(guide!.riverOptions.length).toBeGreaterThan(0);
+      expect(guide!.lakeOptions.length).toBeGreaterThan(0);
+      expect(guide!.visionTemplates.length).toBeGreaterThan(0);
+    }
+  });
+});
