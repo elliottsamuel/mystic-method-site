@@ -1,20 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import {
-  addCurrent,
   buildReflection,
   CIRCLE_GUIDES,
   CIRCLES,
+  CURRENTS_EXPLAINER,
   isJourneyComplete,
+  joinFeelings,
   JOURNEYS_STORAGE_KEY,
+  LAKE_FEELINGS,
   MAX_CURRENTS,
   MAX_FEELINGS,
+  MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
   REFLECTION_EXPLAINER,
   removeCurrent,
+  RIVER_EXPLAINER,
+  setCurrent,
   toggleFeeling,
   type CircleDef,
+  type CircleGuide,
   type CircleJourney,
   type JourneyMap,
 } from "@/lib/circles";
@@ -27,7 +33,7 @@ import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
-import guideRiver from "@/assets/app/guide-river.png";
+import guideRiver from "@/assets/app/guide-river-full.jpg";
 import lakeScene from "@/assets/app/lake-scene.jpg";
 import "@/app.css";
 
@@ -127,6 +133,25 @@ function CirclesApp() {
     }, 950);
   };
 
+  /** Seamless handoff: the current layer recedes, then the next circle expands in. */
+  const advanceToCircle = (def: CircleDef) => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    track("app_circle_advanced", { circle: def.id });
+    setExpanded(false);
+    closeTimer.current = setTimeout(() => {
+      closeTimer.current = null;
+      const bounds = triggerRefs.current[def.id]?.getBoundingClientRect();
+      const scale = bounds
+        ? Math.max(1.15, (Math.hypot(window.innerWidth, window.innerHeight) * 1.35) / bounds.width)
+        : 8;
+      setOpen({ def, scale });
+      requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
+    }, 500);
+  };
+
   return (
     <main aria-busy={!artReady} className={`circles-app${expanded ? " layer-expanded" : ""}${artReady ? " art-ready" : " art-loading"}`} style={{ "--layer-scale": open?.scale ?? 1 } as React.CSSProperties}>
       {!artReady && <div className="circles-loading" role="status">
@@ -188,6 +213,7 @@ function CirclesApp() {
           nextCircle={nextOpenCircle(journeys, open.def.id)}
           onSaveJourney={(journey) => setJourneys((map) => ({ ...map, [open.def.id]: journey }))}
           onClose={closeCircle}
+          onAdvance={advanceToCircle}
         />
       )}
     </main>
@@ -207,6 +233,7 @@ function CircleDetail({
   nextCircle,
   onSaveJourney,
   onClose,
+  onAdvance,
 }: {
   circle: CircleDef;
   expanded: boolean;
@@ -214,6 +241,7 @@ function CircleDetail({
   nextCircle: CircleDef | null;
   onSaveJourney: (journey: CircleJourney) => void;
   onClose: () => void;
+  onAdvance: (def: CircleDef) => void;
 }) {
   const isKumara = circle.id === "kumara";
   const guide = CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0];
@@ -221,6 +249,7 @@ function CircleDetail({
   const [mode, setMode] = useState<"guide" | "keepsake">(isJourneyComplete(journey) ? "keepsake" : "guide");
   const [stepIndex, setStepIndex] = useState(0);
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
+  const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<string[]>(journey?.currents ?? []);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -228,8 +257,9 @@ function CircleDetail({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
-  const canAdvance = step === "feel" ? feelings.length > 0 : true;
+  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect");
+  const riverVisible = mode === "guide" && step === "river";
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -249,7 +279,7 @@ function CircleDetail({
     const next: CircleJourney = {
       feelings,
       lake: lake.trim(),
-      currents,
+      currents: currents.filter((item) => item && item.trim().length > 0),
       completedAt: complete ? new Date().toISOString() : (journey?.completedAt ?? ""),
     };
     if (next.lake || next.feelings.length > 0 || next.currents.length > 0 || complete) onSaveJourney(next);
@@ -267,6 +297,9 @@ function CircleDetail({
         completedAt: journey?.completedAt ?? "",
       };
       onSaveJourney(next);
+    }
+    if (step === "reflect") {
+      saveDraft(false);
     }
     if (step === "river") {
       saveDraft(true);
@@ -286,9 +319,10 @@ function CircleDetail({
       role="dialog"
       aria-modal="true"
       aria-label={`${circle.name} — circle ${circle.num}`}
-      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}${lakeVisible ? " lake-active" : ""}`}
+      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}${lakeVisible ? " lake-active" : ""}${riverVisible ? " river-active" : ""}`}
     >
       {lakeVisible && <CircleLake />}
+      {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
         ×
       </button>
@@ -310,7 +344,9 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.headline}
                 </h2>
-                <p className="guide-feel-question">{guide.feelQuestion}</p>
+                <p className="guide-feel-question">
+                  Select up to <strong className="feel-emphasis">5</strong> things below that you want to feel or experience more of.
+                </p>
                 <div className="feel-categories">
                   {guide.categories.map((category, categoryIndex) => (
                     <div className="feel-category" key={category.label}>
@@ -357,20 +393,46 @@ function CircleDetail({
                   {lake}
                 </h2>
                 <p className="lake-copy lake-reflection-copy">{REFLECTION_EXPLAINER}</p>
+                <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
+                  {LAKE_FEELINGS.map((option) => {
+                    const selected = lakeFeelings.includes(option);
+                    const full = lakeFeelings.length >= MAX_LAKE_FEELINGS;
+                    return (
+                      <Button
+                        variant="ghost"
+                        key={option}
+                        type="button"
+                        className={`feel-pill feel-tone-1${selected ? " selected" : ""}`}
+                        aria-pressed={selected}
+                        disabled={!selected && full}
+                        onClick={() => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)}
+                      >
+                        {option}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <p className="feel-selection-count" aria-live="polite">
+                  {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
+                </p>
               </>
             )}
 
             {step === "river" && (
               <>
-                <img className="guide-scene guide-scene-river" src={guideRiver} alt="" width={1536} height={640} />
+                <p className="lake-eyebrow">The River · {circle.name}</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  The River is what it looks like.
+                  {RIVER_EXPLAINER}
                 </h2>
-                <p className="river-copy">What goals would bring that feeling into your life? Add up to 5—we call them currents.</p>
-                <CurrentsEditor
+                <p className="river-copy">
+                  In order to feel more {joinFeelings(feelings)} in your life, what do you believe needs to happen? Add up to 5 goals—or just start with one.
+                </p>
+                <p className="river-currents-note">{CURRENTS_EXPLAINER}</p>
+                <CurrentsSlots
                   circle={circle}
+                  guide={guide}
                   currents={currents}
-                  onAdd={(text) => setCurrents((list) => addCurrent(list, text) ?? list)}
+                  onSet={(index, text) => setCurrents((list) => setCurrent(list, index, text) ?? list)}
                   onRemove={(index) => setCurrents((list) => removeCurrent(list, index))}
                 />
               </>
@@ -380,12 +442,11 @@ function CircleDetail({
               <>
                 <p className="guide-kicker">beautiful</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  Your {circle.name} circle is alive.
+                  {guide.completionLine}
                 </h2>
-                <p className="guide-body">
-                  {nextCircle
-                    ? `Now close this circle and find your way to circle ${nextCircle.num} — ${nextCircle.name}.`
-                    : "You've touched all five circles. Come back whenever you want to feel it again."}
+                <p className="guide-done-reflection">
+                  You want to feel more {joinFeelings(feelings)}
+                  {lakeFeelings.length > 0 ? `—and today, that already feels ${joinFeelings(lakeFeelings)}` : ""}.
                 </p>
               </>
             )}
@@ -400,9 +461,15 @@ function CircleDetail({
               <span />
             )}
             {step === "done" ? (
-              <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
-                Close this circle
-              </Button>
+              nextCircle ? (
+                <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
+                  Move on to circle {nextCircle.num}
+                </Button>
+              ) : (
+                <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
+                  Close this circle
+                </Button>
+              )
             ) : (
               <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
                 Continue
@@ -431,64 +498,111 @@ function CircleDetail({
   );
 }
 
-function CurrentsEditor({
+function CurrentsSlots({
   circle,
+  guide,
   currents,
-  onAdd,
+  onSet,
   onRemove,
 }: {
   circle: CircleDef;
+  guide: CircleGuide;
   currents: string[];
-  onAdd: (text: string) => void;
+  onSet: (index: number, text: string) => void;
   onRemove: (index: number) => void;
 }) {
+  const [openSlot, setOpenSlot] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
-  const full = currents.length >= MAX_CURRENTS;
+
+  const openEditor = (index: number) => {
+    setDraft(currents[index] ?? "");
+    setOpenSlot(index);
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!draft.trim() || full) return;
-    onAdd(draft);
+    if (openSlot === null || !draft.trim()) return;
+    onSet(openSlot, draft);
+    setOpenSlot(null);
     setDraft("");
   };
 
   return (
-    <div className="priorities">
-      {currents.length > 0 ? (
-        <ul className="priorities-list">
-          {currents.map((item, index) => (
-            <li className="priorities-item" key={`${item}-${index}`}>
-              <span>{item}</span>
+    <div className="currents">
+      <ul className="currents-list">
+        {Array.from({ length: MAX_CURRENTS }, (_, index) => {
+          const value = currents[index] ?? "";
+          return (
+            <li key={index}>
               <button
                 type="button"
-                className="priorities-remove"
-                aria-label={`Remove current: ${item}`}
-                onClick={() => onRemove(index)}
+                className={`current-slot${value ? " filled" : ""}`}
+                aria-label={value ? `Current ${index + 1}: ${value}. Tap to edit.` : `Current ${index + 1}. Tap to select.`}
+                onClick={() => openEditor(index)}
               >
-                ×
+                <span className="current-slot-label">Current {index + 1}</span>
+                <span className="current-slot-value">{value || "tap to select"}</span>
               </button>
             </li>
-          ))}
-        </ul>
-      ) : null}
-      <form className="priorities-form" onSubmit={submit}>
-        <input
-          className="priorities-input"
-          type="text"
-          value={draft}
-          maxLength={120}
-          placeholder={full ? "5 goals added" : "Add a goal…"}
-          aria-label={`Add a ${circle.name} current`}
-          disabled={full}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <Button variant="ghost" className="priorities-add" type="submit" disabled={full || !draft.trim()}>
-          Add
-        </Button>
-      </form>
-      <p className="priorities-hint">
-        {currents.length}/{MAX_CURRENTS} goals
-      </p>
+          );
+        })}
+      </ul>
+
+      {openSlot !== null && (
+        <div className="current-sheet" role="dialog" aria-modal="true" aria-label={`Current ${openSlot + 1} for ${circle.name}`}>
+          <div className="current-sheet-card">
+            <button type="button" className="current-sheet-close" aria-label="Close" onClick={() => setOpenSlot(null)}>
+              ×
+            </button>
+            <h3 className="current-sheet-title">Current {openSlot + 1}</h3>
+            <p className="current-sheet-sub">Pick one, or write your own.</p>
+            <div className="current-suggestions" role="group" aria-label="Suggested goals">
+              {guide.goalSuggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  className={`feel-pill feel-tone-0${draft === suggestion ? " selected" : ""}`}
+                  aria-pressed={draft === suggestion}
+                  onClick={() => setDraft(suggestion)}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+            <form className="current-sheet-form" onSubmit={submit}>
+              <input
+                className="priorities-input"
+                type="text"
+                value={draft}
+                maxLength={120}
+                placeholder="Or write your own…"
+                aria-label={`Current ${openSlot + 1} goal`}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+              <div className="current-sheet-actions">
+                {currents[openSlot] ? (
+                  <button
+                    type="button"
+                    className="guide-skip"
+                    onClick={() => {
+                      onRemove(openSlot);
+                      setOpenSlot(null);
+                      setDraft("");
+                    }}
+                  >
+                    remove
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <Button variant="ghost" className="guide-next" type="submit" disabled={!draft.trim()}>
+                  {currents[openSlot] ? "Update" : "Add current"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
@@ -536,12 +650,13 @@ function Keepsake({
         </div>
       )}
 
-      <CurrentsEditor
+      <CurrentsSlots
         circle={circle}
+        guide={CIRCLE_GUIDES[circle.id] ?? CIRCLE_GUIDES["self"]!}
         currents={currents}
-        onAdd={(text) => {
-          const next = addCurrent(currents, text);
-          if (next) update({ currents: next });
+        onSet={(index, text) => {
+          const next = setCurrent(currents, index, text);
+          if (next) update({ currents: next.filter((item) => item.trim().length > 0) });
         }}
         onRemove={(index) => update({ currents: removeCurrent(currents, index) })}
       />

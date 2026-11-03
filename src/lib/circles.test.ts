@@ -4,13 +4,19 @@ import {
   buildReflection,
   CIRCLE_GUIDES,
   CIRCLES,
+  CURRENTS_EXPLAINER,
   isJourneyComplete,
   joinFeelings,
+  LAKE_FEELINGS,
   MAX_CURRENTS,
   MAX_FEELINGS,
+  MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
+  REFLECTION_EXPLAINER,
   removeCurrent,
+  RIVER_EXPLAINER,
+  setCurrent,
   toggleFeeling,
 } from "./circles";
 
@@ -47,6 +53,39 @@ describe("toggleFeeling", () => {
     const full = ["a", "b", "c", "d", "e"];
     expect(toggleFeeling(full, "f")).toBeNull();
     expect(full).toHaveLength(5);
+  });
+
+  it("honors a custom max for the lake feelings", () => {
+    let list: string[] = [];
+    for (let i = 1; i <= MAX_LAKE_FEELINGS; i++) {
+      const next = toggleFeeling(list, `feeling ${i}`, MAX_LAKE_FEELINGS);
+      expect(next).not.toBeNull();
+      list = next!;
+    }
+    expect(toggleFeeling(list, "one more", MAX_LAKE_FEELINGS)).toBeNull();
+    expect(list).toHaveLength(3);
+  });
+});
+
+describe("LAKE_FEELINGS", () => {
+  it("offers a generous set of feeling options", () => {
+    expect(LAKE_FEELINGS.length).toBeGreaterThanOrEqual(10);
+  });
+});
+
+describe("setCurrent", () => {
+  it("fills an empty slot", () => {
+    expect(setCurrent([], 0, " Morning walk ")).toEqual(["Morning walk"]);
+  });
+
+  it("replaces an existing slot without moving the others", () => {
+    expect(setCurrent(["a", "b", "c"], 1, "B")).toEqual(["a", "B", "c"]);
+  });
+
+  it("rejects empty text and out-of-range slots", () => {
+    expect(setCurrent(["a"], 0, "  ")).toBeNull();
+    expect(setCurrent(["a"], -1, "b")).toBeNull();
+    expect(setCurrent(["a"], MAX_CURRENTS, "b")).toBeNull();
   });
 });
 
@@ -185,5 +224,27 @@ describe("CIRCLE_GUIDES", () => {
         expect(category.options.length).toBeGreaterThan(0);
       }
     }
+  });
+
+  it("offers goal suggestions and a completion line for every circle", () => {
+    for (const circle of CIRCLES) {
+      const guide = CIRCLE_GUIDES[circle.id];
+      expect(guide!.goalSuggestions.length, circle.id).toBeGreaterThanOrEqual(5);
+      expect(guide!.completionLine, circle.id).toContain(`Circle ${circle.num}`);
+    }
+  });
+});
+
+describe("journey copy", () => {
+  it("asks how it would feel to have the reflection today", () => {
+    expect(REFLECTION_EXPLAINER).toBe("Imagine these qualities woven into your everyday life. How would it feel to have this today?");
+  });
+
+  it("defines the river as what stands in the way", () => {
+    expect(RIVER_EXPLAINER).toBe("The River is what you believe stands in the way.");
+  });
+
+  it("describes five currents moving through the river", () => {
+    expect(CURRENTS_EXPLAINER).toContain("5 currents");
   });
 });
