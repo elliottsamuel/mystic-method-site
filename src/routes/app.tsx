@@ -213,6 +213,7 @@ function CirclesApp() {
           nextCircle={nextOpenCircle(journeys, open.def.id)}
           onSaveJourney={(journey) => setJourneys((map) => ({ ...map, [open.def.id]: journey }))}
           onClose={closeCircle}
+          onAdvance={advanceToCircle}
         />
       )}
     </main>
@@ -232,6 +233,7 @@ function CircleDetail({
   nextCircle,
   onSaveJourney,
   onClose,
+  onAdvance,
 }: {
   circle: CircleDef;
   expanded: boolean;
@@ -239,6 +241,7 @@ function CircleDetail({
   nextCircle: CircleDef | null;
   onSaveJourney: (journey: CircleJourney) => void;
   onClose: () => void;
+  onAdvance: (def: CircleDef) => void;
 }) {
   const isKumara = circle.id === "kumara";
   const guide = CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0];
@@ -246,6 +249,7 @@ function CircleDetail({
   const [mode, setMode] = useState<"guide" | "keepsake">(isJourneyComplete(journey) ? "keepsake" : "guide");
   const [stepIndex, setStepIndex] = useState(0);
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
+  const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<string[]>(journey?.currents ?? []);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -253,8 +257,9 @@ function CircleDetail({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
-  const canAdvance = step === "feel" ? feelings.length > 0 : true;
+  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect");
+  const riverVisible = mode === "guide" && step === "river";
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
