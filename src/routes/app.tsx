@@ -286,7 +286,7 @@ function CircleDetail({
     const next: CircleJourney = {
       feelings,
       lake: lake.trim(),
-      currents: currents.filter((item) => item && item.trim().length > 0),
+      currents: currents.filter((item) => item && item.text.trim().length > 0),
       completedAt: complete ? new Date().toISOString() : (journey?.completedAt ?? ""),
     };
     if (next.lake || next.feelings.length > 0 || next.currents.length > 0 || complete) onSaveJourney(next);
@@ -352,7 +352,7 @@ function CircleDetail({
                   {guide.headline}
                 </h2>
                 <p className="guide-feel-question">
-                  Select up to <strong className="feel-emphasis">5</strong> things below that you want to feel or experience more of.
+                  Select up to <strong className="feel-emphasis">5</strong> {guide.feelQuestion}
                 </p>
                 <div className="feel-categories">
                   {guide.categories.map((category, categoryIndex) => (
@@ -399,7 +399,7 @@ function CircleDetail({
                 <h2 className="guide-title guide-reflection" ref={headingRef} tabIndex={-1}>
                   {lake}
                 </h2>
-                <p className="lake-copy lake-reflection-copy">{REFLECTION_EXPLAINER}</p>
+                <p className="lake-copy lake-reflection-copy">{buildReflectPrompt(circle.id, feelings)}</p>
                 <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
                   {LAKE_FEELINGS.map((option) => {
                     const selected = lakeFeelings.includes(option);
