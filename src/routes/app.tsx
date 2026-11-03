@@ -276,7 +276,7 @@ function CircleDetail({
   onClose: () => void;
 }) {
   const isKumara = circle.id === "kumara";
-  const copy = GUIDE_COPY[circle.id];
+  const copy: GuideCopy = GUIDE_COPY[circle.id] ?? GUIDE_COPY.self!;
   // Capture once: saving the first draft flips `firstJourney`, which would
   // otherwise shrink the steps array mid-journey and skip a step.
   const [includeSystem] = useState(firstJourney);
