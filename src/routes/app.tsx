@@ -546,13 +546,13 @@ function CurrentsSlots({
     <div className="currents">
       <ul className="currents-list">
         {Array.from({ length: MAX_CURRENTS }, (_, index) => {
-          const value = currents[index] ?? "";
+          const value = currents[index]?.text ?? "";
           return (
             <li key={index}>
               <button
                 type="button"
                 className={`current-slot${value ? " filled" : ""}`}
-                aria-label={value ? `Current ${index + 1}: ${value}. Tap to edit.` : `Current ${index + 1}. Tap to select.`}
+                aria-label={value ? `Current ${index + 1}: ${value}. Tap to explore it.` : `Current ${index + 1}. Tap to select.`}
                 onClick={() => openEditor(index)}
               >
                 <span className="current-slot-label">Current {index + 1}</span>
@@ -563,7 +563,9 @@ function CurrentsSlots({
         })}
       </ul>
 
-      {openSlot !== null && (
+      {openSlot !== null &&
+        typeof document !== "undefined" &&
+        createPortal(
         <div className="current-sheet" role="dialog" aria-modal="true" aria-label={`Current ${openSlot + 1} for ${circle.name}`}>
           <div className="current-sheet-card">
             <button type="button" className="current-sheet-close" aria-label="Close" onClick={() => setOpenSlot(null)}>
