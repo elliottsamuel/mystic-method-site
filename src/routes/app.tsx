@@ -639,7 +639,7 @@ function CurrentsSlots({
             </form>
           </div>
         </div>,
-        document.body,
+        portalTarget,
       )}
     </div>
   );
