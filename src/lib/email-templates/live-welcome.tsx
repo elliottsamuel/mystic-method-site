@@ -10,11 +10,10 @@ function LiveWelcome() {
       <Heading>You’re in.</Heading>
       <Text>Take five minutes for yourself. Your free guided relaxation meditation is ready whenever you are.</Text>
       <Button href="https://mysticmethod.com/relax">Listen to the five-minute meditation</Button>
-      <Heading as="h2">Learn how to talk about what you do.</Heading>
+      <Heading as="h2">Your free Mystic Method call</Heading>
       <Text>{NEXT_CALL_LABEL}</Text>
-      <Text>A free, one-hour story, showcase and workshop. I’ll share what happened after I left a senior corporate career at 47 to focus on healing and follow my bliss—and introduce The Mystic Method, the 5-step process that came out of that journey.</Text>
-      <Text>Then we’ll explore how to communicate the value of your own work with clarity and confidence. Five people will share their work and receive live coaching. You’re welcome to present or simply listen.</Text>
-      <Text><a href="https://mysticmethod.com/live">Interested in presenting? Apply on the invitation page.</a></Text>
+      <Text>Your place is saved for a free call to learn The Mystic Method with Mystic. We’ll explore how to clarify where you’re going, see a path there, and find creative ways through the barriers in your way.</Text>
+      <Text>Bring a challenge you’re currently navigating in your life or work. You don’t need to have it figured out—we’ll explore a new, inspired way forward together.</Text>
       <Text><a href="https://mysticmethod.com/callprep">Prepare for the call and find the joining link here.</a> If the link isn’t available yet, check back closer to the call.</Text>
       <Text>—Mystic</Text>
     </Container></Body>
@@ -23,7 +22,7 @@ function LiveWelcome() {
 
 export const template = {
   component: LiveWelcome,
-  subject: "You’re in: Monday’s story, showcase & workshop",
+  subject: "You’re in: Tuesday’s free Mystic Method call",
   displayName: "Live invitation welcome",
   previewData: {},
 } satisfies TemplateEntry;
