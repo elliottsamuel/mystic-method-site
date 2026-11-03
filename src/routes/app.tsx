@@ -652,7 +652,7 @@ function Keepsake({
 
       <CurrentsSlots
         circle={circle}
-        guide={CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0]}
+        guide={CIRCLE_GUIDES[circle.id] ?? CIRCLE_GUIDES["self"]!}
         currents={currents}
         onSet={(index, text) => {
           const next = setCurrent(currents, index, text);
