@@ -344,7 +344,9 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.headline}
                 </h2>
-                <p className="guide-feel-question">{guide.feelQuestion}</p>
+                <p className="guide-feel-question">
+                  Select up to <strong className="feel-emphasis">5</strong> things below that you want to feel or experience more of.
+                </p>
                 <div className="feel-categories">
                   {guide.categories.map((category, categoryIndex) => (
                     <div className="feel-category" key={category.label}>
@@ -391,20 +393,46 @@ function CircleDetail({
                   {lake}
                 </h2>
                 <p className="lake-copy lake-reflection-copy">{REFLECTION_EXPLAINER}</p>
+                <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
+                  {LAKE_FEELINGS.map((option) => {
+                    const selected = lakeFeelings.includes(option);
+                    const full = lakeFeelings.length >= MAX_LAKE_FEELINGS;
+                    return (
+                      <Button
+                        variant="ghost"
+                        key={option}
+                        type="button"
+                        className={`feel-pill feel-tone-1${selected ? " selected" : ""}`}
+                        aria-pressed={selected}
+                        disabled={!selected && full}
+                        onClick={() => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)}
+                      >
+                        {option}
+                      </Button>
+                    );
+                  })}
+                </div>
+                <p className="feel-selection-count" aria-live="polite">
+                  {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
+                </p>
               </>
             )}
 
             {step === "river" && (
               <>
-                <img className="guide-scene guide-scene-river" src={guideRiver} alt="" width={1536} height={640} />
+                <p className="lake-eyebrow">The River · {circle.name}</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  The River is what it looks like.
+                  {RIVER_EXPLAINER}
                 </h2>
-                <p className="river-copy">What goals would bring that feeling into your life? Add up to 5—we call them currents.</p>
-                <CurrentsEditor
+                <p className="river-copy">
+                  In order to feel more {joinFeelings(feelings)} in your life, what do you believe needs to happen? Add up to 5 goals—or just start with one.
+                </p>
+                <p className="river-currents-note">{CURRENTS_EXPLAINER}</p>
+                <CurrentsSlots
                   circle={circle}
+                  guide={guide}
                   currents={currents}
-                  onAdd={(text) => setCurrents((list) => addCurrent(list, text) ?? list)}
+                  onSet={(index, text) => setCurrents((list) => setCurrent(list, index, text) ?? list)}
                   onRemove={(index) => setCurrents((list) => removeCurrent(list, index))}
                 />
               </>
@@ -414,12 +442,11 @@ function CircleDetail({
               <>
                 <p className="guide-kicker">beautiful</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  Your {circle.name} circle is alive.
+                  {guide.completionLine}
                 </h2>
-                <p className="guide-body">
-                  {nextCircle
-                    ? `Now close this circle and find your way to circle ${nextCircle.num} — ${nextCircle.name}.`
-                    : "You've touched all five circles. Come back whenever you want to feel it again."}
+                <p className="guide-done-reflection">
+                  You want to feel more {joinFeelings(feelings)}
+                  {lakeFeelings.length > 0 ? `—and today, that already feels ${joinFeelings(lakeFeelings)}` : ""}.
                 </p>
               </>
             )}
