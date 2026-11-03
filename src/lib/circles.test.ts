@@ -274,6 +274,10 @@ describe("CIRCLE_GUIDES", () => {
       expect(guide!.completionLine, circle.id).toContain(`Circle ${circle.num}`);
     }
   });
+
+  it("uses the exact circle 1 completion line", () => {
+    expect(CIRCLE_GUIDES["self"]!.completionLine).toBe("Circle 1 is where you find inner fulfillment.");
+  });
 });
 
 describe("journey copy", () => {
