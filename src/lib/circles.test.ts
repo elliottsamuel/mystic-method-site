@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { addPriority, CIRCLES, MAX_PRIORITIES, parsePriorities, removePriority } from "./circles";
+import {
+  addPriority,
+  CIRCLES,
+  isJourneyComplete,
+  MAX_PRIORITIES,
+  nextOpenCircle,
+  parseJourneys,
+  parsePriorities,
+  removePriority,
+} from "./circles";
 
 describe("addPriority", () => {
   it("adds a trimmed priority", () => {
@@ -54,5 +63,54 @@ describe("parsePriorities", () => {
 
   it("defines exactly five circles in order", () => {
     expect(CIRCLES.map((c) => c.name)).toEqual(["Self", "Ohana", "Collective", "Afterglow", "Kumara"]);
+  });
+});
+
+describe("parseJourneys", () => {
+  it("returns an empty map for missing or broken data", () => {
+    expect(parseJourneys(null)).toEqual({});
+    expect(parseJourneys("nope")).toEqual({});
+    expect(parseJourneys("[1]")).toEqual({});
+  });
+
+  it("keeps only known circles with at least one field, trimmed and capped", () => {
+    const raw = JSON.stringify({
+      self: { vision: "  I am well  ", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" },
+      unknown: { vision: "x", river: "y", lake: "z" },
+      ohana: { vision: "", river: "", lake: "" },
+      collective: { vision: "a".repeat(400) },
+    });
+    const map = parseJourneys(raw);
+    expect(map["self"]).toEqual({ vision: "I am well", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" });
+    expect(map["unknown"]).toBeUndefined();
+    expect(map["ohana"]).toBeUndefined();
+    expect(map["collective"]?.vision).toHaveLength(280);
+  });
+});
+
+describe("isJourneyComplete", () => {
+  it("requires all three fields and a completion stamp", () => {
+    expect(isJourneyComplete(undefined)).toBe(false);
+    expect(isJourneyComplete({ vision: "v", river: "r", lake: "l", completedAt: "" })).toBe(false);
+    expect(isJourneyComplete({ vision: "v", river: "r", lake: "l", completedAt: "2026-11-03" })).toBe(true);
+  });
+});
+
+describe("nextOpenCircle", () => {
+  const complete = { vision: "v", river: "r", lake: "l", completedAt: "2026-11-03" };
+
+  it("points to the next incomplete circle after the current one", () => {
+    expect(nextOpenCircle({ self: complete }, "self")?.id).toBe("ohana");
+    expect(nextOpenCircle({ self: complete, ohana: complete }, "self")?.id).toBe("collective");
+  });
+
+  it("wraps around to earlier incomplete circles", () => {
+    const journeys = { ohana: complete, collective: complete, afterglow: complete, kumara: complete };
+    expect(nextOpenCircle(journeys, "kumara")?.id).toBe("self");
+  });
+
+  it("returns null when every other circle is complete", () => {
+    const journeys = { self: complete, ohana: complete, collective: complete, afterglow: complete, kumara: complete };
+    expect(nextOpenCircle(journeys, "self")).toBeNull();
   });
 });
