@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import lakeScene from "@/assets/app/lake-scene.jpg";
+import { decodeCircleArt } from "@/lib/circle-art";
 
 /** A persistent photographic lake; only the water refracts, not the shoreline. */
 export function CircleLake() {
@@ -9,11 +10,12 @@ export function CircleLake() {
     const canvas = canvasRef.current;
     const context = canvas?.getContext("2d");
     if (!canvas || !context) return;
-    const image = new Image();
+    let image: HTMLImageElement;
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     let ready = false;
     let last = 0;
+    let active = true;
     const resize = () => {
       const ratio = Math.min(window.devicePixelRatio, 1.5);
       canvas.width = Math.round(window.innerWidth * ratio);
@@ -43,15 +45,19 @@ export function CircleLake() {
       }
       frame = requestAnimationFrame(tick);
     };
-    image.onload = () => { ready = true; draw(0); };
-    image.src = lakeScene;
+    void decodeCircleArt(lakeScene).then((decoded) => {
+      if (!active) return;
+      image = decoded;
+      ready = true;
+      draw(0);
+    }).catch(() => { /* decoded photograph remains as fallback */ });
     resize();
     frame = requestAnimationFrame(tick);
     window.addEventListener("resize", resize);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("resize", resize);
-      image.onload = null;
+      active = false;
     };
   }, []);
 

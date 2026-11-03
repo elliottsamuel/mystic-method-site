@@ -5,7 +5,6 @@ import {
   buildReflection,
   CIRCLE_GUIDES,
   CIRCLES,
-  CURRENTS_EXPLAINER,
   isJourneyComplete,
   JOURNEYS_STORAGE_KEY,
   MAX_CURRENTS,
@@ -14,7 +13,6 @@ import {
   parseJourneys,
   REFLECTION_EXPLAINER,
   removeCurrent,
-  RIVER_EXPLAINER,
   toggleFeeling,
   type CircleDef,
   type CircleJourney,
@@ -23,16 +21,19 @@ import {
 import { track } from "@/lib/track";
 import { Button } from "@/components/ui/button";
 import { CircleLake } from "@/components/circle-lake";
+import { decodeCircleArt } from "@/lib/circle-art";
 import heroCircle from "@/assets/app/hero-circle.png";
 import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
 import guideRiver from "@/assets/app/guide-river.png";
+import lakeScene from "@/assets/app/lake-scene.jpg";
 import "@/app.css";
 
 export const Route = createFileRoute("/app")({
   head: () => ({
+    links: [heroCircle, circleOhana, circleCollective, circleAfterglow, universe, lakeScene, guideRiver].map((href) => ({ rel: "preload", as: "image", href })),
     meta: [
       { title: "The Five Circles | The Mystic Method" },
       {
@@ -66,12 +67,25 @@ interface OpenCircle {
 }
 
 function CirclesApp() {
+  const [artReady, setArtReady] = useState(false);
+  const [artError, setArtError] = useState(false);
+  const [loadAttempt, setLoadAttempt] = useState(0);
   const [open, setOpen] = useState<OpenCircle | null>(null);
   const [expanded, setExpanded] = useState(false);
   const [journeys, setJourneys] = useState<JourneyMap>({});
   const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
+
+  useEffect(() => {
+    let active = true;
+    setArtError(false);
+    Promise.all([
+      ...[heroCircle, circleOhana, circleCollective, circleAfterglow, universe, lakeScene, guideRiver].map(decodeCircleArt),
+      document.fonts.ready,
+    ]).then(() => { if (active) setArtReady(true); }).catch(() => { if (active) setArtError(true); });
+    return () => { active = false; };
+  }, [loadAttempt]);
 
   useEffect(() => {
     track("app_viewed", {}, true);
@@ -92,7 +106,7 @@ function CirclesApp() {
   }, [journeys]);
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
-    if (open) return;
+    if (open || !artReady) return;
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
@@ -114,7 +128,11 @@ function CirclesApp() {
   };
 
   return (
-    <main className={`circles-app${expanded ? " layer-expanded" : ""}`} style={{ "--layer-scale": open?.scale ?? 1 } as React.CSSProperties}>
+    <main aria-busy={!artReady} className={`circles-app${expanded ? " layer-expanded" : ""}${artReady ? " art-ready" : " art-loading"}`} style={{ "--layer-scale": open?.scale ?? 1 } as React.CSSProperties}>
+      {!artReady && <div className="circles-loading" role="status">
+        <span className="circles-loading-name">The Mystic Method</span>
+        {artError ? <Button variant="ghost" className="guide-next" onClick={() => setLoadAttempt((n) => n + 1)}>Try again</Button> : <span className="circles-loading-spinner" aria-label="Loading artwork" />}
+      </div>}
       <header className="circles-hero">
         <h1 className="circles-title">
           <span>The</span>
@@ -132,7 +150,8 @@ function CirclesApp() {
               triggerRefs.current[circle.id] = el;
             }}
             className={`circle circle-${circle.num}${open?.def.id === circle.id ? " selected-layer" : ""}${open && open.def.id !== circle.id ? (circle.num < open.def.num ? " departing-inner" : " departing-outer") : ""}`}
-            tabIndex={open ? -1 : 0}
+            tabIndex={open || !artReady ? -1 : 0}
+            disabled={!artReady}
             aria-label={`Circle ${circle.num}: ${circle.name}. Open to explore it.`}
             onClick={(event) => openCircle(circle, event)}
           >
@@ -211,14 +230,6 @@ function CircleDetail({
   const step: StepId = STEPS[stepIndex] ?? "feel";
   const canAdvance = step === "feel" ? feelings.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect");
-  // Interleave category colors without random order or layout changes on selection.
-  const mixedOptions = guide ? Array.from(
-    { length: Math.max(...guide.categories.map((category) => category.options.length)) },
-    (_, index) => guide.categories.flatMap((category, categoryIndex) => {
-      const option = category.options[index];
-      return option ? [{ option, categoryIndex }] : [];
-    }),
-  ).flat() : [];
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -230,7 +241,7 @@ function CircleDetail({
   }, [onClose]);
 
   useEffect(() => {
-    contentRef.current?.parentElement?.scrollTo({ top: 0, behavior: "instant" });
+    contentRef.current?.parentElement?.scrollTo({ top: 0, left: 0, behavior: "instant" });
     headingRef.current?.focus({ preventScroll: true });
   }, [stepIndex, mode]);
 
@@ -283,7 +294,7 @@ function CircleDetail({
       </button>
 
       {mode === "guide" ? (
-        <div ref={contentRef} className={`circle-detail-inner guide-inner${step === "feel" ? " guide-feeling-opening" : ""}`}>
+        <div ref={contentRef} className={`circle-detail-inner guide-inner${step === "feel" ? " guide-feeling-opening" : ""}${step === "river" ? " guide-river-view" : ""}`}>
           <div className="guide-progress" aria-hidden="true">
             {STEPS.map((id, i) => (
               <span key={id} className={`guide-mark${i < stepIndex ? " done" : ""}${i === stepIndex ? " current" : ""}`} />
@@ -300,8 +311,12 @@ function CircleDetail({
                   {guide.headline}
                 </h2>
                 <p className="guide-feel-question">{guide.feelQuestion}</p>
-                <div className="feel-pills" role="group" aria-label="Feelings and experiences">
-                        {mixedOptions.map(({ option, categoryIndex }) => {
+                <div className="feel-categories">
+                  {guide.categories.map((category, categoryIndex) => (
+                    <div className="feel-category" key={category.label}>
+                      <h3 className="feel-category-label" id={`category-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                      <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-${categoryIndex}`}>
+                        {category.options.map((option) => {
                           const selected = feelings.includes(option);
                           const full = feelings.length >= MAX_FEELINGS;
                           return (
@@ -318,6 +333,9 @@ function CircleDetail({
                             </Button>
                           );
                         })}
+                      </div>
+                    </div>
+                  ))}
                 </div>
                 <p className="feel-selection-count" aria-live="polite">{feelings.length}/{MAX_FEELINGS} selected</p>
               </>
@@ -326,15 +344,15 @@ function CircleDetail({
             {step === "lake" && (
               <>
                 <h2 className="guide-title lake-title" ref={headingRef} tabIndex={-1}>
-                  Welcome to the lake.
+                  Welcome to The Lake.
                 </h2>
-                <p className="lake-copy">The lake represents how you want this area of your life to feel.</p>
+                <p className="lake-copy">The Lake represents how you want this area of your life to feel.</p>
               </>
             )}
 
             {step === "reflect" && (
               <>
-                <p className="lake-eyebrow">Your {circle.name} lake</p>
+                <p className="lake-eyebrow">The Lake · {circle.name}</p>
                 <h2 className="guide-title guide-reflection" ref={headingRef} tabIndex={-1}>
                   {lake}
                 </h2>
@@ -344,14 +362,11 @@ function CircleDetail({
 
             {step === "river" && (
               <>
-                <img className="guide-scene guide-scene-river" src={guideRiver} alt="" width={1536} height={640} loading="lazy" />
-                <p className="guide-kicker">the river</p>
+                <img className="guide-scene guide-scene-river" src={guideRiver} alt="" width={1536} height={640} />
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  The river is what it looks like.
+                  The River is what it looks like.
                 </h2>
-                <p className="guide-body">
-                  {RIVER_EXPLAINER} {CURRENTS_EXPLAINER}
-                </p>
+                <p className="river-copy">What goals would bring that feeling into your life? Add up to 5—we call them currents.</p>
                 <CurrentsEditor
                   circle={circle}
                   currents={currents}
@@ -439,7 +454,6 @@ function CurrentsEditor({
 
   return (
     <div className="priorities">
-      <h3 className="priorities-title">Your {circle.name} currents</h3>
       {currents.length > 0 ? (
         <ul className="priorities-list">
           {currents.map((item, index) => (
@@ -456,26 +470,24 @@ function CurrentsEditor({
             </li>
           ))}
         </ul>
-      ) : (
-        <p className="priorities-empty">Nothing flowing yet—name a goal for this circle.</p>
-      )}
+      ) : null}
       <form className="priorities-form" onSubmit={submit}>
         <input
           className="priorities-input"
           type="text"
           value={draft}
           maxLength={120}
-          placeholder={full ? "This river is full" : "Add a current…"}
+          placeholder={full ? "5 goals added" : "Add a goal…"}
           aria-label={`Add a ${circle.name} current`}
           disabled={full}
           onChange={(event) => setDraft(event.target.value)}
         />
-        <button className="priorities-add" type="submit" disabled={full || !draft.trim()}>
+        <Button variant="ghost" className="priorities-add" type="submit" disabled={full || !draft.trim()}>
           Add
-        </button>
+        </Button>
       </form>
       <p className="priorities-hint">
-        {currents.length}/{MAX_CURRENTS} currents
+        {currents.length}/{MAX_CURRENTS} goals
       </p>
     </div>
   );
