@@ -112,7 +112,7 @@
   max-width: none;
   object-fit: contain;
   pointer-events: none;
-  filter: drop-shadow(0 1vmin 2vmin oklch(0.3 0.04 70 / 0.4));
+  filter: drop-shadow(0 0.25vmin 0.45vmin oklch(0.3 0.04 70 / 0.16));
 }
 
 .circle:focus-visible {
@@ -182,10 +182,10 @@
 }
 
 .stack-label-1 { top: 34dvh; transform: translateX(-52%) rotate(-5deg); }
-.stack-label-2 { top: 50dvh; transform: translateX(-46%) rotate(3.5deg); }
-.stack-label-3 { top: 66dvh; transform: translateX(-54%) rotate(-3deg); }
-.stack-label-4 { top: 81dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.2 0.06 300 / 0.8); transform: translateX(-47%) rotate(4.5deg); }
-.stack-label-5 { top: 93dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
+.stack-label-2 { top: 47dvh; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-3 { top: 62dvh; transform: translateX(-54%) rotate(-3deg); }
+.stack-label-4 { top: 77dvh; transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-5 { top: 91dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
   font-family: var(--font-condensed);
