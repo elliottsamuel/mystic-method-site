@@ -632,6 +632,15 @@
   gap: clamp(1rem, 3vmin, 1.6rem);
 }
 
+.guide-feeling-opening { gap: 1rem; padding: 3.4rem 1.1rem 2rem; }
+.guide-feeling-opening .guide-step { gap: .85rem; width: 100%; }
+.guide-feeling-opening .circle-detail-num { font-size: 4.5rem; }
+.guide-feeling-opening .guide-title { font-size: 2rem; max-width: 28rem; letter-spacing: 0; text-wrap: balance; }
+.guide-feel-question { margin: 0 0 .2rem; font: 500 1.05rem/1.4 var(--font-sans); max-width: 24rem; color: inherit; text-wrap: balance; }
+.circle-detail-ohana .guide-feel-question { color: var(--circles-light); }
+.feel-selection-count { margin: 0; font-size: .75rem; color: inherit; }
+.circle-detail-ohana .feel-selection-count { color: var(--circles-light); }
+
 .guide-progress {
   display: flex;
   gap: 0.55rem;
@@ -781,21 +790,28 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.5rem 0.6rem;
+  gap: .4rem .35rem;
+  width: 100%;
 }
 
 .feel-pill {
-  font: inherit;
+  font: 600 .82rem/1.2 var(--font-sans);
   cursor: pointer;
-  border: 2px solid var(--circles-ink);
+  border: 1px solid var(--circles-selection-ink);
   border-radius: 999px;
-  padding: 0.42rem 1rem;
-  line-height: 1.2;
-  color: var(--circles-ink);
-  background: var(--circles-paper);
-  box-shadow: 2.5px 3px 0 oklch(0.24 0.03 60 / 0.3);
+  height: auto;
+  min-height: 2rem;
+  padding: .35rem .7rem;
+  letter-spacing: 0;
+  color: var(--circles-selection-ink);
+  background: var(--pill-color);
+  box-shadow: var(--circles-pill-shadow);
   transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
 }
+
+.feel-tone-0 { --pill-color: var(--circles-pill-desire); }
+.feel-tone-1 { --pill-color: var(--circles-pill-spark); }
+.feel-tone-2 { --pill-color: var(--circles-pill-world); }
 
 /* each category gets its own tactile voice */
 .feel-category:nth-child(1) .feel-pill {
@@ -825,17 +841,18 @@
 
 .feel-pill:hover:not(:disabled),
 .feel-pill:focus-visible {
-  transform: translateY(-2px) rotate(-1deg);
-  box-shadow: 3px 5px 0 oklch(0.24 0.03 60 / 0.35);
+  transform: translateY(-1px);
+  background: var(--pill-color);
+  outline: 2px solid var(--circles-selection-ink);
+  outline-offset: 2px;
 }
 
 .feel-pill.selected {
-  background: var(--circles-pink);
-  border-color: var(--circles-ink);
-  color: var(--circles-light);
+  background: var(--circles-selection-ink);
+  border-color: var(--circles-selection-ink);
+  color: var(--circles-selection-light);
   border-style: solid;
-  transform: rotate(-1.5deg) scale(1.05);
-  box-shadow: 3px 4px 0 oklch(0.24 0.03 60 / 0.4);
+  transform: translateY(-1px);
 }
 
 .feel-pill:disabled {
@@ -844,28 +861,50 @@
 }
 
 .kumara-detail .feel-pill {
-  background: oklch(0.2 0.05 285 / 0.7);
-  color: #fff;
-  border-color: oklch(0.85 0.05 285 / 0.7);
+  background: var(--pill-color);
+  color: var(--circles-selection-ink);
+  border-color: var(--circles-selection-ink);
 }
 
 .kumara-detail .feel-pill.selected {
-  background: var(--circles-yellow);
-  color: var(--circles-ink);
-  border-color: var(--circles-yellow);
+  background: var(--circles-selection-ink);
+  color: var(--circles-selection-light);
+  border-color: var(--circles-selection-light);
 }
 
 .guide-reflection {
-  font-family: var(--font-hand);
-  font-weight: 400;
-  font-size: clamp(1.9rem, 7vmin, 3.2rem);
-  line-height: 1.25;
-  color: var(--circles-pink);
-  transform: rotate(-1.2deg);
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 2.75rem;
+  line-height: 1.1;
+  letter-spacing: 0;
   max-width: 32rem;
 }
 
-.kumara-detail .guide-reflection { color: var(--circles-yellow); }
+.circle-lake { position: fixed; inset: 0; pointer-events: none; background: var(--water-deep); }
+.circle-lake img, .circle-lake canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.circle-lake::after { content: ""; position: absolute; inset: 0; background: var(--circles-lake-shade); }
+.lake-active .guide-inner { position: relative; color: var(--circles-selection-light); text-shadow: var(--circles-lake-shadow); }
+.lake-active .guide-step { animation-name: lake-copy-in; min-height: 17rem; justify-content: center; gap: 1.25rem; }
+.lake-active .guide-title { color: var(--circles-selection-light); }
+.lake-title { font-size: 3rem; text-wrap: balance; }
+.lake-copy { margin: 0; max-width: 25rem; font: 400 1.2rem/1.5 var(--font-sans); text-wrap: balance; }
+.lake-reflection-copy { font-size: 1rem; }
+.lake-eyebrow { margin: 0; font: 600 .8rem/1.4 var(--font-sans); text-transform: uppercase; letter-spacing: 0; }
+.lake-active .guide-back { color: var(--circles-selection-light); }
+.lake-active .guide-nav { text-shadow: none; }
+.lake-active .guide-mark { background: var(--circles-selection-light); opacity: .4; }
+.lake-active .guide-mark.current, .lake-active .guide-mark.done { opacity: 1; background: var(--circles-yellow); }
+@keyframes lake-copy-in { from { opacity: 0; } to { opacity: 1; } }
+@media (min-width: 768px) {
+  .guide-feeling-opening .circle-detail-num { font-size: 6rem; }
+  .guide-feeling-opening .guide-title { font-size: 2.8rem; }
+  .guide-feel-question { font-size: 1.2rem; }
+  .feel-pill { font-size: .9rem; padding: .4rem .85rem; min-height: 2.25rem; }
+  .feel-pills { gap: .5rem; }
+  .lake-title { font-size: 4rem; }
+  .guide-reflection { font-size: 3.5rem; }
+}
 
 .guide-nav {
   display: flex;
