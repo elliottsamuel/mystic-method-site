@@ -143,6 +143,7 @@ function CirclesApp() {
             </span>
           );
         })}
+        <p className="circles-sub">the five circles</p>
       </div>
 
       {open && (
