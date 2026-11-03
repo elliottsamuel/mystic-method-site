@@ -169,6 +169,10 @@ describe("nextOpenCircle", () => {
 });
 
 describe("CIRCLE_GUIDES", () => {
+  it("offers at least twice the original 12 Self choices", () => {
+    const options = CIRCLE_GUIDES["self"]?.categories.flatMap((category) => category.options) ?? [];
+    expect(new Set(options).size).toBeGreaterThanOrEqual(24);
+  });
   it("has a headline, feel question, and categories for every circle", () => {
     for (const circle of CIRCLES) {
       const guide = CIRCLE_GUIDES[circle.id];

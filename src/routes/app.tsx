@@ -21,6 +21,8 @@ import {
   type JourneyMap,
 } from "@/lib/circles";
 import { track } from "@/lib/track";
+import { Button } from "@/components/ui/button";
+import { CircleLake } from "@/components/circle-lake";
 import heroCircle from "@/assets/app/hero-circle.png";
 import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
@@ -175,9 +177,9 @@ function CirclesApp() {
 
 /* ---------- guided journey ---------- */
 
-type StepId = "intro" | "feel" | "reflect" | "river" | "done";
+type StepId = "feel" | "lake" | "reflect" | "river" | "done";
 
-const STEPS: StepId[] = ["intro", "feel", "reflect", "river", "done"];
+const STEPS: StepId[] = ["feel", "lake", "reflect", "river", "done"];
 
 function CircleDetail({
   circle,
@@ -195,7 +197,7 @@ function CircleDetail({
   onClose: () => void;
 }) {
   const isKumara = circle.id === "kumara";
-  const guide = CIRCLE_GUIDES[circle.id] ?? CIRCLE_GUIDES["self"]!;
+  const guide = CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0];
 
   const [mode, setMode] = useState<"guide" | "keepsake">(isJourneyComplete(journey) ? "keepsake" : "guide");
   const [stepIndex, setStepIndex] = useState(0);
@@ -204,9 +206,19 @@ function CircleDetail({
   const [currents, setCurrents] = useState<string[]>(journey?.currents ?? []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
 
-  const step: StepId = STEPS[stepIndex] ?? "intro";
+  const step: StepId = STEPS[stepIndex] ?? "feel";
   const canAdvance = step === "feel" ? feelings.length > 0 : true;
+  const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect");
+  // Interleave category colors without random order or layout changes on selection.
+  const mixedOptions = guide ? Array.from(
+    { length: Math.max(...guide.categories.map((category) => category.options.length)) },
+    (_, index) => guide.categories.flatMap((category, categoryIndex) => {
+      const option = category.options[index];
+      return option ? [{ option, categoryIndex }] : [];
+    }),
+  ).flat() : [];
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -218,6 +230,7 @@ function CircleDetail({
   }, [onClose]);
 
   useEffect(() => {
+    contentRef.current?.parentElement?.scrollTo({ top: 0, behavior: "instant" });
     headingRef.current?.focus({ preventScroll: true });
   }, [stepIndex, mode]);
 
@@ -255,19 +268,22 @@ function CircleDetail({
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
 
+  if (!guide) return null;
+
   return (
     <section
       role="dialog"
       aria-modal="true"
       aria-label={`${circle.name} — circle ${circle.num}`}
-      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}`}
+      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}${lakeVisible ? " lake-active" : ""}`}
     >
+      {lakeVisible && <CircleLake />}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
         ×
       </button>
 
       {mode === "guide" ? (
-        <div className="circle-detail-inner guide-inner">
+        <div ref={contentRef} className={`circle-detail-inner guide-inner${step === "feel" ? " guide-feeling-opening" : ""}`}>
           <div className="guide-progress" aria-hidden="true">
             {STEPS.map((id, i) => (
               <span key={id} className={`guide-mark${i < stepIndex ? " done" : ""}${i === stepIndex ? " current" : ""}`} />
@@ -275,7 +291,7 @@ function CircleDetail({
           </div>
 
           <div className="guide-step" key={`${circle.id}-${step}`}>
-            {step === "intro" && (
+            {step === "feel" && (
               <>
                 <div className="circle-detail-num" aria-hidden="true">
                   {circle.num}
@@ -283,52 +299,46 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.headline}
                 </h2>
-                <p className="guide-body">{guide.feelQuestion}</p>
-              </>
-            )}
-
-            {step === "feel" && (
-              <>
-                <p className="guide-kicker">the lake</p>
-                <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  {guide.feelQuestion}
-                </h2>
-                <p className="guide-body">Pick whatever calls to you—up to {MAX_FEELINGS}.</p>
-                <div className="feel-categories">
-                  {guide.categories.map((category) => (
-                    <div className="feel-category" key={category.label}>
-                      <p className="feel-category-label">{category.label}</p>
-                      <div className="feel-pills">
-                        {category.options.map((option) => {
+                <p className="guide-feel-question">{guide.feelQuestion}</p>
+                <div className="feel-pills" role="group" aria-label="Feelings and experiences">
+                        {mixedOptions.map(({ option, categoryIndex }) => {
                           const selected = feelings.includes(option);
                           const full = feelings.length >= MAX_FEELINGS;
                           return (
-                            <button
+                            <Button
+                              variant="ghost"
                               key={option}
                               type="button"
-                              className={`feel-pill${selected ? " selected" : ""}`}
+                              className={`feel-pill feel-tone-${categoryIndex}${selected ? " selected" : ""}`}
                               aria-pressed={selected}
                               disabled={!selected && full}
                               onClick={() => setFeelings((list) => toggleFeeling(list, option) ?? list)}
                             >
                               {option}
-                            </button>
+                            </Button>
                           );
                         })}
-                      </div>
-                    </div>
-                  ))}
                 </div>
+                <p className="feel-selection-count" aria-live="polite">{feelings.length}/{MAX_FEELINGS} selected</p>
+              </>
+            )}
+
+            {step === "lake" && (
+              <>
+                <h2 className="guide-title lake-title" ref={headingRef} tabIndex={-1}>
+                  Welcome to the lake.
+                </h2>
+                <p className="lake-copy">The lake represents how you want this area of your life to feel.</p>
               </>
             )}
 
             {step === "reflect" && (
               <>
-                <p className="guide-kicker">your lake</p>
+                <p className="lake-eyebrow">Your {circle.name} lake</p>
                 <h2 className="guide-title guide-reflection" ref={headingRef} tabIndex={-1}>
                   {lake}
                 </h2>
-                <p className="guide-body">{REFLECTION_EXPLAINER}</p>
+                <p className="lake-copy lake-reflection-copy">{REFLECTION_EXPLAINER}</p>
               </>
             )}
 
@@ -368,20 +378,20 @@ function CircleDetail({
 
           <div className="guide-nav">
             {stepIndex > 0 && step !== "done" ? (
-              <button type="button" className="guide-back" onClick={goBack}>
+              <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
                 Back
-              </button>
+              </Button>
             ) : (
               <span />
             )}
             {step === "done" ? (
-              <button type="button" className="guide-next" onClick={onClose}>
+              <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
                 Close this circle
-              </button>
+              </Button>
             ) : (
-              <button type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
-                {step === "intro" ? "Begin" : "Continue"}
-              </button>
+              <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
+                Continue
+              </Button>
             )}
           </div>
           {step === "river" && currents.length === 0 && (
