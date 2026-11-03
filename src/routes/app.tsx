@@ -2,17 +2,20 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import {
   addCurrent,
+  buildReflection,
   CIRCLE_GUIDES,
   CIRCLES,
   CURRENTS_EXPLAINER,
   isJourneyComplete,
   JOURNEYS_STORAGE_KEY,
-  LAKE_EXPLAINER,
   MAX_CURRENTS,
+  MAX_FEELINGS,
   nextOpenCircle,
   parseJourneys,
+  REFLECTION_EXPLAINER,
   removeCurrent,
   RIVER_EXPLAINER,
+  toggleFeeling,
   type CircleDef,
   type CircleJourney,
   type JourneyMap,
@@ -24,7 +27,6 @@ import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
 import guideRiver from "@/assets/app/guide-river.png";
-import guideLake from "@/assets/app/guide-lake.png";
 import "@/app.css";
 
 export const Route = createFileRoute("/app")({
@@ -173,9 +175,9 @@ function CirclesApp() {
 
 /* ---------- guided journey ---------- */
 
-type StepId = "intro" | "lake" | "river" | "done";
+type StepId = "intro" | "feel" | "reflect" | "river" | "done";
 
-const STEPS: StepId[] = ["intro", "lake", "river", "done"];
+const STEPS: StepId[] = ["intro", "feel", "reflect", "river", "done"];
 
 function CircleDetail({
   circle,
@@ -197,13 +199,14 @@ function CircleDetail({
 
   const [mode, setMode] = useState<"guide" | "keepsake">(isJourneyComplete(journey) ? "keepsake" : "guide");
   const [stepIndex, setStepIndex] = useState(0);
+  const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<string[]>(journey?.currents ?? []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const step: StepId = STEPS[stepIndex] ?? "intro";
-  const canAdvance = step === "lake" ? lake.trim().length > 0 : true;
+  const canAdvance = step === "feel" ? feelings.length > 0 : true;
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -220,17 +223,31 @@ function CircleDetail({
 
   const saveDraft = (complete: boolean) => {
     const next: CircleJourney = {
+      feelings,
       lake: lake.trim(),
       currents,
       completedAt: complete ? new Date().toISOString() : (journey?.completedAt ?? ""),
     };
-    if (next.lake || next.currents.length > 0 || complete) onSaveJourney(next);
+    if (next.lake || next.feelings.length > 0 || next.currents.length > 0 || complete) onSaveJourney(next);
   };
 
   const goNext = () => {
     track("app_journey_step", { circle: circle.id, step });
-    if (step === "lake" || step === "river") saveDraft(step === "river");
-    if (step === "river") track("app_journey_completed", { circle: circle.id });
+    if (step === "feel") {
+      const reflection = buildReflection(circle.id, feelings);
+      setLake(reflection);
+      const next: CircleJourney = {
+        feelings,
+        lake: reflection,
+        currents,
+        completedAt: journey?.completedAt ?? "",
+      };
+      onSaveJourney(next);
+    }
+    if (step === "river") {
+      saveDraft(true);
+      track("app_journey_completed", { circle: circle.id });
+    }
     if (stepIndex < STEPS.length - 1) setStepIndex(stepIndex + 1);
   };
 
@@ -266,30 +283,52 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.headline}
                 </h2>
-                <p className="guide-body">{circle.description}</p>
+                <p className="guide-body">{guide.feelQuestion}</p>
               </>
             )}
 
-            {step === "lake" && (
+            {step === "feel" && (
               <>
-                <img className="guide-scene guide-scene-lake" src={guideLake} alt="" width={1024} height={768} loading="lazy" />
                 <p className="guide-kicker">the lake</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  The lake is how it feels.
+                  {guide.feelQuestion}
                 </h2>
-                <p className="guide-body">{LAKE_EXPLAINER}</p>
-                <label className="guide-question" htmlFor={`lake-${circle.id}`}>
-                  {guide.lakeQuestion}
-                </label>
-                <textarea
-                  id={`lake-${circle.id}`}
-                  className="guide-input"
-                  value={lake}
-                  maxLength={280}
-                  rows={3}
-                  placeholder="I want to feel…"
-                  onChange={(event) => setLake(event.target.value)}
-                />
+                <p className="guide-body">Pick whatever calls to you—up to {MAX_FEELINGS}.</p>
+                <div className="feel-categories">
+                  {guide.categories.map((category) => (
+                    <div className="feel-category" key={category.label}>
+                      <p className="feel-category-label">{category.label}</p>
+                      <div className="feel-pills">
+                        {category.options.map((option) => {
+                          const selected = feelings.includes(option);
+                          const full = feelings.length >= MAX_FEELINGS;
+                          return (
+                            <button
+                              key={option}
+                              type="button"
+                              className={`feel-pill${selected ? " selected" : ""}`}
+                              aria-pressed={selected}
+                              disabled={!selected && full}
+                              onClick={() => setFeelings((list) => toggleFeeling(list, option) ?? list)}
+                            >
+                              {option}
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </>
+            )}
+
+            {step === "reflect" && (
+              <>
+                <p className="guide-kicker">your lake</p>
+                <h2 className="guide-title guide-reflection" ref={headingRef} tabIndex={-1}>
+                  {lake}
+                </h2>
+                <p className="guide-body">{REFLECTION_EXPLAINER}</p>
               </>
             )}
 
@@ -341,7 +380,7 @@ function CircleDetail({
               </button>
             ) : (
               <button type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
-                {step === "intro" ? "Begin" : "Next"}
+                {step === "intro" ? "Begin" : "Continue"}
               </button>
             )}
           </div>
@@ -447,6 +486,7 @@ function Keepsake({
 
   const update = (patch: Partial<CircleJourney>) => {
     onSaveJourney({
+      feelings: journey?.feelings ?? [],
       lake: journey?.lake ?? "",
       currents,
       completedAt: journey?.completedAt ?? "",
