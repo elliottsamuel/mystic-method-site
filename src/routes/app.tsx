@@ -102,7 +102,6 @@ function CirclesApp() {
   return (
     <main className="circles-app">
       <header className="circles-hero">
-        <img className="circles-hero-circle" src={heroCircle} alt="" width={1024} height={1024} />
         <h1 className="circles-title">
           <span>The</span>
           <span>Mystic</span>
@@ -123,9 +122,9 @@ function CirclesApp() {
             onClick={(event) => openCircle(circle, event)}
           >
             {circle.id === "kumara" ? (
-              <img src={universe} alt="" width={1536} height={1024} loading="lazy" />
+              <img src={universe} alt="" width={1536} height={1024} />
             ) : (
-              <img src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} loading="lazy" />
+              <img src={circle.id === "self" ? heroCircle : CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
             )}
           </button>
         ))}
