@@ -808,7 +808,7 @@
   color: var(--circles-selection-ink);
   background: var(--pill-color);
   box-shadow: var(--circles-pill-shadow);
-  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease, opacity 280ms ease, filter 280ms ease, color 200ms ease;
 }
 
 .feel-tone-0 { --pill-color: var(--circles-pill-desire); }
@@ -832,8 +832,11 @@
   transform: translateY(-1px);
 }
 
+.feel-pill-other { --pill-color: transparent; border-style: dashed; }
+
 .feel-pill:disabled {
   opacity: 0.45;
+  filter: saturate(.5);
   cursor: not-allowed;
 }
 

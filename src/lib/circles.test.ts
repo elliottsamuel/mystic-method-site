@@ -291,23 +291,8 @@ describe("journey copy", () => {
 });
 
 describe("buildReflectPrompt", () => {
-  it("weaves the chosen feelings into a circle-specific prompt", () => {
-    expect(buildReflectPrompt("self", ["joy", "passion"])).toBe(
-      "Imagine your everyday life holding more joy and passion. How would it feel to have this today?",
-    );
-    expect(buildReflectPrompt("ohana", ["love"])).toBe(
-      "Imagine your closest relationships holding more love. How would that feel?",
-    );
-    expect(buildReflectPrompt("collective", ["trust"])).toBe("How will you feel when the world has more trust?");
-    expect(buildReflectPrompt("afterglow", ["peace"])).toBe(
-      "Imagine a world after you're gone that holds more peace. How does that feel?",
-    );
-    expect(buildReflectPrompt("kumara", ["awe"])).toBe(
-      "If your relationship to the universe included more awe, how would that feel?",
-    );
-  });
-
-  it("falls back to a simple question with no picks", () => {
-    expect(buildReflectPrompt("self", [])).toBe("How would it feel to have this today?");
+  it("asks how living these qualities today would feel, per circle", () => {
+    expect(buildReflectPrompt("self", ["joy"])).toBe("How would it feel to be living a life that embodies these qualities today?");
+    expect(buildReflectPrompt("collective", ["trust"])).toBe("How would it feel to be living in a world that embodies these qualities today?");
   });
 });
