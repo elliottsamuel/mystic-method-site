@@ -751,6 +751,122 @@
   transform: rotate(-1deg);
 }
 
+/* ---------- feeling pills ---------- */
+
+.feel-categories {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(0.9rem, 2.6vmin, 1.3rem);
+  width: min(100%, 30rem);
+}
+
+.feel-category {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  align-items: center;
+}
+
+.feel-category-label {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(0.95rem, 2.6vmin, 1.15rem);
+  color: var(--circles-pink);
+  transform: rotate(-1.5deg);
+}
+
+.kumara-detail .feel-category-label { color: var(--circles-yellow); }
+
+.feel-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 0.6rem;
+}
+
+.feel-pill {
+  font: inherit;
+  cursor: pointer;
+  border: 2px solid var(--circles-ink);
+  border-radius: 999px;
+  padding: 0.42rem 1rem;
+  line-height: 1.2;
+  color: var(--circles-ink);
+  background: var(--circles-paper);
+  box-shadow: 2.5px 3px 0 oklch(0.24 0.03 60 / 0.3);
+  transition: transform 160ms ease, background 160ms ease, box-shadow 160ms ease;
+}
+
+/* each category gets its own tactile voice */
+.feel-category:nth-child(1) .feel-pill {
+  font-family: var(--font-hand);
+  font-size: clamp(1.05rem, 3vmin, 1.3rem);
+  transform: rotate(-1.2deg);
+}
+
+.feel-category:nth-child(1) .feel-pill:nth-child(even) { transform: rotate(1.4deg); }
+
+.feel-category:nth-child(2) .feel-pill {
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  font-size: clamp(0.9rem, 2.6vmin, 1.05rem);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: transparent;
+  border-style: dashed;
+}
+
+.feel-category:nth-child(3) .feel-pill {
+  font-family: var(--font-hand);
+  font-size: clamp(1rem, 2.8vmin, 1.2rem);
+  background: var(--circles-kraft);
+  border-radius: 0.9rem 999px 999px 0.9rem;
+}
+
+.feel-pill:hover:not(:disabled),
+.feel-pill:focus-visible {
+  transform: translateY(-2px) rotate(-1deg);
+  box-shadow: 3px 5px 0 oklch(0.24 0.03 60 / 0.35);
+}
+
+.feel-pill.selected {
+  background: var(--circles-pink);
+  border-color: var(--circles-ink);
+  color: var(--circles-light);
+  border-style: solid;
+  transform: rotate(-1.5deg) scale(1.05);
+  box-shadow: 3px 4px 0 oklch(0.24 0.03 60 / 0.4);
+}
+
+.feel-pill:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.kumara-detail .feel-pill {
+  background: oklch(0.2 0.05 285 / 0.7);
+  color: #fff;
+  border-color: oklch(0.85 0.05 285 / 0.7);
+}
+
+.kumara-detail .feel-pill.selected {
+  background: var(--circles-yellow);
+  color: var(--circles-ink);
+  border-color: var(--circles-yellow);
+}
+
+.guide-reflection {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: clamp(1.9rem, 7vmin, 3.2rem);
+  line-height: 1.25;
+  color: var(--circles-pink);
+  transform: rotate(-1.2deg);
+  max-width: 32rem;
+}
+
+.kumara-detail .guide-reflection { color: var(--circles-yellow); }
+
 .guide-nav {
   display: flex;
   align-items: center;
