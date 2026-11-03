@@ -2,6 +2,8 @@ import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import {
   addPriority,
+  buildVisionSuggestions,
+  CIRCLE_GUIDES,
   CIRCLES,
   isJourneyComplete,
   MAX_PRIORITIES,
@@ -11,6 +13,7 @@ import {
   PRIORITIES_STORAGE_KEY,
   JOURNEYS_STORAGE_KEY,
   removePriority,
+  togglePick,
   type CircleDef,
   type CircleJourney,
   type JourneyMap,
@@ -22,6 +25,8 @@ import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
+import guideRiver from "@/assets/app/guide-river.png";
+import guideLake from "@/assets/app/guide-lake.png";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/app.css";
 
@@ -171,7 +176,6 @@ function CirclesApp() {
           circle={open.def}
           expanded={expanded}
           journey={journeys[open.def.id]}
-          firstJourney={Object.keys(journeys).length === 0}
           nextCircle={nextOpenCircle(journeys, open.def.id)}
           onSaveJourney={(journey) => setJourneys((map) => ({ ...map, [open.def.id]: journey }))}
           priorities={priorities[open.def.id] ?? []}
@@ -194,69 +198,18 @@ function CirclesApp() {
   );
 }
 
-/* ---------- guided journey copy ---------- */
+/* ---------- guided journey ---------- */
 
-interface GuideCopy {
-  visionPrompt: string;
-  visionPlaceholder: string;
-  riverPrompt: string;
-  riverPlaceholder: string;
-  lakePrompt: string;
-  lakePlaceholder: string;
-}
+type StepId = "intro" | "wants" | "vision" | "river" | "lake" | "feeling" | "meditation" | "done";
 
-const GUIDE_COPY: Record<string, GuideCopy> = {
-  self: {
-    visionPrompt: "In one declarative sentence — what do you want for your Self?",
-    visionPlaceholder: "I am strong, rested, and at home in my body.",
-    riverPrompt: "The river is your vision in motion. If it were true today, what would an ordinary morning look like?",
-    riverPlaceholder: "I wake without an alarm, stretch, and make coffee slowly…",
-    lakePrompt: "The lake is the feeling beneath it all. Calm? Alive? Free? Name it.",
-    lakePlaceholder: "Peaceful. Unhurried. Enough.",
-  },
-  ohana: {
-    visionPrompt: "What do you want for your closest people — and for you with them?",
-    visionPlaceholder: "We laugh together every single day.",
-    riverPrompt: "Picture it in motion — a dinner, a phone call, a Sunday. What does it look like?",
-    riverPlaceholder: "Everyone around one table, phones away, stories flying…",
-    lakePrompt: "How does being with them feel when it's exactly right?",
-    lakePlaceholder: "Warm. Safe. Like home.",
-  },
-  collective: {
-    visionPrompt: "What do you want to give — and receive — in your community?",
-    visionPlaceholder: "My work lifts the people around me.",
-    riverPrompt: "See yourself in the middle of it. What's happening around you?",
-    riverPlaceholder: "We're building something together and everyone is lit up…",
-    lakePrompt: "What does contributing feel like when it costs you nothing?",
-    lakePlaceholder: "Generous. Connected. On purpose.",
-  },
-  afterglow: {
-    visionPrompt: "What do you want to leave glowing behind you?",
-    visionPlaceholder: "People are braver because I was here.",
-    riverPrompt: "Years from now, someone tells the story of you. What do they say?",
-    riverPlaceholder: "She made everyone feel like they could do it too…",
-    lakePrompt: "What does it feel like to know your light keeps moving?",
-    lakePlaceholder: "Peaceful. Proud. Complete.",
-  },
-  kumara: {
-    visionPrompt: "Everything. Stardust. The whole of it. What do you want from everything?",
-    visionPlaceholder: "I am connected to all of it.",
-    riverPrompt: "If nothing were separate, what would your days look like?",
-    riverPlaceholder: "I move through the day like the universe is on my side…",
-    lakePrompt: "What does everything feel like?",
-    lakePlaceholder: "Vast. Quiet. Infinite.",
-  },
-};
-
-type StepId = "system" | "intro" | "vision" | "river" | "lake" | "feeling" | "meditation" | "done";
-
-const INPUT_STEPS: StepId[] = ["vision", "river", "lake"];
+const STEPS: StepId[] = ["intro", "wants", "vision", "river", "lake", "feeling", "meditation", "done"];
+const RIVER_MAX = 3;
+const LAKE_MAX = 3;
 
 function CircleDetail({
   circle,
   expanded,
   journey,
-  firstJourney,
   nextCircle,
   onSaveJourney,
   priorities,
@@ -267,7 +220,6 @@ function CircleDetail({
   circle: CircleDef;
   expanded: boolean;
   journey: CircleJourney | undefined;
-  firstJourney: boolean;
   nextCircle: CircleDef | null;
   onSaveJourney: (journey: CircleJourney) => void;
   priorities: string[];
@@ -276,32 +228,31 @@ function CircleDetail({
   onClose: () => void;
 }) {
   const isKumara = circle.id === "kumara";
-  const copy: GuideCopy = GUIDE_COPY[circle.id] ?? GUIDE_COPY["self"]!;
-  // Capture once: saving the first draft flips `firstJourney`, which would
-  // otherwise shrink the steps array mid-journey and skip a step.
-  const [includeSystem] = useState(firstJourney);
-  const steps: StepId[] = [
-    ...(includeSystem ? (["system"] as StepId[]) : []),
-    "intro",
-    "vision",
-    "river",
-    "lake",
-    "feeling",
-    "meditation",
-    "done",
-  ];
+  const guide = CIRCLE_GUIDES[circle.id] ?? CIRCLE_GUIDES["self"]!;
 
   const [mode, setMode] = useState<"guide" | "keepsake">(isJourneyComplete(journey) ? "keepsake" : "guide");
   const [stepIndex, setStepIndex] = useState(0);
+  const [wantsPicks, setWantsPicks] = useState<string[]>([]);
   const [vision, setVision] = useState(journey?.vision ?? "");
-  const [river, setRiver] = useState(journey?.river ?? "");
-  const [lake, setLake] = useState(journey?.lake ?? "");
+  const [customVision, setCustomVision] = useState(false);
+  const [riverPicks, setRiverPicks] = useState<string[]>([]);
+  const [lakePicks, setLakePicks] = useState<string[]>([]);
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const step: StepId = steps[stepIndex] ?? "intro";
-  const draft = step === "vision" ? vision : step === "river" ? river : step === "lake" ? lake : "";
-  const setDraft = step === "vision" ? setVision : step === "river" ? setRiver : setLake;
+  const step: StepId = STEPS[stepIndex] ?? "intro";
+  const suggestions = buildVisionSuggestions(circle.id, wantsPicks);
+
+  const canAdvance =
+    step === "wants"
+      ? wantsPicks.length > 0
+      : step === "vision"
+        ? vision.trim().length > 0
+        : step === "river"
+          ? riverPicks.length > 0
+          : step === "lake"
+            ? lakePicks.length > 0
+            : true;
 
   useEffect(() => {
     closeRef.current?.focus({ preventScroll: true });
@@ -319,8 +270,8 @@ function CircleDetail({
   const saveDraft = (complete: boolean) => {
     const next: CircleJourney = {
       vision: vision.trim(),
-      river: river.trim(),
-      lake: lake.trim(),
+      river: riverPicks.join(" · "),
+      lake: lakePicks.join(" · "),
       completedAt: complete ? new Date().toISOString() : (journey?.completedAt ?? ""),
     };
     if (next.vision || next.river || next.lake || complete) onSaveJourney(next);
@@ -328,20 +279,17 @@ function CircleDetail({
 
   const goNext = () => {
     track("app_journey_step", { circle: circle.id, step });
-    if (INPUT_STEPS.includes(step)) saveDraft(false);
+    if (step === "vision" || step === "river" || step === "lake") saveDraft(false);
     if (step === "meditation") {
       saveDraft(true);
       track("app_journey_completed", { circle: circle.id });
     }
-    if (stepIndex < steps.length - 1) setStepIndex(stepIndex + 1);
+    if (stepIndex < STEPS.length - 1) setStepIndex(stepIndex + 1);
   };
 
   const goBack = () => {
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
-
-  const progressTotal = steps.length - (includeSystem ? 1 : 0);
-  const progressCurrent = stepIndex - (includeSystem ? 1 : 0);
 
   return (
     <section
@@ -356,38 +304,51 @@ function CircleDetail({
 
       {mode === "guide" ? (
         <div className="circle-detail-inner guide-inner">
-          {step !== "system" && (
-            <div className="guide-progress" aria-hidden="true">
-              {Array.from({ length: progressTotal }, (_, i) => (
-                <span key={i} className={`guide-mark${i < progressCurrent ? " done" : ""}${i === progressCurrent ? " current" : ""}`} />
-              ))}
-            </div>
-          )}
+          <div className="guide-progress" aria-hidden="true">
+            {STEPS.map((id, i) => (
+              <span key={id} className={`guide-mark${i < stepIndex ? " done" : ""}${i === stepIndex ? " current" : ""}`} />
+            ))}
+          </div>
 
           <div className="guide-step" key={`${circle.id}-${step}`}>
-            {step === "system" && (
-              <>
-                <p className="guide-kicker">before we begin</p>
-                <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  Five circles. One life.
-                </h2>
-                <p className="guide-body">
-                  <strong>1 Self · 2 Ohana · 3 Collective · 4 Afterglow · 5 Kumara.</strong> Each circle holds a
-                  vision — something you want. We'll find yours, one circle at a time.
-                </p>
-              </>
-            )}
-
             {step === "intro" && (
               <>
                 <div className="circle-detail-num" aria-hidden="true">
                   {circle.num}
                 </div>
-                <h2 className="circle-detail-name" ref={headingRef} tabIndex={-1}>
-                  {circle.name}
+                <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
+                  Circle {circle.num} is dedicated to {circle.name}.
                 </h2>
-                <p className="circle-detail-tagline">{circle.tagline}</p>
-                <p className="guide-body">{circle.description}</p>
+                <p className="guide-body">{guide.subhead}</p>
+              </>
+            )}
+
+            {step === "wants" && (
+              <>
+                <p className="guide-kicker">start here</p>
+                <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
+                  {guide.wantsPrompt}
+                </h2>
+                <div className="guide-pill-groups">
+                  {guide.wants.map((group) => (
+                    <div className="guide-pill-group" key={group.category ?? "all"}>
+                      {group.category && <p className="guide-pill-category">{group.category}</p>}
+                      <div className="guide-pills" role="group" aria-label={group.category ?? guide.wantsPrompt}>
+                        {group.options.map((option) => (
+                          <Pill
+                            key={option}
+                            label={option}
+                            selected={wantsPicks.includes(option)}
+                            onToggle={() =>
+                              setWantsPicks((list) => togglePick(list, option, guide.wantsMax) ?? list)
+                            }
+                          />
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+                <p className="guide-hint">pick up to {guide.wantsMax}</p>
               </>
             )}
 
@@ -395,44 +356,77 @@ function CircleDetail({
               <>
                 <p className="guide-kicker">the vision</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  {copy.visionPrompt}
+                  Now let's turn that into a vision.
                 </h2>
-                <GuideInput
-                  value={vision}
-                  onChange={setVision}
-                  placeholder={copy.visionPlaceholder}
-                  label={`Your ${circle.name} vision`}
-                />
+                {!customVision ? (
+                  <>
+                    <div className="guide-visions" role="group" aria-label="Vision suggestions">
+                      {suggestions.map((suggestion) => (
+                        <button
+                          key={suggestion}
+                          type="button"
+                          className={`guide-vision-card${vision === suggestion ? " selected" : ""}`}
+                          onClick={() => setVision(suggestion)}
+                        >
+                          {suggestion}
+                        </button>
+                      ))}
+                    </div>
+                    <button type="button" className="guide-skip" onClick={() => setCustomVision(true)}>
+                      write it my way
+                    </button>
+                  </>
+                ) : (
+                  <textarea
+                    className="guide-input"
+                    value={vision}
+                    maxLength={280}
+                    rows={3}
+                    placeholder="One sentence that declares what you want…"
+                    aria-label={`Your ${circle.name} vision`}
+                    onChange={(event) => setVision(event.target.value)}
+                  />
+                )}
               </>
             )}
 
             {step === "river" && (
               <>
-                <p className="guide-kicker">the river</p>
+                <img className="guide-scene guide-scene-river" src={guideRiver} alt="" width={1536} height={640} loading="lazy" />
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  {copy.riverPrompt}
+                  {guide.riverPrompt}
                 </h2>
-                <GuideInput
-                  value={river}
-                  onChange={setRiver}
-                  placeholder={copy.riverPlaceholder}
-                  label={`What your ${circle.name} vision looks like`}
-                />
+                <div className="guide-pills" role="group" aria-label="What it looks like">
+                  {guide.riverOptions.map((option) => (
+                    <Pill
+                      key={option}
+                      label={option}
+                      selected={riverPicks.includes(option)}
+                      onToggle={() => setRiverPicks((list) => togglePick(list, option, RIVER_MAX) ?? list)}
+                    />
+                  ))}
+                </div>
+                <p className="guide-hint">pick up to {RIVER_MAX}</p>
               </>
             )}
 
             {step === "lake" && (
               <>
-                <p className="guide-kicker">the lake</p>
+                <img className="guide-scene guide-scene-lake" src={guideLake} alt="" width={1024} height={768} loading="lazy" />
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  {copy.lakePrompt}
+                  {guide.lakePrompt}
                 </h2>
-                <GuideInput
-                  value={lake}
-                  onChange={setLake}
-                  placeholder={copy.lakePlaceholder}
-                  label={`How your ${circle.name} vision feels`}
-                />
+                <div className="guide-pills" role="group" aria-label="How it feels">
+                  {guide.lakeOptions.map((option) => (
+                    <Pill
+                      key={option}
+                      label={option}
+                      selected={lakePicks.includes(option)}
+                      onToggle={() => setLakePicks((list) => togglePick(list, option, LAKE_MAX) ?? list)}
+                    />
+                  ))}
+                </div>
+                <p className="guide-hint">pick up to {LAKE_MAX}</p>
               </>
             )}
 
@@ -497,17 +491,12 @@ function CircleDetail({
                 Close this circle
               </button>
             ) : (
-              <button
-                type="button"
-                className="guide-next"
-                onClick={goNext}
-                disabled={INPUT_STEPS.includes(step) && !draft.trim()}
-              >
-                {step === "intro" || step === "system" ? "Begin" : step === "meditation" ? "Continue" : "Next"}
+              <button type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
+                {step === "intro" ? "Begin" : step === "meditation" ? "Continue" : "Next"}
               </button>
             )}
           </div>
-          {INPUT_STEPS.includes(step) && !draft.trim() && (
+          {!canAdvance && step !== "intro" && (
             <button type="button" className="guide-skip" onClick={goNext}>
               skip for now
             </button>
@@ -522,7 +511,7 @@ function CircleDetail({
           onRemove={onRemove}
           onReplay={() => {
             track("app_journey_replayed", { circle: circle.id });
-            setStepIndex(includeSystem ? 0 : 1);
+            setStepIndex(0);
             setMode("guide");
           }}
         />
@@ -531,27 +520,11 @@ function CircleDetail({
   );
 }
 
-function GuideInput({
-  value,
-  onChange,
-  placeholder,
-  label,
-}: {
-  value: string;
-  onChange: (value: string) => void;
-  placeholder: string;
-  label: string;
-}) {
+function Pill({ label, selected, onToggle }: { label: string; selected: boolean; onToggle: () => void }) {
   return (
-    <textarea
-      className="guide-input"
-      value={value}
-      maxLength={280}
-      rows={3}
-      placeholder={placeholder}
-      aria-label={label}
-      onChange={(event) => onChange(event.target.value)}
-    />
+    <button type="button" className={`guide-pill${selected ? " selected" : ""}`} aria-pressed={selected} onClick={onToggle}>
+      {label}
+    </button>
   );
 }
 
