@@ -7,7 +7,9 @@
   --circles-kraft-deep: oklch(0.84 0.05 85);
   --circles-yellow: var(--brand-yellow);
   --circles-pink: var(--brand-pink);
-  /* geometry unit: keeps all five circles on screen in any aspect ratio */
+  /* All handmade discs share one center; their lower arcs reveal each layer. */
+  --circle-center-y: -5dvh;
+  --circles-light: oklch(0.99 0.005 95);
   --u: min(1vmin, 0.58dvh);
   position: relative;
   min-height: 100dvh;
@@ -41,19 +43,7 @@
   position: relative;
   z-index: 10;
   text-align: center;
-  padding: clamp(1rem, 3vmin, 2rem) 1rem 0;
-}
-
-.circles-hero-circle {
-  position: absolute;
-  left: 50%;
-  top: calc(-80 * var(--u));
-  width: calc(112 * var(--u));
-  height: calc(112 * var(--u));
-  translate: -50% 0;
-  rotate: -4deg;
-  z-index: -1;
-  filter: drop-shadow(0 1.2vmin 2.4vmin oklch(0.4 0.06 70 / 0.35));
+  padding: 5dvh 1rem 0;
   pointer-events: none;
 }
 
@@ -65,7 +55,7 @@
   font-family: var(--font-condensed);
   font-weight: 800;
   text-transform: uppercase;
-  font-size: clamp(2.6rem, 11vmin, 6rem);
+  font-size: 3.75rem;
   line-height: 0.88;
   letter-spacing: 0.01em;
   color: var(--circles-ink);
@@ -83,7 +73,7 @@
   margin: 0;
   font-family: var(--font-hand);
   font-size: clamp(1.05rem, 3.4vmin, 1.6rem);
-  color: #fff;
+  color: var(--circles-light);
   text-shadow: 0 1px 10px oklch(0.1 0.04 285 / 0.9);
   transform: translateX(-50%) rotate(1.5deg);
   white-space: nowrap;
@@ -101,7 +91,8 @@
 .circle {
   position: absolute;
   left: 50%;
-  translate: -50% 0;
+  top: var(--circle-center-y);
+  translate: -50% -50%;
   border: none;
   border-radius: 50%;
   padding: 0;
@@ -109,20 +100,19 @@
   appearance: none;
   display: block;
   background: transparent;
-  transition: scale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .circle img {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+  width: var(--art-size, 112%);
+  height: var(--art-size, 112%);
+  max-width: none;
   object-fit: contain;
   pointer-events: none;
   filter: drop-shadow(0 1vmin 2vmin oklch(0.3 0.04 70 / 0.4));
-}
-
-.circle:hover,
-.circle:focus-visible {
-  scale: 1.04;
 }
 
 .circle:focus-visible {
@@ -131,54 +121,52 @@
 }
 
 .circle-1 {
-  top: calc(24 * var(--u));
-  width: calc(34 * var(--u));
-  height: calc(34 * var(--u));
+  width: 98dvh;
+  height: 98dvh;
   z-index: 5;
   rotate: -3deg;
 }
 
 .circle-2 {
-  top: calc(36 * var(--u));
-  width: calc(56 * var(--u));
-  height: calc(56 * var(--u));
+  --art-size: 134%;
+  width: 130dvh;
+  height: 130dvh;
   z-index: 4;
   rotate: 2.5deg;
 }
 
 .circle-3 {
-  top: calc(48 * var(--u));
-  width: calc(82 * var(--u));
-  height: calc(82 * var(--u));
+  --art-size: 119%;
+  width: 160dvh;
+  height: 160dvh;
   z-index: 3;
   rotate: -2deg;
 }
 
 .circle-4 {
-  top: calc(60 * var(--u));
-  width: calc(106 * var(--u));
-  height: calc(106 * var(--u));
+  --art-size: 119%;
+  width: 190dvh;
+  height: 190dvh;
   z-index: 2;
   rotate: 3deg;
 }
 
 .circle-5 {
-  top: calc(72 * var(--u));
-  width: 300vmax;
-  height: 300vmax;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  translate: none;
+  border-radius: 0;
   z-index: 1;
   overflow: hidden;
 }
 
 .circle-5 img {
+  width: 100%;
+  height: 100%;
   object-fit: cover;
   object-position: center center;
   filter: none;
-}
-
-.circle-5:hover,
-.circle-5:focus-visible {
-  scale: 1.01;
 }
 
 .stack-label {
@@ -193,16 +181,16 @@
   text-shadow: 0 1px 0 oklch(0.98 0.02 95 / 0.35);
 }
 
-.stack-label-1 { top: calc(43 * var(--u)); transform: translateX(-52%) rotate(-5deg); }
-.stack-label-2 { top: calc(66 * var(--u)); transform: translateX(-46%) rotate(3.5deg); }
-.stack-label-3 { top: calc(100 * var(--u)); transform: translateX(-54%) rotate(-3deg); }
-.stack-label-4 { top: calc(134 * var(--u)); color: #fff; text-shadow: 0 1px 8px oklch(0.2 0.06 300 / 0.8); transform: translateX(-47%) rotate(4.5deg); }
-.stack-label-5 { top: calc(163 * var(--u)); color: #fff; text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
+.stack-label-1 { top: 34dvh; transform: translateX(-52%) rotate(-5deg); }
+.stack-label-2 { top: 50dvh; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-3 { top: 66dvh; transform: translateX(-54%) rotate(-3deg); }
+.stack-label-4 { top: 81dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.2 0.06 300 / 0.8); transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-5 { top: 93dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
   font-family: var(--font-condensed);
   font-weight: 800;
-  font-size: clamp(1.4rem, calc(5 * var(--u)), 3.2rem);
+  font-size: 2.75rem;
   line-height: 1;
   transform: skewX(-7deg);
 }
@@ -210,23 +198,34 @@
 .circle-word {
   font-weight: 300;
   text-transform: uppercase;
-  letter-spacing: 0.32em;
-  font-size: clamp(0.65rem, calc(2.1 * var(--u)), 1.05rem);
+  letter-spacing: 0;
+  font-size: 0.9rem;
   opacity: 0.85;
 }
 
 @media (min-aspect-ratio: 4/3) {
   .circles-hero {
-    padding-top: 1.2dvh;
+    padding-top: 4dvh;
   }
   .circles-title {
-    font-size: clamp(1.8rem, 7dvh, 3.4rem);
+    font-size: 5rem;
   }
   .circles-sub {
     font-size: clamp(0.85rem, 2.4dvh, 1.1rem);
     margin-top: 0.15rem;
   }
 }
+
+@media (min-height: 1000px) {
+  .circles-title { font-size: 6rem; }
+}
+
+@media (max-height: 600px) {
+  .circles-title { font-size: 2.5rem; }
+  .circle-num { font-size: 2rem; }
+}
+
+.circles-stack .circles-sub { display: none; }
 
 .circle-count {
   font-size: clamp(0.55rem, 1.6vmin, 0.75rem);
