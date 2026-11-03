@@ -100,7 +100,7 @@ export function parseJourneys(raw: string | null): JourneyMap {
         vision,
         river,
         lake,
-        completedAt: typeof record.completedAt === "string" ? record.completedAt : "",
+        completedAt: typeof record["completedAt"] === "string" ? (record["completedAt"] as string) : "",
       };
     }
     return map;
