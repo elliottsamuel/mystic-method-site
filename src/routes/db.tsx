@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type PointerEvent } from "react";
+import { useServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { sendDeltaWelcome } from "@/lib/delta-email.functions";
 import { supabase } from "@/integrations/supabase/client";
 import { optOutIfOwner, track } from "@/lib/track";
 import hero from "@/assets/db/delta-hero.jpg";
@@ -32,7 +34,7 @@ const emailSchema = z.string().trim().email().max(255);
 const MEANINGS = [
   { glyph: "Δ", title: "The gap", body: "The space between who you are and who you want to be." },
   { glyph: "≋", title: "The river delta", body: "Where the river finally meets the sea." },
-  { glyph: "∿", title: "Delta waves", body: "The mind's deepest state of rest." },
+  { glyph: "∿", title: "Delta waves", body: "The mind’s deepest state of rest." },
 ];
 
 function DeltaBridgingPage() {
@@ -44,6 +46,7 @@ function DeltaBridgingPage() {
   const rippleLayer = useRef<HTMLDivElement>(null);
   const lastRipple = useRef(0);
   const doneRef = useRef<HTMLHeadingElement>(null);
+  const welcome = useServerFn(sendDeltaWelcome);
 
   useEffect(() => {
     track("db_viewed", {}, true);
@@ -90,8 +93,9 @@ function DeltaBridgingPage() {
       if (saveError && saveError.code !== "23505") throw saveError;
       track("signup_completed", { source: "db", named: Boolean(name.trim()), returning: saveError?.code === "23505" });
       setStatus("done");
+      void welcome({ data: { email: parsed.data, name: name.trim() || undefined } }).catch(() => undefined);
     } catch {
-      setError("We couldn't save your spot. Please try again.");
+      setError("We couldn’t save your spot. Please try again.");
       setStatus("idle");
     }
   };
@@ -138,27 +142,27 @@ function DeltaBridgingPage() {
       </section>
 
       <section className="db-section db-question">
-        <p>Some physicists suggest that every possible reality already exists at once. If that's true, why do we work so hard to reach our biggest goals, only to arrive and discover they weren't what we thought they'd be?</p>
+        <p>Some physicists suggest that every possible reality already exists at once. If that’s true, why do we work so hard to reach our biggest goals, only to arrive and discover they weren’t what we thought they’d be?</p>
         <figure className="db-bridge-figure">
           <img src={bridge} alt="A bridge of golden light crossing a mist-filled gap at dusk" width={1600} height={1008} loading="lazy" />
         </figure>
-        <blockquote>What if you could cross the bridge into your desired reality in a single afternoon, and find out if it's really the direction you want your life to move in?</blockquote>
+        <blockquote>What if you could cross the bridge into your desired reality in a single afternoon, and find out if it’s really the direction you want your life to move in?</blockquote>
       </section>
 
       <section className="db-section">
         <h2>Life was never meant to be <em>hard.</em></h2>
-        <p>Achieving success in business isn't meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
+        <p>Achieving success in business isn’t meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
       </section>
 
       <section className="db-section db-does">
-        <p>Delta Bridging helps you find, inside yourself, the satisfaction you've been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
+        <p>Delta Bridging helps you find, inside yourself, the satisfaction you’ve been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
       </section>
 
       <section className="db-section db-signup" id="cross" aria-labelledby="db-cross-title">
         {status !== "done" ? (
           <>
             <h2 id="db-cross-title">Cross the <em>bridge.</em></h2>
-            <p>Join a free introductory call to learn about Delta Bridging and how you can start practicing it today. On the call, you'll receive a practice you can learn and use on your own, and you'll hear about opportunities to work with practitioners who use this technique.</p>
+            <p>Join a free introductory call to learn about Delta Bridging and how you can start practicing it today. On the call, you’ll receive a practice you can learn and use on your own, and you’ll hear about opportunities to work with practitioners who use this technique.</p>
             <form className="db-form" onSubmit={submit} noValidate>
               <label htmlFor="db-name">First name <span>(optional)</span></label>
               <input id="db-name" type="text" autoComplete="given-name" maxLength={80} value={name} onChange={(e) => setName(e.target.value)} disabled={status === "saving"} />
@@ -169,14 +173,16 @@ function DeltaBridgingPage() {
             </form>
           </>
         ) : (
-          <h2 className="db-done" ref={doneRef} tabIndex={-1}>You're on the bridge. <em>Watch your inbox for the call details.</em></h2>
+          <div role="status">
+            <h2 className="db-done" ref={doneRef} tabIndex={-1}>Thank you for <em>signing up.</em></h2>
+            <p>We will send you information about the call as soon as it’s scheduled.</p>
+          </div>
         )}
       </section>
 
       <footer className="db-footer">
         <p className="db-wordmark">Delta Bridging</p>
         <p>Born in Silicon Valley.</p>
-        <p className="db-privacy">We'll only use your email to send you the call details.</p>
       </footer>
     </main>
   );
