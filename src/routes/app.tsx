@@ -108,7 +108,6 @@ function CirclesApp() {
           <span>Mystic</span>
           <span>Method</span>
         </h1>
-        <p className="circles-sub">the five circles</p>
       </header>
 
       <div className="circles-stack">

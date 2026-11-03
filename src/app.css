@@ -76,11 +76,18 @@
 .circles-title span:nth-child(3) { transform: rotate(-1.4deg) translateX(0.06em); }
 
 .circles-sub {
-  margin: 0.5rem 0 0;
+  position: absolute;
+  left: 50%;
+  bottom: max(0.9rem, env(safe-area-inset-bottom));
+  z-index: 7;
+  margin: 0;
   font-family: var(--font-hand);
   font-size: clamp(1.05rem, 3.4vmin, 1.6rem);
-  color: oklch(0.4 0.05 60);
-  transform: rotate(1.5deg);
+  color: #fff;
+  text-shadow: 0 1px 10px oklch(0.1 0.04 285 / 0.9);
+  transform: translateX(-50%) rotate(1.5deg);
+  white-space: nowrap;
+  pointer-events: none;
 }
 
 /* ---------- concentric handmade circles ---------- */
