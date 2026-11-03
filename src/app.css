@@ -742,11 +742,13 @@
   outline-offset: 2px;
 }
 
-.guide-audio {
-  width: min(100%, 26rem);
-  border-radius: 999px;
-  box-shadow: 5px 6px 0 oklch(0.24 0.03 60 / 0.3);
-  transform: rotate(-0.6deg);
+.guide-question {
+  font-family: var(--font-hand);
+  font-size: clamp(1.2rem, 3.6vmin, 1.55rem);
+  line-height: 1.35;
+  color: inherit;
+  max-width: 26rem;
+  transform: rotate(-1deg);
 }
 
 .guide-nav {
@@ -822,71 +824,7 @@
   outline: none;
 }
 
-/* ---------- journey pills & scenes ---------- */
-
-.guide-pill-groups {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-  width: min(100%, 30rem);
-}
-
-.guide-pill-category {
-  margin: 0 0 0.35rem;
-  font-family: var(--font-hand);
-  font-size: 1.05rem;
-  color: inherit;
-  opacity: 0.7;
-  transform: rotate(-1deg);
-}
-
-.guide-pills {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.5rem 0.6rem;
-  max-width: 32rem;
-}
-
-.guide-pill {
-  appearance: none;
-  font: inherit;
-  font-size: 0.95rem;
-  line-height: 1.2;
-  padding: 0.5rem 1rem;
-  border: 2px solid var(--circles-ink);
-  border-radius: 999px;
-  background: var(--circles-paper);
-  color: var(--circles-ink);
-  cursor: pointer;
-  box-shadow: 2.5px 3px 0 oklch(0.24 0.03 60 / 0.3);
-  transform: rotate(-0.9deg);
-  transition: translate 0.12s ease, box-shadow 0.12s ease, background 0.15s ease, color 0.15s ease;
-}
-
-.guide-pill:nth-child(even) { transform: rotate(1.1deg); }
-
-.guide-pill:hover { translate: 0 -1px; }
-
-.guide-pill.selected {
-  background: var(--circles-ink);
-  color: var(--circles-paper);
-  box-shadow: 2.5px 3px 0 var(--circles-pink);
-}
-
-.kumara-detail .guide-pill {
-  border-color: #fff;
-  background: oklch(0.16 0.05 285 / 0.8);
-  color: #fff;
-  box-shadow: 2.5px 3px 0 oklch(0.05 0.02 285 / 0.6);
-}
-
-.kumara-detail .guide-pill.selected {
-  background: var(--circles-yellow);
-  color: var(--circles-ink);
-  border-color: var(--circles-ink);
-  box-shadow: 2.5px 3px 0 oklch(0.05 0.02 285 / 0.8);
-}
+/* ---------- journey scenes ---------- */
 
 .guide-hint {
   margin: 0;
@@ -897,7 +835,6 @@
 
 /* dark backdrops (vinyl, night sky) need light guide text */
 .circle-detail-ohana .guide-title,
-.circle-detail-ohana .guide-pill-category,
 .circle-detail-ohana .guide-hint,
 .circle-detail-ohana .guide-back,
 .circle-detail-ohana .guide-skip,
@@ -912,43 +849,8 @@
 }
 
 .kumara-detail .guide-title,
-.kumara-detail .guide-pill-category,
 .kumara-detail .guide-hint {
   color: #fff;
-}
-
-.guide-visions {
-  display: flex;
-  flex-direction: column;
-  gap: 0.7rem;
-  width: min(100%, 28rem);
-}
-
-.guide-vision-card {
-  appearance: none;
-  font: inherit;
-  font-family: var(--font-hand);
-  font-size: clamp(1.15rem, 3.4vmin, 1.4rem);
-  line-height: 1.35;
-  text-align: left;
-  padding: 0.85rem 1.1rem;
-  border: 2px solid var(--circles-ink);
-  border-radius: 0.4rem;
-  background: var(--circles-paper);
-  color: var(--circles-ink);
-  cursor: pointer;
-  box-shadow: 5px 6px 0 oklch(0.24 0.03 60 / 0.28);
-  transform: rotate(-0.7deg);
-  transition: translate 0.12s ease, box-shadow 0.12s ease, background 0.15s ease;
-}
-
-.guide-vision-card:nth-child(even) { transform: rotate(0.8deg); }
-
-.guide-vision-card:hover { translate: 0 -2px; }
-
-.guide-vision-card.selected {
-  background: var(--circles-yellow);
-  box-shadow: 5px 6px 0 var(--circles-ink);
 }
 
 .guide-scene {

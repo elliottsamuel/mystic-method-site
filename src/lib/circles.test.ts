@@ -1,71 +1,50 @@
 import { describe, expect, it } from "vitest";
 import {
-  addPriority,
-  buildVisionSuggestions,
+  addCurrent,
   CIRCLE_GUIDES,
   CIRCLES,
   isJourneyComplete,
-  MAX_PRIORITIES,
+  MAX_CURRENTS,
   nextOpenCircle,
   parseJourneys,
-  parsePriorities,
-  removePriority,
-  togglePick,
+  removeCurrent,
 } from "./circles";
 
-describe("addPriority", () => {
-  it("adds a trimmed priority", () => {
-    expect(addPriority([], "  Morning walk  ")).toEqual(["Morning walk"]);
+describe("CIRCLES", () => {
+  it("defines exactly five circles in order", () => {
+    expect(CIRCLES.map((c) => c.name)).toEqual(["Self", "Ohana", "Collective", "Afterglow", "Kumara"]);
+  });
+});
+
+describe("addCurrent", () => {
+  it("adds a trimmed current", () => {
+    expect(addCurrent([], "  Morning walk  ")).toEqual(["Morning walk"]);
   });
 
   it("rejects empty text", () => {
-    expect(addPriority([], "   ")).toBeNull();
+    expect(addCurrent([], "   ")).toBeNull();
   });
 
-  it("allows up to five priorities", () => {
+  it("allows up to five currents", () => {
     let list: string[] = [];
-    for (let i = 1; i <= MAX_PRIORITIES; i++) {
-      const next = addPriority(list, `Priority ${i}`);
+    for (let i = 1; i <= MAX_CURRENTS; i++) {
+      const next = addCurrent(list, `Current ${i}`);
       expect(next).not.toBeNull();
       list = next!;
     }
     expect(list).toHaveLength(5);
   });
 
-  it("rejects a sixth priority", () => {
+  it("rejects a sixth current", () => {
     const full = ["a", "b", "c", "d", "e"];
-    expect(addPriority(full, "f")).toBeNull();
+    expect(addCurrent(full, "f")).toBeNull();
     expect(full).toHaveLength(5);
   });
 });
 
-describe("removePriority", () => {
+describe("removeCurrent", () => {
   it("removes only the chosen item", () => {
-    expect(removePriority(["a", "b", "c"], 1)).toEqual(["a", "c"]);
-  });
-});
-
-describe("parsePriorities", () => {
-  it("returns an empty map for missing or broken data", () => {
-    expect(parsePriorities(null)).toEqual({});
-    expect(parsePriorities("not json")).toEqual({});
-    expect(parsePriorities("[1,2]")).toEqual({});
-  });
-
-  it("keeps only known circles, strings, and the five-priority limit", () => {
-    const raw = JSON.stringify({
-      self: ["one", "two", 3, ""],
-      unknown: ["nope"],
-      kumara: ["a", "b", "c", "d", "e", "f"],
-    });
-    expect(parsePriorities(raw)).toEqual({
-      self: ["one", "two"],
-      kumara: ["a", "b", "c", "d", "e"],
-    });
-  });
-
-  it("defines exactly five circles in order", () => {
-    expect(CIRCLES.map((c) => c.name)).toEqual(["Self", "Ohana", "Collective", "Afterglow", "Kumara"]);
+    expect(removeCurrent(["a", "b", "c"], 1)).toEqual(["a", "c"]);
   });
 });
 
@@ -76,31 +55,39 @@ describe("parseJourneys", () => {
     expect(parseJourneys("[1]")).toEqual({});
   });
 
-  it("keeps only known circles with at least one field, trimmed and capped", () => {
+  it("keeps only known circles with a lake or currents, trimmed and capped", () => {
     const raw = JSON.stringify({
-      self: { vision: "  I am well  ", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" },
-      unknown: { vision: "x", river: "y", lake: "z" },
-      ohana: { vision: "", river: "", lake: "" },
-      collective: { vision: "a".repeat(400) },
+      self: { lake: "  I feel calm  ", currents: ["slow mornings", "  ", 7], completedAt: "2026-11-03" },
+      unknown: { lake: "x", currents: ["y"] },
+      ohana: { lake: "", currents: [] },
+      collective: { lake: "a".repeat(400), currents: ["a", "b", "c", "d", "e", "f"] },
     });
     const map = parseJourneys(raw);
-    expect(map["self"]).toEqual({ vision: "I am well", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" });
+    expect(map["self"]).toEqual({ lake: "I feel calm", currents: ["slow mornings"], completedAt: "2026-11-03" });
     expect(map["unknown"]).toBeUndefined();
     expect(map["ohana"]).toBeUndefined();
-    expect(map["collective"]?.vision).toHaveLength(280);
+    expect(map["collective"]?.lake).toHaveLength(280);
+    expect(map["collective"]?.currents).toEqual(["a", "b", "c", "d", "e"]);
+  });
+
+  it("keeps a journey that has currents but no lake yet", () => {
+    const map = parseJourneys(JSON.stringify({ self: { lake: "", currents: ["one"], completedAt: "" } }));
+    expect(map["self"]?.currents).toEqual(["one"]);
+    expect(isJourneyComplete(map["self"])).toBe(false);
   });
 });
 
 describe("isJourneyComplete", () => {
-  it("requires all three fields and a completion stamp", () => {
+  it("requires a lake and a completion stamp", () => {
     expect(isJourneyComplete(undefined)).toBe(false);
-    expect(isJourneyComplete({ vision: "v", river: "r", lake: "l", completedAt: "" })).toBe(false);
-    expect(isJourneyComplete({ vision: "v", river: "r", lake: "l", completedAt: "2026-11-03" })).toBe(true);
+    expect(isJourneyComplete({ lake: "", currents: ["a"], completedAt: "2026-11-03" })).toBe(false);
+    expect(isJourneyComplete({ lake: "calm", currents: [], completedAt: "" })).toBe(false);
+    expect(isJourneyComplete({ lake: "calm", currents: [], completedAt: "2026-11-03" })).toBe(true);
   });
 });
 
 describe("nextOpenCircle", () => {
-  const complete = { vision: "v", river: "r", lake: "l", completedAt: "2026-11-03" };
+  const complete = { lake: "calm", currents: ["a"], completedAt: "2026-11-03" };
 
   it("points to the next incomplete circle after the current one", () => {
     expect(nextOpenCircle({ self: complete }, "self")?.id).toBe("ohana");
@@ -118,47 +105,13 @@ describe("nextOpenCircle", () => {
   });
 });
 
-describe("buildVisionSuggestions", () => {
-  it("weaves up to three lowercase picks into every template", () => {
-    const suggestions = buildVisionSuggestions("self", ["Physical fitness", "Deep rest", "Peace of mind", "Trust in myself"]);
-    expect(suggestions).toHaveLength(3);
-    for (const sentence of suggestions) {
-      expect(sentence).toContain("physical fitness, deep rest and peace of mind");
-    }
-  });
-
-  it("joins two picks with 'and' and falls back gracefully with none", () => {
-    expect(buildVisionSuggestions("ohana", ["More laughter"])[0]).toContain("more laughter");
-    expect(buildVisionSuggestions("self", [])[0]).toContain("what matters most");
-  });
-
-  it("returns nothing for an unknown circle", () => {
-    expect(buildVisionSuggestions("nope", ["x"])).toEqual([]);
-  });
-});
-
-describe("togglePick", () => {
-  it("adds and removes options", () => {
-    expect(togglePick([], "Calm", 3)).toEqual(["Calm"]);
-    expect(togglePick(["Calm"], "Calm", 3)).toEqual([]);
-  });
-
-  it("refuses to exceed the maximum", () => {
-    const full = ["a", "b", "c"];
-    expect(togglePick(full, "d", 3)).toBeNull();
-    expect(full).toHaveLength(3);
-  });
-});
-
 describe("CIRCLE_GUIDES", () => {
-  it("has a guide for every circle", () => {
+  it("has a headline and lake question for every circle", () => {
     for (const circle of CIRCLES) {
       const guide = CIRCLE_GUIDES[circle.id];
       expect(guide, circle.id).toBeDefined();
-      expect(guide!.wants.flatMap((group) => group.options).length).toBeGreaterThan(0);
-      expect(guide!.riverOptions.length).toBeGreaterThan(0);
-      expect(guide!.lakeOptions.length).toBeGreaterThan(0);
-      expect(guide!.visionTemplates.length).toBeGreaterThan(0);
+      expect(guide!.headline.length).toBeGreaterThan(0);
+      expect(guide!.lakeQuestion.length).toBeGreaterThan(0);
     }
   });
 });
