@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   addCurrent,
+  addListItem,
   buildReflection,
+  buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
   CURRENTS_EXPLAINER,
+  emptyCurrent,
   isJourneyComplete,
   joinFeelings,
   LAKE_FEELINGS,
@@ -13,11 +16,11 @@ import {
   MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
-  REFLECTION_EXPLAINER,
   removeCurrent,
   RIVER_EXPLAINER,
   setCurrent,
   toggleFeeling,
+  updateCurrent,
 } from "./circles";
 
 describe("CIRCLES", () => {
@@ -113,8 +116,8 @@ describe("buildReflection", () => {
 });
 
 describe("addCurrent", () => {
-  it("adds a trimmed current", () => {
-    expect(addCurrent([], "  Morning walk  ")).toEqual(["Morning walk"]);
+  it("adds a trimmed current as an empty current", () => {
+    expect(addCurrent([], "  Morning walk  ")).toEqual([emptyCurrent("Morning walk")]);
   });
 
   it("rejects empty text", () => {
@@ -122,7 +125,7 @@ describe("addCurrent", () => {
   });
 
   it("allows up to five currents", () => {
-    let list: string[] = [];
+    let list: ReturnType<typeof emptyCurrent>[] = [];
     for (let i = 1; i <= MAX_CURRENTS; i++) {
       const next = addCurrent(list, `Current ${i}`);
       expect(next).not.toBeNull();
@@ -132,7 +135,7 @@ describe("addCurrent", () => {
   });
 
   it("rejects a sixth current", () => {
-    const full = ["a", "b", "c", "d", "e"];
+    const full = ["a", "b", "c", "d", "e"].map(emptyCurrent);
     expect(addCurrent(full, "f")).toBeNull();
     expect(full).toHaveLength(5);
   });
@@ -140,7 +143,24 @@ describe("addCurrent", () => {
 
 describe("removeCurrent", () => {
   it("removes only the chosen item", () => {
-    expect(removeCurrent(["a", "b", "c"], 1)).toEqual(["a", "c"]);
+    const list = ["a", "b", "c"].map(emptyCurrent);
+    expect(removeCurrent(list, 1).map((item) => item.text)).toEqual(["a", "c"]);
+  });
+});
+
+describe("updateCurrent", () => {
+  it("patches only the chosen current", () => {
+    const list = ["a", "b"].map(emptyCurrent);
+    const next = updateCurrent(list, 1, { pointA: "just starting", drops: ["first step"] });
+    expect(next[1]).toEqual({ ...emptyCurrent("b"), pointA: "just starting", drops: ["first step"] });
+    expect(next[0]).toEqual(emptyCurrent("a"));
+  });
+});
+
+describe("addListItem", () => {
+  it("adds up to the max and rejects beyond it", () => {
+    expect(addListItem([], "fear", 2)).toEqual(["fear"]);
+    expect(addListItem(["a", "b"], "c", 2)).toBeNull();
   });
 });
 
