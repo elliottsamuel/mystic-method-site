@@ -277,8 +277,11 @@ function CircleDetail({
 }) {
   const isKumara = circle.id === "kumara";
   const copy = GUIDE_COPY[circle.id];
+  // Capture once: saving the first draft flips `firstJourney`, which would
+  // otherwise shrink the steps array mid-journey and skip a step.
+  const [includeSystem] = useState(firstJourney);
   const steps: StepId[] = [
-    ...(firstJourney ? (["system"] as StepId[]) : []),
+    ...(includeSystem ? (["system"] as StepId[]) : []),
     "intro",
     "vision",
     "river",
