@@ -278,7 +278,7 @@ export interface CircleGuide {
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
     headline: "Circle 1 is all about what you want just for you.",
-    feelQuestion: "What do you want to feel or experience more of?",
+    feelQuestion: "things below that you want to feel or experience more of.",
     reflectionSubject: "A life",
     categories: [
       { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement", "pleasure", "confidence", "self-love", "peace", "playfulness"] },
@@ -295,11 +295,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Fall in love with my mornings",
       "Trust myself more",
     ],
-    completionLine: "Circle 1 is where you are going to find inner fulfillment.",
+    completionLine: "Circle 1 is where you find inner fulfillment.",
   },
   ohana: {
     headline: "Circle 2 is all about your people.",
-    feelQuestion: "What do you want to feel or experience more of with them?",
+    feelQuestion: "things below that you want to feel or experience more of in your personal and professional relationships.",
     reflectionSubject: "A circle of people",
     categories: [
       { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen", "intimacy", "affection", "quality time", "mutual respect", "feeling valued"] },
@@ -319,8 +319,8 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 2 is where love becomes something you feel every day.",
   },
   collective: {
-    headline: "Circle 3 is all about your community.",
-    feelQuestion: "What do you want to feel or experience more of in it?",
+    headline: "Circle 3 is all about the world you want to live in and the impact you want to have on humanity.",
+    feelQuestion: "things below that you want people in the world to experience more of.",
     reflectionSubject: "A community",
     categories: [
       { label: "connection", options: ["belonging", "collaboration", "shared purpose", "solidarity", "trust", "diverse perspectives", "new connections", "mutual respect"] },
@@ -340,8 +340,8 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 3 is where your people become your momentum.",
   },
   afterglow: {
-    headline: "Circle 4 is all about the light you leave behind.",
-    feelQuestion: "What do you want to feel or experience more of through your impact?",
+    headline: "Circle 4 is all about how you want the world to be after you're gone.",
+    feelQuestion: "things below that you want the world to hold more of after you're gone.",
     reflectionSubject: "A legacy",
     categories: [
       { label: "meaning", options: ["purpose", "fulfillment", "peace", "gratitude", "completion", "pride", "significance", "contentment"] },
@@ -362,7 +362,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   },
   kumara: {
     headline: "Circle 5 is all about everything.",
-    feelQuestion: "What do you want to feel or experience more of in your connection to it all?",
+    feelQuestion: "things below that you want to experience more of in your relationship to the universe, spirituality, God—whatever you believe in.",
     reflectionSubject: "A connection to everything",
     categories: [
       { label: "wonder", options: ["awe", "mystery", "magic", "beauty", "discovery", "synchronicity", "curiosity", "enchantment"] },
@@ -382,9 +382,6 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 5 is where you remember you were never separate.",
   },
 };
-
-export const REFLECTION_EXPLAINER =
-  "Imagine these qualities woven into your everyday life. How would it feel to have this today?";
 
 export const RIVER_EXPLAINER =
   "The River is what you believe stands in the way.";
