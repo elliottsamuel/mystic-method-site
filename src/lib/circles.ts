@@ -216,6 +216,17 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       { label: "spark", options: ["creativity", "adventure", "intellectual stimulation", "curiosity", "inspiration", "freedom", "courage", "learning", "clarity", "purpose"] },
       { label: "the world", options: ["art", "culture", "travel", "exercise", "nature", "music", "dance", "rest", "vitality", "new experiences"] },
     ],
+    goalSuggestions: [
+      "Get in better shape",
+      "Keep my emotions more consistently balanced",
+      "Improve my outlook",
+      "Make more time for play",
+      "Create something every week",
+      "Rest without guilt",
+      "Fall in love with my mornings",
+      "Trust myself more",
+    ],
+    completionLine: "Circle 1 is where you are going to find inner fulfillment.",
   },
   ohana: {
     headline: "Circle 2 is all about your people.",
@@ -226,6 +237,17 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       { label: "ease", options: ["belonging", "laughter", "playfulness", "forgiveness", "warmth", "safety", "acceptance", "healthy boundaries", "ease"] },
       { label: "growth", options: ["honesty", "support", "shared adventure", "collaboration", "new friendships", "mentorship", "celebration", "shared rituals", "inspiration"] },
     ],
+    goalSuggestions: [
+      "Call the people I love more often",
+      "Plan one shared adventure a month",
+      "Be fully present at dinner",
+      "Repair an old friendship",
+      "Host more gatherings",
+      "Ask for help when I need it",
+      "Celebrate my people out loud",
+      "Set kinder boundaries",
+    ],
+    completionLine: "Circle 2 is where love becomes something you feel every day.",
   },
   collective: {
     headline: "Circle 3 is all about your community.",
@@ -236,6 +258,17 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       { label: "energy", options: ["momentum", "inspiration", "recognition", "creative exchange", "enthusiasm", "possibility", "shared learning", "celebration"] },
       { label: "offering", options: ["contribution", "generosity", "being of use", "service", "mentorship", "positive change", "leadership", "reciprocity"] },
     ],
+    goalSuggestions: [
+      "Find my people and show up for them",
+      "Start the thing my community needs",
+      "Collaborate instead of competing",
+      "Mentor someone coming up behind me",
+      "Give more than I take",
+      "Speak up where it matters",
+      "Build something that outlasts me",
+      "Make gathering a habit",
+    ],
+    completionLine: "Circle 3 is where your people become your momentum.",
   },
   afterglow: {
     headline: "Circle 4 is all about the light you leave behind.",
@@ -246,6 +279,17 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       { label: "reach", options: ["influence", "inspiration", "being remembered", "lasting change", "uplifting others", "shared wisdom", "a better world", "connection"] },
       { label: "truth", options: ["authenticity", "courage", "freedom", "integrity", "generosity", "creative expression", "compassion", "love"] },
     ],
+    goalSuggestions: [
+      "Finish the work only I can do",
+      "Share what I've learned openly",
+      "Leave every room better than I found it",
+      "Write it down so it outlives me",
+      "Choose meaning over applause",
+      "Pass on what was given to me",
+      "Make peace with the unfinished",
+      "Let my work speak for me",
+    ],
+    completionLine: "Circle 4 is where your light keeps moving after you leave the room.",
   },
   kumara: {
     headline: "Circle 5 is all about everything.",
@@ -256,14 +300,25 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       { label: "oneness", options: ["stillness", "surrender", "belonging to it all", "connection", "trust", "harmony", "presence", "reverence"] },
       { label: "expansion", options: ["possibility", "transcendence", "limitlessness", "openness", "intuition", "spaciousness", "hope", "inner freedom"] },
     ],
+    goalSuggestions: [
+      "Meditate every morning",
+      "Spend more time under the night sky",
+      "Trust the timing of my life",
+      "Follow wonder instead of worry",
+      "Listen to my intuition first",
+      "Surrender what I can't control",
+      "Feel part of something vast",
+      "Visit Kumara more often",
+    ],
+    completionLine: "Circle 5 is where you remember you were never separate.",
   },
 };
 
 export const REFLECTION_EXPLAINER =
-  "Imagine these qualities woven into your everyday life. Stay with how that feels.";
+  "Imagine these qualities woven into your everyday life. How would it feel to have this today?";
 
 export const RIVER_EXPLAINER =
-  "The River is what it looks like in the world—what you're building, the outward things that reflect the inner quality you're cultivating.";
+  "The River is what you believe stands in the way.";
 
 export const CURRENTS_EXPLAINER =
-  "Each current is a goal: a specific way your vision shows up in your life. Currents are the things that flow through your life.";
+  "This stretch of the river has 5 currents moving through it.";
