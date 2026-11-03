@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Refocus /live on working too hard, energetic alignment and three clear outcomes; update Tuesday November 3 at 10:00 a.m. PST across current call details and signup emails. Phone/desktop checked with no overflow or page errors; owner signup, welcome send and preparation handoff verified; 15 tests pass and preview build OK. Inbox receipt not independently verified.
 - [x] Restore subtle feeling categories, decode circle/lake/river art before reveal, capitalize The Lake/The River, and simplify/stabilize goals; delayed loading, zero sideways scroll and saved goals verified on phone/desktop; 23 tests pass.
 - [x] Combine circle opening and compact mixed feeling pills; expand choices and add a persistent animated lake introduction/reflection; phone/desktop selections, navigation and saved choices verified; 22 tests pass.
 - [x] Preserve tactile handoff timing using measured pane travel, align exits with drift, add selective editorial fades to 25%, and refine bonus/lesson copy and spacing; repeated forward/reverse handoff and both pop-ups verified at 702×698 and 1280×1800, 26 tests pass, preview clean.
