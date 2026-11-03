@@ -1037,10 +1037,27 @@
 .guide-done-reflection {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: clamp(1.1rem, 3.2vmin, 1.35rem);
+  font-size: clamp(1.15rem, 3.4vmin, 1.4rem);
   line-height: 1.45;
   max-width: 26rem;
   transform: rotate(-0.6deg);
+  color: #fff;
+  text-shadow: 0 1px 3px oklch(0.3 0.05 60 / 0.55), 0 0 1px oklch(0.3 0.05 60 / 0.6);
+}
+
+/* darken busy backdrops (Kumara's universe) so guide copy stays readable */
+.kumara-detail::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: oklch(0.12 0.04 285 / 0.55);
+  pointer-events: none;
+}
+
+.kumara-detail .circle-detail-close,
+.kumara-detail .circle-detail-inner {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- river currents: slots + suggestion sheet ---------- */
@@ -1106,7 +1123,7 @@
 .current-sheet {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 60;
   display: flex;
   align-items: flex-end;
   justify-content: center;
