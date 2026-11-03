@@ -233,12 +233,12 @@
 .layer-expanded .circles-hero, .layer-expanded .stack-label { opacity: 0; translate: 0 -3rem; }
 .layer-expanded .circle.selected-layer:not(.circle-5) {
   top: 50dvh;
-  transform: scale(var(--layer-scale));
+  transform: scale(calc(var(--layer-scale) * 1.6));
   rotate: 14deg;
 }
 .layer-expanded .circle-5.selected-layer { transform: scale(1.18) rotate(-4deg); }
-.layer-expanded .departing-inner { transform: translate(-20vmax, -120vmax) rotate(-24deg); }
-.layer-expanded .departing-outer { transform: translate(24vmax, 160vmax) rotate(20deg); }
+.layer-expanded .departing-inner { transform: translate(-20vmax, -260vmax) rotate(-24deg); }
+.layer-expanded .departing-outer { transform: translate(24vmax, 260vmax) rotate(20deg); }
 .layer-expanded .circle { pointer-events: none; }
 
 .circle-count {
