@@ -1037,10 +1037,27 @@
 .guide-done-reflection {
   margin: 0;
   font-family: var(--font-hand);
-  font-size: clamp(1.1rem, 3.2vmin, 1.35rem);
+  font-size: clamp(1.15rem, 3.4vmin, 1.4rem);
   line-height: 1.45;
   max-width: 26rem;
   transform: rotate(-0.6deg);
+  color: #fff;
+  text-shadow: 0 1px 3px oklch(0.3 0.05 60 / 0.55), 0 0 1px oklch(0.3 0.05 60 / 0.6);
+}
+
+/* darken busy backdrops (Kumara's universe) so guide copy stays readable */
+.kumara-detail::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: oklch(0.12 0.04 285 / 0.55);
+  pointer-events: none;
+}
+
+.kumara-detail .circle-detail-close,
+.kumara-detail .circle-detail-inner {
+  position: relative;
+  z-index: 1;
 }
 
 /* ---------- river currents: slots + suggestion sheet ---------- */
@@ -1106,7 +1123,7 @@
 .current-sheet {
   position: fixed;
   inset: 0;
-  z-index: 5;
+  z-index: 60;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -1204,52 +1221,185 @@
 
 /* ---------- keepsake ---------- */
 
-.keepsake {
-  width: min(100%, 26rem);
-  background: var(--circles-paper);
-  color: var(--circles-ink);
-  border: 2px solid var(--circles-ink);
-  border-radius: 0.4rem;
-  box-shadow: 7px 8px 0 oklch(0.24 0.03 60 / 0.28);
-  padding: 1.1rem 1.2rem 0.9rem;
-  text-align: left;
-  transform: rotate(1deg);
-  position: relative;
-}
-
-.keepsake::before {
-  content: "";
-  position: absolute;
-  top: -0.7rem;
-  left: 50%;
-  translate: -50% 0;
-  rotate: 2.5deg;
-  width: 5.5rem;
-  height: 1.4rem;
-  background: oklch(0.8 0.14 350 / 0.85);
-  box-shadow: 0 1px 2px oklch(0.24 0.03 60 / 0.25);
-}
-
-.keepsake-line {
-  margin: 0 0 0.7rem;
-  font-family: var(--font-hand);
-  font-size: 1.15rem;
-  line-height: 1.35;
-}
-
-.keepsake-label {
-  display: block;
-  font-family: var(--font-condensed);
-  font-weight: 700;
+.keepsake-lake-label {
+  font: 700 0.68rem/1 var(--font-condensed);
   text-transform: uppercase;
   letter-spacing: 0.1em;
-  font-size: 0.7rem;
   color: var(--circles-pink);
 }
 
-.keepsake-replay {
-  margin-top: 0.2rem;
+.keepsake-lake {
+  width: min(100%, 26rem);
+  font-family: var(--font-hand);
+  font-size: clamp(1.25rem, 3.6vmin, 1.6rem);
+  line-height: 1.35;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed oklch(0.35 0.05 60 / 0.4);
+  padding: 0.2rem 0.1rem 0.4rem;
+  resize: none;
+  text-align: center;
+  transform: rotate(-0.6deg);
 }
+
+.keepsake-lake:focus-visible {
+  outline: 2px solid var(--circles-pink);
+  outline-offset: 3px;
+}
+
+.kumara-detail .keepsake-lake { border-bottom-color: oklch(1 0 0 / 0.4); }
+
+.keepsake-invite {
+  margin: 0.4rem 0 0;
+  font: 400 0.95rem/1.4 var(--font-sans);
+  opacity: 0.8;
+  max-width: 24rem;
+  text-wrap: balance;
+}
+
+.keepsake-replay {
+  margin-top: 0.4rem;
+}
+
+/* ---------- current view: point A, point B, river, drops ---------- */
+
+.current-view {
+  align-items: stretch;
+  text-align: left;
+  gap: 1.1rem;
+}
+
+.current-view-back { align-self: flex-start; }
+
+.current-view-kicker {
+  margin: 0;
+  font: 700 0.7rem/1 var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--circles-pink);
+}
+
+.current-view-title {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: clamp(1.5rem, 5.4vmin, 2.2rem);
+  line-height: 1.1;
+  color: inherit;
+  background: transparent;
+  border: none;
+  border-bottom: 2px dashed oklch(0.35 0.05 60 / 0.4);
+  padding: 0.1rem 0 0.4rem;
+  width: 100%;
+}
+
+.current-view-title:focus-visible {
+  outline: 2px solid var(--circles-pink);
+  outline-offset: 3px;
+}
+
+.kumara-detail .current-view-title,
+.kumara-detail .current-view-back { color: var(--circles-paper); border-bottom-color: oklch(1 0 0 / 0.4); }
+
+.current-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  width: 100%;
+  background: var(--circles-paper);
+  color: var(--circles-ink);
+  border: 2px solid var(--circles-ink);
+  border-radius: 0.6rem;
+  box-shadow: 4px 5px 0 oklch(0.24 0.03 60 / 0.25);
+  padding: 0.9rem 1rem;
+}
+
+.current-block:nth-child(odd) { transform: rotate(-0.3deg); }
+.current-block:nth-child(even) { transform: rotate(0.3deg); }
+
+.current-block-title {
+  margin: 0;
+  font: 800 1.05rem/1.2 var(--font-condensed);
+  letter-spacing: 0.01em;
+}
+
+.current-block-sub {
+  margin: 0;
+  font: 400 0.9rem/1.4 var(--font-sans);
+  opacity: 0.75;
+}
+
+.current-lake { background: oklch(0.93 0.06 220); }
+
+.current-lake-feelings { justify-content: flex-start; width: 100%; }
+
+.current-lake-pill { cursor: default; }
+
+.current-lake-statement {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.1rem;
+  line-height: 1.35;
+}
+
+.current-textarea {
+  width: 100%;
+  font: 400 1rem/1.4 var(--font-sans);
+  color: var(--circles-ink);
+  background: oklch(1 0 0 / 0.65);
+  border: 1.5px solid oklch(0.35 0.05 60 / 0.4);
+  border-radius: 0.4rem;
+  padding: 0.55rem 0.7rem;
+  resize: vertical;
+}
+
+.current-textarea:focus-visible {
+  outline: 2px solid var(--circles-pink);
+  outline-offset: 2px;
+}
+
+.current-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.current-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  font: 600 0.85rem/1.2 var(--font-sans);
+  background: var(--circles-pill-desire);
+  border: 1px solid var(--circles-ink);
+  border-radius: 999px;
+  padding: 0.3rem 0.5rem 0.3rem 0.75rem;
+}
+
+.current-drops .current-chip { background: var(--circles-pill-spark); }
+
+.current-chip button {
+  appearance: none;
+  border: none;
+  background: none;
+  font: 700 1rem/1 var(--font-sans);
+  cursor: pointer;
+  opacity: 0.55;
+  padding: 0 0.25rem;
+}
+
+.current-chip button:hover,
+.current-chip button:focus-visible { opacity: 1; outline: none; }
+
+.current-add {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.current-add .priorities-input { flex: 1; min-height: 2.4rem; }
 
 @media (prefers-reduced-motion: reduce) {
   .circle-detail, .circle-detail-inner, .circles-hero, .stack-label { transition: none; }

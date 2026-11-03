@@ -1,10 +1,13 @@
 import { describe, expect, it } from "vitest";
 import {
   addCurrent,
+  addListItem,
   buildReflection,
+  buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
   CURRENTS_EXPLAINER,
+  emptyCurrent,
   isJourneyComplete,
   joinFeelings,
   LAKE_FEELINGS,
@@ -13,11 +16,11 @@ import {
   MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
-  REFLECTION_EXPLAINER,
   removeCurrent,
   RIVER_EXPLAINER,
   setCurrent,
   toggleFeeling,
+  updateCurrent,
 } from "./circles";
 
 describe("CIRCLES", () => {
@@ -75,17 +78,19 @@ describe("LAKE_FEELINGS", () => {
 
 describe("setCurrent", () => {
   it("fills an empty slot", () => {
-    expect(setCurrent([], 0, " Morning walk ")).toEqual(["Morning walk"]);
+    expect(setCurrent([], 0, " Morning walk ")).toEqual([emptyCurrent("Morning walk")]);
   });
 
   it("replaces an existing slot without moving the others", () => {
-    expect(setCurrent(["a", "b", "c"], 1, "B")).toEqual(["a", "B", "c"]);
+    const list = ["a", "b", "c"].map(emptyCurrent);
+    expect(setCurrent(list, 1, "B")?.map((item) => item.text)).toEqual(["a", "B", "c"]);
   });
 
   it("rejects empty text and out-of-range slots", () => {
-    expect(setCurrent(["a"], 0, "  ")).toBeNull();
-    expect(setCurrent(["a"], -1, "b")).toBeNull();
-    expect(setCurrent(["a"], MAX_CURRENTS, "b")).toBeNull();
+    const list = [emptyCurrent("a")];
+    expect(setCurrent(list, 0, "  ")).toBeNull();
+    expect(setCurrent(list, -1, "b")).toBeNull();
+    expect(setCurrent(list, MAX_CURRENTS, "b")).toBeNull();
   });
 });
 
@@ -113,8 +118,8 @@ describe("buildReflection", () => {
 });
 
 describe("addCurrent", () => {
-  it("adds a trimmed current", () => {
-    expect(addCurrent([], "  Morning walk  ")).toEqual(["Morning walk"]);
+  it("adds a trimmed current as an empty current", () => {
+    expect(addCurrent([], "  Morning walk  ")).toEqual([emptyCurrent("Morning walk")]);
   });
 
   it("rejects empty text", () => {
@@ -122,7 +127,7 @@ describe("addCurrent", () => {
   });
 
   it("allows up to five currents", () => {
-    let list: string[] = [];
+    let list: ReturnType<typeof emptyCurrent>[] = [];
     for (let i = 1; i <= MAX_CURRENTS; i++) {
       const next = addCurrent(list, `Current ${i}`);
       expect(next).not.toBeNull();
@@ -132,7 +137,7 @@ describe("addCurrent", () => {
   });
 
   it("rejects a sixth current", () => {
-    const full = ["a", "b", "c", "d", "e"];
+    const full = ["a", "b", "c", "d", "e"].map(emptyCurrent);
     expect(addCurrent(full, "f")).toBeNull();
     expect(full).toHaveLength(5);
   });
@@ -140,7 +145,24 @@ describe("addCurrent", () => {
 
 describe("removeCurrent", () => {
   it("removes only the chosen item", () => {
-    expect(removeCurrent(["a", "b", "c"], 1)).toEqual(["a", "c"]);
+    const list = ["a", "b", "c"].map(emptyCurrent);
+    expect(removeCurrent(list, 1).map((item) => item.text)).toEqual(["a", "c"]);
+  });
+});
+
+describe("updateCurrent", () => {
+  it("patches only the chosen current", () => {
+    const list = ["a", "b"].map(emptyCurrent);
+    const next = updateCurrent(list, 1, { pointA: "just starting", drops: ["first step"] });
+    expect(next[1]).toEqual({ ...emptyCurrent("b"), pointA: "just starting", drops: ["first step"] });
+    expect(next[0]).toEqual(emptyCurrent("a"));
+  });
+});
+
+describe("addListItem", () => {
+  it("adds up to the max and rejects beyond it", () => {
+    expect(addListItem([], "fear", 2)).toEqual(["fear"]);
+    expect(addListItem(["a", "b"], "c", 2)).toBeNull();
   });
 });
 
@@ -162,14 +184,33 @@ describe("parseJourneys", () => {
     expect(map["self"]).toEqual({
       feelings: ["joy"],
       lake: "I feel calm",
-      currents: ["slow mornings"],
+      currents: [emptyCurrent("slow mornings")],
       completedAt: "2026-11-03",
     });
     expect(map["unknown"]).toBeUndefined();
     expect(map["ohana"]).toBeUndefined();
     expect(map["collective"]?.lake).toHaveLength(280);
     expect(map["collective"]?.feelings).toEqual(["a", "b", "c", "d", "e"]);
-    expect(map["collective"]?.currents).toEqual(["a", "b", "c", "d", "e"]);
+    expect(map["collective"]?.currents.map((item) => item.text)).toEqual(["a", "b", "c", "d", "e"]);
+  });
+
+  it("preserves current detail fields and migrates legacy string currents", () => {
+    const raw = JSON.stringify({
+      self: {
+        feelings: ["joy"],
+        lake: "calm",
+        currents: [
+          "legacy goal",
+          { text: " get fit ", pointA: " couch ", pointB: " 5k ", blocks: ["fear", "", 9], drops: ["walk"], extra: "ignored" },
+        ],
+        completedAt: "2026-11-03",
+      },
+    });
+    const map = parseJourneys(raw);
+    expect(map["self"]?.currents).toEqual([
+      emptyCurrent("legacy goal"),
+      { text: "get fit", pointA: "couch", pointB: "5k", blocks: ["fear"], drops: ["walk"] },
+    ]);
   });
 
   it("keeps a journey that has feelings but no lake yet", () => {
@@ -182,14 +223,14 @@ describe("parseJourneys", () => {
 describe("isJourneyComplete", () => {
   it("requires a lake and a completion stamp", () => {
     expect(isJourneyComplete(undefined)).toBe(false);
-    expect(isJourneyComplete({ feelings: [], lake: "", currents: ["a"], completedAt: "2026-11-03" })).toBe(false);
+    expect(isJourneyComplete({ feelings: [], lake: "", currents: [emptyCurrent("a")], completedAt: "2026-11-03" })).toBe(false);
     expect(isJourneyComplete({ feelings: ["joy"], lake: "calm", currents: [], completedAt: "" })).toBe(false);
     expect(isJourneyComplete({ feelings: ["joy"], lake: "calm", currents: [], completedAt: "2026-11-03" })).toBe(true);
   });
 });
 
 describe("nextOpenCircle", () => {
-  const complete = { feelings: ["joy"], lake: "calm", currents: ["a"], completedAt: "2026-11-03" };
+  const complete = { feelings: ["joy"], lake: "calm", currents: [emptyCurrent("a")], completedAt: "2026-11-03" };
 
   it("points to the next incomplete circle after the current one", () => {
     expect(nextOpenCircle({ self: complete }, "self")?.id).toBe("ohana");
@@ -233,18 +274,40 @@ describe("CIRCLE_GUIDES", () => {
       expect(guide!.completionLine, circle.id).toContain(`Circle ${circle.num}`);
     }
   });
+
+  it("uses the exact circle 1 completion line", () => {
+    expect(CIRCLE_GUIDES["self"]!.completionLine).toBe("Circle 1 is where you find inner fulfillment.");
+  });
 });
 
 describe("journey copy", () => {
-  it("asks how it would feel to have the reflection today", () => {
-    expect(REFLECTION_EXPLAINER).toBe("Imagine these qualities woven into your everyday life. How would it feel to have this today?");
-  });
-
   it("defines the river as what stands in the way", () => {
     expect(RIVER_EXPLAINER).toBe("The River is what you believe stands in the way.");
   });
 
   it("describes five currents moving through the river", () => {
     expect(CURRENTS_EXPLAINER).toContain("5 currents");
+  });
+});
+
+describe("buildReflectPrompt", () => {
+  it("weaves the chosen feelings into a circle-specific prompt", () => {
+    expect(buildReflectPrompt("self", ["joy", "passion"])).toBe(
+      "Imagine your everyday life holding more joy and passion. How would it feel to have this today?",
+    );
+    expect(buildReflectPrompt("ohana", ["love"])).toBe(
+      "Imagine your closest relationships holding more love. How would that feel?",
+    );
+    expect(buildReflectPrompt("collective", ["trust"])).toBe("How will you feel when the world has more trust?");
+    expect(buildReflectPrompt("afterglow", ["peace"])).toBe(
+      "Imagine a world after you're gone that holds more peace. How does that feel?",
+    );
+    expect(buildReflectPrompt("kumara", ["awe"])).toBe(
+      "If your relationship to the universe included more awe, how would that feel?",
+    );
+  });
+
+  it("falls back to a simple question with no picks", () => {
+    expect(buildReflectPrompt("self", [])).toBe("How would it feel to have this today?");
   });
 });

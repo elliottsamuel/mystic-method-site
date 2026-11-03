@@ -1,6 +1,8 @@
 export const MAX_CURRENTS = 5;
 export const MAX_FEELINGS = 5;
 export const MAX_LAKE_FEELINGS = 3;
+export const MAX_BLOCKS = 5;
+export const MAX_DROPS = 10;
 
 /** Feelings offered on the lake reflection page ("How would it feel to have this today?"). */
 export const LAKE_FEELINGS = [
@@ -71,13 +73,30 @@ export const CIRCLES: CircleDef[] = [
 
 /* ---------- the journey: feelings + currents ---------- */
 
+/** A current: one goal flowing through a circle, with its clarification and actions. */
+export interface Current {
+  text: string;
+  /** Point A: where you are right now in relation to this goal. */
+  pointA: string;
+  /** Point B: the next major milestone you want to reach. */
+  pointB: string;
+  /** The river: emotions you believe stand in the way. */
+  blocks: string[];
+  /** Drops: actions that move you toward the goal. */
+  drops: string[];
+}
+
+export function emptyCurrent(text: string): Current {
+  return { text, pointA: "", pointB: "", blocks: [], drops: [] };
+}
+
 export interface CircleJourney {
   /** The feelings chosen in the guide. */
   feelings: string[];
   /** The lake: how you want this area of your life to feel. */
   lake: string;
   /** The river: up to five currents—goals that flow through your life. */
-  currents: string[];
+  currents: Current[];
   completedAt: string;
 }
 
@@ -102,23 +121,39 @@ export function toggleFeeling(list: string[], feeling: string, max: number = MAX
 }
 
 /** Returns a new list with the current added, or null when it cannot be added. */
-export function addCurrent(list: string[], text: string): string[] | null {
+export function addCurrent(list: Current[], text: string): Current[] | null {
   const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
   if (!value || list.length >= MAX_CURRENTS) return null;
-  return [...list, value];
+  return [...list, emptyCurrent(value)];
 }
 
-export function removeCurrent(list: string[], index: number): string[] {
+export function removeCurrent(list: Current[], index: number): Current[] {
   return list.filter((_, i) => i !== index);
 }
 
 /** Sets the current at a slot (0-4), returning a new list, or null when the text is empty. */
-export function setCurrent(list: string[], index: number, text: string): string[] | null {
+export function setCurrent(list: Current[], index: number, text: string): Current[] | null {
   const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
   if (!value || index < 0 || index >= MAX_CURRENTS) return null;
   const next = [...list];
-  next[index] = value;
+  next[index] = emptyCurrent(value);
   return next;
+}
+
+/** Patches one current, returning a new list. */
+export function updateCurrent(list: Current[], index: number, patch: Partial<Current>): Current[] {
+  return list.map((item, i) => (i === index ? { ...item, ...patch } : item));
+}
+
+/** Adds a block or drop to a small list, or null when it cannot be added. */
+export function addListItem(list: string[], text: string, max: number): string[] | null {
+  const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
+  if (!value || list.length >= max) return null;
+  return [...list, value];
+}
+
+export function removeListItem(list: string[], index: number): string[] {
+  return list.filter((_, i) => i !== index);
 }
 
 /** Joins picks into a natural list: "joy", "joy and passion", "joy, passion and adventure". */
@@ -135,6 +170,24 @@ export function buildReflection(circleId: string, feelings: string[]): string {
   if (!list) return "";
   const subject = CIRCLE_GUIDES[circleId]?.reflectionSubject ?? "A life";
   return `${subject} that holds ${list}.`;
+}
+
+/** The lake reflection prompt, woven from the feelings they chose. */
+export function buildReflectPrompt(circleId: string, feelings: string[]): string {
+  const list = joinFeelings(feelings);
+  if (!list) return "How would it feel to have this today?";
+  switch (circleId) {
+    case "ohana":
+      return `Imagine your closest relationships holding more ${list}. How would that feel?`;
+    case "collective":
+      return `How will you feel when the world has more ${list}?`;
+    case "afterglow":
+      return `Imagine a world after you're gone that holds more ${list}. How does that feel?`;
+    case "kumara":
+      return `If your relationship to the universe included more ${list}, how would that feel?`;
+    default:
+      return `Imagine your everyday life holding more ${list}. How would it feel to have this today?`;
+  }
 }
 
 export function parseJourneys(raw: string | null): JourneyMap {
@@ -156,10 +209,26 @@ export function parseJourneys(raw: string | null): JourneyMap {
             .slice(0, MAX_FEELINGS)
         : [];
       const rawCurrents = record["currents"];
-      const currents = Array.isArray(rawCurrents)
+      const currents: Current[] = Array.isArray(rawCurrents)
         ? rawCurrents
-            .map((item) => cleanText(item, MAX_CURRENT_LENGTH))
-            .filter((item) => item.length > 0)
+            .map((item): Current => {
+              // Legacy journeys stored currents as plain strings.
+              if (typeof item === "string") return emptyCurrent(cleanText(item, MAX_CURRENT_LENGTH));
+              if (!item || typeof item !== "object" || Array.isArray(item)) return emptyCurrent("");
+              const entry = item as Record<string, unknown>;
+              const cleanList = (value: unknown, max: number) =>
+                Array.isArray(value)
+                  ? value.map((v) => cleanText(v, MAX_CURRENT_LENGTH)).filter((v) => v.length > 0).slice(0, max)
+                  : [];
+              return {
+                text: cleanText(entry["text"], MAX_CURRENT_LENGTH),
+                pointA: cleanText(entry["pointA"], MAX_LAKE_LENGTH),
+                pointB: cleanText(entry["pointB"], MAX_LAKE_LENGTH),
+                blocks: cleanList(entry["blocks"], MAX_BLOCKS),
+                drops: cleanList(entry["drops"], MAX_DROPS),
+              };
+            })
+            .filter((item) => item.text.length > 0)
             .slice(0, MAX_CURRENTS)
         : [];
       if (!lake && feelings.length === 0 && currents.length === 0) continue;
@@ -209,7 +278,7 @@ export interface CircleGuide {
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
     headline: "Circle 1 is all about what you want just for you.",
-    feelQuestion: "What do you want to feel or experience more of?",
+    feelQuestion: "things below that you want to feel or experience more of.",
     reflectionSubject: "A life",
     categories: [
       { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement", "pleasure", "confidence", "self-love", "peace", "playfulness"] },
@@ -226,11 +295,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Fall in love with my mornings",
       "Trust myself more",
     ],
-    completionLine: "Circle 1 is where you are going to find inner fulfillment.",
+    completionLine: "Circle 1 is where you find inner fulfillment.",
   },
   ohana: {
     headline: "Circle 2 is all about your people.",
-    feelQuestion: "What do you want to feel or experience more of with them?",
+    feelQuestion: "things below that you want to feel or experience more of in your personal and professional relationships.",
     reflectionSubject: "A circle of people",
     categories: [
       { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen", "intimacy", "affection", "quality time", "mutual respect", "feeling valued"] },
@@ -250,8 +319,8 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 2 is where love becomes something you feel every day.",
   },
   collective: {
-    headline: "Circle 3 is all about your community.",
-    feelQuestion: "What do you want to feel or experience more of in it?",
+    headline: "Circle 3 is all about the world you want to live in and the impact you want to have on humanity.",
+    feelQuestion: "things below that you want people in the world to experience more of.",
     reflectionSubject: "A community",
     categories: [
       { label: "connection", options: ["belonging", "collaboration", "shared purpose", "solidarity", "trust", "diverse perspectives", "new connections", "mutual respect"] },
@@ -271,8 +340,8 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 3 is where your people become your momentum.",
   },
   afterglow: {
-    headline: "Circle 4 is all about the light you leave behind.",
-    feelQuestion: "What do you want to feel or experience more of through your impact?",
+    headline: "Circle 4 is all about how you want the world to be after you're gone.",
+    feelQuestion: "things below that you want the world to hold more of after you're gone.",
     reflectionSubject: "A legacy",
     categories: [
       { label: "meaning", options: ["purpose", "fulfillment", "peace", "gratitude", "completion", "pride", "significance", "contentment"] },
@@ -293,7 +362,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   },
   kumara: {
     headline: "Circle 5 is all about everything.",
-    feelQuestion: "What do you want to feel or experience more of in your connection to it all?",
+    feelQuestion: "things below that you want to experience more of in your relationship to the universe, spirituality, God—whatever you believe in.",
     reflectionSubject: "A connection to everything",
     categories: [
       { label: "wonder", options: ["awe", "mystery", "magic", "beauty", "discovery", "synchronicity", "curiosity", "enchantment"] },
@@ -313,9 +382,6 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 5 is where you remember you were never separate.",
   },
 };
-
-export const REFLECTION_EXPLAINER =
-  "Imagine these qualities woven into your everyday life. How would it feel to have this today?";
 
 export const RIVER_EXPLAINER =
   "The River is what you believe stands in the way.";
