@@ -461,9 +461,15 @@ function CircleDetail({
               <span />
             )}
             {step === "done" ? (
-              <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
-                Close this circle
-              </Button>
+              nextCircle ? (
+                <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
+                  Move on to circle {nextCircle.num}
+                </Button>
+              ) : (
+                <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
+                  Close this circle
+                </Button>
+              )
             ) : (
               <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
                 Continue
