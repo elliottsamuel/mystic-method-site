@@ -19,15 +19,38 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "You’re Working Too Hard | The Mystic Method Free Call" },
+    { title: "Are You Working Too Hard | The Mystic Method Free Call" },
     { name: "description", content: `Doing meaningful work but not seeing the results you want? Learn The Mystic Method: clarify your direction, see a path and find creative ways through barriers. Free call ${NEXT_CALL_LABEL}.` },
-    { property: "og:title", content: "You’re Working Too Hard—The Mystic Method" },
+    { property: "og:title", content: "Are You Working Too Hard—The Mystic Method" },
     { property: "og:description", content: `The next level isn’t about working harder. Bring a challenge and explore a new, inspired way forward with Mystic. Free live call ${NEXT_CALL_LABEL}.` },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: LivePage,
 });
+
+type SignupBlockProps = {
+  idPrefix: string;
+  email: string;
+  status: "idle" | "saving" | "ready";
+  error: string;
+  onEmail: (value: string) => void;
+  onSubmit: (event: FormEvent) => void;
+};
+
+function SignupBlock({ idPrefix, email, status, error, onEmail, onSubmit }: SignupBlockProps) {
+  return <>
+    <div className="live-call"><strong>{NEXT_CALL_LABEL}</strong><span>Learn The Mystic Method for free</span></div>
+    <form className="live-form" onSubmit={onSubmit} noValidate>
+      <label htmlFor={`${idPrefix}-email`}>Your email address</label>
+      <input id={`${idPrefix}-email`} name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={event => onEmail(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${idPrefix}-error` : `${idPrefix}-promise`} disabled={status === "saving"} required />
+      {error && <p className="live-error" id={`${idPrefix}-error`} role="alert">{error}</p>}
+      <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Join the free call <ArrowRight size={18} /></>}</Button>
+    </form>
+    <p className="live-promise" id={`${idPrefix}-promise`}>I’ll send you the call details. And a free {MEDITATION_MINUTES}-minute guided relaxation meditation is yours to listen to right now.</p>
+    <p className="live-consent">You’ll also receive updates from Mystic. Unsubscribe anytime.</p>
+  </>;
+}
 
 function LivePage() {
   const [email, setEmail] = useState("");
@@ -69,7 +92,6 @@ function LivePage() {
     } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); }
   };
 
-  const returnToSignup = () => { document.getElementById("live-email")?.scrollIntoView({ behavior: "auto", block: "center" }); };
 
   return <main className="live-page live-showcase">
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
@@ -77,36 +99,28 @@ function LivePage() {
     <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A new way forward</span></header>
     <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
-        <p className="live-eyebrow">For ambitious people doing meaningful work</p>
-        <h1 className="live-showcase-title">You’re working<br /><em>too hard.</em></h1>
-        <p className="live-intro">You’re putting so much into your work. But the results aren’t quite there—or you’re ready for what’s next, without knowing how to get there.</p>
+        <p className="live-eyebrow">For those doing their most meaningful work.</p>
+        <h1 className="live-showcase-title">Are you working<br /><em>too hard?</em></h1>
+        <p className="live-intro">If you’re putting a lot into your work, but not getting the results you want, or are simply ready for what’s next without knowing how to get there—</p>
         <p className="live-alignment">The key isn’t more hard work.<br /><strong>It’s energetic alignment.</strong></p>
-        <div className="live-call"><strong>{NEXT_CALL_LABEL}</strong><span>Free on Zoom · Learn The Mystic Method with Mystic</span></div>
-        <form className="live-form" onSubmit={join} noValidate>
-          <label htmlFor="live-email">Your email address</label>
-          <input id="live-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={event => { setEmail(event.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "live-error" : "live-promise"} disabled={status === "saving"} required />
-          {error && <p className="live-error" id="live-error" role="alert">{error}</p>}
-          <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Join the free call <ArrowRight size={18} /></>}</Button>
-        </form>
-        <p className="live-promise" id="live-promise">I’ll send you the call details. And a free {MEDITATION_MINUTES}-minute guided relaxation meditation is yours to listen to right now.</p>
-        <p className="live-consent">You’ll also receive updates from Mystic. Unsubscribe anytime.</p>
+        <SignupBlock idPrefix="live" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} />
         <section className="live-story" aria-labelledby="live-story-title">
           <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>Creative leader. Designer. Following my bliss.</span></div></div>
           <h2 id="live-story-title">A different way<br /><em>to do your best work.</em></h2>
-          <p>I developed The Mystic Method over 25 years as a creative leader. It’s an approach that helped me build startups, create messaging campaigns that went around the world, and shape product experiences that reached millions.</p>
-          <p>At 47, I stepped away from a senior corporate career to explore what success could feel like on my own terms. It made something clear: <strong>where you put your energy matters more than how hard you push.</strong></p>
+          <p>The Mystic Method is the result of over 25 years as a creative leader. It’s an approach that helped me build startups, create messaging campaigns that went around the world, and shape product experiences that reached millions.</p>
+          <p>At 47, I stepped away from a leadership role at a big tech company to explore what success could feel like on my own terms. It made something clear: <strong>where you put your energy matters more than how hard you push.</strong></p>
           <p>The Mystic Method is a simple 5-step approach to bringing meaningful work into the world. It helps you focus on the things that matter most—so your energy serves your vision, instead of getting lost in the grind.</p>
         </section>
         <section className="live-agenda" aria-labelledby="live-agenda-title">
           <p className="live-eyebrow">Less pushing. More possibility.</p>
-          <h2 id="live-agenda-title">Find your<br /><em>way forward.</em></h2>
+          <h2 id="live-agenda-title">Find a<br /><em>new way forward.</em></h2>
           <ol>
             <li><span>01</span><div><h3>Clarify where you’re going.</h3><p>See what your next level of success could look like—and what makes it meaningful to you.</p></div></li>
             <li><span>02</span><div><h3>See a path to get there.</h3><p>Discover possibilities you haven’t considered, and know where to put your focus.</p></div></li>
             <li><span>03</span><div><h3>Find a creative way through.</h3><p>Explore a new, inspired approach to whatever barriers are standing in your way.</p></div></li>
           </ol>
         </section>
-        <section className="live-closing" aria-label="Save your place"><h2>Bring a challenge.<br /><em>Find a new way through.</em></h2><p>Join a free call to learn The Mystic Method. Bring something you’re navigating in your life or work—a decision, a stuck project, or a next chapter you can’t quite see yet.</p><p>You don’t need to have it figured out. That’s what we’ll explore together.</p><Button className="live-submit" onClick={returnToSignup}>Join the free call <ArrowRight size={18} /></Button><p className="live-consent">{NEXT_CALL_LABEL}</p></section>
+        <section className="live-closing" aria-label="Save your place"><h2>Bring a challenge.<br /><em>Find a new way through.</em></h2><p>Join a free call to learn The Mystic Method. Bring something you’re navigating in your life or work—a decision, a stuck project, or a next chapter you can’t quite see yet.</p><p>You don’t need to have it figured out. That’s what we’ll explore together.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /></section>
       </> : <div className="live-listen">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
         <h2 ref={successHeading} tabIndex={-1}>Take five.<br /><em>You’re in.</em></h2>
