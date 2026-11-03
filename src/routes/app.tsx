@@ -259,6 +259,7 @@ function CircleDetail({
   const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
+  const [currentView, setCurrentView] = useState<number | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
@@ -489,11 +490,24 @@ function CircleDetail({
             </button>
           )}
         </div>
+      ) : currentView !== null && journey?.currents[currentView] ? (
+        <CurrentView
+          circle={circle}
+          index={currentView}
+          current={journey.currents[currentView]}
+          feelings={journey.feelings}
+          lake={journey.lake}
+          onUpdate={(patch) =>
+            onSaveJourney({ ...journey, currents: updateCurrent(journey.currents, currentView, patch) })
+          }
+          onBack={() => setCurrentView(null)}
+        />
       ) : (
         <Keepsake
           circle={circle}
           journey={journey}
           onSaveJourney={onSaveJourney}
+          onOpenCurrent={(index) => setCurrentView(index)}
           onReplay={() => {
             track("app_journey_replayed", { circle: circle.id });
             setStepIndex(0);
