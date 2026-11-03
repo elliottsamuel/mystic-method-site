@@ -511,18 +511,26 @@ function CurrentsSlots({
   currents,
   onSet,
   onRemove,
+  onOpenFilled,
 }: {
   circle: CircleDef;
   guide: CircleGuide;
-  currents: string[];
+  currents: Current[];
   onSet: (index: number, text: string) => void;
   onRemove: (index: number) => void;
+  /** When provided, tapping an already-defined current opens it instead of the editor. */
+  onOpenFilled?: (index: number) => void;
 }) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
 
   const openEditor = (index: number) => {
-    setDraft(currents[index] ?? "");
+    const existing = currents[index]?.text ?? "";
+    if (existing && onOpenFilled) {
+      onOpenFilled(index);
+      return;
+    }
+    setDraft(existing);
     setOpenSlot(index);
   };
 
