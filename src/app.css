@@ -79,7 +79,7 @@
 }
 
 .circle-1 {
-  top: 19vmin;
+  top: 20vmin;
   width: 30vmin;
   height: 30vmin;
   z-index: 5;
@@ -88,7 +88,7 @@
 }
 
 .circle-2 {
-  top: 25vmin;
+  top: 30vmin;
   width: 52vmin;
   height: 52vmin;
   z-index: 4;
@@ -97,7 +97,7 @@
 }
 
 .circle-3 {
-  top: 32vmin;
+  top: 40vmin;
   width: 78vmin;
   height: 78vmin;
   z-index: 3;
@@ -106,7 +106,7 @@
 }
 
 .circle-4 {
-  top: 40vmin;
+  top: 50vmin;
   width: 100vmin;
   height: 100vmin;
   z-index: 2;
@@ -115,7 +115,7 @@
 }
 
 .circle-5 {
-  top: 48vmin;
+  top: 60vmin;
   width: 260vmax;
   height: 260vmax;
   z-index: 1;
@@ -130,14 +130,14 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 48vmin;
+  object-position: center 60vmin;
   pointer-events: none;
 }
 
-.circle-label {
+.stack-label {
   position: absolute;
-  top: 1.4vmin;
   left: 50%;
+  z-index: 6;
   display: flex;
   align-items: baseline;
   gap: 0.45em;
@@ -145,11 +145,11 @@
   pointer-events: none;
 }
 
-.circle-1 .circle-label { transform: translateX(-52%) rotate(-5deg); }
-.circle-2 .circle-label { transform: translateX(-46%) rotate(3.5deg); }
-.circle-3 .circle-label { transform: translateX(-54%) rotate(-3deg); }
-.circle-4 .circle-label { transform: translateX(-47%) rotate(4.5deg); }
-.circle-5 .circle-label { transform: translateX(-52%) rotate(-2.5deg); }
+.stack-label-1 { top: 27.6vmin; color: #fff; transform: translateX(-52%) rotate(-5deg); }
+.stack-label-2 { top: 34.6vmin; color: #fff; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-3 { top: 44.6vmin; color: var(--circles-ink); transform: translateX(-54%) rotate(-3deg); }
+.stack-label-4 { top: 54.6vmin; color: #fff; transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-5 { top: 66vmin; color: #fff; transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
   font-family: var(--font-condensed);
