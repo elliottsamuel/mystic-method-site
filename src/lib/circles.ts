@@ -93,11 +93,11 @@ const cleanText = (value: unknown, max: number): string =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
 
 /** Returns a new list with the feeling toggled, or null when it cannot be added. */
-export function toggleFeeling(list: string[], feeling: string): string[] | null {
+export function toggleFeeling(list: string[], feeling: string, max: number = MAX_FEELINGS): string[] | null {
   const value = feeling.trim().slice(0, MAX_FEELING_LENGTH);
   if (!value) return null;
   if (list.includes(value)) return list.filter((item) => item !== value);
-  if (list.length >= MAX_FEELINGS) return null;
+  if (list.length >= max) return null;
   return [...list, value];
 }
 
@@ -110,6 +110,15 @@ export function addCurrent(list: string[], text: string): string[] | null {
 
 export function removeCurrent(list: string[], index: number): string[] {
   return list.filter((_, i) => i !== index);
+}
+
+/** Sets the current at a slot (0-4), returning a new list, or null when the text is empty. */
+export function setCurrent(list: string[], index: number, text: string): string[] | null {
+  const value = text.trim().slice(0, MAX_CURRENT_LENGTH);
+  if (!value || index < 0 || index >= MAX_CURRENTS) return null;
+  const next = [...list];
+  next[index] = value;
+  return next;
 }
 
 /** Joins picks into a natural list: "joy", "joy and passion", "joy, passion and adventure". */
