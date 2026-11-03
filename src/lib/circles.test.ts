@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { addPriority, CIRCLES, MAX_PRIORITIES, parsePriorities, removePriority } from "./circles";
+import {
+  addPriority,
+  CIRCLES,
+  isJourneyComplete,
+  MAX_PRIORITIES,
+  nextOpenCircle,
+  parseJourneys,
+  parsePriorities,
+  removePriority,
+} from "./circles";
 
 describe("addPriority", () => {
   it("adds a trimmed priority", () => {
