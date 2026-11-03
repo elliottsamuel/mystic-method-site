@@ -403,7 +403,7 @@ function CircleDetail({
               setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
               setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
             } else {
-              setCustomLake((list) => (list.includes(quality) || LAKE_FEELINGS.includes(quality) ? list : [...list, quality]));
+              setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
             }
             setOtherFor(null);
