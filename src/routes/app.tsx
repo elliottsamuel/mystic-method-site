@@ -1,7 +1,10 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { createPortal } from "react-dom";
 import {
+  addListItem,
   buildReflection,
+  buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
   CURRENTS_EXPLAINER,
@@ -9,19 +12,23 @@ import {
   joinFeelings,
   JOURNEYS_STORAGE_KEY,
   LAKE_FEELINGS,
+  MAX_BLOCKS,
   MAX_CURRENTS,
+  MAX_DROPS,
   MAX_FEELINGS,
   MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
-  REFLECTION_EXPLAINER,
   removeCurrent,
+  removeListItem,
   RIVER_EXPLAINER,
   setCurrent,
   toggleFeeling,
+  updateCurrent,
   type CircleDef,
   type CircleGuide,
   type CircleJourney,
+  type Current,
   type JourneyMap,
 } from "@/lib/circles";
 import { track } from "@/lib/track";
@@ -251,7 +258,7 @@ function CircleDetail({
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
   const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
   const [lake, setLake] = useState(journey?.lake ?? "");
-  const [currents, setCurrents] = useState<string[]>(journey?.currents ?? []);
+  const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const contentRef = useRef<HTMLDivElement>(null);
