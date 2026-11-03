@@ -45,7 +45,7 @@ export const Route = createFileRoute("/db")({
 const emailSchema = z.string().trim().email().max(255);
 
 const MEANINGS = [
-  { glyph: "Δ", title: "The gap", body: "The space between who you are and who you want to be." },
+  { glyph: "Δ", title: "The gap", body: "The space between where you are and where you want to be." },
   { glyph: "≋", title: "The river delta", body: "Where the river finally meets the sea." },
   { glyph: "∿", title: "Delta waves", body: "The mind’s deepest state of rest." },
 ];
@@ -166,11 +166,11 @@ function DeltaBridgingPage() {
 
       <section className="db-section">
         <h2>Life was never meant to be <em>hard.</em></h2>
-        <p>Achieving success in business isn’t meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
+        <p>Achieving success in life isn’t meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
       </section>
 
       <section className="db-section db-does">
-        <p>Delta Bridging helps you find, inside yourself, the satisfaction you’ve been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
+        <p>Delta Bridging helps you find—inside yourself—the satisfaction you’ve been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
       </section>
 
       <section className="db-section db-signup" id="cross" aria-labelledby="db-cross-title">
