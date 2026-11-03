@@ -172,21 +172,19 @@ export function buildReflection(circleId: string, feelings: string[]): string {
   return `${subject} that holds ${list}.`;
 }
 
-/** The lake reflection prompt, woven from the feelings they chose. */
-export function buildReflectPrompt(circleId: string, feelings: string[]): string {
-  const list = joinFeelings(feelings);
-  if (!list) return "How would it feel to have this today?";
+/** The lake reflection prompt — asks how it would feel to live it now, without repeating the headline. */
+export function buildReflectPrompt(circleId: string, _feelings: string[] = []): string {
   switch (circleId) {
     case "ohana":
-      return `Imagine your closest relationships holding more ${list}. How would that feel?`;
+      return "How would it feel to be surrounded by relationships that embody these qualities today?";
     case "collective":
-      return `How will you feel when the world has more ${list}?`;
+      return "How would it feel to be living in a world that embodies these qualities today?";
     case "afterglow":
-      return `Imagine a world after you're gone that holds more ${list}. How does that feel?`;
+      return "How would it feel to know the world you leave behind will embody these qualities?";
     case "kumara":
-      return `If your relationship to the universe included more ${list}, how would that feel?`;
+      return "How would it feel to have a relationship to the universe that embodies these qualities today?";
     default:
-      return `Imagine your everyday life holding more ${list}. How would it feel to have this today?`;
+      return "How would it feel to be living a life that embodies these qualities today?";
   }
 }
 

@@ -229,6 +229,64 @@ function CirclesApp() {
 
 /* ---------- guided journey ---------- */
 
+function PillList({ options, selected, max, tone, onToggle }: { options: readonly string[]; selected: string[]; max: number; tone: number; onToggle: (option: string) => void }) {
+  const full = selected.length >= max;
+  return (
+    <>
+      {options.map((option) => {
+        const isSelected = selected.includes(option);
+        return (
+          <Button variant="ghost" key={option} type="button" className={`feel-pill feel-tone-${tone}${isSelected ? " selected" : ""}`} aria-pressed={isSelected} disabled={!isSelected && full} onClick={() => onToggle(option)}>
+            {option}
+          </Button>
+        );
+      })}
+    </>
+  );
+}
+
+function OtherPill({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
+  return (
+    <Button variant="ghost" type="button" className="feel-pill feel-pill-other" disabled={disabled} onClick={onClick}>
+      + Other
+    </Button>
+  );
+}
+
+function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => void; onCancel: () => void }) {
+  const [draft, setDraft] = useState("");
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); onCancel(); } };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onCancel]);
+  if (!target) return null;
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    const value = draft.trim().slice(0, 40).toLowerCase();
+    if (value) onAdd(value);
+  };
+  return createPortal(
+    <div className="current-sheet" role="dialog" aria-modal="true" aria-label="Add your own quality">
+      <div className="current-sheet-card">
+        <button type="button" className="current-sheet-close" aria-label="Close" onClick={onCancel}>×</button>
+        <h3 className="current-sheet-title">Something else</h3>
+        <p className="current-sheet-sub">Type a quality in your own words.</p>
+        <form className="current-sheet-form" onSubmit={submit}>
+          <input className="priorities-input" type="text" value={draft} maxLength={40} placeholder="e.g. wonder" aria-label="Your quality" onChange={(event) => setDraft(event.target.value)} />
+          <div className="current-sheet-actions">
+            <button type="button" className="guide-skip" onClick={onCancel}>cancel</button>
+            <Button variant="ghost" className="guide-next" type="submit" disabled={!draft.trim()}>Add</Button>
+          </div>
+        </form>
+      </div>
+    </div>,
+    target,
+  );
+}
+
 type StepId = "feel" | "lake" | "reflect" | "river" | "done";
 
 const STEPS: StepId[] = ["feel", "lake", "reflect", "river", "done"];
@@ -257,6 +315,12 @@ function CircleDetail({
   const [stepIndex, setStepIndex] = useState(0);
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
   const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
+  const [customFeelings, setCustomFeelings] = useState<string[]>(() => {
+    const known = new Set(guide?.categories.flatMap((category) => category.options) ?? []);
+    return (journey?.feelings ?? []).filter((item) => !known.has(item));
+  });
+  const [customLake, setCustomLake] = useState<string[]>([]);
+  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | null>(null);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const [currentView, setCurrentView] = useState<number | null>(null);
@@ -331,6 +395,21 @@ function CircleDetail({
     >
       {lakeVisible && <CircleLake />}
       {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
+      {otherFor && (
+        <OtherQualitySheet
+          onCancel={() => setOtherFor(null)}
+          onAdd={(quality) => {
+            if (otherFor === "feel") {
+              setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
+              setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
+            } else {
+              setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
+              setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
+            }
+            setOtherFor(null);
+          }}
+        />
+      )}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
         ×
       </button>
@@ -380,6 +459,13 @@ function CircleDetail({
                       </div>
                     </div>
                   ))}
+                  <div className="feel-category">
+                    <h3 className="feel-category-label" id={`category-${circle.id}-other`}>Your own</h3>
+                    <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-other`}>
+                      <PillList options={customFeelings} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
+                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor("feel")} />
+                    </div>
+                  </div>
                 </div>
                 <p className="feel-selection-count" aria-live="polite">{feelings.length}/{MAX_FEELINGS} selected</p>
               </>
@@ -400,25 +486,10 @@ function CircleDetail({
                 <h2 className="guide-title guide-reflection" ref={headingRef} tabIndex={-1}>
                   {lake}
                 </h2>
-                <p className="lake-copy lake-reflection-copy">{buildReflectPrompt(circle.id, feelings)}</p>
+                <p className="lake-copy lake-reflection-copy">{buildReflectPrompt(circle.id)}</p>
                 <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
-                  {LAKE_FEELINGS.map((option) => {
-                    const selected = lakeFeelings.includes(option);
-                    const full = lakeFeelings.length >= MAX_LAKE_FEELINGS;
-                    return (
-                      <Button
-                        variant="ghost"
-                        key={option}
-                        type="button"
-                        className={`feel-pill feel-tone-1${selected ? " selected" : ""}`}
-                        aria-pressed={selected}
-                        disabled={!selected && full}
-                        onClick={() => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)}
-                      >
-                        {option}
-                      </Button>
-                    );
-                  })}
+                  <PillList options={[...LAKE_FEELINGS, ...customLake]} selected={lakeFeelings} max={MAX_LAKE_FEELINGS} tone={1} onToggle={(option) => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)} />
+                  <OtherPill disabled={lakeFeelings.length >= MAX_LAKE_FEELINGS} onClick={() => setOtherFor("reflect")} />
                 </div>
                 <p className="feel-selection-count" aria-live="polite">
                   {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
