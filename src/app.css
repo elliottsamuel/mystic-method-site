@@ -107,17 +107,17 @@
 
 .circle-4 {
   top: 40vmin;
-  width: 110vmin;
-  height: 110vmin;
+  width: 100vmin;
+  height: 100vmin;
   z-index: 2;
   background: var(--circles-violet);
   color: #fff;
 }
 
 .circle-5 {
-  top: 49vmin;
-  width: 340vmin;
-  height: 340vmin;
+  top: 48vmin;
+  width: 260vmax;
+  height: 260vmax;
   z-index: 1;
   background: oklch(0.16 0.04 285);
   color: #fff;
@@ -130,7 +130,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 49vmin;
+  object-position: center 48vmin;
   pointer-events: none;
 }
 
