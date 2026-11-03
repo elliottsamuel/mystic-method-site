@@ -98,7 +98,7 @@ export function removeCurrent(list: string[], index: number): string[] {
 /** Joins picks into a natural list: "joy", "joy and passion", "joy, passion and adventure". */
 export function joinFeelings(feelings: string[]): string {
   if (feelings.length === 0) return "";
-  if (feelings.length === 1) return feelings[0]!;
+  if (feelings.length === 1) return feelings[0] ?? "";
   if (feelings.length === 2) return `${feelings[0]} and ${feelings[1]}`;
   return `${feelings.slice(0, -1).join(", ")} and ${feelings[feelings.length - 1]}`;
 }
@@ -178,59 +178,59 @@ export interface CircleGuide {
 
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
-    headline: "Circle one is all about what you want just for you.",
+    headline: "Circle 1 is all about what you want just for you.",
     feelQuestion: "What do you want to feel or experience more of?",
     reflectionSubject: "A life",
     categories: [
-      { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement"] },
-      { label: "spark", options: ["creativity", "adventure", "intellectual stimulation"] },
-      { label: "the world", options: ["art", "culture", "travel", "exercise"] },
+      { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement", "pleasure", "confidence", "self-love", "peace", "playfulness"] },
+      { label: "spark", options: ["creativity", "adventure", "intellectual stimulation", "curiosity", "inspiration", "freedom", "courage", "learning", "clarity", "purpose"] },
+      { label: "the world", options: ["art", "culture", "travel", "exercise", "nature", "music", "dance", "rest", "vitality", "new experiences"] },
     ],
   },
   ohana: {
-    headline: "Circle two is all about your people.",
+    headline: "Circle 2 is all about your people.",
     feelQuestion: "What do you want to feel or experience more of with them?",
     reflectionSubject: "A circle of people",
     categories: [
-      { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen"] },
-      { label: "ease", options: ["belonging", "laughter", "playfulness", "forgiveness"] },
-      { label: "growth", options: ["honesty", "support", "shared adventure"] },
+      { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen", "intimacy", "affection", "quality time", "mutual respect", "feeling valued"] },
+      { label: "ease", options: ["belonging", "laughter", "playfulness", "forgiveness", "warmth", "safety", "acceptance", "healthy boundaries", "ease"] },
+      { label: "growth", options: ["honesty", "support", "shared adventure", "collaboration", "new friendships", "mentorship", "celebration", "shared rituals", "inspiration"] },
     ],
   },
   collective: {
-    headline: "Circle three is all about your community.",
+    headline: "Circle 3 is all about your community.",
     feelQuestion: "What do you want to feel or experience more of in it?",
     reflectionSubject: "A community",
     categories: [
-      { label: "connection", options: ["belonging", "collaboration", "shared purpose"] },
-      { label: "energy", options: ["momentum", "inspiration", "recognition"] },
-      { label: "offering", options: ["contribution", "generosity", "being of use"] },
+      { label: "connection", options: ["belonging", "collaboration", "shared purpose", "solidarity", "trust", "diverse perspectives", "new connections", "mutual respect"] },
+      { label: "energy", options: ["momentum", "inspiration", "recognition", "creative exchange", "enthusiasm", "possibility", "shared learning", "celebration"] },
+      { label: "offering", options: ["contribution", "generosity", "being of use", "service", "mentorship", "positive change", "leadership", "reciprocity"] },
     ],
   },
   afterglow: {
-    headline: "Circle four is all about the light you leave behind.",
+    headline: "Circle 4 is all about the light you leave behind.",
     feelQuestion: "What do you want to feel or experience more of through your impact?",
     reflectionSubject: "A legacy",
     categories: [
-      { label: "meaning", options: ["purpose", "fulfillment", "peace"] },
-      { label: "reach", options: ["influence", "inspiration", "being remembered"] },
-      { label: "truth", options: ["authenticity", "courage", "freedom"] },
+      { label: "meaning", options: ["purpose", "fulfillment", "peace", "gratitude", "completion", "pride", "significance", "contentment"] },
+      { label: "reach", options: ["influence", "inspiration", "being remembered", "lasting change", "uplifting others", "shared wisdom", "a better world", "connection"] },
+      { label: "truth", options: ["authenticity", "courage", "freedom", "integrity", "generosity", "creative expression", "compassion", "love"] },
     ],
   },
   kumara: {
-    headline: "Circle five is all about everything.",
+    headline: "Circle 5 is all about everything.",
     feelQuestion: "What do you want to feel or experience more of in your connection to it all?",
     reflectionSubject: "A connection to everything",
     categories: [
-      { label: "wonder", options: ["awe", "mystery", "magic"] },
-      { label: "oneness", options: ["stillness", "surrender", "belonging to it all"] },
-      { label: "expansion", options: ["possibility", "transcendence", "limitlessness"] },
+      { label: "wonder", options: ["awe", "mystery", "magic", "beauty", "discovery", "synchronicity", "curiosity", "enchantment"] },
+      { label: "oneness", options: ["stillness", "surrender", "belonging to it all", "connection", "trust", "harmony", "presence", "reverence"] },
+      { label: "expansion", options: ["possibility", "transcendence", "limitlessness", "openness", "intuition", "spaciousness", "hope", "inner freedom"] },
     ],
   },
 };
 
 export const REFLECTION_EXPLAINER =
-  "Read that back. That's not a fantasy—that's a direction. This is your lake: how you want this part of your life to feel.";
+  "Imagine these qualities woven into your everyday life. Stay with how that feels.";
 
 export const RIVER_EXPLAINER =
   "The river is what it looks like in the world—what you're building, the outward things that reflect the inner quality you're cultivating.";

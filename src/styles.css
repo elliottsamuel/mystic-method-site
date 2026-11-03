@@ -66,6 +66,14 @@
 }
 
 :root {
+  --circles-pill-desire: oklch(.9 .075 355);
+  --circles-pill-spark: oklch(.9 .08 165);
+  --circles-pill-world: oklch(.91 .075 240);
+  --circles-selection-ink: oklch(.22 .03 60);
+  --circles-selection-light: oklch(.99 .005 95);
+  --circles-lake-shade: oklch(.18 .035 200 / .5);
+  --circles-lake-shadow: 0 2px 14px oklch(.15 .03 200 / .8);
+  --circles-pill-shadow: 1px 2px 0 oklch(.22 .03 60 / .22);
   --pmf-editorial-paper: oklch(.988 .002 100);
   --pmf-editorial-ink: oklch(.21 .005 100);
   --pmf-editorial-muted: oklch(.46 .007 100);
