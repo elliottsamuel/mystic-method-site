@@ -200,6 +200,10 @@ export interface CircleGuide {
   /** Word the reflection sentence starts with, e.g. "A life". */
   reflectionSubject: string;
   categories: FeelingCategory[];
+  /** Suggested goals offered when a river current slot is tapped. */
+  goalSuggestions: string[];
+  /** Closing line on the completion page, e.g. "Circle 1 is where…". */
+  completionLine: string;
 }
 
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
