@@ -643,11 +643,13 @@ function Keepsake({
   circle,
   journey,
   onSaveJourney,
+  onOpenCurrent,
   onReplay,
 }: {
   circle: CircleDef;
   journey: CircleJourney | undefined;
   onSaveJourney: (journey: CircleJourney) => void;
+  onOpenCurrent: (index: number) => void;
   onReplay: () => void;
 }) {
   const currents = journey?.currents ?? [];
@@ -668,30 +670,198 @@ function Keepsake({
         {circle.num}
       </div>
       <h2 className="circle-detail-name">{circle.name}</h2>
-      <p className="circle-detail-tagline">{circle.tagline}</p>
+      <label className="keepsake-lake-label" htmlFor={`keepsake-lake-${circle.id}`}>
+        The Lake — how you want this to feel
+      </label>
+      <textarea
+        id={`keepsake-lake-${circle.id}`}
+        className="keepsake-lake"
+        value={journey?.lake ?? ""}
+        maxLength={280}
+        rows={2}
+        aria-label="Your lake statement — edit it anytime"
+        onChange={(event) => update({ lake: event.target.value })}
+      />
 
-      {journey?.lake && (
-        <div className="keepsake">
-          <p className="keepsake-line">
-            <span className="keepsake-label">The Lake</span>
-            {journey.lake}
-          </p>
-          <button type="button" className="guide-skip keepsake-replay" onClick={onReplay}>
-            take the journey again
-          </button>
-        </div>
-      )}
-
+      <p className="keepsake-invite">Your currents. Tap one to explore it, build it out, add drops.</p>
       <CurrentsSlots
         circle={circle}
         guide={CIRCLE_GUIDES[circle.id] ?? CIRCLE_GUIDES["self"]!}
         currents={currents}
         onSet={(index, text) => {
           const next = setCurrent(currents, index, text);
-          if (next) update({ currents: next.filter((item) => item.trim().length > 0) });
+          if (next) update({ currents: next.filter((item) => item.text.trim().length > 0) });
         }}
         onRemove={(index) => update({ currents: removeCurrent(currents, index) })}
+        onOpenFilled={onOpenCurrent}
       />
+      <button type="button" className="guide-skip keepsake-replay" onClick={onReplay}>
+        take the journey again
+      </button>
+    </div>
+  );
+}
+
+/** A single current, opened: point A, point B, the river, and drops. */
+function CurrentView({
+  circle,
+  index,
+  current,
+  feelings,
+  lake,
+  onUpdate,
+  onBack,
+}: {
+  circle: CircleDef;
+  index: number;
+  current: Current;
+  feelings: string[];
+  lake: string;
+  onUpdate: (patch: Partial<Current>) => void;
+  onBack: () => void;
+}) {
+  const [blockDraft, setBlockDraft] = useState("");
+  const [dropDraft, setDropDraft] = useState("");
+
+  const addBlock = (event: FormEvent) => {
+    event.preventDefault();
+    const next = addListItem(current.blocks, blockDraft, MAX_BLOCKS);
+    if (next) {
+      onUpdate({ blocks: next });
+      setBlockDraft("");
+    }
+  };
+
+  const addDrop = (event: FormEvent) => {
+    event.preventDefault();
+    const next = addListItem(current.drops, dropDraft, MAX_DROPS);
+    if (next) {
+      onUpdate({ drops: next });
+      setDropDraft("");
+    }
+  };
+
+  return (
+    <div className="circle-detail-inner current-view">
+      <button type="button" className="guide-back current-view-back" onClick={onBack}>
+        Back to {circle.name}
+      </button>
+      <p className="current-view-kicker">Current {index + 1}</p>
+      <input
+        className="current-view-title"
+        value={current.text}
+        maxLength={120}
+        aria-label="Current goal"
+        onChange={(event) => onUpdate({ text: event.target.value })}
+      />
+
+      <section className="current-block current-lake" aria-label="The Lake">
+        <h3 className="current-block-title">The Lake — how it will feel</h3>
+        {feelings.length > 0 && (
+          <div className="feel-pills current-lake-feelings">
+            {feelings.map((feeling) => (
+              <span key={feeling} className="feel-pill feel-tone-1 selected current-lake-pill">
+                {feeling}
+              </span>
+            ))}
+          </div>
+        )}
+        {lake && <p className="current-lake-statement">{lake}</p>}
+      </section>
+
+      <section className="current-block" aria-label="Point A">
+        <h3 className="current-block-title">Point A — where you are right now</h3>
+        <textarea
+          className="current-textarea"
+          value={current.pointA}
+          maxLength={280}
+          rows={2}
+          placeholder="Where are you right now in relation to this goal?"
+          onChange={(event) => onUpdate({ pointA: event.target.value })}
+        />
+      </section>
+
+      <section className="current-block" aria-label="Point B">
+        <h3 className="current-block-title">Point B — the next milestone</h3>
+        <textarea
+          className="current-textarea"
+          value={current.pointB}
+          maxLength={280}
+          rows={2}
+          placeholder="The next major place you want to reach with this."
+          onChange={(event) => onUpdate({ pointB: event.target.value })}
+        />
+      </section>
+
+      <section className="current-block" aria-label="The River">
+        <h3 className="current-block-title">The River — what stands in the way</h3>
+        <p className="current-block-sub">Name the emotions you believe are standing in the way.</p>
+        {current.blocks.length > 0 && (
+          <ul className="current-chips">
+            {current.blocks.map((block, i) => (
+              <li key={`${block}-${i}`} className="current-chip">
+                <span>{block}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${block}`}
+                  onClick={() => onUpdate({ blocks: removeListItem(current.blocks, i) })}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form className="current-add" onSubmit={addBlock}>
+          <input
+            className="priorities-input"
+            type="text"
+            value={blockDraft}
+            maxLength={120}
+            placeholder="Add an emotion…"
+            aria-label="Add an emotion that stands in the way"
+            onChange={(event) => setBlockDraft(event.target.value)}
+          />
+          <Button variant="ghost" className="priorities-add" type="submit" disabled={!blockDraft.trim()}>
+            Add
+          </Button>
+        </form>
+      </section>
+
+      <section className="current-block" aria-label="Drops">
+        <h3 className="current-block-title">Drops — the actions that move you</h3>
+        <p className="current-block-sub">Every drop moves the current forward.</p>
+        {current.drops.length > 0 && (
+          <ul className="current-chips current-drops">
+            {current.drops.map((drop, i) => (
+              <li key={`${drop}-${i}`} className="current-chip">
+                <span>{drop}</span>
+                <button
+                  type="button"
+                  aria-label={`Remove ${drop}`}
+                  onClick={() => onUpdate({ drops: removeListItem(current.drops, i) })}
+                >
+                  ×
+                </button>
+              </li>
+            ))}
+          </ul>
+        )}
+        <form className="current-add" onSubmit={addDrop}>
+          <input
+            className="priorities-input"
+            type="text"
+            value={dropDraft}
+            maxLength={120}
+            placeholder="Add an action…"
+            aria-label="Add a drop — an action toward this goal"
+            onChange={(event) => setDropDraft(event.target.value)}
+          />
+          <Button variant="ghost" className="priorities-add" type="submit" disabled={!dropDraft.trim()}>
+            Add
+          </Button>
+        </form>
+      </section>
     </div>
   );
 }
