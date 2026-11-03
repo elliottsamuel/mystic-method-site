@@ -522,7 +522,7 @@ function CircleDetail({
           onRemove={onRemove}
           onReplay={() => {
             track("app_journey_replayed", { circle: circle.id });
-            setStepIndex(firstJourney ? 0 : 1);
+            setStepIndex(includeSystem ? 0 : 1);
             setMode("guide");
           }}
         />
