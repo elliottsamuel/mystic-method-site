@@ -1,4 +1,5 @@
 export const MAX_CURRENTS = 5;
+export const MAX_FEELINGS = 5;
 
 export interface CircleDef {
   id: string;
@@ -51,9 +52,11 @@ export const CIRCLES: CircleDef[] = [
   },
 ];
 
-/* ---------- the journey: lake + currents ---------- */
+/* ---------- the journey: feelings + currents ---------- */
 
 export interface CircleJourney {
+  /** The feelings chosen in the guide. */
+  feelings: string[];
   /** The lake: how you want this area of your life to feel. */
   lake: string;
   /** The river: up to five currents—goals that flow through your life. */
@@ -63,13 +66,23 @@ export interface CircleJourney {
 
 export type JourneyMap = Record<string, CircleJourney>;
 
-export const JOURNEYS_STORAGE_KEY = "mystic-circles-journeys-v2";
+export const JOURNEYS_STORAGE_KEY = "mystic-circles-journeys-v3";
 
 const MAX_LAKE_LENGTH = 280;
 const MAX_CURRENT_LENGTH = 120;
+const MAX_FEELING_LENGTH = 60;
 
 const cleanText = (value: unknown, max: number): string =>
   typeof value === "string" ? value.trim().slice(0, max) : "";
+
+/** Returns a new list with the feeling toggled, or null when it cannot be added. */
+export function toggleFeeling(list: string[], feeling: string): string[] | null {
+  const value = feeling.trim().slice(0, MAX_FEELING_LENGTH);
+  if (!value) return null;
+  if (list.includes(value)) return list.filter((item) => item !== value);
+  if (list.length >= MAX_FEELINGS) return null;
+  return [...list, value];
+}
 
 /** Returns a new list with the current added, or null when it cannot be added. */
 export function addCurrent(list: string[], text: string): string[] | null {
@@ -80,6 +93,22 @@ export function addCurrent(list: string[], text: string): string[] | null {
 
 export function removeCurrent(list: string[], index: number): string[] {
   return list.filter((_, i) => i !== index);
+}
+
+/** Joins picks into a natural list: "joy", "joy and passion", "joy, passion and adventure". */
+export function joinFeelings(feelings: string[]): string {
+  if (feelings.length === 0) return "";
+  if (feelings.length === 1) return feelings[0]!;
+  if (feelings.length === 2) return `${feelings[0]} and ${feelings[1]}`;
+  return `${feelings.slice(0, -1).join(", ")} and ${feelings[feelings.length - 1]}`;
+}
+
+/** The reflection sentence that becomes the circle's lake statement. */
+export function buildReflection(circleId: string, feelings: string[]): string {
+  const list = joinFeelings(feelings);
+  if (!list) return "";
+  const subject = CIRCLE_GUIDES[circleId]?.reflectionSubject ?? "A life";
+  return `${subject} that holds ${list}.`;
 }
 
 export function parseJourneys(raw: string | null): JourneyMap {
@@ -93,6 +122,13 @@ export function parseJourneys(raw: string | null): JourneyMap {
       if (!value || typeof value !== "object" || Array.isArray(value)) continue;
       const record = value as Record<string, unknown>;
       const lake = cleanText(record["lake"], MAX_LAKE_LENGTH);
+      const rawFeelings = record["feelings"];
+      const feelings = Array.isArray(rawFeelings)
+        ? rawFeelings
+            .map((item) => cleanText(item, MAX_FEELING_LENGTH))
+            .filter((item) => item.length > 0)
+            .slice(0, MAX_FEELINGS)
+        : [];
       const rawCurrents = record["currents"];
       const currents = Array.isArray(rawCurrents)
         ? rawCurrents
@@ -100,8 +136,9 @@ export function parseJourneys(raw: string | null): JourneyMap {
             .filter((item) => item.length > 0)
             .slice(0, MAX_CURRENTS)
         : [];
-      if (!lake && currents.length === 0) continue;
+      if (!lake && feelings.length === 0 && currents.length === 0) continue;
       map[key] = {
+        feelings,
         lake,
         currents,
         completedAt: typeof record["completedAt"] === "string" ? (record["completedAt"] as string) : "",
@@ -126,36 +163,74 @@ export function nextOpenCircle(journeys: JourneyMap, currentId: string): CircleD
 
 /* ---------- guide content ---------- */
 
+export interface FeelingCategory {
+  label: string;
+  options: string[];
+}
+
 export interface CircleGuide {
   headline: string;
-  lakeQuestion: string;
+  feelQuestion: string;
+  /** Word the reflection sentence starts with, e.g. "A life". */
+  reflectionSubject: string;
+  categories: FeelingCategory[];
 }
 
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
     headline: "Circle one is all about what you want just for you.",
-    lakeQuestion: "What do you want to experience within yourself?",
+    feelQuestion: "What do you want to feel or experience more of?",
+    reflectionSubject: "A life",
+    categories: [
+      { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement"] },
+      { label: "spark", options: ["creativity", "adventure", "intellectual stimulation"] },
+      { label: "the world", options: ["art", "culture", "travel", "exercise"] },
+    ],
   },
   ohana: {
     headline: "Circle two is all about your people.",
-    lakeQuestion: "What do you want to experience in your relationships, your community, and your professional interactions?",
+    feelQuestion: "What do you want to feel or experience more of with them?",
+    reflectionSubject: "A circle of people",
+    categories: [
+      { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen"] },
+      { label: "ease", options: ["belonging", "laughter", "playfulness", "forgiveness"] },
+      { label: "growth", options: ["honesty", "support", "shared adventure"] },
+    ],
   },
   collective: {
     headline: "Circle three is all about your community.",
-    lakeQuestion: "What do you want to experience in the communities you belong to?",
+    feelQuestion: "What do you want to feel or experience more of in it?",
+    reflectionSubject: "A community",
+    categories: [
+      { label: "connection", options: ["belonging", "collaboration", "shared purpose"] },
+      { label: "energy", options: ["momentum", "inspiration", "recognition"] },
+      { label: "offering", options: ["contribution", "generosity", "being of use"] },
+    ],
   },
   afterglow: {
     headline: "Circle four is all about the light you leave behind.",
-    lakeQuestion: "What do you want to experience through the impact you make?",
+    feelQuestion: "What do you want to feel or experience more of through your impact?",
+    reflectionSubject: "A legacy",
+    categories: [
+      { label: "meaning", options: ["purpose", "fulfillment", "peace"] },
+      { label: "reach", options: ["influence", "inspiration", "being remembered"] },
+      { label: "truth", options: ["authenticity", "courage", "freedom"] },
+    ],
   },
   kumara: {
     headline: "Circle five is all about everything.",
-    lakeQuestion: "What do you want to experience in your connection to it all?",
+    feelQuestion: "What do you want to feel or experience more of in your connection to it all?",
+    reflectionSubject: "A connection to everything",
+    categories: [
+      { label: "wonder", options: ["awe", "mystery", "magic"] },
+      { label: "oneness", options: ["stillness", "surrender", "belonging to it all"] },
+      { label: "expansion", options: ["possibility", "transcendence", "limitlessness"] },
+    ],
   },
 };
 
-export const LAKE_EXPLAINER =
-  "The lake is how you want this area of your life to feel. Everything starts here—name the feeling, and the rest flows from it.";
+export const REFLECTION_EXPLAINER =
+  "Read that back. That's not a fantasy—that's a direction. This is your lake: how you want this part of your life to feel.";
 
 export const RIVER_EXPLAINER =
   "The river is what it looks like in the world—what you're building, the outward things that reflect the inner quality you're cultivating.";
