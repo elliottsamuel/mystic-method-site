@@ -184,14 +184,33 @@ describe("parseJourneys", () => {
     expect(map["self"]).toEqual({
       feelings: ["joy"],
       lake: "I feel calm",
-      currents: ["slow mornings"],
+      currents: [emptyCurrent("slow mornings")],
       completedAt: "2026-11-03",
     });
     expect(map["unknown"]).toBeUndefined();
     expect(map["ohana"]).toBeUndefined();
     expect(map["collective"]?.lake).toHaveLength(280);
     expect(map["collective"]?.feelings).toEqual(["a", "b", "c", "d", "e"]);
-    expect(map["collective"]?.currents).toEqual(["a", "b", "c", "d", "e"]);
+    expect(map["collective"]?.currents.map((item) => item.text)).toEqual(["a", "b", "c", "d", "e"]);
+  });
+
+  it("preserves current detail fields and migrates legacy string currents", () => {
+    const raw = JSON.stringify({
+      self: {
+        feelings: ["joy"],
+        lake: "calm",
+        currents: [
+          "legacy goal",
+          { text: " get fit ", pointA: " couch ", pointB: " 5k ", blocks: ["fear", "", 9], drops: ["walk"], extra: "ignored" },
+        ],
+        completedAt: "2026-11-03",
+      },
+    });
+    const map = parseJourneys(raw);
+    expect(map["self"]?.currents).toEqual([
+      emptyCurrent("legacy goal"),
+      { text: "get fit", pointA: "couch", pointB: "5k", blocks: ["fear"], drops: ["walk"] },
+    ]);
   });
 
   it("keeps a journey that has feelings but no lake yet", () => {
@@ -204,14 +223,14 @@ describe("parseJourneys", () => {
 describe("isJourneyComplete", () => {
   it("requires a lake and a completion stamp", () => {
     expect(isJourneyComplete(undefined)).toBe(false);
-    expect(isJourneyComplete({ feelings: [], lake: "", currents: ["a"], completedAt: "2026-11-03" })).toBe(false);
+    expect(isJourneyComplete({ feelings: [], lake: "", currents: [emptyCurrent("a")], completedAt: "2026-11-03" })).toBe(false);
     expect(isJourneyComplete({ feelings: ["joy"], lake: "calm", currents: [], completedAt: "" })).toBe(false);
     expect(isJourneyComplete({ feelings: ["joy"], lake: "calm", currents: [], completedAt: "2026-11-03" })).toBe(true);
   });
 });
 
 describe("nextOpenCircle", () => {
-  const complete = { feelings: ["joy"], lake: "calm", currents: ["a"], completedAt: "2026-11-03" };
+  const complete = { feelings: ["joy"], lake: "calm", currents: [emptyCurrent("a")], completedAt: "2026-11-03" };
 
   it("points to the next incomplete circle after the current one", () => {
     expect(nextOpenCircle({ self: complete }, "self")?.id).toBe("ohana");
@@ -258,15 +277,33 @@ describe("CIRCLE_GUIDES", () => {
 });
 
 describe("journey copy", () => {
-  it("asks how it would feel to have the reflection today", () => {
-    expect(REFLECTION_EXPLAINER).toBe("Imagine these qualities woven into your everyday life. How would it feel to have this today?");
-  });
-
   it("defines the river as what stands in the way", () => {
     expect(RIVER_EXPLAINER).toBe("The River is what you believe stands in the way.");
   });
 
   it("describes five currents moving through the river", () => {
     expect(CURRENTS_EXPLAINER).toContain("5 currents");
+  });
+});
+
+describe("buildReflectPrompt", () => {
+  it("weaves the chosen feelings into a circle-specific prompt", () => {
+    expect(buildReflectPrompt("self", ["joy", "passion"])).toBe(
+      "Imagine your everyday life holding more joy and passion. How would it feel to have this today?",
+    );
+    expect(buildReflectPrompt("ohana", ["love"])).toBe(
+      "Imagine your closest relationships holding more love. How would that feel?",
+    );
+    expect(buildReflectPrompt("collective", ["trust"])).toBe("How will you feel when the world has more trust?");
+    expect(buildReflectPrompt("afterglow", ["peace"])).toBe(
+      "Imagine a world after you're gone that holds more peace. How does that feel?",
+    );
+    expect(buildReflectPrompt("kumara", ["awe"])).toBe(
+      "If your relationship to the universe included more awe, how would that feel?",
+    );
+  });
+
+  it("falls back to a simple question with no picks", () => {
+    expect(buildReflectPrompt("self", [])).toBe("How would it feel to have this today?");
   });
 });
