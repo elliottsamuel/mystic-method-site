@@ -19,15 +19,38 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "You’re Working Too Hard | The Mystic Method Free Call" },
+    { title: "Are You Working Too Hard | The Mystic Method Free Call" },
     { name: "description", content: `Doing meaningful work but not seeing the results you want? Learn The Mystic Method: clarify your direction, see a path and find creative ways through barriers. Free call ${NEXT_CALL_LABEL}.` },
-    { property: "og:title", content: "You’re Working Too Hard—The Mystic Method" },
+    { property: "og:title", content: "Are You Working Too Hard—The Mystic Method" },
     { property: "og:description", content: `The next level isn’t about working harder. Bring a challenge and explore a new, inspired way forward with Mystic. Free live call ${NEXT_CALL_LABEL}.` },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: LivePage,
 });
+
+type SignupBlockProps = {
+  idPrefix: string;
+  email: string;
+  status: "idle" | "saving" | "ready";
+  error: string;
+  onEmail: (value: string) => void;
+  onSubmit: (event: FormEvent) => void;
+};
+
+function SignupBlock({ idPrefix, email, status, error, onEmail, onSubmit }: SignupBlockProps) {
+  return <>
+    <div className="live-call"><strong>{NEXT_CALL_LABEL}</strong><span>Learn The Mystic Method for free</span></div>
+    <form className="live-form" onSubmit={onSubmit} noValidate>
+      <label htmlFor={`${idPrefix}-email`}>Your email address</label>
+      <input id={`${idPrefix}-email`} name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={event => onEmail(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${idPrefix}-error` : `${idPrefix}-promise`} disabled={status === "saving"} required />
+      {error && <p className="live-error" id={`${idPrefix}-error`} role="alert">{error}</p>}
+      <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Join the free call <ArrowRight size={18} /></>}</Button>
+    </form>
+    <p className="live-promise" id={`${idPrefix}-promise`}>I’ll send you the call details. And a free {MEDITATION_MINUTES}-minute guided relaxation meditation is yours to listen to right now.</p>
+    <p className="live-consent">You’ll also receive updates from Mystic. Unsubscribe anytime.</p>
+  </>;
+}
 
 function LivePage() {
   const [email, setEmail] = useState("");
@@ -69,7 +92,6 @@ function LivePage() {
     } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); }
   };
 
-  const returnToSignup = () => { document.getElementById("live-email")?.scrollIntoView({ behavior: "auto", block: "center" }); };
 
   return <main className="live-page live-showcase">
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
