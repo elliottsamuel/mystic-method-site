@@ -95,36 +95,34 @@ function CirclesApp() {
       </header>
 
       <div className="circles-stack">
+        {CIRCLES.map((circle) => (
+          <button
+            key={circle.id}
+            type="button"
+            ref={(el) => {
+              triggerRefs.current[circle.id] = el;
+            }}
+            className={`circle circle-${circle.num}`}
+            aria-label={`Circle ${circle.num}: ${circle.name}. Open to learn more and add your priorities.`}
+            onClick={(event) => openCircle(circle, event)}
+          >
+            {circle.id === "kumara" && (
+              <img src={universe} alt="" width={1536} height={1024} loading="lazy" />
+            )}
+          </button>
+        ))}
         {CIRCLES.map((circle) => {
           const count = priorities[circle.id]?.length ?? 0;
           return (
-            <button
-              key={circle.id}
-              type="button"
-              ref={(el) => {
-                triggerRefs.current[circle.id] = el;
-              }}
-              className={`circle circle-${circle.num}`}
-              aria-label={`Circle ${circle.num}: ${circle.name}. Open to learn more and add your priorities.`}
-              onClick={(event) => openCircle(circle, event)}
-            >
-              {circle.id === "kumara" && (
-                <img src={universe} alt="" width={1536} height={1024} loading="lazy" />
-              )}
-              <span className="circle-label">
-                <span className="circle-num" aria-hidden="true">
-                  {circle.num}
-                </span>
-                <span className="circle-word" aria-hidden="true">
-                  {circle.name}
-                </span>
-              </span>
+            <span key={circle.id} className={`stack-label stack-label-${circle.num}`} aria-hidden="true">
+              <span className="circle-num">{circle.num}</span>
+              <span className="circle-word">{circle.name}</span>
               {count > 0 && (
-                <span className="circle-count" aria-hidden="true">
+                <span className="circle-count">
                   {count}/{MAX_PRIORITIES}
                 </span>
               )}
-            </button>
+            </span>
           );
         })}
       </div>
