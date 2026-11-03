@@ -296,7 +296,7 @@ function CircleDetail({
   const closeRef = useRef<HTMLButtonElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
 
-  const step = steps[stepIndex];
+  const step: StepId = steps[stepIndex] ?? "intro";
   const draft = step === "vision" ? vision : step === "river" ? river : step === "lake" ? lake : "";
   const setDraft = step === "vision" ? setVision : step === "river" ? setRiver : setLake;
 
