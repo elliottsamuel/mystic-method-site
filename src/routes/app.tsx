@@ -279,7 +279,7 @@ function CircleDetail({
     const next: CircleJourney = {
       feelings,
       lake: lake.trim(),
-      currents,
+      currents: currents.filter((item) => item && item.trim().length > 0),
       completedAt: complete ? new Date().toISOString() : (journey?.completedAt ?? ""),
     };
     if (next.lake || next.feelings.length > 0 || next.currents.length > 0 || complete) onSaveJourney(next);

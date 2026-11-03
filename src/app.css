@@ -990,11 +990,189 @@
   user-select: none;
 }
 
-.guide-scene-river {
-  width: min(100%, 30rem);
-  max-width: 100%;
-  height: auto;
+.guide-river-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+  filter: brightness(0.6) saturate(1.05);
+}
+
+.river-active .guide-title,
+.river-active .river-copy,
+.river-active .river-currents-note,
+.river-active .lake-eyebrow,
+.river-active .guide-back,
+.river-active .guide-skip {
+  color: var(--circles-selection-light);
+  text-shadow: var(--circles-lake-shadow);
+}
+
+.river-active .guide-nav { text-shadow: none; }
+.river-active .guide-mark { background: var(--circles-selection-light); opacity: .4; }
+.river-active .guide-mark.current, .river-active .guide-mark.done { opacity: 1; background: var(--circles-yellow); }
+
+.river-currents-note {
   margin: 0;
+  font: 600 .82rem/1.4 var(--font-sans);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  opacity: 0.9;
+}
+
+.feel-emphasis {
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: 1.3em;
+  color: var(--circles-pink);
+}
+
+.lake-feelings { width: min(100%, 26rem); }
+
+.guide-done-reflection {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 3.2vmin, 1.35rem);
+  line-height: 1.45;
+  max-width: 26rem;
+  transform: rotate(-0.6deg);
+}
+
+/* ---------- river currents: slots + suggestion sheet ---------- */
+
+.currents { width: min(100%, 26rem); }
+
+.currents-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.current-slot {
+  display: flex;
+  align-items: baseline;
+  gap: 0.7rem;
+  width: 100%;
+  text-align: left;
+  background: var(--circles-paper);
+  color: var(--circles-ink);
+  border: 2px dashed oklch(0.35 0.05 60 / 0.55);
+  border-radius: 0.6rem;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+  box-shadow: 3px 3px 0 oklch(0.24 0.03 60 / 0.25);
+  transition: translate 140ms ease, box-shadow 140ms ease;
+}
+
+.currents-list li:nth-child(odd) .current-slot { transform: rotate(-0.4deg); }
+.currents-list li:nth-child(even) .current-slot { transform: rotate(0.4deg); }
+
+.current-slot:hover { translate: 1px 1px; box-shadow: 2px 2px 0 oklch(0.24 0.03 60 / 0.25); }
+.current-slot:focus-visible { outline: 2px solid var(--circles-pink); outline-offset: 2px; }
+
+.current-slot.filled {
+  border-style: solid;
+  border-color: var(--circles-ink);
+}
+
+.current-slot-label {
+  font: 700 0.68rem/1 var(--font-condensed);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--circles-pink);
+  white-space: nowrap;
+}
+
+.current-slot-value {
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.current-slot:not(.filled) .current-slot-value {
+  opacity: 0.55;
+  font-style: italic;
+}
+
+.current-sheet {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: oklch(0.15 0.03 60 / 0.45);
+  animation: lake-copy-in 200ms ease both;
+}
+
+.current-sheet-card {
+  position: relative;
+  width: min(100%, 30rem);
+  max-height: 82dvh;
+  overflow-y: auto;
+  background: var(--circles-paper);
+  color: var(--circles-ink);
+  border: 2px solid var(--circles-ink);
+  border-bottom: 0;
+  border-radius: 1rem 1rem 0 0;
+  box-shadow: 0 -8px 0 oklch(0.24 0.03 60 / 0.3);
+  padding: 1.3rem 1.2rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.current-sheet-close {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.6rem;
+  appearance: none;
+  border: none;
+  background: none;
+  font: 700 1.6rem/1 var(--font-sans);
+  color: inherit;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.current-sheet-close:hover,
+.current-sheet-close:focus-visible { opacity: 1; outline: none; }
+
+.current-sheet-title {
+  margin: 0;
+  font: 800 1.5rem/1.1 var(--font-condensed);
+}
+
+.current-sheet-sub {
+  margin: 0;
+  font: 400 0.95rem/1.4 var(--font-sans);
+  opacity: 0.75;
+}
+
+.current-suggestions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.current-sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.current-sheet-actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 }
 
 .guide-step { width: 100%; min-width: 0; }
