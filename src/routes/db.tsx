@@ -89,7 +89,7 @@ function DeltaBridgingPage() {
     optOutIfOwner(parsed.data);
     setStatus("saving"); setError("");
     try {
-      const { error: saveError } = await supabase.from("waitlist_signups").insert({ email: parsed.data.toLowerCase(), interest: "delta-bridging" });
+      const { error: saveError } = await supabase.from("delta_bridging_signups").insert({ email: parsed.data.toLowerCase(), first_name: name.trim() || null });
       if (saveError && saveError.code !== "23505") throw saveError;
       track("signup_completed", { source: "db", named: Boolean(name.trim()), returning: saveError?.code === "23505" });
       setStatus("done");

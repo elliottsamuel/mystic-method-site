@@ -9,7 +9,7 @@ export const sendDeltaWelcome = createServerFn({ method: "POST" })
     const email = data.email.toLowerCase();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     // Only send to addresses that actually signed up for Delta Bridging.
-    const { data: signup, error } = await supabaseAdmin.from("waitlist_signups").select("id").eq("email", email).eq("interest", "delta-bridging").limit(1).maybeSingle();
+    const { data: signup, error } = await supabaseAdmin.from("delta_bridging_signups").select("id").eq("email", email).limit(1).maybeSingle();
     if (error || !signup) return { sent: false };
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
