@@ -47,7 +47,7 @@
 .circles-hero-circle {
   position: absolute;
   left: 50%;
-  top: calc(-72 * var(--u));
+  top: calc(-80 * var(--u));
   width: calc(112 * var(--u));
   height: calc(112 * var(--u));
   translate: -50% 0;
