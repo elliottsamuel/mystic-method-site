@@ -66,6 +66,60 @@ export type PriorityMap = Record<string, string[]>;
 
 export const PRIORITIES_STORAGE_KEY = "mystic-circles-priorities-v1";
 
+/* ---------- guided journey ---------- */
+
+export interface CircleJourney {
+  vision: string;
+  river: string;
+  lake: string;
+  completedAt: string;
+}
+
+export type JourneyMap = Record<string, CircleJourney>;
+
+export const JOURNEYS_STORAGE_KEY = "mystic-circles-journeys-v1";
+
+const cleanField = (value: unknown): string =>
+  typeof value === "string" ? value.trim().slice(0, 280) : "";
+
+export function parseJourneys(raw: string | null): JourneyMap {
+  if (!raw) return {};
+  try {
+    const parsed: unknown = JSON.parse(raw);
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return {};
+    const map: JourneyMap = {};
+    for (const [key, value] of Object.entries(parsed)) {
+      if (!CIRCLES.some((circle) => circle.id === key)) continue;
+      if (!value || typeof value !== "object" || Array.isArray(value)) continue;
+      const record = value as Record<string, unknown>;
+      const vision = cleanField(record.vision);
+      const river = cleanField(record.river);
+      const lake = cleanField(record.lake);
+      if (!vision && !river && !lake) continue;
+      map[key] = {
+        vision,
+        river,
+        lake,
+        completedAt: typeof record.completedAt === "string" ? record.completedAt : "",
+      };
+    }
+    return map;
+  } catch {
+    return {};
+  }
+}
+
+export function isJourneyComplete(journey: CircleJourney | undefined): boolean {
+  return Boolean(journey && journey.vision && journey.river && journey.lake && journey.completedAt);
+}
+
+/** The next circle whose journey is not yet complete, starting after `currentId`. */
+export function nextOpenCircle(journeys: JourneyMap, currentId: string): CircleDef | null {
+  const start = CIRCLES.findIndex((circle) => circle.id === currentId);
+  const ordered = [...CIRCLES.slice(start + 1), ...CIRCLES.slice(0, start + 1)];
+  return ordered.find((circle) => circle.id !== currentId && !isJourneyComplete(journeys[circle.id])) ?? null;
+}
+
 export function parsePriorities(raw: string | null): PriorityMap {
   if (!raw) return {};
   try {
