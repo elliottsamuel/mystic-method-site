@@ -45,20 +45,22 @@ interface OpenCircle {
 function CirclesApp() {
   const [open, setOpen] = useState<OpenCircle | null>(null);
   const [expanded, setExpanded] = useState(false);
-  const [priorities, setPriorities] = useState<PriorityMap>(() =>
-    parsePriorities(typeof window === "undefined" ? null : window.localStorage.getItem(PRIORITIES_STORAGE_KEY)),
-  );
+  const [priorities, setPriorities] = useState<PriorityMap>({});
+  const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
 
   useEffect(() => {
     track("app_viewed", {}, true);
+    setPriorities(parsePriorities(window.localStorage.getItem(PRIORITIES_STORAGE_KEY)));
+    hydrated.current = true;
     return () => {
       if (closeTimer.current) clearTimeout(closeTimer.current);
     };
   }, []);
 
   useEffect(() => {
+    if (!hydrated.current) return;
     try {
       window.localStorage.setItem(PRIORITIES_STORAGE_KEY, JSON.stringify(priorities));
     } catch {
