@@ -7,7 +7,11 @@ import { supabase } from "@/integrations/supabase/client";
 import { optOutIfOwner, track } from "@/lib/track";
 import hero from "@/assets/db/delta-hero.jpg";
 import bridge from "@/assets/db/light-bridge.jpg";
+import deltaLogo from "@/assets/db/delta-bridging-logo.png";
+import deltaShare from "@/assets/db/delta-bridging-share.jpg.asset.json";
 import "@/db.css";
+
+const deltaShareUrl = `https://mysticmethod.com${deltaShare.url}`;
 
 export const Route = createFileRoute("/db")({
   head: () => ({
@@ -17,13 +21,22 @@ export const Route = createFileRoute("/db")({
       { property: "og:title", content: "Delta Bridging—Cross the bridge" },
       { property: "og:description", content: "What if the gap between where you are and where you want to be could be easier to navigate than you ever imagined? Join the free call." },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: deltaShareUrl },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      { property: "og:image:alt", content: "Delta Bridging in golden neon lettering woven into an illuminated bridge" },
+      { property: "og:url", content: "https://mysticmethod.com/db" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:image", content: deltaShareUrl },
     ],
     links: [
+      { rel: "canonical", href: "https://mysticmethod.com/db" },
+      { rel: "icon", type: "image/png", href: "/delta-favicon.png" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Figtree:wght@400;500;600&display=swap" },
       { rel: "preload", as: "image", href: hero },
+      { rel: "preload", as: "image", href: deltaLogo },
     ],
   }),
   component: DeltaBridgingPage,
@@ -115,8 +128,10 @@ function DeltaBridgingPage() {
       <section className="db-hero">
         <img className="db-hero-art" src={hero} alt="" width={1088} height={1920} fetchPriority="high" />
         <div className="db-hero-veil" aria-hidden="true" />
+        <div className="db-logo-span">
+          <img className="db-logo" src={deltaLogo} alt="Delta Bridging" width={1600} height={800} fetchPriority="high" />
+        </div>
         <div className="db-hero-copy">
-          <p className="db-wordmark">Delta Bridging</p>
           <h1>The biggest pain most of us experience in life is the gap between where we are and where we want to be.</h1>
           <p className="db-sub">What if that gap could be easier to navigate than you ever imagined?</p>
           <button type="button" className="db-cta" onClick={scrollToCall}>Join the free call</button>
