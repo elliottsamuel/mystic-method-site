@@ -81,7 +81,7 @@
 }
 
 .circle-1 {
-  top: calc(6 * var(--u));
+  top: calc(20 * var(--u));
   width: calc(30 * var(--u));
   height: calc(30 * var(--u));
   z-index: 5;
@@ -90,7 +90,7 @@
 }
 
 .circle-2 {
-  top: calc(-7 * var(--u));
+  top: calc(30 * var(--u));
   width: calc(52 * var(--u));
   height: calc(52 * var(--u));
   z-index: 4;
@@ -99,7 +99,7 @@
 }
 
 .circle-3 {
-  top: calc(-24 * var(--u));
+  top: calc(40 * var(--u));
   width: calc(78 * var(--u));
   height: calc(78 * var(--u));
   z-index: 3;
@@ -108,7 +108,7 @@
 }
 
 .circle-4 {
-  top: calc(-37 * var(--u));
+  top: calc(50 * var(--u));
   width: calc(100 * var(--u));
   height: calc(100 * var(--u));
   z-index: 2;
@@ -117,7 +117,7 @@
 }
 
 .circle-5 {
-  top: calc(63 * var(--u));
+  top: calc(60 * var(--u));
   width: 260vmax;
   height: 260vmax;
   z-index: 1;
@@ -132,7 +132,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center calc(63 * var(--u));
+  object-position: center center;
   pointer-events: none;
 }
 
@@ -147,11 +147,11 @@
   pointer-events: none;
 }
 
-.stack-label-1 { top: calc(31 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-5deg); }
-.stack-label-2 { top: calc(40 * var(--u)); color: #fff; transform: translateX(-46%) rotate(3.5deg); }
-.stack-label-3 { top: calc(49 * var(--u)); color: var(--circles-ink); transform: translateX(-54%) rotate(-3deg); }
-.stack-label-4 { top: calc(58 * var(--u)); color: #fff; transform: translateX(-47%) rotate(4.5deg); }
-.stack-label-5 { top: calc(70 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-2.5deg); }
+.stack-label-1 { top: calc(36 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-5deg); }
+.stack-label-2 { top: calc(63 * var(--u)); color: #fff; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-3 { top: calc(97 * var(--u)); color: var(--circles-ink); transform: translateX(-54%) rotate(-3deg); }
+.stack-label-4 { top: calc(131 * var(--u)); color: #fff; transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-5 { top: calc(160 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
   font-family: var(--font-condensed);
