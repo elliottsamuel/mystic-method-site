@@ -11,6 +11,11 @@ import {
   type PriorityMap,
 } from "@/lib/circles";
 import { track } from "@/lib/track";
+import heroCircle from "@/assets/app/hero-circle.png";
+import circleSelf from "@/assets/app/circle-self.png";
+import circleOhana from "@/assets/app/circle-ohana.png";
+import circleCollective from "@/assets/app/circle-collective.png";
+import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
 import "@/app.css";
 
@@ -35,6 +40,13 @@ export const Route = createFileRoute("/app")({
   }),
   component: CirclesApp,
 });
+
+const CIRCLE_ART: Record<string, string> = {
+  self: circleSelf,
+  ohana: circleOhana,
+  collective: circleCollective,
+  afterglow: circleAfterglow,
+};
 
 interface OpenCircle {
   def: CircleDef;
@@ -90,8 +102,12 @@ function CirclesApp() {
   return (
     <main className="circles-app">
       <header className="circles-hero">
-        <h1 className="circles-title">The Mystic Method</h1>
-        <p className="circles-sub">the five circles</p>
+        <img className="circles-hero-circle" src={heroCircle} alt="" width={1024} height={1024} />
+        <h1 className="circles-title">
+          <span>The</span>
+          <span>Mystic</span>
+          <span>Method</span>
+        </h1>
       </header>
 
       <div className="circles-stack">
@@ -106,8 +122,10 @@ function CirclesApp() {
             aria-label={`Circle ${circle.num}: ${circle.name}. Open to learn more and add your priorities.`}
             onClick={(event) => openCircle(circle, event)}
           >
-            {circle.id === "kumara" && (
+            {circle.id === "kumara" ? (
               <img src={universe} alt="" width={1536} height={1024} loading="lazy" />
+            ) : (
+              <img src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} loading="lazy" />
             )}
           </button>
         ))}
@@ -125,6 +143,7 @@ function CirclesApp() {
             </span>
           );
         })}
+        <p className="circles-sub">the five circles</p>
       </div>
 
       {open && (
@@ -202,10 +221,15 @@ function CircleDetail({
       className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}`}
       style={{ "--x": `${x}px`, "--y": `${y}px` } as React.CSSProperties}
     >
-      {isKumara && (
+      {isKumara ? (
         <div className="kumara-sky" aria-hidden="true">
           <img src={universe} alt="" width={1536} height={1024} />
           <div className="kumara-stars" />
+        </div>
+      ) : (
+        <div className="detail-craft" aria-hidden="true">
+          <img className="detail-disc detail-disc-a" src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
+          <img className="detail-disc detail-disc-b" src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
         </div>
       )}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
