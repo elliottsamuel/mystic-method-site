@@ -1,20 +1,26 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import {
-  addCurrent,
   buildReflection,
   CIRCLE_GUIDES,
   CIRCLES,
+  CURRENTS_EXPLAINER,
   isJourneyComplete,
+  joinFeelings,
   JOURNEYS_STORAGE_KEY,
+  LAKE_FEELINGS,
   MAX_CURRENTS,
   MAX_FEELINGS,
+  MAX_LAKE_FEELINGS,
   nextOpenCircle,
   parseJourneys,
   REFLECTION_EXPLAINER,
   removeCurrent,
+  RIVER_EXPLAINER,
+  setCurrent,
   toggleFeeling,
   type CircleDef,
+  type CircleGuide,
   type CircleJourney,
   type JourneyMap,
 } from "@/lib/circles";
@@ -125,6 +131,25 @@ function CirclesApp() {
       setOpen(null);
       if (def) triggerRefs.current[def.id]?.focus({ preventScroll: true });
     }, 950);
+  };
+
+  /** Seamless handoff: the current layer recedes, then the next circle expands in. */
+  const advanceToCircle = (def: CircleDef) => {
+    if (closeTimer.current) {
+      clearTimeout(closeTimer.current);
+      closeTimer.current = null;
+    }
+    track("app_circle_advanced", { circle: def.id });
+    setExpanded(false);
+    closeTimer.current = setTimeout(() => {
+      closeTimer.current = null;
+      const bounds = triggerRefs.current[def.id]?.getBoundingClientRect();
+      const scale = bounds
+        ? Math.max(1.15, (Math.hypot(window.innerWidth, window.innerHeight) * 1.35) / bounds.width)
+        : 8;
+      setOpen({ def, scale });
+      requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
+    }, 500);
   };
 
   return (
