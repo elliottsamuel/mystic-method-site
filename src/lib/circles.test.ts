@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import {
   addPriority,
+  buildVisionSuggestions,
+  CIRCLE_GUIDES,
   CIRCLES,
   isJourneyComplete,
   MAX_PRIORITIES,
@@ -8,6 +10,7 @@ import {
   parseJourneys,
   parsePriorities,
   removePriority,
+  togglePick,
 } from "./circles";
 
 describe("addPriority", () => {
