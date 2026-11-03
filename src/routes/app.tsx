@@ -1,3 +1,5 @@
+import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
+import { Pause, Play } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
@@ -287,9 +289,9 @@ function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => vo
   );
 }
 
-type StepId = "feel" | "lake" | "reflect" | "river" | "done";
+type StepId = "feel" | "lake" | "reflect" | "meditate" | "river" | "done";
 
-const STEPS: StepId[] = ["feel", "lake", "reflect", "river", "done"];
+const STEPS: StepId[] = ["feel", "lake", "reflect", "meditate", "river", "done"];
 
 function CircleDetail({
   circle,
@@ -330,7 +332,7 @@ function CircleDetail({
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
   const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : true;
-  const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect");
+  const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect" || step === "meditate");
   const riverVisible = mode === "guide" && step === "river";
 
   useEffect(() => {
@@ -494,6 +496,17 @@ function CircleDetail({
                 <p className="feel-selection-count" aria-live="polite">
                   {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
                 </p>
+              </>
+            )}
+
+            {step === "meditate" && (
+              <>
+                <p className="lake-eyebrow">The Lake · {circle.name}</p>
+                <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
+                  {lakeFeelings.length > 0 ? `${joinFeelings(lakeFeelings).replace(/^./, (c) => c.toUpperCase())}—these are available to you right now.` : "These feelings are available to you right now."}
+                </h2>
+                <p className="lake-copy">Press play for a guided meditation to feel more deeply into them today—and, as you do, begin drawing more of what you want into your life.</p>
+                <MeditationPlayer circleId={circle.id} />
               </>
             )}
 
@@ -939,6 +952,65 @@ function CurrentView({
           </Button>
         </form>
       </section>
+    </div>
+  );
+}
+
+function formatTime(t: number) {
+  if (!Number.isFinite(t) || t < 0) t = 0;
+  const m = Math.floor(t / 60);
+  const sec = Math.floor(t % 60);
+  return `${m}:${sec.toString().padStart(2, "0")}`;
+}
+
+function MeditationPlayer({ circleId }: { circleId: string }) {
+  const audioRef = useRef<HTMLAudioElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [time, setTime] = useState(0);
+  const [duration, setDuration] = useState(0);
+  useEffect(() => () => audioRef.current?.pause(), []);
+  const toggle = () => {
+    const a = audioRef.current;
+    if (!a) return;
+    if (a.paused) {
+      void a.play();
+      track("app_meditation_played", { circle: circleId });
+    } else a.pause();
+  };
+  const pct = duration ? (time / duration) * 100 : 0;
+  return (
+    <div className="guide-player">
+      <audio
+        ref={audioRef}
+        preload="auto"
+        src={meditationTrack.url}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onEnded={() => setPlaying(false)}
+        onTimeUpdate={(e) => setTime(e.currentTarget.currentTime)}
+        onLoadedMetadata={(e) => setDuration(e.currentTarget.duration)}
+      />
+      <button type="button" className="guide-player-play" onClick={toggle} aria-label={playing ? "Pause meditation" : "Play meditation"}>
+        {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
+      </button>
+      <div className="guide-player-body">
+        <p className="guide-player-title">A Taste of Kumara</p>
+        <input
+          type="range"
+          className="guide-player-scrub"
+          min={0}
+          max={duration || 0}
+          step={0.1}
+          value={time}
+          aria-label="Meditation position"
+          style={{ ["--pct" as string]: `${pct}%` }}
+          onChange={(e) => {
+            const a = audioRef.current;
+            if (a) a.currentTime = Number(e.target.value);
+          }}
+        />
+        <p className="guide-player-time"><span>{formatTime(time)}</span><span>{formatTime(duration)}</span></p>
+      </div>
     </div>
   );
 }

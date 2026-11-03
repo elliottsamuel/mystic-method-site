@@ -1418,3 +1418,14 @@
 .circles-app .feel-pill {
   transition: transform 160ms ease, background-color 160ms ease, box-shadow 160ms ease, opacity 320ms ease, filter 320ms ease, color 200ms ease;
 }
+
+.circles-app .guide-player{display:flex;align-items:center;gap:1rem;margin-top:1.5rem;padding:1rem 1.1rem;border-radius:1.25rem;background:color-mix(in oklab,var(--background) 18%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid color-mix(in oklab,var(--foreground) 22%,transparent);color:inherit;max-width:26rem}
+.circles-app .guide-player-play{flex:none;width:3.5rem;height:3.5rem;border-radius:999px;display:grid;place-items:center;background:var(--primary);color:var(--primary-foreground);border:0;cursor:pointer;transition:transform .2s}
+.circles-app .guide-player-play:active{transform:scale(.94)}
+.circles-app .guide-player-play svg{width:1.4rem;height:1.4rem;fill:currentColor}
+.circles-app .guide-player-body{flex:1;min-width:0}
+.circles-app .guide-player-title{margin:0 0 .4rem;font-weight:600;font-size:.95rem}
+.circles-app .guide-player-scrub{width:100%;appearance:none;-webkit-appearance:none;height:4px;border-radius:999px;background:linear-gradient(to right,currentColor var(--pct,0%),color-mix(in oklab,currentColor 25%,transparent) var(--pct,0%));cursor:pointer}
+.circles-app .guide-player-scrub::-webkit-slider-thumb{-webkit-appearance:none;width:14px;height:14px;border-radius:50%;background:currentColor}
+.circles-app .guide-player-scrub::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:currentColor}
+.circles-app .guide-player-time{display:flex;justify-content:space-between;margin:.35rem 0 0;font-size:.75rem;opacity:.75;font-variant-numeric:tabular-nums}
