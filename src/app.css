@@ -47,9 +47,9 @@
 .circles-hero-circle {
   position: absolute;
   left: 50%;
-  top: calc(-46 * var(--u));
-  width: calc(120 * var(--u));
-  height: calc(120 * var(--u));
+  top: calc(-72 * var(--u));
+  width: calc(112 * var(--u));
+  height: calc(112 * var(--u));
   translate: -50% 0;
   rotate: -4deg;
   z-index: -1;
@@ -186,10 +186,10 @@
   text-shadow: 0 1px 0 oklch(0.98 0.02 95 / 0.35);
 }
 
-.stack-label-1 { top: calc(40 * var(--u)); transform: translateX(-52%) rotate(-5deg); }
+.stack-label-1 { top: calc(43 * var(--u)); transform: translateX(-52%) rotate(-5deg); }
 .stack-label-2 { top: calc(66 * var(--u)); transform: translateX(-46%) rotate(3.5deg); }
 .stack-label-3 { top: calc(100 * var(--u)); transform: translateX(-54%) rotate(-3deg); }
-.stack-label-4 { top: calc(134 * var(--u)); transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-4 { top: calc(134 * var(--u)); color: #fff; text-shadow: 0 1px 8px oklch(0.2 0.06 300 / 0.8); transform: translateX(-47%) rotate(4.5deg); }
 .stack-label-5 { top: calc(163 * var(--u)); color: #fff; text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
