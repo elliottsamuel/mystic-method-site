@@ -39,7 +39,7 @@
 - Keep call-preparation styling isolated and use a consumed session-only arrival marker for its meditation message, so ordinary meditation visits stay unchanged.
 - Select aspect-specific full-frame fire and matching extinction footage on resize, mapping the complete frame to the viewport without masks or inset backgrounds; reserve lower foreground within the render so copy never requires cropping the scene.
 - Keep fire/extinction zoom and lift on one pure scroll timeline and lower-log anchor for aligned reverse motion and water handoff.
-- Keep /app discs on one viewport-relative center with normalized art margins for concentric arcs and tap targets.
+- Keep /app concentric art normalized; expand the selected disc itself and reverse sibling exits for seamless scenes.
 - Use generated straight-alpha PNG sprite sheets for scenic skywriting with time-derived 60fps canvas playback and pause when hidden; this preserves real flame detail without an opaque video rectangle.
 - Smooth skywriting with normalized additive temporal samples and a slowed completed-letter ping-pong timeline; keep path announcements in one persistent polite live region so loops never repeat narration.
 - Keep opening path interactions in a dedicated overlay with shared media bounds for fire and extinction clips; reveal water only after playback starts and retain the existing invitation jump so both paths join the same journey without layout resets.

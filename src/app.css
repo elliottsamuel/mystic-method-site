@@ -100,6 +100,8 @@
   appearance: none;
   display: block;
   background: transparent;
+  transition: top 950ms cubic-bezier(0.65, 0, 0.2, 1), transform 950ms cubic-bezier(0.65, 0, 0.2, 1), rotate 950ms cubic-bezier(0.65, 0, 0.2, 1);
+  will-change: transform;
 }
 
 .circle img {
@@ -128,7 +130,7 @@
 }
 
 .circle-2 {
-  --art-size: 134%;
+  --art-size: 112%;
   width: 130dvh;
   height: 130dvh;
   z-index: 4;
@@ -144,7 +146,7 @@
 }
 
 .circle-4 {
-  --art-size: 119%;
+  --art-size: 112%;
   width: 190dvh;
   height: 190dvh;
   z-index: 2;
@@ -182,7 +184,7 @@
 }
 
 .stack-label-1 { top: 34dvh; transform: translateX(-52%) rotate(-5deg); }
-.stack-label-2 { top: 47dvh; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-2 { top: 47dvh; color: var(--circles-light); text-shadow: none; transform: translateX(-46%) rotate(3.5deg); }
 .stack-label-3 { top: 62dvh; transform: translateX(-54%) rotate(-3deg); }
 .stack-label-4 { top: 77dvh; transform: translateX(-47%) rotate(4.5deg); }
 .stack-label-5 { top: 91dvh; color: var(--circles-light); text-shadow: 0 1px 8px oklch(0.1 0.04 285 / 0.9); transform: translateX(-52%) rotate(-2.5deg); }
@@ -227,6 +229,18 @@
 
 .circles-stack .circles-sub { display: none; }
 
+.circles-hero, .stack-label { transition: opacity 350ms ease, translate 700ms ease; }
+.layer-expanded .circles-hero, .layer-expanded .stack-label { opacity: 0; translate: 0 -3rem; }
+.layer-expanded .circle.selected-layer:not(.circle-5) {
+  top: 50dvh;
+  transform: scale(calc(var(--layer-scale) * 1.6));
+  rotate: 14deg;
+}
+.layer-expanded .circle-5.selected-layer { transform: scale(1.18) rotate(-4deg); }
+.layer-expanded .departing-inner { transform: translate(-20vmax, -260vmax) rotate(-24deg); }
+.layer-expanded .departing-outer { transform: translate(24vmax, 260vmax) rotate(20deg); }
+.layer-expanded .circle { pointer-events: none; }
+
 .circle-count {
   font-size: clamp(0.55rem, 1.6vmin, 0.75rem);
   font-weight: 600;
@@ -247,15 +261,24 @@
   inset: 0;
   z-index: 50;
   overflow-y: auto;
-  clip-path: circle(0px at var(--x, 50%) var(--y, 50%));
-  transition: clip-path 0.65s cubic-bezier(0.22, 1, 0.36, 1);
-  background: var(--circles-kraft);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease;
+  background: transparent;
   color: var(--circles-ink);
 }
 
 .circle-detail.open {
-  clip-path: circle(160% at var(--x, 50%) var(--y, 50%));
+  opacity: 1;
+  pointer-events: auto;
+  transition-delay: 550ms;
 }
+
+.circle-detail-inner { transition: transform 550ms cubic-bezier(0.2, 0.8, 0.2, 1); transform: translateY(2rem) rotate(-2deg); }
+.circle-detail.open .circle-detail-inner { transform: none; }
+.circle-detail-ohana .circle-detail-num,
+.circle-detail-ohana .circle-detail-name,
+.circle-detail-ohana .circle-detail-tagline { color: var(--circles-light); }
 
 /* giant layered craft discs behind the content */
 .detail-craft {
@@ -524,7 +547,7 @@
 /* ---------- Kumara ---------- */
 
 .circle-detail-kumara {
-  background: oklch(0.1 0.04 285);
+  background: transparent;
   color: #fff;
 }
 
@@ -603,7 +626,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .circle-detail { transition: none; }
+  .circle-detail, .circle-detail-inner, .circles-hero, .stack-label { transition: none; }
   .kumara-sky img,
   .kumara-stars { animation: none; }
   .circle { transition: none; }
