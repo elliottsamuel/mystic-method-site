@@ -298,6 +298,9 @@ function CircleDetail({
       };
       onSaveJourney(next);
     }
+    if (step === "reflect") {
+      saveDraft(false);
+    }
     if (step === "river") {
       saveDraft(true);
       track("app_journey_completed", { circle: circle.id });
@@ -316,9 +319,10 @@ function CircleDetail({
       role="dialog"
       aria-modal="true"
       aria-label={`${circle.name} — circle ${circle.num}`}
-      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}${lakeVisible ? " lake-active" : ""}`}
+      className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}${lakeVisible ? " lake-active" : ""}${riverVisible ? " river-active" : ""}`}
     >
       {lakeVisible && <CircleLake />}
+      {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
         ×
       </button>
