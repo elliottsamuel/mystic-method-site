@@ -498,64 +498,111 @@ function CircleDetail({
   );
 }
 
-function CurrentsEditor({
+function CurrentsSlots({
   circle,
+  guide,
   currents,
-  onAdd,
+  onSet,
   onRemove,
 }: {
   circle: CircleDef;
+  guide: CircleGuide;
   currents: string[];
-  onAdd: (text: string) => void;
+  onSet: (index: number, text: string) => void;
   onRemove: (index: number) => void;
 }) {
+  const [openSlot, setOpenSlot] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
-  const full = currents.length >= MAX_CURRENTS;
+
+  const openEditor = (index: number) => {
+    setDraft(currents[index] ?? "");
+    setOpenSlot(index);
+  };
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    if (!draft.trim() || full) return;
-    onAdd(draft);
+    if (openSlot === null || !draft.trim()) return;
+    onSet(openSlot, draft);
+    setOpenSlot(null);
     setDraft("");
   };
 
   return (
-    <div className="priorities">
-      {currents.length > 0 ? (
-        <ul className="priorities-list">
-          {currents.map((item, index) => (
-            <li className="priorities-item" key={`${item}-${index}`}>
-              <span>{item}</span>
+    <div className="currents">
+      <ul className="currents-list">
+        {Array.from({ length: MAX_CURRENTS }, (_, index) => {
+          const value = currents[index] ?? "";
+          return (
+            <li key={index}>
               <button
                 type="button"
-                className="priorities-remove"
-                aria-label={`Remove current: ${item}`}
-                onClick={() => onRemove(index)}
+                className={`current-slot${value ? " filled" : ""}`}
+                aria-label={value ? `Current ${index + 1}: ${value}. Tap to edit.` : `Current ${index + 1}. Tap to select.`}
+                onClick={() => openEditor(index)}
               >
-                ×
+                <span className="current-slot-label">Current {index + 1}</span>
+                <span className="current-slot-value">{value || "tap to select"}</span>
               </button>
             </li>
-          ))}
-        </ul>
-      ) : null}
-      <form className="priorities-form" onSubmit={submit}>
-        <input
-          className="priorities-input"
-          type="text"
-          value={draft}
-          maxLength={120}
-          placeholder={full ? "5 goals added" : "Add a goal…"}
-          aria-label={`Add a ${circle.name} current`}
-          disabled={full}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <Button variant="ghost" className="priorities-add" type="submit" disabled={full || !draft.trim()}>
-          Add
-        </Button>
-      </form>
-      <p className="priorities-hint">
-        {currents.length}/{MAX_CURRENTS} goals
-      </p>
+          );
+        })}
+      </ul>
+
+      {openSlot !== null && (
+        <div className="current-sheet" role="dialog" aria-modal="true" aria-label={`Current ${openSlot + 1} for ${circle.name}`}>
+          <div className="current-sheet-card">
+            <button type="button" className="current-sheet-close" aria-label="Close" onClick={() => setOpenSlot(null)}>
+              ×
+            </button>
+            <h3 className="current-sheet-title">Current {openSlot + 1}</h3>
+            <p className="current-sheet-sub">Pick one, or write your own.</p>
+            <div className="current-suggestions" role="group" aria-label="Suggested goals">
+              {guide.goalSuggestions.map((suggestion) => (
+                <button
+                  key={suggestion}
+                  type="button"
+                  className={`feel-pill feel-tone-0${draft === suggestion ? " selected" : ""}`}
+                  aria-pressed={draft === suggestion}
+                  onClick={() => setDraft(suggestion)}
+                >
+                  {suggestion}
+                </button>
+              ))}
+            </div>
+            <form className="current-sheet-form" onSubmit={submit}>
+              <input
+                className="priorities-input"
+                type="text"
+                value={draft}
+                maxLength={120}
+                placeholder="Or write your own…"
+                aria-label={`Current ${openSlot + 1} goal`}
+                onChange={(event) => setDraft(event.target.value)}
+              />
+              <div className="current-sheet-actions">
+                {currents[openSlot] ? (
+                  <button
+                    type="button"
+                    className="guide-skip"
+                    onClick={() => {
+                      onRemove(openSlot);
+                      setOpenSlot(null);
+                      setDraft("");
+                    }}
+                  >
+                    remove
+                  </button>
+                ) : (
+                  <span />
+                )}
+                <Button variant="ghost" className="guide-next" type="submit" disabled={!draft.trim()}>
+                  {currents[openSlot] ? "Update" : "Add current"}
+                </Button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
