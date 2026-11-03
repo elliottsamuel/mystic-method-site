@@ -1,5 +1,22 @@
 export const MAX_CURRENTS = 5;
 export const MAX_FEELINGS = 5;
+export const MAX_LAKE_FEELINGS = 3;
+
+/** Feelings offered on the lake reflection page ("How would it feel to have this today?"). */
+export const LAKE_FEELINGS = [
+  "calm",
+  "alive",
+  "free",
+  "grounded",
+  "loved",
+  "inspired",
+  "peaceful",
+  "energized",
+  "whole",
+  "joyful",
+  "connected",
+  "confident",
+] as const;
 
 export interface CircleDef {
   id: string;
