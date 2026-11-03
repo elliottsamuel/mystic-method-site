@@ -45,9 +45,20 @@ export const Route = createFileRoute("/db")({
 const emailSchema = z.string().trim().email().max(255);
 
 const MEANINGS = [
-  { glyph: "Δ", title: "The gap", body: "The space between who you are and who you want to be." },
+  { glyph: "Δ", title: "The gap", body: "The space between where you are and where you want to be." },
   { glyph: "≋", title: "The river delta", body: "Where the river finally meets the sea." },
   { glyph: "∿", title: "Delta waves", body: "The mind’s deepest state of rest." },
+];
+
+const THINKERS = [
+  { name: "Ancient mystics", body: "Across traditions, the teaching that the cure for pain is found by going into it." },
+  { name: "Carl Jung", body: "Wholeness comes from making the hidden parts of ourselves conscious." },
+  { name: "Neville Goddard", body: "Living from the feeling of the life you want, as if it’s already real." },
+  { name: "Vadim Zeland, Reality Transurfing", body: "All possible versions of your life already exist; you choose which one to step into." },
+  { name: "Jon Kabat-Zinn, Mindfulness-Based Stress Reduction", body: "Decades of research showing that turning toward discomfort with awareness, instead of running from it, reduces stress and improves quality of life." },
+  { name: "Gabor Maté", body: "We suppress parts of ourselves to belong, and reclaiming them is part of healing." },
+  { name: "Peter Levine, Somatic Experiencing", body: "Stuck energy in the body can be released gently, a little at a time." },
+  { name: "Pema Chödrön", body: "Leaning into what’s uncomfortable is a path to freedom." },
 ];
 
 function DeltaBridgingPage() {
@@ -166,11 +177,11 @@ function DeltaBridgingPage() {
 
       <section className="db-section">
         <h2>Life was never meant to be <em>hard.</em></h2>
-        <p>Achieving success in business isn’t meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
+        <p>Achieving success in life isn’t meant to be a struggle. 2,500 years ago, the Buddha taught that while suffering is part of existence for so many of us, enlightenment is available to every one of us. None of us need to suffer.</p>
       </section>
 
       <section className="db-section db-does">
-        <p>Delta Bridging helps you find, inside yourself, the satisfaction you’ve been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
+        <p>Delta Bridging helps you find—inside yourself—the satisfaction you’ve been seeking out in the world. It helps you become the healer of your own life, and the conscious creator of your own reality.</p>
       </section>
 
       <section className="db-section db-signup" id="cross" aria-labelledby="db-cross-title">
@@ -193,6 +204,42 @@ function DeltaBridgingPage() {
             <p>We will send you information about the call as soon as it’s scheduled.</p>
           </div>
         )}
+      </section>
+
+      <section className="db-section db-how" aria-labelledby="db-how-title">
+        <h2 id="db-how-title">How <em>Delta Bridging</em> works</h2>
+        <p>We think of life as a linear journey, where we have to get somewhere. But the place you want to be already exists. It exists in your imagination. The journey isn’t a long road from here to there. It’s a crossing, from one reality into another.</p>
+
+        <h3>Built for the in-between</h3>
+        <p>Delta Bridging is for people standing at the edge of a change: a career that no longer fits, a next chapter that hasn’t arrived, the uncertainty of not knowing what’s next. It’s the shaky middle of the bridge, and it’s where this work begins.</p>
+
+        <h3>The way across is through, not around</h3>
+        <p>Most of us want to reach a new reality because there’s pain in this one, and we imagine that over there, the pain will be gone. So we run from it. Delta Bridging takes a different approach. You don’t arrive in a new reality by getting rid of your pain. You arrive by transmuting it. To leave one reality and enter another, you have to be in touch with all of yourself, including the parts you’ve learned to hide.</p>
+
+        <h3>Pain is energy that stopped moving</h3>
+        <p>Many of us learned to show up a certain way in order to be accepted. It worked, until it didn’t. The emotions we set aside don’t disappear. They get stuck, and they keep us from the life we imagine. Delta Bridging helps you turn your discomfort into a teacher, so that energy can move again.</p>
+
+        <h3>One practice, many mediums</h3>
+        <p>Like an artistic style that can be painted in oil, watercolor, or charcoal, Delta Bridging can be practiced through many healing modalities. Breathwork, coaching, astrology, hypnotherapy and energy work can all become a way across.</p>
+
+        <h3>Rooted in ideas that have stood the test of time</h3>
+        <ul className="db-thinkers">
+          {THINKERS.map((thinker) => (
+            <li key={thinker.name}>
+              <strong>{thinker.name}</strong>
+              <p>{thinker.body}</p>
+            </li>
+          ))}
+        </ul>
+
+        <h3>Your first crossing</h3>
+        <p>A single afternoon won’t change everything. But it can be your first crossing: a chance to step into the reality you imagine, feel what it’s like to be there, and find out if it’s truly where you want your life to go. From there, Delta Bridging becomes a practice you can return to as often as you need.</p>
+
+        <h3>A note on care</h3>
+        <p>Delta Bridging is a practice for growth and transition. It isn’t therapy, and it isn’t a substitute for medical or mental health care. If you’re carrying deep trauma, we encourage you to work with a licensed therapist alongside or before this practice. We’ll always go at a pace that feels safe.</p>
+
+        <p className="db-how-close">Ready to take your first step onto the bridge?</p>
+        <button type="button" className="db-cta" onClick={scrollToCall}>Join the free call</button>
       </section>
 
       <footer className="db-footer">

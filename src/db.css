@@ -41,7 +41,7 @@
 }
 
 .db-hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: space-between; isolation: isolate; }
-.db-logo-span { width: 112%; margin: 0 -6%; flex: none; pointer-events: none; }
+.db-logo-span { width: 112%; margin: clamp(2.5rem, 9vh, 6rem) -6% 0; flex: none; pointer-events: none; }
 .db-logo { display: block; width: 100%; height: auto; }
 .db-hero-art { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -2; }
 .db-hero-veil {
@@ -110,6 +110,23 @@
 .db-error { color: oklch(0.8 0.14 30) !important; font-size: .95rem; }
 .db-done { outline: none; }
 .db-done em { display: block; margin-top: .5rem; font-size: .6em; }
+
+/* How Delta Bridging works — quieter than the main sections: more text, less motion. */
+.db-how { max-width: 46rem; }
+.db-how h2 { font-size: clamp(1.7rem, 3.8vw, 2.6rem); }
+.db-how h3 { font: 500 1.3rem/1.25 var(--db-serif); color: var(--db-mist); margin: 2.75rem 0 .55rem; text-wrap: balance; }
+.db-how p { font-size: 1.02rem; }
+.db-thinkers {
+  display: grid; gap: .9rem; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+  list-style: none; padding: 0; margin-top: 1.5rem;
+}
+.db-thinkers li {
+  padding: 1.15rem 1.1rem; border-radius: 1rem; border: 1px solid oklch(0.96 0.01 240 / .12);
+  background: oklch(0.22 0.05 260 / .55);
+}
+.db-thinkers strong { display: block; font: 500 1.02rem/1.3 var(--db-serif); color: var(--db-gold); margin-bottom: .35rem; }
+.db-thinkers p { font-size: .92rem; max-width: none; }
+.db-how-close { font: italic 300 clamp(1.45rem, 3vw, 2.1rem)/1.25 var(--db-serif); color: var(--db-mist); max-width: 30rem; margin: 3rem 0 1.75rem; text-wrap: balance; }
 
 .db-footer { padding: 3rem clamp(2.4rem, 8vw, 7rem) 4rem; text-align: center; color: var(--db-mist-dim); font-size: .95rem; border-top: 1px solid oklch(0.96 0.01 240 / .1); }
 .db-footer .db-wordmark { font-size: 1.4rem; margin-bottom: .5rem; }
