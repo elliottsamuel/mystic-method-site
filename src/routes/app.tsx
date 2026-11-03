@@ -33,7 +33,7 @@ import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
 import universe from "@/assets/app/kumara-universe.jpg";
-import guideRiver from "@/assets/app/guide-river.png";
+import guideRiver from "@/assets/app/guide-river-full.jpg";
 import lakeScene from "@/assets/app/lake-scene.jpg";
 import "@/app.css";
 
