@@ -8,6 +8,8 @@
   --circles-coral: oklch(0.7 0.22 28);
   --circles-cyan: oklch(0.74 0.15 220);
   --circles-violet: oklch(0.52 0.22 300);
+  /* geometry unit: keeps all five circles on screen in any aspect ratio */
+  --u: min(1vmin, 0.58dvh);
   position: relative;
   min-height: 100dvh;
   overflow: hidden;
@@ -79,43 +81,43 @@
 }
 
 .circle-1 {
-  top: 20vmin;
-  width: 30vmin;
-  height: 30vmin;
+  top: calc(6 * var(--u));
+  width: calc(30 * var(--u));
+  height: calc(30 * var(--u));
   z-index: 5;
   background: var(--circles-pink);
   color: #fff;
 }
 
 .circle-2 {
-  top: 30vmin;
-  width: 52vmin;
-  height: 52vmin;
+  top: calc(-7 * var(--u));
+  width: calc(52 * var(--u));
+  height: calc(52 * var(--u));
   z-index: 4;
   background: var(--circles-coral);
   color: #fff;
 }
 
 .circle-3 {
-  top: 40vmin;
-  width: 78vmin;
-  height: 78vmin;
+  top: calc(-24 * var(--u));
+  width: calc(78 * var(--u));
+  height: calc(78 * var(--u));
   z-index: 3;
   background: var(--circles-cyan);
   color: var(--circles-ink);
 }
 
 .circle-4 {
-  top: 50vmin;
-  width: 100vmin;
-  height: 100vmin;
+  top: calc(-37 * var(--u));
+  width: calc(100 * var(--u));
+  height: calc(100 * var(--u));
   z-index: 2;
   background: var(--circles-violet);
   color: #fff;
 }
 
 .circle-5 {
-  top: 60vmin;
+  top: calc(63 * var(--u));
   width: 260vmax;
   height: 260vmax;
   z-index: 1;
@@ -130,7 +132,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 60vmin;
+  object-position: center calc(63 * var(--u));
   pointer-events: none;
 }
 
@@ -145,11 +147,11 @@
   pointer-events: none;
 }
 
-.stack-label-1 { top: 27.6vmin; color: #fff; transform: translateX(-52%) rotate(-5deg); }
-.stack-label-2 { top: 34.6vmin; color: #fff; transform: translateX(-46%) rotate(3.5deg); }
-.stack-label-3 { top: 44.6vmin; color: var(--circles-ink); transform: translateX(-54%) rotate(-3deg); }
-.stack-label-4 { top: 54.6vmin; color: #fff; transform: translateX(-47%) rotate(4.5deg); }
-.stack-label-5 { top: 66vmin; color: #fff; transform: translateX(-52%) rotate(-2.5deg); }
+.stack-label-1 { top: calc(31 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-5deg); }
+.stack-label-2 { top: calc(40 * var(--u)); color: #fff; transform: translateX(-46%) rotate(3.5deg); }
+.stack-label-3 { top: calc(49 * var(--u)); color: var(--circles-ink); transform: translateX(-54%) rotate(-3deg); }
+.stack-label-4 { top: calc(58 * var(--u)); color: #fff; transform: translateX(-47%) rotate(4.5deg); }
+.stack-label-5 { top: calc(70 * var(--u)); color: #fff; transform: translateX(-52%) rotate(-2.5deg); }
 
 .circle-num {
   font-family: var(--font-condensed);
