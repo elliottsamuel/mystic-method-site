@@ -537,6 +537,12 @@ function CurrentsSlots({
 }) {
   const [openSlot, setOpenSlot] = useState<number | null>(null);
   const [draft, setDraft] = useState("");
+  // Portal into .circles-app (not body) so the sheet keeps the app's design tokens
+  // and escapes the detail layer's stacking context.
+  const [portalTarget, setPortalTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => {
+    setPortalTarget(document.querySelector(".circles-app"));
+  }, []);
 
   const openEditor = (index: number) => {
     const existing = currents[index]?.text ?? "";
@@ -578,7 +584,7 @@ function CurrentsSlots({
       </ul>
 
       {openSlot !== null &&
-        typeof document !== "undefined" &&
+        portalTarget &&
         createPortal(
         <div className="current-sheet" role="dialog" aria-modal="true" aria-label={`Current ${openSlot + 1} for ${circle.name}`}>
           <div className="current-sheet-card">
