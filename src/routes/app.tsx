@@ -11,6 +11,7 @@ import {
   type PriorityMap,
 } from "@/lib/circles";
 import { track } from "@/lib/track";
+import heroCircle from "@/assets/app/hero-circle.png";
 import circleSelf from "@/assets/app/circle-self.png";
 import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
@@ -123,7 +124,7 @@ function CirclesApp() {
             {circle.id === "kumara" ? (
               <img src={universe} alt="" width={1536} height={1024} />
             ) : (
-              <img src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
+              <img src={circle.id === "self" ? heroCircle : CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
             )}
           </button>
         ))}
