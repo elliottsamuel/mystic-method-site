@@ -625,9 +625,257 @@
   to { opacity: 0.9; }
 }
 
+/* ---------- guided journey ---------- */
+
+.guide-inner {
+  justify-content: center;
+  gap: clamp(1rem, 3vmin, 1.6rem);
+}
+
+.guide-progress {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+}
+
+.guide-mark {
+  width: 1.4rem;
+  height: 0.3rem;
+  border-radius: 999px;
+  background: oklch(0.24 0.03 60 / 0.22);
+  transform: rotate(-2deg);
+  transition: background 300ms ease, transform 300ms ease;
+}
+
+.guide-mark:nth-child(even) { transform: rotate(2.5deg); }
+.guide-mark.done { background: var(--circles-ink); }
+.guide-mark.current {
+  background: var(--circles-pink);
+  transform: rotate(-2deg) scaleY(1.6);
+}
+
+.kumara-detail .guide-mark { background: oklch(1 0 0 / 0.3); }
+.kumara-detail .guide-mark.done { background: #fff; }
+.kumara-detail .guide-mark.current { background: var(--circles-yellow); }
+
+.guide-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(0.7rem, 2.2vmin, 1.1rem);
+  max-width: 34rem;
+  animation: guide-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes guide-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.6rem) rotate(-1.5deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.guide-kicker {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: clamp(1.1rem, 3.4vmin, 1.5rem);
+  color: var(--circles-pink);
+  transform: rotate(-2deg);
+}
+
+.kumara-detail .guide-kicker { color: var(--circles-yellow); }
+
+.guide-title {
+  margin: 0;
+  font-family: var(--font-condensed);
+  font-weight: 800;
+  font-size: clamp(1.7rem, 6.4vmin, 2.9rem);
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  max-width: 30rem;
+  outline: none;
+}
+
+.guide-body {
+  margin: 0;
+  font-size: clamp(1rem, 2.9vmin, 1.2rem);
+  line-height: 1.55;
+  max-width: 32rem;
+  background: oklch(0.96 0.02 95 / 0.85);
+  border-radius: 0.9rem;
+  padding: 0.7rem 1.1rem;
+  box-shadow: 3px 3px 0 oklch(0.24 0.03 60 / 0.18);
+}
+
+.kumara-detail .guide-body {
+  background: oklch(0.16 0.05 285 / 0.72);
+  color: #fff;
+  box-shadow: 3px 3px 0 oklch(0.05 0.02 285 / 0.5);
+}
+
+.guide-input {
+  width: min(100%, 26rem);
+  font: inherit;
+  font-family: var(--font-hand);
+  font-size: clamp(1.15rem, 3.4vmin, 1.45rem);
+  line-height: 1.4;
+  color: var(--circles-ink);
+  background: var(--circles-paper);
+  border: 2px solid var(--circles-ink);
+  border-radius: 0.4rem;
+  box-shadow: 6px 7px 0 oklch(0.24 0.03 60 / 0.28);
+  padding: 0.8rem 1rem;
+  resize: none;
+  transform: rotate(-0.8deg);
+}
+
+.guide-input::placeholder {
+  color: oklch(0.55 0.04 60);
+  opacity: 0.75;
+}
+
+.guide-input:focus-visible {
+  outline: 3px solid var(--circles-pink);
+  outline-offset: 2px;
+}
+
+.guide-audio {
+  width: min(100%, 26rem);
+  border-radius: 999px;
+  box-shadow: 5px 6px 0 oklch(0.24 0.03 60 / 0.3);
+  transform: rotate(-0.6deg);
+}
+
+.guide-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(100%, 26rem);
+  gap: 1rem;
+}
+
+.guide-next {
+  appearance: none;
+  font: inherit;
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 0.65rem 1.6rem;
+  border: 2px solid var(--circles-ink);
+  border-radius: 0.35rem;
+  background: var(--circles-yellow);
+  color: var(--circles-ink);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--circles-ink);
+  transition: translate 0.12s ease, box-shadow 0.12s ease;
+  transform: rotate(-0.8deg);
+}
+
+.guide-next:hover:not(:disabled) {
+  translate: 1px 1px;
+  box-shadow: 3px 3px 0 var(--circles-ink);
+}
+
+.guide-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.guide-back {
+  appearance: none;
+  font: inherit;
+  font-size: 0.95rem;
+  padding: 0.55rem 1.1rem;
+  border: 2px solid currentColor;
+  border-radius: 0.35rem;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  transform: rotate(0.8deg);
+}
+
+.guide-back:hover,
+.guide-back:focus-visible {
+  background: oklch(0.96 0.02 95 / 0.6);
+  outline: none;
+}
+
+.guide-skip {
+  appearance: none;
+  border: none;
+  background: none;
+  font: inherit;
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: inherit;
+  opacity: 0.65;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.guide-skip:hover,
+.guide-skip:focus-visible {
+  opacity: 1;
+  outline: none;
+}
+
+/* ---------- keepsake ---------- */
+
+.keepsake {
+  width: min(100%, 26rem);
+  background: var(--circles-paper);
+  color: var(--circles-ink);
+  border: 2px solid var(--circles-ink);
+  border-radius: 0.4rem;
+  box-shadow: 7px 8px 0 oklch(0.24 0.03 60 / 0.28);
+  padding: 1.1rem 1.2rem 0.9rem;
+  text-align: left;
+  transform: rotate(1deg);
+  position: relative;
+}
+
+.keepsake::before {
+  content: "";
+  position: absolute;
+  top: -0.7rem;
+  left: 50%;
+  translate: -50% 0;
+  rotate: 2.5deg;
+  width: 5.5rem;
+  height: 1.4rem;
+  background: oklch(0.8 0.14 350 / 0.85);
+  box-shadow: 0 1px 2px oklch(0.24 0.03 60 / 0.25);
+}
+
+.keepsake-line {
+  margin: 0 0 0.7rem;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1.35;
+}
+
+.keepsake-label {
+  display: block;
+  font-family: var(--font-condensed);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-size: 0.7rem;
+  color: var(--circles-pink);
+}
+
+.keepsake-replay {
+  margin-top: 0.2rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .circle-detail, .circle-detail-inner, .circles-hero, .stack-label { transition: none; }
   .kumara-sky img,
   .kumara-stars { animation: none; }
   .circle { transition: none; }
+  .guide-step { animation: none; }
+  .guide-mark { transition: none; }
 }
