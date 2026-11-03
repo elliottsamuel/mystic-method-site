@@ -47,6 +47,27 @@ export type Database = {
         }
         Relationships: []
       }
+      delta_bridging_signups: {
+        Row: {
+          created_at: string
+          email: string
+          first_name: string | null
+          id: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          first_name?: string | null
+          id?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          first_name?: string | null
+          id?: string
+        }
+        Relationships: []
+      }
       elite_applications: {
         Row: {
           created_at: string

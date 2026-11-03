@@ -78,6 +78,13 @@
       "when": 1793564643276,
       "tag": "0010_create_pmf_course_preorders",
       "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "7",
+      "when": 1793741641027,
+      "tag": "0011_delta_bridging_signups",
+      "breakpoints": true
     }
   ]
 }
