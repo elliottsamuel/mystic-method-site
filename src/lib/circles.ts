@@ -92,9 +92,9 @@ export function parseJourneys(raw: string | null): JourneyMap {
       if (!CIRCLES.some((circle) => circle.id === key)) continue;
       if (!value || typeof value !== "object" || Array.isArray(value)) continue;
       const record = value as Record<string, unknown>;
-      const vision = cleanField(record.vision);
-      const river = cleanField(record.river);
-      const lake = cleanField(record.lake);
+      const vision = cleanField(record["vision"]);
+      const river = cleanField(record["river"]);
+      const lake = cleanField(record["lake"]);
       if (!vision && !river && !lake) continue;
       map[key] = {
         vision,
