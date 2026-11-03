@@ -1,6 +1,8 @@
 export const MAX_CURRENTS = 5;
 export const MAX_FEELINGS = 5;
 export const MAX_LAKE_FEELINGS = 3;
+export const MAX_BLOCKS = 5;
+export const MAX_DROPS = 10;
 
 /** Feelings offered on the lake reflection page ("How would it feel to have this today?"). */
 export const LAKE_FEELINGS = [
@@ -71,13 +73,30 @@ export const CIRCLES: CircleDef[] = [
 
 /* ---------- the journey: feelings + currents ---------- */
 
+/** A current: one goal flowing through a circle, with its clarification and actions. */
+export interface Current {
+  text: string;
+  /** Point A: where you are right now in relation to this goal. */
+  pointA: string;
+  /** Point B: the next major milestone you want to reach. */
+  pointB: string;
+  /** The river: emotions you believe stand in the way. */
+  blocks: string[];
+  /** Drops: actions that move you toward the goal. */
+  drops: string[];
+}
+
+export function emptyCurrent(text: string): Current {
+  return { text, pointA: "", pointB: "", blocks: [], drops: [] };
+}
+
 export interface CircleJourney {
   /** The feelings chosen in the guide. */
   feelings: string[];
   /** The lake: how you want this area of your life to feel. */
   lake: string;
   /** The river: up to five currents—goals that flow through your life. */
-  currents: string[];
+  currents: Current[];
   completedAt: string;
 }
 
