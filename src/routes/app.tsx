@@ -340,8 +340,8 @@ function CircleDetail({
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
 
-  const progressTotal = steps.length - (firstJourney ? 1 : 0);
-  const progressCurrent = stepIndex - (firstJourney ? 1 : 0);
+  const progressTotal = steps.length - (includeSystem ? 1 : 0);
+  const progressCurrent = stepIndex - (includeSystem ? 1 : 0);
 
   return (
     <section
