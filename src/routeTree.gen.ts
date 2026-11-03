@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R5RouteImport } from './routes/5'
+import { Route as AppRouteImport } from './routes/app'
 import { Route as CallprepRouteImport } from './routes/callprep'
 import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as Home_002RouteImport } from './routes/home_002'
@@ -37,6 +38,11 @@ const IndexRoute = IndexRouteImport.update({
 const R5Route = R5RouteImport.update({
   id: '/5',
   path: '/5',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppRoute = AppRouteImport.update({
+  id: '/app',
+  path: '/app',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallprepRoute = CallprepRouteImport.update({
@@ -129,6 +135,7 @@ const LovableEmailTransactionalPreviewRoute =
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/5': typeof R5Route
+  '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
@@ -150,6 +157,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/5': typeof R5Route
+  '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
@@ -172,6 +180,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/5': typeof R5Route
+  '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
@@ -195,6 +204,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/5'
+    | '/app'
     | '/callprep'
     | '/home_001'
     | '/home_002'
@@ -216,6 +226,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/5'
+    | '/app'
     | '/callprep'
     | '/home_001'
     | '/home_002'
@@ -237,6 +248,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/5'
+    | '/app'
     | '/callprep'
     | '/home_001'
     | '/home_002'
@@ -259,6 +271,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R5Route: typeof R5Route
+  AppRoute: typeof AppRoute
   CallprepRoute: typeof CallprepRoute
   Home_001Route: typeof Home_001Route
   Home_002Route: typeof Home_002Route
@@ -292,6 +305,13 @@ declare module '@tanstack/react-router' {
       path: '/5'
       fullPath: '/5'
       preLoaderRoute: typeof R5RouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app': {
+      id: '/app'
+      path: '/app'
+      fullPath: '/app'
+      preLoaderRoute: typeof AppRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callprep': {
@@ -419,6 +439,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R5Route: R5Route,
+  AppRoute: AppRoute,
   CallprepRoute: CallprepRoute,
   Home_001Route: Home_001Route,
   Home_002Route: Home_002Route,
