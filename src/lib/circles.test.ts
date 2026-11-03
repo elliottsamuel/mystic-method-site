@@ -81,9 +81,9 @@ describe("parseJourneys", () => {
       collective: { vision: "a".repeat(400) },
     });
     const map = parseJourneys(raw);
-    expect(map.self).toEqual({ vision: "I am well", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" });
-    expect(map.unknown).toBeUndefined();
-    expect(map.ohana).toBeUndefined();
+    expect(map["self"]).toEqual({ vision: "I am well", river: "slow mornings", lake: "calm", completedAt: "2026-11-03" });
+    expect(map["unknown"]).toBeUndefined();
+    expect(map["ohana"]).toBeUndefined();
     expect(map["collective"]?.vision).toHaveLength(280);
   });
 });
