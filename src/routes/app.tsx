@@ -12,7 +12,6 @@ import {
 } from "@/lib/circles";
 import { track } from "@/lib/track";
 import heroCircle from "@/assets/app/hero-circle.png";
-import circleSelf from "@/assets/app/circle-self.png";
 import circleOhana from "@/assets/app/circle-ohana.png";
 import circleCollective from "@/assets/app/circle-collective.png";
 import circleAfterglow from "@/assets/app/circle-afterglow.png";
@@ -42,7 +41,7 @@ export const Route = createFileRoute("/app")({
 });
 
 const CIRCLE_ART: Record<string, string> = {
-  self: circleSelf,
+  self: heroCircle,
   ohana: circleOhana,
   collective: circleCollective,
   afterglow: circleAfterglow,
@@ -50,8 +49,7 @@ const CIRCLE_ART: Record<string, string> = {
 
 interface OpenCircle {
   def: CircleDef;
-  x: number;
-  y: number;
+  scale: number;
 }
 
 function CirclesApp() {
@@ -81,12 +79,15 @@ function CirclesApp() {
   }, [priorities]);
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
+    if (open) return;
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
     }
     track("app_circle_opened", { circle: def.id });
-    setOpen({ def, x: event.clientX, y: event.clientY });
+    const bounds = event.currentTarget.getBoundingClientRect();
+    const scale = Math.max(1.15, Math.hypot(window.innerWidth, window.innerHeight) * 1.35 / bounds.width);
+    setOpen({ def, scale });
     requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
   };
 
@@ -96,11 +97,11 @@ function CirclesApp() {
     closeTimer.current = setTimeout(() => {
       setOpen(null);
       if (def) triggerRefs.current[def.id]?.focus({ preventScroll: true });
-    }, 700);
+    }, 950);
   };
 
   return (
-    <main className="circles-app">
+    <main className={`circles-app${expanded ? " layer-expanded" : ""}`} style={{ "--layer-scale": open?.scale ?? 1 } as React.CSSProperties}>
       <header className="circles-hero">
         <h1 className="circles-title">
           <span>The</span>
@@ -117,7 +118,8 @@ function CirclesApp() {
             ref={(el) => {
               triggerRefs.current[circle.id] = el;
             }}
-            className={`circle circle-${circle.num}`}
+            className={`circle circle-${circle.num}${open?.def.id === circle.id ? " selected-layer" : ""}${open && open.def.id !== circle.id ? (circle.num < open.def.num ? " departing-inner" : " departing-outer") : ""}`}
+            tabIndex={open ? -1 : 0}
             aria-label={`Circle ${circle.num}: ${circle.name}. Open to learn more and add your priorities.`}
             onClick={(event) => openCircle(circle, event)}
           >
@@ -149,8 +151,6 @@ function CirclesApp() {
         <CircleDetail
           key={open.def.id}
           circle={open.def}
-          x={open.x}
-          y={open.y}
           expanded={expanded}
           priorities={priorities[open.def.id] ?? []}
           onAdd={(text) =>
@@ -174,8 +174,6 @@ function CirclesApp() {
 
 function CircleDetail({
   circle,
-  x,
-  y,
   expanded,
   priorities,
   onAdd,
@@ -183,8 +181,6 @@ function CircleDetail({
   onClose,
 }: {
   circle: CircleDef;
-  x: number;
-  y: number;
   expanded: boolean;
   priorities: string[];
   onAdd: (text: string) => void;
@@ -218,19 +214,7 @@ function CircleDetail({
       aria-modal="true"
       aria-label={`${circle.name} — circle ${circle.num}`}
       className={`circle-detail circle-detail-${circle.id}${isKumara ? " kumara-detail" : ""}${expanded ? " open" : ""}`}
-      style={{ "--x": `${x}px`, "--y": `${y}px` } as React.CSSProperties}
     >
-      {isKumara ? (
-        <div className="kumara-sky" aria-hidden="true">
-          <img src={universe} alt="" width={1536} height={1024} />
-          <div className="kumara-stars" />
-        </div>
-      ) : (
-        <div className="detail-craft" aria-hidden="true">
-          <img className="detail-disc detail-disc-a" src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
-          <img className="detail-disc detail-disc-b" src={CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
-        </div>
-      )}
       <button ref={closeRef} type="button" className="circle-detail-close" aria-label="Close" onClick={onClose}>
         ×
       </button>
