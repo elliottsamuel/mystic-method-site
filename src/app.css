@@ -991,7 +991,7 @@
 }
 
 .guide-river-bg {
-  position: absolute;
+  position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
@@ -1000,6 +1000,8 @@
   user-select: none;
   filter: brightness(0.6) saturate(1.05);
 }
+
+.river-active .guide-inner { position: relative; }
 
 .river-active .guide-title,
 .river-active .river-copy,
