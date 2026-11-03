@@ -78,17 +78,19 @@ describe("LAKE_FEELINGS", () => {
 
 describe("setCurrent", () => {
   it("fills an empty slot", () => {
-    expect(setCurrent([], 0, " Morning walk ")).toEqual(["Morning walk"]);
+    expect(setCurrent([], 0, " Morning walk ")).toEqual([emptyCurrent("Morning walk")]);
   });
 
   it("replaces an existing slot without moving the others", () => {
-    expect(setCurrent(["a", "b", "c"], 1, "B")).toEqual(["a", "B", "c"]);
+    const list = ["a", "b", "c"].map(emptyCurrent);
+    expect(setCurrent(list, 1, "B")?.map((item) => item.text)).toEqual(["a", "B", "c"]);
   });
 
   it("rejects empty text and out-of-range slots", () => {
-    expect(setCurrent(["a"], 0, "  ")).toBeNull();
-    expect(setCurrent(["a"], -1, "b")).toBeNull();
-    expect(setCurrent(["a"], MAX_CURRENTS, "b")).toBeNull();
+    const list = [emptyCurrent("a")];
+    expect(setCurrent(list, 0, "  ")).toBeNull();
+    expect(setCurrent(list, -1, "b")).toBeNull();
+    expect(setCurrent(list, MAX_CURRENTS, "b")).toBeNull();
   });
 });
 
