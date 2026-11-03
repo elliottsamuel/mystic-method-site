@@ -650,12 +650,13 @@ function Keepsake({
         </div>
       )}
 
-      <CurrentsEditor
+      <CurrentsSlots
         circle={circle}
+        guide={CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0]}
         currents={currents}
-        onAdd={(text) => {
-          const next = addCurrent(currents, text);
-          if (next) update({ currents: next });
+        onSet={(index, text) => {
+          const next = setCurrent(currents, index, text);
+          if (next) update({ currents: next.filter((item) => item.trim().length > 0) });
         }}
         onRemove={(index) => update({ currents: removeCurrent(currents, index) })}
       />
