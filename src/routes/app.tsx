@@ -1110,8 +1110,9 @@ function CurrentView({
   );
 }
 
-/** One current on the completion page, with its drops and an inline add-drop form. */
+/** One current on the completion page: a tappable card that expands to reveal its drops. */
 function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: number; onAddDrop: (text: string) => void }) {
+  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -1120,34 +1121,42 @@ function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: n
     setDraft("");
   };
   return (
-    <li className="done-current">
-      <p className="done-current-text">
-        <span className="done-current-label">Current {index + 1}</span>
-        {current.text}
-      </p>
-      {current.drops.length > 0 && (
-        <ul className="current-chips current-drops">
-          {current.drops.map((drop, i) => (
-            <li key={`${drop}-${i}`} className="current-chip">
-              <span>{drop}</span>
-            </li>
-          ))}
-        </ul>
+    <li className={`done-card${open ? " open" : ""}`} style={{ "--stagger": index } as React.CSSProperties}>
+      <button type="button" className="done-card-head" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <span className="done-card-label">Current {index + 1}</span>
+        <span className="done-card-text">{current.text}</span>
+        <ChevronDown className="done-card-chevron" aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="done-card-body">
+          <p className="done-card-explainer">
+            Drops are the small actions that move you toward this goal. Add one whenever you know the next step.
+          </p>
+          {current.drops.length > 0 && (
+            <ul className="current-chips current-drops">
+              {current.drops.map((drop, i) => (
+                <li key={`${drop}-${i}`} className="current-chip">
+                  <span>{drop}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form className="current-add" onSubmit={submit}>
+            <input
+              className="priorities-input"
+              type="text"
+              value={draft}
+              maxLength={120}
+              placeholder="Add a drop…"
+              aria-label={`Add a drop for ${current.text}`}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+            <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
+              Add
+            </Button>
+          </form>
+        </div>
       )}
-      <form className="current-add" onSubmit={submit}>
-        <input
-          className="priorities-input"
-          type="text"
-          value={draft}
-          maxLength={120}
-          placeholder="Add a drop…"
-          aria-label={`Add a drop for ${current.text}`}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
-          Add
-        </Button>
-      </form>
     </li>
   );
 }
