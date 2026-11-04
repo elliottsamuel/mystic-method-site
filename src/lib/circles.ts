@@ -303,7 +303,7 @@ export interface CircleGuide {
 export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
     headline: "Circle 1 is all about what you want just for you.",
-    feelQuestion: "things below that you want to feel or experience more of.",
+    feelQuestion: "things that you want to experience more of.",
     reflectionSubject: "A life",
     categories: [
       { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement", "pleasure", "confidence", "self-love", "peace", "playfulness"] },
@@ -330,12 +330,12 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   },
   ohana: {
     headline: "Circle 2 is all about your people.",
-    feelQuestion: "things below that you want to feel or experience more of in your personal and professional relationships.",
+    feelQuestion: "things that you want to experience more of in your relationships.",
     reflectionSubject: "A circle of people",
     categories: [
-      { label: "closeness", options: ["love", "trust", "deep conversation", "being truly seen", "intimacy", "affection", "quality time", "mutual respect", "feeling valued"] },
-      { label: "ease", options: ["belonging", "laughter", "playfulness", "forgiveness", "warmth", "safety", "acceptance", "healthy boundaries", "ease"] },
-      { label: "growth", options: ["honesty", "support", "shared adventure", "collaboration", "new friendships", "mentorship", "celebration", "shared rituals", "inspiration"] },
+      { label: "family", options: ["love", "trust", "being truly seen", "affection", "quality time", "feeling valued", "forgiveness", "safety", "warmth", "healthy boundaries"] },
+      { label: "friends and community", options: ["belonging", "laughter", "playfulness", "shared adventure", "new friendships", "celebration", "honesty", "support", "shared rituals", "acceptance"] },
+      { label: "professional network", options: ["mutual respect", "collaboration", "mentorship", "recognition", "inspiration", "ease", "deep conversation", "growth", "appreciation"] },
     ],
     goalSuggestions: [
       "Call the people I love more often",
@@ -348,15 +348,15 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Set kinder boundaries",
     ],
     goalCategories: [
-      { label: "closeness", options: ["Call the people I love more often", "Be fully present at dinner", "Repair an old friendship"] },
-      { label: "togetherness", options: ["Plan one shared adventure a month", "Host more gatherings", "Celebrate my people out loud"] },
-      { label: "care", options: ["Ask for help when I need it", "Set kinder boundaries"] },
+      { label: "family", options: ["Call the people I love more often", "Be fully present at dinner", "Host more family gatherings"] },
+      { label: "friends and community", options: ["Plan one shared adventure a month", "Repair an old friendship", "Celebrate my people out loud"] },
+      { label: "professional network", options: ["Ask for help when I need it", "Set kinder boundaries", "Find a mentor—or become one"] },
     ],
     completionLine: "Circle 2 is where love becomes something you feel every day.",
   },
   collective: {
     headline: "Circle 3 is all about the world you want to live in and the impact you want to have on humanity.",
-    feelQuestion: "things below that you want people in the world to experience more of.",
+    feelQuestion: "things that you want people in the world to experience more of.",
     reflectionSubject: "A community",
     categories: [
       { label: "connection", options: ["belonging", "collaboration", "shared purpose", "solidarity", "trust", "diverse perspectives", "new connections", "mutual respect"] },
@@ -382,7 +382,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   },
   afterglow: {
     headline: "Circle 4 is all about how you want the world to be after you're gone.",
-    feelQuestion: "things below that you want the world to hold more of after you're gone.",
+    feelQuestion: "things that you want the world to hold more of after you're gone.",
     reflectionSubject: "A legacy",
     categories: [
       { label: "meaning", options: ["purpose", "fulfillment", "peace", "gratitude", "completion", "pride", "significance", "contentment"] },
@@ -408,7 +408,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   },
   kumara: {
     headline: "Circle 5 is all about everything.",
-    feelQuestion: "things below that you want to experience more of in your relationship to the universe, spirituality, God—whatever you believe in.",
+    feelQuestion: "things that you want to experience more of in your relationship to the universe, spirituality, God—whatever you believe in.",
     reflectionSubject: "A connection to everything",
     categories: [
       { label: "wonder", options: ["awe", "mystery", "magic", "beauty", "discovery", "synchronicity", "curiosity", "enchantment"] },
