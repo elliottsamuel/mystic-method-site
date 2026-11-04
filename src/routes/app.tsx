@@ -1,5 +1,11 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
-import { Pause, Play, CircleHelp } from "lucide-react";
+
+import {
+  BookOpen, Brain, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
+  Expand, Flame, Gem, Gift, Globe, HandHeart, Heart, HeartHandshake, Leaf, Moon, Palette,
+  Pause, PenLine, Play, Sparkles, Sprout, Star, Users, Waves, Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
@@ -10,6 +16,7 @@ import {
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
+  describeFeelings,
   isJourneyComplete,
   joinFeelings,
   JOURNEYS_STORAGE_KEY,
@@ -75,6 +82,48 @@ const CIRCLE_ART: Record<string, string> = {
   collective: circleCollective,
   afterglow: circleAfterglow,
 };
+
+/** An icon for each pill-category header, keyed by the category label. */
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  desire: Heart,
+  spark: Sparkles,
+  "the world": Globe,
+  closeness: HeartHandshake,
+  ease: Cloud,
+  growth: Sprout,
+  connection: Users,
+  energy: Zap,
+  offering: Gift,
+  meaning: Compass,
+  reach: Waves,
+  truth: Gem,
+  wonder: Star,
+  oneness: CircleIcon,
+  expansion: Expand,
+  body: Dumbbell,
+  mind: Brain,
+  soul: Flame,
+  togetherness: Users,
+  care: HandHeart,
+  contribution: Gift,
+  creation: Palette,
+  "the work": Sparkles,
+  wisdom: BookOpen,
+  peace: Leaf,
+  practice: Moon,
+  trust: HandHeart,
+  "your own": PenLine,
+};
+
+function CategoryLabel({ label, id }: { label: string; id: string }) {
+  const Icon = CATEGORY_ICONS[label] ?? Sparkles;
+  return (
+    <h3 className="feel-category-label" id={id}>
+      <Icon aria-hidden="true" size={14} strokeWidth={2.4} />
+      {label}
+    </h3>
+  );
+}
 
 interface OpenCircle {
   def: CircleDef;
@@ -351,13 +400,14 @@ function CircleDetail({
   const [stepIndex, setStepIndex] = useState(0);
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
   const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
-  const [customFeelings, setCustomFeelings] = useState<string[]>(() => {
+  const [customFeelings, setCustomFeelings] = useState<Record<string, string[]>>(() => {
     const known = new Set(guide?.categories.flatMap((category) => category.options) ?? []);
-    return (journey?.feelings ?? []).filter((item) => !known.has(item));
+    const extras = (journey?.feelings ?? []).filter((item) => !known.has(item));
+    return extras.length > 0 ? { "your own": extras } : {};
   });
   const [customLake, setCustomLake] = useState<string[]>([]);
-  const [customGoals, setCustomGoals] = useState<string[]>([]);
-  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | "river" | null>(null);
+  const [customGoals, setCustomGoals] = useState<Record<string, string[]>>({});
+  const [otherFor, setOtherFor] = useState<{ step: "feel" | "reflect" | "river"; category: string } | null>(null);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const [currentView, setCurrentView] = useState<number | null>(null);
@@ -457,17 +507,21 @@ function CircleDetail({
       {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       {otherFor && (
         <OtherQualitySheet
-          noun={otherFor === "river" ? "goal" : "quality"}
+          noun={otherFor.step === "river" ? "goal" : "quality"}
           onCancel={() => setOtherFor(null)}
           onAdd={(quality) => {
-            if (otherFor === "feel") {
-              setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
+            const addToMap = (map: Record<string, string[]>) => {
+              const list = map[otherFor.category] ?? [];
+              return list.includes(quality) ? map : { ...map, [otherFor.category]: [...list, quality] };
+            };
+            if (otherFor.step === "feel") {
+              setCustomFeelings(addToMap);
               setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
-            } else if (otherFor === "reflect") {
+            } else if (otherFor.step === "reflect") {
               setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
             } else {
-              setCustomGoals((list) => (list.includes(quality) ? list : [...list, quality]));
+              setCustomGoals(addToMap);
               setCurrents((list) => (list.some((item) => item.text === quality) ? list : addCurrent(list, quality) ?? list));
             }
             setOtherFor(null);
@@ -486,7 +540,7 @@ function CircleDetail({
             ))}
           </div>
 
-          <div className="guide-step" key={`${circle.id}-${step}`}>
+          <div className={`guide-step step-${step}`} key={`${circle.id}-${step}`}>
             {step === "feel" && (
               <>
                 <div className="circle-detail-num" aria-hidden="true">
@@ -500,8 +554,8 @@ function CircleDetail({
                 </p>
                 <div className="feel-categories">
                   {guide.categories.map((category, categoryIndex) => (
-                    <div className="feel-category" key={category.label}>
-                      <h3 className="feel-category-label" id={`category-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                    <div className="feel-category" key={category.label} style={{ "--stagger": categoryIndex } as React.CSSProperties}>
+                      <CategoryLabel label={category.label} id={`category-${circle.id}-${categoryIndex}`} />
                       <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-${categoryIndex}`}>
                         {category.options.map((option) => {
                           const selected = feelings.includes(option);
@@ -520,14 +574,16 @@ function CircleDetail({
                             </Button>
                           );
                         })}
+                        <PillList options={customFeelings[category.label] ?? []} selected={feelings} max={MAX_FEELINGS} tone={categoryIndex} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
+                        <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor({ step: "feel", category: category.label })} />
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category">
-                    <h3 className="feel-category-label" id={`category-${circle.id}-other`}>Your own</h3>
+                  <div className="feel-category" style={{ "--stagger": guide.categories.length } as React.CSSProperties}>
+                    <CategoryLabel label="your own" id={`category-${circle.id}-other`} />
                     <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-other`}>
-                      <PillList options={customFeelings} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
-                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor("feel")} />
+                      <PillList options={customFeelings["your own"] ?? []} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
+                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor({ step: "feel", category: "your own" })} />
                     </div>
                   </div>
                 </div>
@@ -553,7 +609,7 @@ function CircleDetail({
                 <p className="lake-copy lake-reflection-copy">{buildReflectPrompt(circle.id)}</p>
                 <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
                   <PillList options={[...LAKE_FEELINGS, ...customLake]} selected={lakeFeelings} max={MAX_LAKE_FEELINGS} tone={1} onToggle={(option) => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)} />
-                  <OtherPill disabled={lakeFeelings.length >= MAX_LAKE_FEELINGS} onClick={() => setOtherFor("reflect")} />
+                  <OtherPill disabled={lakeFeelings.length >= MAX_LAKE_FEELINGS} onClick={() => setOtherFor({ step: "reflect", category: "lake" })} />
                 </div>
                 <p className="feel-selection-count" aria-live="polite">
                   {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
@@ -579,12 +635,12 @@ function CircleDetail({
                   {RIVER_EXPLAINER}
                 </h2>
                 <p className="river-copy">
-                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you feel more {joinFeelings(feelings)}.
+                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you {describeFeelings(feelings) || "feel more of what you want"}.
                 </p>
                 <div className="feel-categories">
                   {guide.goalCategories.map((category, categoryIndex) => (
-                    <div className="feel-category" key={category.label}>
-                      <h3 className="feel-category-label" id={`goalcat-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                    <div className="feel-category" key={category.label} style={{ "--stagger": categoryIndex } as React.CSSProperties}>
+                      <CategoryLabel label={category.label} id={`goalcat-${circle.id}-${categoryIndex}`} />
                       <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-${categoryIndex}`}>
                         {category.options.map((option) => {
                           const selected = currents.some((item) => item.text === option);
@@ -603,14 +659,16 @@ function CircleDetail({
                             </Button>
                           );
                         })}
+                        <PillList options={customGoals[category.label] ?? []} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={categoryIndex} onToggle={toggleCurrentGoal} />
+                        <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor({ step: "river", category: category.label })} />
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category">
-                    <h3 className="feel-category-label" id={`goalcat-${circle.id}-other`}>Your own</h3>
+                  <div className="feel-category" style={{ "--stagger": guide.goalCategories.length } as React.CSSProperties}>
+                    <CategoryLabel label="your own" id={`goalcat-${circle.id}-other`} />
                     <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-other`}>
-                      <PillList options={customGoals} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
-                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor("river")} />
+                      <PillList options={customGoals["your own"] ?? []} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
+                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor({ step: "river", category: "your own" })} />
                     </div>
                   </div>
                 </div>
@@ -624,51 +682,51 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.completionLine}
                 </h2>
-                <div className="guide-done-panel">
-                  <p className="guide-done-copy">
-                    These are the {currents.length > 0 ? `${currents.length} ` : ""}currents in Circle {circle.num}. You can edit them anytime. You can also add drops—small actions that move you toward each goal.
-                  </p>
-                  {currents.length > 0 && (
-                    <ul className="done-currents">
-                      {currents.map((current, index) => (
-                        <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <p className="guide-done-copy">
+                  These are the {currents.length > 0 ? `${currents.length} ` : ""}currents flowing through Circle {circle.num}. Tap one to open it and add drops—small actions that move you toward it. You can edit these anytime.
+                </p>
+                {currents.length > 0 && (
+                  <ul className="done-currents">
+                    {currents.map((current, index) => (
+                      <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
+                    ))}
+                  </ul>
+                )}
               </>
             )}
           </div>
 
-          <div className="guide-nav">
-            {stepIndex > 0 && step !== "done" ? (
-              <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
-                Back
-              </Button>
-            ) : (
-              <span />
-            )}
-            {step === "done" ? (
-              nextCircle ? (
-                <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
-                  Move on to circle {nextCircle.num}
+          <div className="guide-bar">
+            <div className="guide-nav">
+              {stepIndex > 0 && step !== "done" ? (
+                <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
+                  Back
                 </Button>
               ) : (
-                <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
-                  Close this circle
+                <span />
+              )}
+              {step === "done" ? (
+                nextCircle ? (
+                  <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
+                    Move on to circle {nextCircle.num}
+                  </Button>
+                ) : (
+                  <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
+                    Close this circle
+                  </Button>
+                )
+              ) : (
+                <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
+                  Continue
                 </Button>
-              )
-            ) : (
-              <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
-                Continue
-              </Button>
+              )}
+            </div>
+            {step === "river" && currents.length === 0 && (
+              <button type="button" className="guide-skip" onClick={goNext}>
+                skip for now
+              </button>
             )}
           </div>
-          {step === "river" && currents.length === 0 && (
-            <button type="button" className="guide-skip" onClick={goNext}>
-              skip for now
-            </button>
-          )}
         </div>
       ) : currentView !== null && journey?.currents[currentView] ? (
         <CurrentView
@@ -1052,8 +1110,9 @@ function CurrentView({
   );
 }
 
-/** One current on the completion page, with its drops and an inline add-drop form. */
+/** One current on the completion page: a tappable card that expands to reveal its drops. */
 function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: number; onAddDrop: (text: string) => void }) {
+  const [open, setOpen] = useState(false);
   const [draft, setDraft] = useState("");
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -1062,34 +1121,42 @@ function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: n
     setDraft("");
   };
   return (
-    <li className="done-current">
-      <p className="done-current-text">
-        <span className="done-current-label">Current {index + 1}</span>
-        {current.text}
-      </p>
-      {current.drops.length > 0 && (
-        <ul className="current-chips current-drops">
-          {current.drops.map((drop, i) => (
-            <li key={`${drop}-${i}`} className="current-chip">
-              <span>{drop}</span>
-            </li>
-          ))}
-        </ul>
+    <li className={`done-card${open ? " open" : ""}`} style={{ "--stagger": index } as React.CSSProperties}>
+      <button type="button" className="done-card-head" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        <span className="done-card-label">Current {index + 1}</span>
+        <span className="done-card-text">{current.text}</span>
+        <ChevronDown className="done-card-chevron" aria-hidden="true" />
+      </button>
+      {open && (
+        <div className="done-card-body">
+          <p className="done-card-explainer">
+            Drops are the small actions that move you toward this goal. Add one whenever you know the next step.
+          </p>
+          {current.drops.length > 0 && (
+            <ul className="current-chips current-drops">
+              {current.drops.map((drop, i) => (
+                <li key={`${drop}-${i}`} className="current-chip">
+                  <span>{drop}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+          <form className="current-add" onSubmit={submit}>
+            <input
+              className="priorities-input"
+              type="text"
+              value={draft}
+              maxLength={120}
+              placeholder="Add a drop…"
+              aria-label={`Add a drop for ${current.text}`}
+              onChange={(event) => setDraft(event.target.value)}
+            />
+            <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
+              Add
+            </Button>
+          </form>
+        </div>
       )}
-      <form className="current-add" onSubmit={submit}>
-        <input
-          className="priorities-input"
-          type="text"
-          value={draft}
-          maxLength={120}
-          placeholder="Add a drop…"
-          aria-label={`Add a drop for ${current.text}`}
-          onChange={(event) => setDraft(event.target.value)}
-        />
-        <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
-          Add
-        </Button>
-      </form>
     </li>
   );
 }

@@ -164,6 +164,31 @@ export function joinFeelings(feelings: string[]): string {
   return `${feelings.slice(0, -1).join(", ")} and ${feelings[feelings.length - 1]}`;
 }
 
+/** Picks that read as experiences rather than feelings ("travel", "art", …). */
+const EXPERIENCE_WORDS = new Set([
+  "art", "culture", "travel", "exercise", "nature", "music", "dance", "rest",
+  "new experiences", "adventure", "sex", "romance", "learning",
+  "intellectual stimulation", "deep conversation", "quality time",
+  "shared adventure", "new friendships", "mentorship", "celebration",
+  "shared rituals", "collaboration", "new connections", "creative exchange",
+  "shared learning", "service", "creative expression", "discovery",
+  "synchronicity", "play",
+]);
+
+/**
+ * Describes selected picks with the right verb: "feel more joy and passion",
+ * "experience more travel and art", or both: "feel more joy and experience more travel".
+ * Unknown (custom) words are treated as feelings.
+ */
+export function describeFeelings(feelings: string[]): string {
+  const felt = feelings.filter((item) => !EXPERIENCE_WORDS.has(item.toLowerCase()));
+  const experienced = feelings.filter((item) => EXPERIENCE_WORDS.has(item.toLowerCase()));
+  const parts: string[] = [];
+  if (felt.length > 0) parts.push(`feel more ${joinFeelings(felt)}`);
+  if (experienced.length > 0) parts.push(`experience more ${joinFeelings(experienced)}`);
+  return parts.join(" and ");
+}
+
 /** The reflection sentence that becomes the circle's lake statement. */
 export function buildReflection(circleId: string, feelings: string[]): string {
   const list = joinFeelings(feelings);
@@ -287,18 +312,19 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     ],
     goalSuggestions: [
       "Get in better shape",
-      "Keep my emotions more consistently balanced",
+      "Master my productivity",
       "Improve my outlook",
       "Make more time for play",
-      "Create something every week",
+      "Express more creativity",
       "Rest without guilt",
       "Fall in love with my mornings",
+      "Keep my emotions more consistently balanced",
       "Trust myself more",
     ],
     goalCategories: [
       { label: "body", options: ["Get in better shape", "Rest without guilt", "Fall in love with my mornings"] },
-      { label: "mind", options: ["Keep my emotions more consistently balanced", "Improve my outlook", "Trust myself more"] },
-      { label: "spirit", options: ["Make more time for play", "Create something every week"] },
+      { label: "mind", options: ["Improve my outlook", "Trust myself more", "Master my productivity"] },
+      { label: "soul", options: ["Keep my emotions more consistently balanced", "Make more time for play", "Express more creativity", "Create something every week"] },
     ],
     completionLine: "Circle 1 is where you find inner fulfillment.",
   },

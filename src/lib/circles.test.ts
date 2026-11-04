@@ -6,6 +6,7 @@ import {
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
+  describeFeelings,
   emptyCurrent,
   isJourneyComplete,
   joinFeelings,
@@ -293,5 +294,39 @@ describe("buildReflectPrompt", () => {
   it("asks how living these qualities today would feel, per circle", () => {
     expect(buildReflectPrompt("self", ["joy"])).toBe("How would it feel to be living a life that embodies these qualities today?");
     expect(buildReflectPrompt("collective", ["trust"])).toBe("How would it feel to be living in a world that embodies these qualities today?");
+  });
+});
+
+describe("describeFeelings", () => {
+  it("uses 'feel more' for feelings only", () => {
+    expect(describeFeelings(["joy", "confidence"])).toBe("feel more joy and confidence");
+  });
+
+  it("uses 'experience more' for experiences only", () => {
+    expect(describeFeelings(["travel", "art"])).toBe("experience more travel and art");
+  });
+
+  it("splits feelings and experiences with the right verbs", () => {
+    expect(describeFeelings(["joy", "travel", "peace"])).toBe("feel more joy and peace and experience more travel");
+  });
+
+  it("treats custom words as feelings", () => {
+    expect(describeFeelings(["wonderment"])).toBe("feel more wonderment");
+  });
+
+  it("returns an empty string for no picks", () => {
+    expect(describeFeelings([])).toBe("");
+  });
+});
+
+describe("self goal categories", () => {
+  it("puts productivity under mind and emotions plus creativity under soul", () => {
+    const categories = CIRCLE_GUIDES["self"]!.goalCategories;
+    const mind = categories.find((c) => c.label === "mind");
+    const soul = categories.find((c) => c.label === "soul");
+    expect(mind?.options).toContain("Master my productivity");
+    expect(soul?.options).toContain("Keep my emotions more consistently balanced");
+    expect(soul?.options).toContain("Express more creativity");
+    expect(categories.some((c) => c.label === "spirit")).toBe(false);
   });
 });
