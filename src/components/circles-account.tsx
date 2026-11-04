@@ -17,7 +17,14 @@ function GoogleMark() {
 }
 
 /** Full-screen account invitation: Google or email and password. */
-export function AccountScreen({ onClose }: { onClose: () => void }) {
+export const ACCOUNT_PENDING_KEY = "mystic-account-pending";
+const markPending = () => { try { window.localStorage.setItem(ACCOUNT_PENDING_KEY, "1"); } catch { /* ignore */ } };
+
+export const ACCOUNT_PROMPT_TITLE = "Save your progress. Keep moving toward your goals.";
+export const ACCOUNT_PROMPT_COPY = "A free account keeps your currents and drops safe, so you can come back anytime and track how far you've flowed.";
+
+/** Full-screen account invitation: Google or email and password. Shows a success step once signed in. */
+export function AccountScreen({ onClose, success, continueLabel, onContinue }: { onClose: () => void; success: boolean; continueLabel: string; onContinue: () => void }) {
   const [mode, setMode] = useState<"signup" | "signin">("signup");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -28,6 +35,7 @@ export function AccountScreen({ onClose }: { onClose: () => void }) {
   const google = async () => {
     setError("");
     track("app_account_google");
+    markPending();
     const result = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/app` });
     if (result.error) setError("Google sign-in didn't go through. Please try again.");
   };
@@ -36,6 +44,7 @@ export function AccountScreen({ onClose }: { onClose: () => void }) {
     event.preventDefault();
     setBusy(true);
     setError("");
+    markPending();
     if (mode === "signup") {
       const { data, error: err } = await supabase.auth.signUp({ email: email.trim(), password, options: { emailRedirectTo: `${window.location.origin}/app` } });
       if (err) setError(err.message);
@@ -53,7 +62,13 @@ export function AccountScreen({ onClose }: { onClose: () => void }) {
       <div className="account-card">
         <button type="button" className="library-close" aria-label="Close" onClick={onClose}><X aria-hidden="true" /></button>
         <p className="account-brand">The Mystic Method</p>
-        {sent ? (
+        {success ? (
+          <>
+            <h2 className="account-title">You're all set.</h2>
+            <p className="account-copy">Your account was created and your progress is saved. Let's keep flowing.</p>
+            <Button variant="ghost" className="guide-next account-submit" onClick={onContinue}>{continueLabel}</Button>
+          </>
+        ) : sent ? (
           <>
             <h2 className="account-title">Check your inbox.</h2>
             <p className="account-copy">We sent a confirmation link to <strong>{email}</strong>. Tap it and you'll land right back here, with everything saved.</p>
@@ -61,10 +76,10 @@ export function AccountScreen({ onClose }: { onClose: () => void }) {
           </>
         ) : (
           <>
-            <h2 className="account-title">{mode === "signup" ? "Keep every current flowing." : "Welcome back."}</h2>
+            <h2 className="account-title">{mode === "signup" ? ACCOUNT_PROMPT_TITLE : "Welcome back."}</h2>
             <p className="account-copy">
               {mode === "signup"
-                ? "Your circles, currents and drops are precious. Create a free account to save them, pick up on any device, and watch yourself move from Point A to Point B."
+                ? ACCOUNT_PROMPT_COPY
                 : "Sign in to pick up right where you left off."}
             </p>
             <button type="button" className="google-button" onClick={google}>
