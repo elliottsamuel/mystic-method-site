@@ -289,7 +289,7 @@ function OtherPill({ disabled, onClick }: { disabled: boolean; onClick: () => vo
   );
 }
 
-function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => void; onCancel: () => void }) {
+function OtherQualitySheet({ noun = "quality", onAdd, onCancel }: { noun?: string; onAdd: (quality: string) => void; onCancel: () => void }) {
   const [draft, setDraft] = useState("");
   const [target, setTarget] = useState<HTMLElement | null>(null);
   useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
@@ -309,7 +309,7 @@ function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => vo
       <div className="current-sheet-card">
         <button type="button" className="current-sheet-close" aria-label="Close" onClick={onCancel}>×</button>
         <h3 className="current-sheet-title">Something else</h3>
-        <p className="current-sheet-sub">Type a quality in your own words.</p>
+        <p className="current-sheet-sub">Type a {noun} in your own words.</p>
         <form className="current-sheet-form" onSubmit={submit}>
           <input className="priorities-input" type="text" value={draft} maxLength={40} placeholder="e.g. wonder" aria-label="Your quality" onChange={(event) => setDraft(event.target.value)} />
           <div className="current-sheet-actions">
@@ -356,7 +356,8 @@ function CircleDetail({
     return (journey?.feelings ?? []).filter((item) => !known.has(item));
   });
   const [customLake, setCustomLake] = useState<string[]>([]);
-  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | null>(null);
+  const [customGoals, setCustomGoals] = useState<string[]>([]);
+  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | "river" | null>(null);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const [currentView, setCurrentView] = useState<number | null>(null);
@@ -365,7 +366,7 @@ function CircleDetail({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
-  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : true;
+  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : step === "river" ? currents.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect" || step === "meditate");
   const riverVisible = mode === "guide" && step === "river";
 
