@@ -1,15 +1,15 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, CircleHelp } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import {
+  addCurrent,
   addListItem,
   buildReflection,
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
-  CURRENTS_EXPLAINER,
   isJourneyComplete,
   joinFeelings,
   JOURNEYS_STORAGE_KEY,
@@ -87,6 +87,7 @@ function CirclesApp() {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [open, setOpen] = useState<OpenCircle | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [kumaraInfo, setKumaraInfo] = useState(false);
   const [journeys, setJourneys] = useState<JourneyMap>({});
   const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -211,7 +212,19 @@ function CirclesApp() {
           );
         })}
         <p className="circles-sub">the five circles</p>
+        <button
+          type="button"
+          className="kumara-info"
+          aria-label="What is Kumara?"
+          tabIndex={open || !artReady ? -1 : 0}
+          disabled={!artReady}
+          onClick={() => setKumaraInfo(true)}
+        >
+          <CircleHelp aria-hidden="true" />
+        </button>
       </div>
+
+      {kumaraInfo && <KumaraInfoSheet onClose={() => setKumaraInfo(false)} />}
 
       {open && (
         <CircleDetail
@@ -230,6 +243,27 @@ function CirclesApp() {
 }
 
 /* ---------- guided journey ---------- */
+
+function KumaraInfoSheet({ onClose }: { onClose: () => void }) {
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); onClose(); } };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+  if (!target) return null;
+  return createPortal(
+    <div className="current-sheet" role="dialog" aria-modal="true" aria-label="What is Kumara?">
+      <div className="current-sheet-card">
+        <button type="button" className="current-sheet-close" aria-label="Close" onClick={onClose}>×</button>
+        <h3 className="current-sheet-title">Kumara is where The Mystic Method came from.</h3>
+        <p className="current-sheet-sub">Kumara is a place in the universe, a place in the energetic dimension, a place inside of each of us.</p>
+      </div>
+    </div>,
+    target,
+  );
+}
 
 function PillList({ options, selected, max, tone, onToggle }: { options: readonly string[]; selected: string[]; max: number; tone: number; onToggle: (option: string) => void }) {
   const full = selected.length >= max;
@@ -255,7 +289,7 @@ function OtherPill({ disabled, onClick }: { disabled: boolean; onClick: () => vo
   );
 }
 
-function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => void; onCancel: () => void }) {
+function OtherQualitySheet({ noun = "quality", onAdd, onCancel }: { noun?: string; onAdd: (quality: string) => void; onCancel: () => void }) {
   const [draft, setDraft] = useState("");
   const [target, setTarget] = useState<HTMLElement | null>(null);
   useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
@@ -275,7 +309,7 @@ function OtherQualitySheet({ onAdd, onCancel }: { onAdd: (quality: string) => vo
       <div className="current-sheet-card">
         <button type="button" className="current-sheet-close" aria-label="Close" onClick={onCancel}>×</button>
         <h3 className="current-sheet-title">Something else</h3>
-        <p className="current-sheet-sub">Type a quality in your own words.</p>
+        <p className="current-sheet-sub">Type a {noun} in your own words.</p>
         <form className="current-sheet-form" onSubmit={submit}>
           <input className="priorities-input" type="text" value={draft} maxLength={40} placeholder="e.g. wonder" aria-label="Your quality" onChange={(event) => setDraft(event.target.value)} />
           <div className="current-sheet-actions">
@@ -322,7 +356,8 @@ function CircleDetail({
     return (journey?.feelings ?? []).filter((item) => !known.has(item));
   });
   const [customLake, setCustomLake] = useState<string[]>([]);
-  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | null>(null);
+  const [customGoals, setCustomGoals] = useState<string[]>([]);
+  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | "river" | null>(null);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const [currentView, setCurrentView] = useState<number | null>(null);
@@ -331,7 +366,7 @@ function CircleDetail({
   const contentRef = useRef<HTMLDivElement>(null);
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
-  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : true;
+  const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : step === "river" ? currents.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect" || step === "meditate");
   const riverVisible = mode === "guide" && step === "river";
 
@@ -386,6 +421,29 @@ function CircleDetail({
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
 
+  const toggleCurrentGoal = (text: string) => {
+    setCurrents((list) => {
+      const index = list.findIndex((item) => item.text === text);
+      if (index >= 0) return removeCurrent(list, index);
+      return addCurrent(list, text) ?? list;
+    });
+  };
+
+  const addDropToCurrent = (index: number, text: string) => {
+    const current = currents[index];
+    if (!current) return;
+    const drops = addListItem(current.drops, text, MAX_DROPS);
+    if (!drops) return;
+    const next = updateCurrent(currents, index, { drops });
+    setCurrents(next);
+    onSaveJourney({
+      feelings,
+      lake: lake.trim(),
+      currents: next.filter((item) => item.text.trim().length > 0),
+      completedAt: journey?.completedAt ?? new Date().toISOString(),
+    });
+  };
+
   if (!guide) return null;
 
   return (
@@ -399,14 +457,18 @@ function CircleDetail({
       {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       {otherFor && (
         <OtherQualitySheet
+          noun={otherFor === "river" ? "goal" : "quality"}
           onCancel={() => setOtherFor(null)}
           onAdd={(quality) => {
             if (otherFor === "feel") {
               setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
               setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
-            } else {
+            } else if (otherFor === "reflect") {
               setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
+            } else {
+              setCustomGoals((list) => (list.includes(quality) ? list : [...list, quality]));
+              setCurrents((list) => (list.some((item) => item.text === quality) ? list : addCurrent(list, quality) ?? list));
             }
             setOtherFor(null);
           }}
@@ -517,16 +579,42 @@ function CircleDetail({
                   {RIVER_EXPLAINER}
                 </h2>
                 <p className="river-copy">
-                  In order to feel more {joinFeelings(feelings)} in your life, what do you believe needs to happen? Add up to 5 goals—or just start with one.
+                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you feel more {joinFeelings(feelings)}.
                 </p>
-                <p className="river-currents-note">{CURRENTS_EXPLAINER}</p>
-                <CurrentsSlots
-                  circle={circle}
-                  guide={guide}
-                  currents={currents}
-                  onSet={(index, text) => setCurrents((list) => setCurrent(list, index, text) ?? list)}
-                  onRemove={(index) => setCurrents((list) => removeCurrent(list, index))}
-                />
+                <div className="feel-categories">
+                  {guide.goalCategories.map((category, categoryIndex) => (
+                    <div className="feel-category" key={category.label}>
+                      <h3 className="feel-category-label" id={`goalcat-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                      <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-${categoryIndex}`}>
+                        {category.options.map((option) => {
+                          const selected = currents.some((item) => item.text === option);
+                          const full = currents.length >= MAX_CURRENTS;
+                          return (
+                            <Button
+                              variant="ghost"
+                              key={option}
+                              type="button"
+                              className={`feel-pill feel-tone-${categoryIndex}${selected ? " selected" : ""}`}
+                              aria-pressed={selected}
+                              disabled={!selected && full}
+                              onClick={() => toggleCurrentGoal(option)}
+                            >
+                              {option}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="feel-category">
+                    <h3 className="feel-category-label" id={`goalcat-${circle.id}-other`}>Your own</h3>
+                    <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-other`}>
+                      <PillList options={customGoals} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
+                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor("river")} />
+                    </div>
+                  </div>
+                </div>
+                <p className="feel-selection-count" aria-live="polite">{currents.length}/{MAX_CURRENTS} selected</p>
               </>
             )}
 
@@ -536,10 +624,18 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.completionLine}
                 </h2>
-                <p className="guide-done-reflection">
-                  You want to feel more {joinFeelings(feelings)}
-                  {lakeFeelings.length > 0 ? `—and today, that already feels ${joinFeelings(lakeFeelings)}` : ""}.
-                </p>
+                <div className="guide-done-panel">
+                  <p className="guide-done-copy">
+                    These are the {currents.length > 0 ? `${currents.length} ` : ""}currents in Circle {circle.num}. You can edit them anytime. You can also add drops—small actions that move you toward each goal.
+                  </p>
+                  {currents.length > 0 && (
+                    <ul className="done-currents">
+                      {currents.map((current, index) => (
+                        <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </>
             )}
           </div>
@@ -953,6 +1049,48 @@ function CurrentView({
         </form>
       </section>
     </div>
+  );
+}
+
+/** One current on the completion page, with its drops and an inline add-drop form. */
+function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: number; onAddDrop: (text: string) => void }) {
+  const [draft, setDraft] = useState("");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!draft.trim()) return;
+    onAddDrop(draft);
+    setDraft("");
+  };
+  return (
+    <li className="done-current">
+      <p className="done-current-text">
+        <span className="done-current-label">Current {index + 1}</span>
+        {current.text}
+      </p>
+      {current.drops.length > 0 && (
+        <ul className="current-chips current-drops">
+          {current.drops.map((drop, i) => (
+            <li key={`${drop}-${i}`} className="current-chip">
+              <span>{drop}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="current-add" onSubmit={submit}>
+        <input
+          className="priorities-input"
+          type="text"
+          value={draft}
+          maxLength={120}
+          placeholder="Add a drop…"
+          aria-label={`Add a drop for ${current.text}`}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
+          Add
+        </Button>
+      </form>
+    </li>
   );
 }
 

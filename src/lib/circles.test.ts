@@ -6,7 +6,6 @@ import {
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
-  CURRENTS_EXPLAINER,
   emptyCurrent,
   isJourneyComplete,
   joinFeelings,
@@ -271,6 +270,10 @@ describe("CIRCLE_GUIDES", () => {
     for (const circle of CIRCLES) {
       const guide = CIRCLE_GUIDES[circle.id];
       expect(guide!.goalSuggestions.length, circle.id).toBeGreaterThanOrEqual(5);
+      expect(guide!.goalCategories.length, circle.id).toBeGreaterThan(0);
+      for (const category of guide!.goalCategories) {
+        expect(category.options.length, `${circle.id}:${category.label}`).toBeGreaterThan(0);
+      }
       expect(guide!.completionLine, circle.id).toContain(`Circle ${circle.num}`);
     }
   });
@@ -281,12 +284,8 @@ describe("CIRCLE_GUIDES", () => {
 });
 
 describe("journey copy", () => {
-  it("defines the river as what stands in the way", () => {
-    expect(RIVER_EXPLAINER).toBe("The River is what you believe stands in the way.");
-  });
-
-  it("describes five currents moving through the river", () => {
-    expect(CURRENTS_EXPLAINER).toContain("5 currents");
+  it("describes the river as carrying you to your goals", () => {
+    expect(RIVER_EXPLAINER).toBe("The River will carry you to all your goals if you let it.");
   });
 });
 
