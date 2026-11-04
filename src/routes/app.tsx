@@ -624,10 +624,18 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.completionLine}
                 </h2>
-                <p className="guide-done-reflection">
-                  You want to feel more {joinFeelings(feelings)}
-                  {lakeFeelings.length > 0 ? `—and today, that already feels ${joinFeelings(lakeFeelings)}` : ""}.
-                </p>
+                <div className="guide-done-panel">
+                  <p className="guide-done-copy">
+                    These are the {currents.length > 0 ? `${currents.length} ` : ""}currents in Circle {circle.num}. You can edit them anytime. You can also add drops—small actions that move you toward each goal.
+                  </p>
+                  {currents.length > 0 && (
+                    <ul className="done-currents">
+                      {currents.map((current, index) => (
+                        <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
+                      ))}
+                    </ul>
+                  )}
+                </div>
               </>
             )}
           </div>
@@ -1041,6 +1049,48 @@ function CurrentView({
         </form>
       </section>
     </div>
+  );
+}
+
+/** One current on the completion page, with its drops and an inline add-drop form. */
+function DoneCurrent({ current, index, onAddDrop }: { current: Current; index: number; onAddDrop: (text: string) => void }) {
+  const [draft, setDraft] = useState("");
+  const submit = (event: FormEvent) => {
+    event.preventDefault();
+    if (!draft.trim()) return;
+    onAddDrop(draft);
+    setDraft("");
+  };
+  return (
+    <li className="done-current">
+      <p className="done-current-text">
+        <span className="done-current-label">Current {index + 1}</span>
+        {current.text}
+      </p>
+      {current.drops.length > 0 && (
+        <ul className="current-chips current-drops">
+          {current.drops.map((drop, i) => (
+            <li key={`${drop}-${i}`} className="current-chip">
+              <span>{drop}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <form className="current-add" onSubmit={submit}>
+        <input
+          className="priorities-input"
+          type="text"
+          value={draft}
+          maxLength={120}
+          placeholder="Add a drop…"
+          aria-label={`Add a drop for ${current.text}`}
+          onChange={(event) => setDraft(event.target.value)}
+        />
+        <Button variant="ghost" className="priorities-add" type="submit" disabled={!draft.trim()}>
+          Add
+        </Button>
+      </form>
+    </li>
   );
 }
 
