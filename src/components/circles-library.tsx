@@ -225,7 +225,7 @@ function ListEditor({ label, items, max, placeholder, onChange }: { label: strin
 
 function CurrentDetail({ item, total, journeys, onChange, onBack }: { item: RankedCurrent; total: number; journeys: JourneyMap; onChange: (j: JourneyMap) => void; onBack: () => void }) {
   const { circle, index, current } = item;
-  const journey = journeys[circle.id];
+  const journey = journeys[circle.id]!;
   const patch = (p: Partial<Current>) => onChange({ ...journeys, [circle.id]: { ...journey, currents: updateCurrent(journey.currents, index, p) } });
   return (
     <div className="library-body lib-detail">

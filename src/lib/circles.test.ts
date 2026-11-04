@@ -341,12 +341,12 @@ _d("current priorities", () => {
   });
   _it("shifts the current holder of a priority down one, cascading collisions", () => {
     const next = _assign(base(), "self", 2, 1);
-    _e(next.self.currents.map((c) => c.priority)).toEqual([2, 3, 1]);
-    _e(next.ohana.currents[0].priority).toBe(4);
+    _e(next["self"]!.currents.map((c) => c.priority)).toEqual([2, 3, 1]);
+    _e(next["ohana"]!.currents[0]!.priority).toBe(4);
   });
   _it("does not move anything when the priority is free", () => {
     const next = _assign(base(), "self", 2, 3);
-    _e(next.self.currents.map((c) => c.priority)).toEqual([1, 2, 3]);
+    _e(next["self"]!.currents.map((c) => c.priority)).toEqual([1, 2, 3]);
   });
   _it("ranks prioritized currents first, unranked after", () => {
     _e(_ranked(base()).map((r) => r.current.text)).toEqual(["a", "b", "d", "c"]);

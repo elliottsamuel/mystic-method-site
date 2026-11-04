@@ -317,7 +317,8 @@ export function assignPriority(journeys: JourneyMap, circleId: string, index: nu
   if (!target) return journeys;
   const next: JourneyMap = {};
   for (const [id, journey] of Object.entries(journeys)) next[id] = { ...journey, currents: journey.currents.map((c) => ({ ...c })) };
-  const self = next[circleId].currents[index];
+  const self = next[circleId]?.currents[index];
+  if (!self) return journeys;
   if (priority === null || !Number.isInteger(priority) || priority < 1) {
     delete self.priority;
     return next;
