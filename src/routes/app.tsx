@@ -43,7 +43,8 @@ import {
 import { track } from "@/lib/track";
 import { supabase } from "@/integrations/supabase/client";
 import type { Json } from "@/integrations/supabase/types";
-import { AccountScreen } from "@/components/circles-account";
+import { ACCOUNT_PENDING_KEY, ACCOUNT_PROMPT_COPY, ACCOUNT_PROMPT_TITLE, AccountScreen } from "@/components/circles-account";
+import { emptyPlan, firstOpenCircle, parsePlan, PLAN_KEY, PLAN_STORAGE_KEY, type Plan } from "@/lib/circles-plan";
 import { CirclesLibrary, type LibraryTab } from "@/components/circles-library";
 import { Button } from "@/components/ui/button";
 import { CircleLake } from "@/components/circle-lake";
@@ -143,6 +144,8 @@ function CirclesApp() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [library, setLibrary] = useState<LibraryTab | null>(null);
   const [accountOpen, setAccountOpen] = useState(false);
+  const [accountSuccess, setAccountSuccess] = useState(false);
+  const [plan, setPlan] = useState<Plan>(emptyPlan);
   const [promptSkipped, setPromptSkipped] = useState(false);
   const synced = useRef(false);
   const hydrated = useRef(false);
@@ -162,6 +165,7 @@ function CirclesApp() {
   useEffect(() => {
     track("app_viewed", {}, true);
     setJourneys(parseJourneys(window.localStorage.getItem(JOURNEYS_STORAGE_KEY)));
+    try { setPlan(parsePlan(JSON.parse(window.localStorage.getItem(PLAN_STORAGE_KEY) ?? "null"))); } catch { /* fresh plan */ }
     hydrated.current = true;
     return () => {
       if (closeTimer.current) clearTimeout(closeTimer.current);
@@ -172,10 +176,11 @@ function CirclesApp() {
     if (!hydrated.current) return;
     try {
       window.localStorage.setItem(JOURNEYS_STORAGE_KEY, JSON.stringify(journeys));
+      window.localStorage.setItem(PLAN_STORAGE_KEY, JSON.stringify(plan));
     } catch {
       /* storage unavailable — journeys stay session-only */
     }
-  }, [journeys]);
+  }, [journeys, plan]);
 
   // Accounts: track the session and pull saved progress when someone signs in.
   useEffect(() => {
@@ -183,10 +188,14 @@ function CirclesApp() {
       setUserId(id);
       synced.current = false;
       if (!id) return;
-      setAccountOpen(false);
+      let pending = false;
+      try { pending = window.localStorage.getItem(ACCOUNT_PENDING_KEY) === "1"; window.localStorage.removeItem(ACCOUNT_PENDING_KEY); } catch { /* ignore */ }
+      if (pending) { setAccountSuccess(true); setAccountOpen(true); } else setAccountOpen(false);
       const { data } = await supabase.from("app_progress").select("journeys").eq("user_id", id).maybeSingle();
       const remote = parseJourneys(data ? JSON.stringify(data.journeys) : null);
+      const remotePlan = parsePlan(data && data.journeys && typeof data.journeys === "object" ? (data.journeys as Record<string, unknown>)[PLAN_KEY] : null);
       setJourneys((local) => ({ ...remote, ...local }));
+      setPlan((local) => (local.drops.length || local.subCurrents.length ? local : remotePlan));
       synced.current = true;
     };
     supabase.auth.getSession().then(({ data }) => load(data.session?.user.id ?? null));
@@ -199,13 +208,26 @@ function CirclesApp() {
   useEffect(() => {
     if (!userId || !synced.current) return;
     const timer = setTimeout(() => {
-      void supabase.from("app_progress").upsert({ user_id: userId, journeys: journeys as unknown as Json, updated_at: new Date().toISOString() });
+      void supabase.from("app_progress").upsert({ user_id: userId, journeys: { ...journeys, [PLAN_KEY]: plan } as unknown as Json, updated_at: new Date().toISOString() });
     }, 700);
     return () => clearTimeout(timer);
-  }, [journeys, userId]);
+  }, [journeys, plan, userId]);
 
   const openLibrary = (tab: LibraryTab) => { setMenuOpen(false); setLibrary(tab); track("app_library_opened", { tab }); };
   const signOut = async () => { setMenuOpen(false); await supabase.auth.signOut(); };
+
+  /** Opens a circle's guided flow from anywhere (menu views, account success). */
+  const startCircle = (def: CircleDef) => {
+    setLibrary(null);
+    setAccountOpen(false);
+    if (open) { if (open.def.id !== def.id) advanceToCircle(def); return; }
+    const bounds = triggerRefs.current[def.id]?.getBoundingClientRect();
+    const scale = bounds ? Math.max(1.15, (Math.hypot(window.innerWidth, window.innerHeight) * 1.35) / bounds.width) : 8;
+    track("app_circle_opened", { circle: def.id, from: "menu" });
+    setOpen({ def, scale });
+    requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
+  };
+  const nextForAccount = firstOpenCircle(journeys);
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
     if (open || !artReady) return;
@@ -271,8 +293,8 @@ function CirclesApp() {
             <div className="app-menu-scrim" onClick={() => setMenuOpen(false)} />
             <ul className="app-menu-list">
               <li><button type="button" onClick={() => openLibrary("currents")}>Currents</button></li>
-              <li><button type="button" onClick={() => openLibrary("circles")}>Circles</button></li>
               <li><button type="button" onClick={() => openLibrary("drops")}>Drops</button></li>
+              <li><button type="button" onClick={() => openLibrary("calendar")}>Calendar</button></li>
               <li className="app-menu-divider">
                 {userId ? (
                   <button type="button" onClick={signOut}><LogOut aria-hidden="true" /> Log out</button>
@@ -342,8 +364,15 @@ function CirclesApp() {
         />
       )}
 
-      {library && <CirclesLibrary tab={library} journeys={journeys} onTab={setLibrary} onChange={setJourneys} onClose={() => setLibrary(null)} />}
-      {accountOpen && <AccountScreen onClose={() => setAccountOpen(false)} />}
+      {library && <CirclesLibrary tab={library} journeys={journeys} plan={plan} onTab={setLibrary} onChange={setJourneys} onPlan={setPlan} onClose={() => setLibrary(null)} onStartCircle={startCircle} />}
+      {accountOpen && (
+        <AccountScreen
+          success={accountSuccess}
+          continueLabel={nextForAccount ? `Continue to circle ${nextForAccount.num}` : "Back to my circles"}
+          onClose={() => { setAccountOpen(false); setAccountSuccess(false); }}
+          onContinue={() => { setAccountSuccess(false); if (nextForAccount) startCircle(nextForAccount); else setAccountOpen(false); }}
+        />
+      )}
     </main>
   );
 }
@@ -616,6 +645,7 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.headline}
                 </h2>
+                {guide.intro && <p className="guide-feel-question guide-intro">{guide.intro}</p>}
                 <p className="guide-feel-question">
                   Select up to <strong className="feel-emphasis">5</strong> {guide.feelQuestion}
                 </p>
@@ -683,7 +713,7 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {lakeFeelings.length > 0 ? `Feeling ${joinFeelings(lakeFeelings)} is available to you right now.` : "These feelings are available to you right now."}
                 </h2>
-                <p className="lake-copy">Press play for a guided meditation to feel more deeply into the inner qualities you want to cultivate today.</p>
+                <p className="lake-copy">{guide.meditationCopy}</p>
                 <MeditationPlayer circleId={circle.id} onInfo={onKumaraInfo} />
               </>
             )}
@@ -747,10 +777,9 @@ function CircleDetail({
                 )}
                 {showAccountPrompt && (
                   <section className="account-prompt" aria-label="Save your progress">
-                    <h3 className="account-prompt-title">Save your progress. Keep moving toward these goals.</h3>
-                    <p className="account-prompt-copy">A free account keeps your currents and drops safe, so you can come back anytime and track how far you've flowed.</p>
+                    <h3 className="account-prompt-title">{ACCOUNT_PROMPT_TITLE}</h3>
+                    <p className="account-prompt-copy">{ACCOUNT_PROMPT_COPY}</p>
                     <Button variant="ghost" className="guide-next account-prompt-cta" onClick={onCreateAccount}>Create an account</Button>
-                    <button type="button" className="guide-skip" onClick={onSkipAccount}>skip</button>
                   </section>
                 )}
               </>
