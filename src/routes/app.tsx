@@ -421,6 +421,29 @@ function CircleDetail({
     if (stepIndex > 0) setStepIndex(stepIndex - 1);
   };
 
+  const toggleCurrentGoal = (text: string) => {
+    setCurrents((list) => {
+      const index = list.findIndex((item) => item.text === text);
+      if (index >= 0) return removeCurrent(list, index);
+      return addCurrent(list, text) ?? list;
+    });
+  };
+
+  const addDropToCurrent = (index: number, text: string) => {
+    const current = currents[index];
+    if (!current) return;
+    const drops = addListItem(current.drops, text, MAX_DROPS);
+    if (!drops) return;
+    const next = updateCurrent(currents, index, { drops });
+    setCurrents(next);
+    onSaveJourney({
+      feelings,
+      lake: lake.trim(),
+      currents: next.filter((item) => item.text.trim().length > 0),
+      completedAt: journey?.completedAt ?? new Date().toISOString(),
+    });
+  };
+
   if (!guide) return null;
 
   return (
@@ -434,14 +457,18 @@ function CircleDetail({
       {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       {otherFor && (
         <OtherQualitySheet
+          noun={otherFor === "river" ? "goal" : "quality"}
           onCancel={() => setOtherFor(null)}
           onAdd={(quality) => {
             if (otherFor === "feel") {
               setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
               setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
-            } else {
+            } else if (otherFor === "reflect") {
               setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
+            } else {
+              setCustomGoals((list) => (list.includes(quality) ? list : [...list, quality]));
+              toggleCurrentGoal(quality);
             }
             setOtherFor(null);
           }}
