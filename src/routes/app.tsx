@@ -1,9 +1,9 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
 
 import {
-  BookOpen, Brain, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
+  BookOpen, Brain, Briefcase, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
   Expand, Flame, Gem, Gift, Globe, HandHeart, Heart, HeartHandshake, Leaf, Moon, Palette,
-  Pause, PenLine, Play, Sparkles, Sprout, Star, Users, Waves, Zap,
+  Pause, Play, Plus, Sparkles, Sprout, Star, Users, Waves, Zap,
   type LucideIcon,
 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -88,9 +88,9 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   desire: Heart,
   spark: Sparkles,
   "the world": Globe,
-  closeness: HeartHandshake,
-  ease: Cloud,
-  growth: Sprout,
+  family: Heart,
+  "friends and community": Users,
+  "professional network": Briefcase,
   connection: Users,
   energy: Zap,
   offering: Gift,
@@ -103,8 +103,6 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   body: Dumbbell,
   mind: Brain,
   soul: Flame,
-  togetherness: Users,
-  care: HandHeart,
   contribution: Gift,
   creation: Palette,
   "the work": Sparkles,
@@ -112,7 +110,6 @@ const CATEGORY_ICONS: Record<string, LucideIcon> = {
   peace: Leaf,
   practice: Moon,
   trust: HandHeart,
-  "your own": PenLine,
 };
 
 function CategoryLabel({ label, id }: { label: string; id: string }) {
@@ -332,8 +329,8 @@ function PillList({ options, selected, max, tone, onToggle }: { options: readonl
 
 function OtherPill({ disabled, onClick }: { disabled: boolean; onClick: () => void }) {
   return (
-    <Button variant="ghost" type="button" className="feel-pill feel-pill-other" disabled={disabled} onClick={onClick}>
-      + Other
+    <Button variant="ghost" type="button" className="feel-pill feel-pill-other" aria-label="Add your own" disabled={disabled} onClick={onClick}>
+      <Plus aria-hidden="true" size={14} strokeWidth={2.6} />
     </Button>
   );
 }
@@ -579,13 +576,6 @@ function CircleDetail({
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category" style={{ "--stagger": guide.categories.length } as React.CSSProperties}>
-                    <CategoryLabel label="your own" id={`category-${circle.id}-other`} />
-                    <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-other`}>
-                      <PillList options={customFeelings["your own"] ?? []} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
-                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor({ step: "feel", category: "your own" })} />
-                    </div>
-                  </div>
                 </div>
                 <p className="feel-selection-count" aria-live="polite">{feelings.length}/{MAX_FEELINGS} selected</p>
               </>
@@ -664,13 +654,6 @@ function CircleDetail({
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category" style={{ "--stagger": guide.goalCategories.length } as React.CSSProperties}>
-                    <CategoryLabel label="your own" id={`goalcat-${circle.id}-other`} />
-                    <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-other`}>
-                      <PillList options={customGoals["your own"] ?? []} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
-                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor({ step: "river", category: "your own" })} />
-                    </div>
-                  </div>
                 </div>
                 <p className="feel-selection-count" aria-live="polite">{currents.length}/{MAX_CURRENTS} selected</p>
               </>
