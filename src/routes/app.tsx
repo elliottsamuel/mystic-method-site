@@ -1,4 +1,6 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+
 import {
   BookOpen, Brain, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
   Expand, Flame, Gem, Gift, Globe, HandHeart, Heart, HeartHandshake, Leaf, Moon, Palette,
