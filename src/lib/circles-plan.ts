@@ -82,9 +82,8 @@ export function updateDrop(plan: Plan, id: string, patch: { text?: string; paren
     ...plan,
     drops: plan.drops.map((d) => {
       if (d.id !== id) return d;
-      const next = { ...d, ...patch };
-      if (!next.date) delete next.date;
-      return next;
+      const { date, ...rest } = { ...d, ...patch };
+      return date ? { ...rest, date } : rest;
     }),
   };
 }
