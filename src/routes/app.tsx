@@ -414,6 +414,7 @@ function CircleDetail({
 
   const step: StepId = STEPS[stepIndex] ?? "feel";
   const canAdvance = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : step === "river" ? currents.length > 0 : true;
+  const hasSelection = step === "feel" ? feelings.length > 0 : step === "reflect" ? lakeFeelings.length > 0 : step === "river" ? currents.length > 0 : true;
   const lakeVisible = mode === "guide" && (step === "lake" || step === "reflect" || step === "meditate");
   const riverVisible = mode === "guide" && step === "river";
 
@@ -611,9 +612,9 @@ function CircleDetail({
               <>
                 <p className="lake-eyebrow">The Lake · {circle.name}</p>
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
-                  {lakeFeelings.length > 0 ? `${joinFeelings(lakeFeelings).replace(/^./, (c) => c.toUpperCase())}—these are available to you right now.` : "These feelings are available to you right now."}
+                  {lakeFeelings.length > 0 ? `Feeling ${joinFeelings(lakeFeelings)} is available to you right now.` : "These feelings are available to you right now."}
                 </h2>
-                <p className="lake-copy">Press play for a guided meditation to feel more deeply into them today—and, as you do, begin drawing more of what you want into your life.</p>
+                <p className="lake-copy">Press play for a guided meditation to feel more deeply into the inner qualities you want to cultivate today.</p>
                 <MeditationPlayer circleId={circle.id} />
               </>
             )}
@@ -679,7 +680,7 @@ function CircleDetail({
             )}
           </div>
 
-          <div className="guide-bar">
+          <div className={`guide-bar${hasSelection ? "" : " guide-bar-idle"}`}>
             <div className="guide-nav">
               {stepIndex > 0 && step !== "done" ? (
                 <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
