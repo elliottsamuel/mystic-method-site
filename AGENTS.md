@@ -54,4 +54,3 @@
 - Capture PMF time/zone/email privately insert-only, including follow-up email requests; never allow public updates. Trigger captures supplied emails; analytics excludes emails.
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading tested and hydration-safe; share number/bar progress, retain decoded art, reserve 100% for readiness.
-- /app: localStorage is primary; signed-in users mirror to own app_progress row.
