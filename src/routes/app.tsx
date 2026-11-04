@@ -540,7 +540,7 @@ function CircleDetail({
             ))}
           </div>
 
-          <div className="guide-step" key={`${circle.id}-${step}`}>
+          <div className={`guide-step step-${step}`} key={`${circle.id}-${step}`}>
             {step === "feel" && (
               <>
                 <div className="circle-detail-num" aria-hidden="true">
@@ -682,51 +682,51 @@ function CircleDetail({
                 <h2 className="guide-title" ref={headingRef} tabIndex={-1}>
                   {guide.completionLine}
                 </h2>
-                <div className="guide-done-panel">
-                  <p className="guide-done-copy">
-                    These are the {currents.length > 0 ? `${currents.length} ` : ""}currents in Circle {circle.num}. You can edit them anytime. You can also add drops—small actions that move you toward each goal.
-                  </p>
-                  {currents.length > 0 && (
-                    <ul className="done-currents">
-                      {currents.map((current, index) => (
-                        <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
-                      ))}
-                    </ul>
-                  )}
-                </div>
+                <p className="guide-done-copy">
+                  These are the {currents.length > 0 ? `${currents.length} ` : ""}currents flowing through Circle {circle.num}. Tap one to open it and add drops—small actions that move you toward it. You can edit these anytime.
+                </p>
+                {currents.length > 0 && (
+                  <ul className="done-currents">
+                    {currents.map((current, index) => (
+                      <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
+                    ))}
+                  </ul>
+                )}
               </>
             )}
           </div>
 
-          <div className="guide-nav">
-            {stepIndex > 0 && step !== "done" ? (
-              <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
-                Back
-              </Button>
-            ) : (
-              <span />
-            )}
-            {step === "done" ? (
-              nextCircle ? (
-                <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
-                  Move on to circle {nextCircle.num}
+          <div className="guide-bar">
+            <div className="guide-nav">
+              {stepIndex > 0 && step !== "done" ? (
+                <Button variant="ghost" type="button" className="guide-back" onClick={goBack}>
+                  Back
                 </Button>
               ) : (
-                <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
-                  Close this circle
+                <span />
+              )}
+              {step === "done" ? (
+                nextCircle ? (
+                  <Button variant="ghost" type="button" className="guide-next" onClick={() => onAdvance(nextCircle)}>
+                    Move on to circle {nextCircle.num}
+                  </Button>
+                ) : (
+                  <Button variant="ghost" type="button" className="guide-next" onClick={onClose}>
+                    Close this circle
+                  </Button>
+                )
+              ) : (
+                <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
+                  Continue
                 </Button>
-              )
-            ) : (
-              <Button variant="ghost" type="button" className="guide-next" onClick={goNext} disabled={!canAdvance}>
-                Continue
-              </Button>
+              )}
+            </div>
+            {step === "river" && currents.length === 0 && (
+              <button type="button" className="guide-skip" onClick={goNext}>
+                skip for now
+              </button>
             )}
           </div>
-          {step === "river" && currents.length === 0 && (
-            <button type="button" className="guide-skip" onClick={goNext}>
-              skip for now
-            </button>
-          )}
         </div>
       ) : currentView !== null && journey?.currents[currentView] ? (
         <CurrentView
