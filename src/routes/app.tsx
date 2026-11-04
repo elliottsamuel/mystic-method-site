@@ -229,7 +229,7 @@ function CirclesApp() {
     requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
   };
   const nextForAccount = firstOpenCircle(journeys);
-  const openingHome = !isJourneyComplete(journeys.self);
+  const openingHome = !isJourneyComplete(journeys["self"]);
   const homeSpread = nextForAccount?.num === 2 ? 1.35 : nextForAccount?.num === 3 ? 1.1 : 1;
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
