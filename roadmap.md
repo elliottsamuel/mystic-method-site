@@ -287,3 +287,4 @@
 - [x] Congratulations bullets: next call from NEXT_FREE_CALL, "Become a Mystic Method member for all the replays" opens the shared invitation dialog, email-details bullet removed.
 - [x] Invitation: "5" numerals, diagonal corner image exits with slight scale-down and minimal fade, vertical-only text motion; verified mid-transition at 402px.
 - [x] "Become a member" button after program list opens bottom sheet with Substack subscribe copy, limited-time coaching bonus, and https://midlifemystic.substack.com/subscribe link; verified at 402px. 5 tests pass, build clean.
+- [x] /app organized view: Currents (by circle/priority, sub-currents, easy priority), Drops (unassigned first, parent + date), weekly Calendar; animated tabs, back button, menu on top; account success → next open circle; Kumara copy, close button, darkening and info-sheet animation; per-circle meditation copy. Phone checked; 54 circles tests pass.
