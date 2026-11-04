@@ -4,6 +4,7 @@ import {
   addListItem,
   buildReflection,
   buildReflectPrompt,
+  canOpenCircle,
   CIRCLE_GUIDES,
   CIRCLES,
   describeFeelings,
@@ -245,6 +246,28 @@ describe("nextOpenCircle", () => {
   it("returns null when every other circle is complete", () => {
     const journeys = { self: complete, ohana: complete, collective: complete, afterglow: complete, kumara: complete };
     expect(nextOpenCircle(journeys, "self")).toBeNull();
+  });
+  it("cannot jump ahead of an unfinished lower circle", () => {
+    expect(nextOpenCircle({ ohana: complete }, "ohana")?.id).toBe("self");
+    expect(nextOpenCircle({}, "self")).toBeNull();
+  });
+});
+
+describe("sequential circle access", () => {
+  const complete = { feelings: ["joy"], lake: "calm", currents: [], completedAt: "2026-11-04" };
+  it("starts with only circle one accessible", () => {
+    expect(CIRCLES.filter((c) => canOpenCircle({}, c.id)).map((c) => c.num)).toEqual([1]);
+  });
+  it("unlocks circle two after circle one is complete", () => {
+    expect(CIRCLES.filter((c) => canOpenCircle({ self: complete }, c.id)).map((c) => c.num)).toEqual([1, 2]);
+  });
+  it("requires all lower circles even with out-of-order saved progress", () => {
+    expect(canOpenCircle({ ohana: complete, collective: complete }, "afterglow")).toBe(false);
+    expect(canOpenCircle({ self: { ...complete, completedAt: "" } }, "ohana")).toBe(false);
+  });
+  it("keeps completed circles accessible and unlocks one next circle", () => {
+    expect(CIRCLES.filter((c) => canOpenCircle({ self: complete, ohana: complete }, c.id)).map((c) => c.num)).toEqual([1, 2, 3]);
+    expect(canOpenCircle({ self: complete, ohana: complete, collective: complete, afterglow: complete }, "kumara")).toBe(true);
   });
 });
 
