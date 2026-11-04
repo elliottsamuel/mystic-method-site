@@ -400,7 +400,8 @@ function CircleDetail({
   const [customFeelings, setCustomFeelings] = useState<Record<string, string[]>>(() => {
     const known = new Set(guide?.categories.flatMap((category) => category.options) ?? []);
     const extras = (journey?.feelings ?? []).filter((item) => !known.has(item));
-    return extras.length > 0 ? { "your own": extras } : {};
+    const firstCategory = guide?.categories[0]?.label ?? "custom";
+    return extras.length > 0 ? { [firstCategory]: extras } : {};
   });
   const [customLake, setCustomLake] = useState<string[]>([]);
   const [customGoals, setCustomGoals] = useState<Record<string, string[]>>({});
