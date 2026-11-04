@@ -634,12 +634,12 @@ function CircleDetail({
                   {RIVER_EXPLAINER}
                 </h2>
                 <p className="river-copy">
-                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you feel more {joinFeelings(feelings)}.
+                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you {describeFeelings(feelings) || "feel more of what you want"}.
                 </p>
                 <div className="feel-categories">
                   {guide.goalCategories.map((category, categoryIndex) => (
-                    <div className="feel-category" key={category.label}>
-                      <h3 className="feel-category-label" id={`goalcat-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                    <div className="feel-category" key={category.label} style={{ "--stagger": categoryIndex } as React.CSSProperties}>
+                      <CategoryLabel label={category.label} id={`goalcat-${circle.id}-${categoryIndex}`} />
                       <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-${categoryIndex}`}>
                         {category.options.map((option) => {
                           const selected = currents.some((item) => item.text === option);
@@ -658,14 +658,16 @@ function CircleDetail({
                             </Button>
                           );
                         })}
+                        <PillList options={customGoals[category.label] ?? []} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={categoryIndex} onToggle={toggleCurrentGoal} />
+                        <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor({ step: "river", category: category.label })} />
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category">
-                    <h3 className="feel-category-label" id={`goalcat-${circle.id}-other`}>Your own</h3>
+                  <div className="feel-category" style={{ "--stagger": guide.goalCategories.length } as React.CSSProperties}>
+                    <CategoryLabel label="your own" id={`goalcat-${circle.id}-other`} />
                     <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-other`}>
-                      <PillList options={customGoals} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
-                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor("river")} />
+                      <PillList options={customGoals["your own"] ?? []} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
+                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor({ step: "river", category: "your own" })} />
                     </div>
                   </div>
                 </div>
