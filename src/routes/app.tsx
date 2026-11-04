@@ -553,8 +553,8 @@ function CircleDetail({
                 </p>
                 <div className="feel-categories">
                   {guide.categories.map((category, categoryIndex) => (
-                    <div className="feel-category" key={category.label}>
-                      <h3 className="feel-category-label" id={`category-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                    <div className="feel-category" key={category.label} style={{ "--stagger": categoryIndex } as React.CSSProperties}>
+                      <CategoryLabel label={category.label} id={`category-${circle.id}-${categoryIndex}`} />
                       <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-${categoryIndex}`}>
                         {category.options.map((option) => {
                           const selected = feelings.includes(option);
@@ -573,14 +573,16 @@ function CircleDetail({
                             </Button>
                           );
                         })}
+                        <PillList options={customFeelings[category.label] ?? []} selected={feelings} max={MAX_FEELINGS} tone={categoryIndex} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
+                        <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor({ step: "feel", category: category.label })} />
                       </div>
                     </div>
                   ))}
-                  <div className="feel-category">
-                    <h3 className="feel-category-label" id={`category-${circle.id}-other`}>Your own</h3>
+                  <div className="feel-category" style={{ "--stagger": guide.categories.length } as React.CSSProperties}>
+                    <CategoryLabel label="your own" id={`category-${circle.id}-other`} />
                     <div className="feel-pills" role="group" aria-labelledby={`category-${circle.id}-other`}>
-                      <PillList options={customFeelings} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
-                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor("feel")} />
+                      <PillList options={customFeelings["your own"] ?? []} selected={feelings} max={MAX_FEELINGS} tone={0} onToggle={(option) => setFeelings((list) => toggleFeeling(list, option) ?? list)} />
+                      <OtherPill disabled={feelings.length >= MAX_FEELINGS} onClick={() => setOtherFor({ step: "feel", category: "your own" })} />
                     </div>
                   </div>
                 </div>
@@ -606,7 +608,7 @@ function CircleDetail({
                 <p className="lake-copy lake-reflection-copy">{buildReflectPrompt(circle.id)}</p>
                 <div className="feel-pills lake-feelings" role="group" aria-label={`How it would feel — select up to ${MAX_LAKE_FEELINGS}`}>
                   <PillList options={[...LAKE_FEELINGS, ...customLake]} selected={lakeFeelings} max={MAX_LAKE_FEELINGS} tone={1} onToggle={(option) => setLakeFeelings((list) => toggleFeeling(list, option, MAX_LAKE_FEELINGS) ?? list)} />
-                  <OtherPill disabled={lakeFeelings.length >= MAX_LAKE_FEELINGS} onClick={() => setOtherFor("reflect")} />
+                  <OtherPill disabled={lakeFeelings.length >= MAX_LAKE_FEELINGS} onClick={() => setOtherFor({ step: "reflect", category: "lake" })} />
                 </div>
                 <p className="feel-selection-count" aria-live="polite">
                   {lakeFeelings.length}/{MAX_LAKE_FEELINGS} selected
