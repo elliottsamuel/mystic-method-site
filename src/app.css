@@ -1557,7 +1557,11 @@
   .kumara-sky img,
   .kumara-stars { animation: none; }
   .circle { transition: none; }
-  .guide-step { animation: none; }
+  .guide-step,
+  .guide-step .feel-category,
+  .guide-step .done-card,
+  .guide-step .guide-reflection,
+  .guide-step .guide-player { animation: none; }
   .guide-mark { transition: none; }
   .circles-loading-spinner, .circles-app.art-ready .circles-stack { animation: none; }
 }
