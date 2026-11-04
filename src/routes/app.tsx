@@ -262,7 +262,7 @@ function CirclesApp() {
         </h1>
       </header>
 
-      <nav className="app-menu">
+      {artReady && <nav className="app-menu">
         <button type="button" className="app-menu-toggle" aria-label="Menu" aria-expanded={menuOpen} tabIndex={open ? -1 : 0} onClick={() => setMenuOpen((v) => !v)}>
           <Menu aria-hidden="true" />
         </button>
@@ -283,7 +283,7 @@ function CirclesApp() {
             </ul>
           </>
         )}
-      </nav>
+      </nav>}
 
       <div className="circles-stack">
         {CIRCLES.map((circle) => (
