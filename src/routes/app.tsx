@@ -15,6 +15,7 @@ import {
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
+  describeFeelings,
   isJourneyComplete,
   joinFeelings,
   JOURNEYS_STORAGE_KEY,
@@ -80,6 +81,48 @@ const CIRCLE_ART: Record<string, string> = {
   collective: circleCollective,
   afterglow: circleAfterglow,
 };
+
+/** An icon for each pill-category header, keyed by the category label. */
+const CATEGORY_ICONS: Record<string, LucideIcon> = {
+  desire: Heart,
+  spark: Sparkles,
+  "the world": Globe,
+  closeness: HeartHandshake,
+  ease: Cloud,
+  growth: Sprout,
+  connection: Users,
+  energy: Zap,
+  offering: Gift,
+  meaning: Compass,
+  reach: Waves,
+  truth: Gem,
+  wonder: Star,
+  oneness: CircleIcon,
+  expansion: Expand,
+  body: Dumbbell,
+  mind: Brain,
+  soul: Flame,
+  togetherness: Users,
+  care: HandHeart,
+  contribution: Gift,
+  creation: Palette,
+  "the work": Sparkles,
+  wisdom: BookOpen,
+  peace: Leaf,
+  practice: Moon,
+  trust: HandHeart,
+  "your own": PenLine,
+};
+
+function CategoryLabel({ label, id }: { label: string; id: string }) {
+  const Icon = CATEGORY_ICONS[label] ?? Sparkles;
+  return (
+    <h3 className="feel-category-label" id={id}>
+      <Icon aria-hidden="true" size={14} strokeWidth={2.4} />
+      {label}
+    </h3>
+  );
+}
 
 interface OpenCircle {
   def: CircleDef;
