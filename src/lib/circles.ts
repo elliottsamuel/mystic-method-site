@@ -269,6 +269,8 @@ export interface CircleGuide {
   categories: FeelingCategory[];
   /** Suggested goals offered when a river current slot is tapped. */
   goalSuggestions: string[];
+  /** Categorized goal pills shown on the river step of the guide. */
+  goalCategories: FeelingCategory[];
   /** Closing line on the completion page, e.g. "Circle 1 is where…". */
   completionLine: string;
 }
@@ -382,7 +384,4 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
 };
 
 export const RIVER_EXPLAINER =
-  "The River is what you believe stands in the way.";
-
-export const CURRENTS_EXPLAINER =
-  "This stretch of the river has 5 currents moving through it.";
+  "The River will carry you to all your goals if you let it.";

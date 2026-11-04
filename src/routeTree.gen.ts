@@ -13,7 +13,6 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as R5RouteImport } from './routes/5'
 import { Route as AppRouteImport } from './routes/app'
 import { Route as CallprepRouteImport } from './routes/callprep'
-import { Route as DbRouteImport } from './routes/db'
 import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as Home_002RouteImport } from './routes/home_002'
 import { Route as Home_003RouteImport } from './routes/home_003'
@@ -49,11 +48,6 @@ const AppRoute = AppRouteImport.update({
 const CallprepRoute = CallprepRouteImport.update({
   id: '/callprep',
   path: '/callprep',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DbRoute = DbRouteImport.update({
-  id: '/db',
-  path: '/db',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Home_001Route = Home_001RouteImport.update({
@@ -143,7 +137,6 @@ export interface FileRoutesByFullPath {
   '/5': typeof R5Route
   '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
-  '/db': typeof DbRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -166,7 +159,6 @@ export interface FileRoutesByTo {
   '/5': typeof R5Route
   '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
-  '/db': typeof DbRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -190,7 +182,6 @@ export interface FileRoutesById {
   '/5': typeof R5Route
   '/app': typeof AppRoute
   '/callprep': typeof CallprepRoute
-  '/db': typeof DbRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -215,7 +206,6 @@ export interface FileRouteTypes {
     | '/5'
     | '/app'
     | '/callprep'
-    | '/db'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -238,7 +228,6 @@ export interface FileRouteTypes {
     | '/5'
     | '/app'
     | '/callprep'
-    | '/db'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -261,7 +250,6 @@ export interface FileRouteTypes {
     | '/5'
     | '/app'
     | '/callprep'
-    | '/db'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -285,7 +273,6 @@ export interface RootRouteChildren {
   R5Route: typeof R5Route
   AppRoute: typeof AppRoute
   CallprepRoute: typeof CallprepRoute
-  DbRoute: typeof DbRoute
   Home_001Route: typeof Home_001Route
   Home_002Route: typeof Home_002Route
   Home_003Route: typeof Home_003Route
@@ -332,13 +319,6 @@ declare module '@tanstack/react-router' {
       path: '/callprep'
       fullPath: '/callprep'
       preLoaderRoute: typeof CallprepRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/db': {
-      id: '/db'
-      path: '/db'
-      fullPath: '/db'
-      preLoaderRoute: typeof DbRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home_001': {
@@ -461,7 +441,6 @@ const rootRouteChildren: RootRouteChildren = {
   R5Route: R5Route,
   AppRoute: AppRoute,
   CallprepRoute: CallprepRoute,
-  DbRoute: DbRoute,
   Home_001Route: Home_001Route,
   Home_002Route: Home_002Route,
   Home_003Route: Home_003Route,
