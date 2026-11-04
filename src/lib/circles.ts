@@ -84,6 +84,8 @@ export interface Current {
   blocks: string[];
   /** Drops: actions that move you toward the goal. */
   drops: string[];
+  /** Priority across all circles: 1 is the most important. Unset means unranked. */
+  priority?: number;
 }
 
 export function emptyCurrent(text: string): Current {
@@ -249,6 +251,9 @@ export function parseJourneys(raw: string | null): JourneyMap {
                 pointB: cleanText(entry["pointB"], MAX_LAKE_LENGTH),
                 blocks: cleanList(entry["blocks"], MAX_BLOCKS),
                 drops: cleanList(entry["drops"], MAX_DROPS),
+                ...(typeof entry["priority"] === "number" && Number.isInteger(entry["priority"]) && (entry["priority"] as number) > 0
+                  ? { priority: entry["priority"] as number }
+                  : {}),
               };
             })
             .filter((item) => item.text.length > 0)
@@ -277,6 +282,60 @@ export function nextOpenCircle(journeys: JourneyMap, currentId: string): CircleD
   const start = CIRCLES.findIndex((circle) => circle.id === currentId);
   const ordered = [...CIRCLES.slice(start + 1), ...CIRCLES.slice(0, start + 1)];
   return ordered.find((circle) => circle.id !== currentId && !isJourneyComplete(journeys[circle.id])) ?? null;
+}
+
+/* ---------- priorities ---------- */
+
+export interface RankedCurrent {
+  circle: CircleDef;
+  index: number;
+  current: Current;
+}
+
+/** Every current across all circles: ranked ones by priority, then unranked in circle order. */
+export function rankedCurrents(journeys: JourneyMap): RankedCurrent[] {
+  const all: RankedCurrent[] = [];
+  for (const circle of CIRCLES) {
+    journeys[circle.id]?.currents.forEach((current, index) => all.push({ circle, index, current }));
+  }
+  return all
+    .map((item, order) => ({ item, order }))
+    .sort((a, b) => {
+      const pa = a.item.current.priority ?? Infinity;
+      const pb = b.item.current.priority ?? Infinity;
+      return pa === pb ? a.order - b.order : pa - pb;
+    })
+    .map(({ item }) => item);
+}
+
+/**
+ * Give one current a priority. If another current already holds that number it shifts
+ * down one (to the next higher number), cascading only while numbers collide.
+ */
+export function assignPriority(journeys: JourneyMap, circleId: string, index: number, priority: number | null): JourneyMap {
+  const target = journeys[circleId]?.currents[index];
+  if (!target) return journeys;
+  const next: JourneyMap = {};
+  for (const [id, journey] of Object.entries(journeys)) next[id] = { ...journey, currents: journey.currents.map((c) => ({ ...c })) };
+  const self = next[circleId]?.currents[index];
+  if (!self) return journeys;
+  if (priority === null || !Number.isInteger(priority) || priority < 1) {
+    delete self.priority;
+    return next;
+  }
+  const others = Object.values(next).flatMap((journey) => journey.currents).filter((c) => c !== self);
+  let value = priority;
+  let bumped = others.find((c) => c.priority === value);
+  self.priority = value;
+  const moved = new Set<Current>();
+  while (bumped && !moved.has(bumped)) {
+    moved.add(bumped);
+    value += 1;
+    const following = others.find((c) => c !== bumped && !moved.has(c) && c.priority === value);
+    bumped.priority = value;
+    bumped = following;
+  }
+  return next;
 }
 
 /* ---------- guide content ---------- */

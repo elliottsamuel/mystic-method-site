@@ -85,6 +85,13 @@
       "when": 1793741641027,
       "tag": "0011_delta_bridging_signups",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1793822329659,
+      "tag": "0012_app_progress",
+      "breakpoints": true
     }
   ]
 }

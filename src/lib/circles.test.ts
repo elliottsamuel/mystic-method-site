@@ -330,3 +330,25 @@ describe("self goal categories", () => {
     expect(categories.some((c) => c.label === "spirit")).toBe(false);
   });
 });
+
+import { assignPriority as _assign, rankedCurrents as _ranked, emptyCurrent as _empty } from "./circles";
+import { describe as _d, it as _it, expect as _e } from "vitest";
+
+_d("current priorities", () => {
+  const base = () => ({
+    self: { feelings: [], lake: "x", completedAt: "", currents: [{ ..._empty("a"), priority: 1 }, { ..._empty("b"), priority: 2 }, _empty("c")] },
+    ohana: { feelings: [], lake: "y", completedAt: "", currents: [{ ..._empty("d"), priority: 4 }] },
+  });
+  _it("shifts the current holder of a priority down one, cascading collisions", () => {
+    const next = _assign(base(), "self", 2, 1);
+    _e(next["self"]!.currents.map((c) => c.priority)).toEqual([2, 3, 1]);
+    _e(next["ohana"]!.currents[0]!.priority).toBe(4);
+  });
+  _it("does not move anything when the priority is free", () => {
+    const next = _assign(base(), "self", 2, 3);
+    _e(next["self"]!.currents.map((c) => c.priority)).toEqual([1, 2, 3]);
+  });
+  _it("ranks prioritized currents first, unranked after", () => {
+    _e(_ranked(base()).map((r) => r.current.text)).toEqual(["a", "b", "d", "c"]);
+  });
+});

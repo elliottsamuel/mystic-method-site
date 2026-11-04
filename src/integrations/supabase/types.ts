@@ -14,6 +14,24 @@ export type Database = {
   }
   public: {
     Tables: {
+      app_progress: {
+        Row: {
+          journeys: Json
+          updated_at: string
+          user_id: string
+        }
+        Insert: {
+          journeys?: Json
+          updated_at?: string
+          user_id: string
+        }
+        Update: {
+          journeys?: Json
+          updated_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       call_prep_shares: {
         Row: {
           area: string | null
