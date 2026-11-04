@@ -468,7 +468,7 @@ function CircleDetail({
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
             } else {
               setCustomGoals((list) => (list.includes(quality) ? list : [...list, quality]));
-              toggleCurrentGoal(quality);
+              setCurrents((list) => (list.some((item) => item.text === quality) ? list : addCurrent(list, quality) ?? list));
             }
             setOtherFor(null);
           }}
@@ -579,16 +579,42 @@ function CircleDetail({
                   {RIVER_EXPLAINER}
                 </h2>
                 <p className="river-copy">
-                  In order to feel more {joinFeelings(feelings)} in your life, what do you believe needs to happen? Add up to 5 goals—or just start with one.
+                  Select up to <strong className="feel-emphasis">5</strong> goals that will help you feel more {joinFeelings(feelings)}.
                 </p>
-                <p className="river-currents-note">{CURRENTS_EXPLAINER}</p>
-                <CurrentsSlots
-                  circle={circle}
-                  guide={guide}
-                  currents={currents}
-                  onSet={(index, text) => setCurrents((list) => setCurrent(list, index, text) ?? list)}
-                  onRemove={(index) => setCurrents((list) => removeCurrent(list, index))}
-                />
+                <div className="feel-categories">
+                  {guide.goalCategories.map((category, categoryIndex) => (
+                    <div className="feel-category" key={category.label}>
+                      <h3 className="feel-category-label" id={`goalcat-${circle.id}-${categoryIndex}`}>{category.label}</h3>
+                      <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-${categoryIndex}`}>
+                        {category.options.map((option) => {
+                          const selected = currents.some((item) => item.text === option);
+                          const full = currents.length >= MAX_CURRENTS;
+                          return (
+                            <Button
+                              variant="ghost"
+                              key={option}
+                              type="button"
+                              className={`feel-pill feel-tone-${categoryIndex}${selected ? " selected" : ""}`}
+                              aria-pressed={selected}
+                              disabled={!selected && full}
+                              onClick={() => toggleCurrentGoal(option)}
+                            >
+                              {option}
+                            </Button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  ))}
+                  <div className="feel-category">
+                    <h3 className="feel-category-label" id={`goalcat-${circle.id}-other`}>Your own</h3>
+                    <div className="feel-pills" role="group" aria-labelledby={`goalcat-${circle.id}-other`}>
+                      <PillList options={customGoals} selected={currents.map((item) => item.text)} max={MAX_CURRENTS} tone={0} onToggle={toggleCurrentGoal} />
+                      <OtherPill disabled={currents.length >= MAX_CURRENTS} onClick={() => setOtherFor("river")} />
+                    </div>
+                  </div>
+                </div>
+                <p className="feel-selection-count" aria-live="polite">{currents.length}/{MAX_CURRENTS} selected</p>
               </>
             )}
 
