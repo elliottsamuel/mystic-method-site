@@ -164,6 +164,31 @@ export function joinFeelings(feelings: string[]): string {
   return `${feelings.slice(0, -1).join(", ")} and ${feelings[feelings.length - 1]}`;
 }
 
+/** Picks that read as experiences rather than feelings ("travel", "art", …). */
+const EXPERIENCE_WORDS = new Set([
+  "art", "culture", "travel", "exercise", "nature", "music", "dance", "rest",
+  "new experiences", "adventure", "sex", "romance", "learning",
+  "intellectual stimulation", "deep conversation", "quality time",
+  "shared adventure", "new friendships", "mentorship", "celebration",
+  "shared rituals", "collaboration", "new connections", "creative exchange",
+  "shared learning", "service", "creative expression", "discovery",
+  "synchronicity", "play",
+]);
+
+/**
+ * Describes selected picks with the right verb: "feel more joy and passion",
+ * "experience more travel and art", or both: "feel more joy and experience more travel".
+ * Unknown (custom) words are treated as feelings.
+ */
+export function describeFeelings(feelings: string[]): string {
+  const felt = feelings.filter((item) => !EXPERIENCE_WORDS.has(item.toLowerCase()));
+  const experienced = feelings.filter((item) => EXPERIENCE_WORDS.has(item.toLowerCase()));
+  const parts: string[] = [];
+  if (felt.length > 0) parts.push(`feel more ${joinFeelings(felt)}`);
+  if (experienced.length > 0) parts.push(`experience more ${joinFeelings(experienced)}`);
+  return parts.join(" and ");
+}
+
 /** The reflection sentence that becomes the circle's lake statement. */
 export function buildReflection(circleId: string, feelings: string[]): string {
   const list = joinFeelings(feelings);
