@@ -918,6 +918,62 @@
   gap: 1rem;
 }
 
+/* floating bottom bar: nav stays put while pills scroll underneath */
+.guide-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  background: oklch(0.96 0.02 95 / 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.guide-inner { padding-bottom: 6.5rem; }
+
+/* per-step entrances */
+.guide-step.step-feel .feel-category,
+.guide-step.step-river .feel-category {
+  animation: guide-in 480ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 90ms);
+}
+
+.lake-active .guide-step.step-lake { animation-name: lake-rise; }
+
+@keyframes lake-rise {
+  from { opacity: 0; transform: translateY(2.2rem); }
+  to { opacity: 1; transform: none; }
+}
+
+.guide-step.step-reflect .guide-reflection {
+  animation: reflect-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes reflect-in {
+  from { opacity: 0; transform: scale(0.92) rotate(-1deg); }
+  to { opacity: 1; transform: none; }
+}
+
+.guide-step.step-meditate .guide-player {
+  animation: player-in 500ms 150ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes player-in {
+  from { opacity: 0; transform: translateY(1rem) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+.guide-step.step-done .done-card {
+  animation: guide-in 420ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  animation-delay: calc(var(--stagger, 0) * 80ms);
+}
+
 .guide-next {
   appearance: none;
   font: inherit;
@@ -1025,7 +1081,7 @@
   object-fit: cover;
   pointer-events: none;
   user-select: none;
-  filter: brightness(0.6) saturate(1.05);
+  filter: brightness(0.45) saturate(1.05);
 }
 
 .river-active .guide-inner { position: relative; }
@@ -1034,7 +1090,9 @@
 .river-active .river-copy,
 .river-active .lake-eyebrow,
 .river-active .guide-back,
-.river-active .guide-skip {
+.river-active .guide-skip,
+.river-active .feel-category-label,
+.river-active .feel-selection-count {
   color: var(--circles-selection-light);
   text-shadow: var(--circles-lake-shadow);
 }
