@@ -6,7 +6,6 @@ import {
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
-  CURRENTS_EXPLAINER,
   emptyCurrent,
   isJourneyComplete,
   joinFeelings,

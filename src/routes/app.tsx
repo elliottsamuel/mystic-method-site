@@ -1,15 +1,15 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
-import { Pause, Play } from "lucide-react";
+import { Pause, Play, CircleHelp } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
 import {
+  addCurrent,
   addListItem,
   buildReflection,
   buildReflectPrompt,
   CIRCLE_GUIDES,
   CIRCLES,
-  CURRENTS_EXPLAINER,
   isJourneyComplete,
   joinFeelings,
   JOURNEYS_STORAGE_KEY,
