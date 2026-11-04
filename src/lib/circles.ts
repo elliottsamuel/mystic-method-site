@@ -295,6 +295,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Fall in love with my mornings",
       "Trust myself more",
     ],
+    goalCategories: [
+      { label: "body", options: ["Get in better shape", "Rest without guilt", "Fall in love with my mornings"] },
+      { label: "mind", options: ["Keep my emotions more consistently balanced", "Improve my outlook", "Trust myself more"] },
+      { label: "spirit", options: ["Make more time for play", "Create something every week"] },
+    ],
     completionLine: "Circle 1 is where you find inner fulfillment.",
   },
   ohana: {
@@ -315,6 +320,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Ask for help when I need it",
       "Celebrate my people out loud",
       "Set kinder boundaries",
+    ],
+    goalCategories: [
+      { label: "closeness", options: ["Call the people I love more often", "Be fully present at dinner", "Repair an old friendship"] },
+      { label: "togetherness", options: ["Plan one shared adventure a month", "Host more gatherings", "Celebrate my people out loud"] },
+      { label: "care", options: ["Ask for help when I need it", "Set kinder boundaries"] },
     ],
     completionLine: "Circle 2 is where love becomes something you feel every day.",
   },
@@ -337,6 +347,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Build something that outlasts me",
       "Make gathering a habit",
     ],
+    goalCategories: [
+      { label: "connection", options: ["Find my people and show up for them", "Make gathering a habit", "Collaborate instead of competing"] },
+      { label: "contribution", options: ["Give more than I take", "Speak up where it matters", "Mentor someone coming up behind me"] },
+      { label: "creation", options: ["Start the thing my community needs", "Build something that outlasts me"] },
+    ],
     completionLine: "Circle 3 is where your people become your momentum.",
   },
   afterglow: {
@@ -358,6 +373,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Make peace with the unfinished",
       "Let my work speak for me",
     ],
+    goalCategories: [
+      { label: "the work", options: ["Finish the work only I can do", "Choose meaning over applause", "Let my work speak for me"] },
+      { label: "wisdom", options: ["Share what I've learned openly", "Write it down so it outlives me", "Pass on what was given to me"] },
+      { label: "peace", options: ["Leave every room better than I found it", "Make peace with the unfinished"] },
+    ],
     completionLine: "Circle 4 is where your light keeps moving after you leave the room.",
   },
   kumara: {
@@ -378,6 +398,11 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
       "Surrender what I can't control",
       "Feel part of something vast",
       "Visit Kumara more often",
+    ],
+    goalCategories: [
+      { label: "practice", options: ["Meditate every morning", "Spend more time under the night sky", "Visit Kumara more often"] },
+      { label: "trust", options: ["Trust the timing of my life", "Surrender what I can't control", "Listen to my intuition first"] },
+      { label: "wonder", options: ["Follow wonder instead of worry", "Feel part of something vast"] },
     ],
     completionLine: "Circle 5 is where you remember you were never separate.",
   },
