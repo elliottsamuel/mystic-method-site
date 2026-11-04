@@ -1226,7 +1226,7 @@
 }
 
 /* darken busy backdrops (Kumara's universe) so guide copy stays readable */
-.kumara-detail::after {
+.kumara-detail:not(.lake-active):not(.river-active)::after {
   content: "";
   position: fixed;
   inset: 0;
@@ -1234,7 +1234,6 @@
   pointer-events: none;
 }
 
-.kumara-detail .circle-detail-close,
 .kumara-detail .circle-detail-inner {
   position: relative;
   z-index: 1;
@@ -1668,7 +1667,7 @@
 .account-prompt .guide-skip { color: var(--circles-ink); }
 
 /* ---------- home menu ---------- */
-.app-menu { position: absolute; top: calc(0.9rem + env(safe-area-inset-top, 0px)); right: 0.9rem; z-index: 8; }
+.app-menu { position: fixed; top: max(0.6rem, env(safe-area-inset-top, 0px)); right: max(0.6rem, env(safe-area-inset-right, 0px)); z-index: 40; }
 .layer-expanded .app-menu { opacity: 0; pointer-events: none; }
 .app-menu-toggle {
   width: 2.6rem; height: 2.6rem; display: grid; place-items: center; cursor: pointer;
@@ -1706,6 +1705,15 @@
   background: var(--circles-kraft);
 }
 .library-brand, .account-brand { margin: 0; font: 800 1.15rem/1 var(--font-condensed); letter-spacing: 0.02em; white-space: nowrap; }
+.library-brand { font-size: 1.7rem; text-transform: uppercase; }
+.library-back {
+  position: absolute; left: 0.6rem; top: 50%; translate: 0 -50%;
+  width: 2.5rem; height: 2.5rem; display: grid; place-items: center; cursor: pointer;
+  background: var(--circles-paper); border: 2px solid var(--circles-ink); border-radius: 999px; color: inherit;
+  box-shadow: 0 3px 0 oklch(0.24 0.03 60 / 0.3);
+}
+.library-back svg { width: 1.3rem; height: 1.3rem; }
+.library-head { padding-top: calc(0.75rem + env(safe-area-inset-top, 0px)); padding-bottom: 0.75rem; }
 .library-close {
   position: absolute; right: 0.9rem; top: calc(0.6rem + env(safe-area-inset-top, 0px));
   width: 2.3rem; height: 2.3rem; display: grid; place-items: center; cursor: pointer;
@@ -1713,7 +1721,7 @@
 }
 .library-close svg { width: 1.3rem; height: 1.3rem; }
 .library-tabs {
-  position: sticky; top: calc(2.7rem + env(safe-area-inset-top, 0px)); z-index: 2;
+  position: sticky; top: calc(3.9rem + env(safe-area-inset-top, 0px)); z-index: 2;
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.3rem;
   margin: 0 1rem; padding: 0.3rem; border: 2px solid var(--circles-ink); border-radius: 0.9rem;
   background: var(--circles-paper);
@@ -1722,7 +1730,15 @@
   padding: 0.6rem 0; border: 0; border-radius: 0.6rem; background: none; color: inherit; cursor: pointer;
   font: 700 0.95rem/1 var(--font-sans); opacity: 0.65;
 }
-.library-tab.active { background: var(--circles-ink); color: var(--circles-paper); opacity: 1; }
+.library-tabs { position: sticky; isolation: isolate; }
+.library-tab { position: relative; z-index: 1; transition: color 300ms ease, opacity 300ms ease; }
+.library-tab.active { color: var(--circles-paper); opacity: 1; }
+.library-tab-glider {
+  position: absolute; z-index: 0; top: 0.3rem; bottom: 0.3rem; left: 0.3rem;
+  width: calc((100% - 0.6rem - 0.6rem) / 3); border-radius: 0.6rem; background: var(--circles-ink);
+  transform: translateX(calc(var(--tab-index, 0) * (100% + 0.3rem)));
+  transition: transform 420ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
 .library-body { max-width: 34rem; margin: 0 auto; padding: 1rem 1rem calc(2rem + env(safe-area-inset-bottom, 0px)); }
 .library-section { margin: 1rem 0 0.5rem; font: 700 0.75rem/1 var(--font-sans); text-transform: uppercase; letter-spacing: 0.12em; opacity: 0.6; }
 .library-empty { margin: 1.5rem 0; font: 400 1rem/1.45 var(--font-sans); opacity: 0.75; text-align: center; }
@@ -1812,3 +1828,107 @@
 .account-error { margin: 0; font: 400 0.88rem/1.35 var(--font-sans); color: var(--destructive); }
 .account-submit { width: 100%; }
 .account-card .guide-skip { color: var(--circles-ink); align-self: center; }
+
+/* ---------- library v2: transitions, priorities, drops, calendar ---------- */
+.library.closing { animation: library-out 220ms ease both; }
+@keyframes library-out { to { opacity: 0; transform: translateY(12px); } }
+.lib-tab-panel { animation: lib-panel-in 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+@keyframes lib-panel-in { from { opacity: 0; transform: translateY(10px); } }
+.lib-segment {
+  position: relative; isolation: isolate; display: grid; grid-template-columns: 1fr 1fr; margin: 0 0 0.9rem; padding: 0.25rem;
+  border: 1.5px solid oklch(0.24 0.03 60 / 0.4); border-radius: 999px; background: oklch(0.96 0.02 95 / 0.6);
+}
+.lib-segment button { position: relative; z-index: 1; padding: 0.5rem 0; border: 0; background: none; color: inherit; cursor: pointer; font: 700 0.85rem/1 var(--font-sans); }
+.lib-segment-glider {
+  position: absolute; z-index: 0; top: 0.25rem; bottom: 0.25rem; left: 0.25rem; width: calc(50% - 0.25rem);
+  border-radius: 999px; background: var(--circles-yellow); border: 1.5px solid var(--circles-ink);
+  transform: translateX(calc(var(--seg-index, 0) * 100%)); transition: transform 380ms cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.lib-circle-body { list-style: none; margin: 0; }
+.lib-slot { height: 2.3rem; border: 1.5px dashed oklch(0.24 0.03 60 / 0.3); border-radius: 0.7rem; }
+.lib-start { width: 100%; margin-top: 0.3rem; }
+.lib-current {
+  display: flex; align-items: center; gap: 0.6rem; padding: 0.55rem 0.7rem; border-radius: 0.8rem;
+  background: oklch(0.96 0.02 95 / 0.75); border: 1.5px solid oklch(0.24 0.03 60 / 0.25);
+  animation: lib-panel-in 300ms ease both;
+}
+.lib-current-sub { margin-left: 1.4rem; background: oklch(0.96 0.02 95 / 0.45); }
+.lib-current-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.15rem; text-align: left; border: 0; background: none; color: inherit; cursor: pointer; padding: 0; font: inherit; }
+.prio { position: relative; flex: none; display: inline-flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+.prio-chip {
+  width: 2.2rem; height: 2.2rem; display: grid; place-items: center; cursor: pointer; border-radius: 999px;
+  border: 1.5px dashed oklch(0.24 0.03 60 / 0.5); background: none; color: inherit; font: 800 0.9rem/1 var(--font-condensed);
+  transition: transform 200ms ease, background 200ms ease;
+}
+.prio-chip svg { width: 0.95rem; height: 0.95rem; opacity: 0.6; }
+.prio-chip.set { border: 2px solid var(--circles-ink); border-style: solid; background: var(--circles-yellow); }
+.prio-chip:active { transform: scale(0.92); }
+.prio-picker {
+  position: absolute; z-index: 5; left: 0; top: calc(100% + 0.35rem); display: flex; flex-wrap: wrap; gap: 0.25rem; width: max-content; max-width: 15rem;
+  padding: 0.35rem; background: var(--circles-paper); border: 2px solid var(--circles-ink); border-radius: 0.8rem;
+  box-shadow: 0 5px 0 oklch(0.24 0.03 60 / 0.3); animation: lib-panel-in 200ms ease both;
+}
+.lib-field .prio-picker { left: auto; right: 0; }
+.prio-picker button {
+  width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px; cursor: pointer;
+  border: 1.5px solid oklch(0.24 0.03 60 / 0.35); background: none; color: inherit; font: 800 0.85rem/1 var(--font-condensed);
+}
+.prio-picker button.on { background: var(--circles-yellow); border-color: var(--circles-ink); }
+.prio-picker svg { width: 0.9rem; height: 0.9rem; }
+.lib-section-meta { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.lib-new-drop {
+  display: flex; flex-direction: column; gap: 0.5rem; padding: 0.8rem; margin-bottom: 0.4rem;
+  background: var(--circles-paper); border: 2px solid var(--circles-ink); border-radius: 1rem; box-shadow: 0 4px 0 oklch(0.24 0.03 60 / 0.28);
+}
+.lib-new-drop .priorities-input { text-align: left; width: 100%; }
+.lib-new-drop-row { display: flex; gap: 0.4rem; align-items: center; }
+.lib-select {
+  min-width: 0; flex: 1; height: 2.4rem; padding: 0 0.5rem; border: 1.5px solid oklch(0.24 0.03 60 / 0.45); border-radius: 0.6rem;
+  background: var(--circles-paper); color: inherit; font: 600 0.85rem/1 var(--font-sans);
+}
+.lib-date { flex: 0 1 8.5rem; }
+.lib-drop { border-radius: 0.8rem; background: oklch(0.96 0.02 95 / 0.75); border: 1.5px solid oklch(0.24 0.03 60 / 0.25); animation: lib-panel-in 260ms ease both; }
+.lib-drop-line { display: flex; align-items: center; }
+.lib-drop-main { flex: 1; min-width: 0; display: flex; align-items: center; gap: 0.55rem; padding: 0.6rem 0.7rem; border: 0; background: none; color: inherit; cursor: pointer; text-align: left; font: inherit; }
+.lib-drop-dot { flex: none; width: 0.6rem; height: 0.75rem; border-radius: 50% 50% 50% 50% / 65% 65% 35% 35%; background: oklch(0.6 0.12 230); }
+.lib-drop-date { flex: none; display: inline-flex; align-items: center; gap: 0.2rem; font: 600 0.72rem/1 var(--font-sans); opacity: 0.7; }
+.lib-drop-date svg { width: 0.8rem; height: 0.8rem; }
+.lib-drop-remove { flex: none; width: 2.2rem; height: 2.2rem; display: grid; place-items: center; border: 0; background: none; color: inherit; cursor: pointer; opacity: 0.5; }
+.lib-drop-remove svg { width: 1rem; height: 1rem; }
+.lib-drop-edit { display: flex; gap: 0.4rem; padding: 0 0.7rem 0.7rem; animation: lib-panel-in 200ms ease both; }
+.lib-drop-group { margin-top: 0.2rem; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.7rem; }
+.cal-nav { width: 2.4rem; height: 2.4rem; display: grid; place-items: center; border-radius: 999px; border: 2px solid var(--circles-ink); background: var(--circles-paper); color: inherit; cursor: pointer; }
+.cal-nav svg { width: 1.1rem; height: 1.1rem; }
+.cal-range { margin: 0; display: flex; flex-direction: column; align-items: center; gap: 0.2rem; font: 800 1.3rem/1 var(--font-condensed); }
+.cal-range small { font: 400 0.78rem/1 var(--font-sans); opacity: 0.6; }
+.cal-week { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.45rem; }
+.cal-day {
+  display: flex; gap: 0.7rem; padding: 0.6rem 0.7rem; border-radius: 0.9rem;
+  background: oklch(0.96 0.02 95 / 0.7); border: 1.5px solid oklch(0.24 0.03 60 / 0.25);
+  animation: lib-panel-in 320ms ease both; animation-delay: calc(var(--stagger, 0) * 35ms);
+}
+.cal-day.today { background: var(--circles-paper); border: 2px solid var(--circles-ink); box-shadow: 0 3px 0 oklch(0.24 0.03 60 / 0.25); }
+.cal-day-label { flex: none; width: 2.6rem; display: flex; flex-direction: column; align-items: center; gap: 0.15rem; font: 600 0.72rem/1 var(--font-sans); text-transform: uppercase; opacity: 0.8; }
+.cal-day-label strong { font: 800 1.35rem/1 var(--font-condensed); }
+.cal-day.today .cal-day-label strong { background: var(--circles-yellow); border-radius: 999px; padding: 0.15rem 0.4rem; }
+.cal-day-drops { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; align-items: stretch; }
+.cal-drop { display: flex; flex-direction: column; padding: 0.45rem 0.6rem; border-radius: 0.6rem; background: oklch(0.88 0.06 230 / 0.6); border-left: 3px solid oklch(0.6 0.12 230); font: 600 0.88rem/1.25 var(--font-sans); }
+.cal-drop small { font-weight: 400; font-size: 0.74rem; opacity: 0.7; }
+.cal-add { align-self: flex-start; width: 2rem; height: 2rem; display: grid; place-items: center; border-radius: 999px; border: 1.5px dashed oklch(0.24 0.03 60 / 0.45); background: none; color: inherit; cursor: pointer; opacity: 0.7; }
+.cal-add svg { width: 0.95rem; height: 0.95rem; }
+.cal-day .lib-new-drop { box-shadow: none; padding: 0.5rem; }
+.cal-day .lib-new-drop-row { flex-wrap: wrap; }
+.guide-intro { margin-bottom: -0.4rem; }
+/* Kumara info: animate both ways */
+.kumara-sheet { animation: kumara-sheet-fade 260ms ease both; }
+.kumara-sheet .current-sheet-card { animation: kumara-sheet-rise 320ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.kumara-sheet.leaving { animation: kumara-sheet-fade 260ms ease reverse both; }
+.kumara-sheet.leaving .current-sheet-card { animation: kumara-sheet-drop 260ms ease both; }
+@keyframes kumara-sheet-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes kumara-sheet-rise { from { transform: translateY(100%); } }
+@keyframes kumara-sheet-drop { to { transform: translateY(100%); } }
+@media (prefers-reduced-motion: reduce) {
+  .library-tab-glider, .lib-segment-glider { transition: none; }
+  .lib-tab-panel, .lib-current, .lib-drop, .cal-day, .kumara-sheet, .kumara-sheet .current-sheet-card { animation: none; }
+}
