@@ -277,11 +277,16 @@ export function isJourneyComplete(journey: CircleJourney | undefined): boolean {
   return Boolean(journey && journey.lake && journey.completedAt);
 }
 
-/** The next circle whose journey is not yet complete, starting after `currentId`. */
+/** A circle opens only after every lower circle is complete, including legacy saves. */
+export function canOpenCircle(journeys: JourneyMap, circleId: string): boolean {
+  const index = CIRCLES.findIndex((circle) => circle.id === circleId);
+  return index >= 0 && CIRCLES.slice(0, index).every((circle) => isJourneyComplete(journeys[circle.id]));
+}
+
+/** Always guide toward the first unfinished circle; never skip an earlier gap. */
 export function nextOpenCircle(journeys: JourneyMap, currentId: string): CircleDef | null {
-  const start = CIRCLES.findIndex((circle) => circle.id === currentId);
-  const ordered = [...CIRCLES.slice(start + 1), ...CIRCLES.slice(0, start + 1)];
-  return ordered.find((circle) => circle.id !== currentId && !isJourneyComplete(journeys[circle.id])) ?? null;
+  const next = CIRCLES.find((circle) => !isJourneyComplete(journeys[circle.id]));
+  return next && next.id !== currentId ? next : null;
 }
 
 /* ---------- priorities ---------- */

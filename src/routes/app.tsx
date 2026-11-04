@@ -14,6 +14,7 @@ import {
   addListItem,
   buildReflection,
   buildReflectPrompt,
+  canOpenCircle,
   CIRCLE_GUIDES,
   CIRCLES,
   describeFeelings,
@@ -66,13 +67,13 @@ export const Route = createFileRoute("/app")({
       {
         name: "description",
         content:
-          "Self, Ohana, Collective, Afterglow, Kumara — the five circles of a life you love. Tap each circle to explore it and add your own currents.",
+          "A new approach to getting what you want, blending business best practices with mysticism. Begin with Self and explore five circles, one at a time.",
       },
       { property: "og:title", content: "The Five Circles | The Mystic Method" },
       {
         property: "og:description",
         content:
-          "Self, Ohana, Collective, Afterglow, Kumara — the five circles of a life you love. Tap each circle to explore it and add your own currents.",
+          "A new approach to getting what you want, blending business best practices with mysticism. Begin with Self and explore five circles, one at a time.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
@@ -217,6 +218,7 @@ function CirclesApp() {
 
   /** Opens a circle's guided flow from anywhere (menu views, account success). */
   const startCircle = (def: CircleDef) => {
+    if (!artReady || !canOpenCircle(journeys, def.id)) return;
     setLibrary(null);
     setAccountOpen(false);
     if (open) { if (open.def.id !== def.id) advanceToCircle(def); return; }
@@ -227,9 +229,11 @@ function CirclesApp() {
     requestAnimationFrame(() => requestAnimationFrame(() => setExpanded(true)));
   };
   const nextForAccount = firstOpenCircle(journeys);
+  const openingHome = !isJourneyComplete(journeys["self"]);
+  const homeSpread = nextForAccount?.num === 2 ? 1.35 : nextForAccount?.num === 3 ? 1.1 : 1;
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
-    if (open || !artReady) return;
+    if (open || !artReady || !canOpenCircle(journeys, def.id)) return;
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
@@ -252,6 +256,7 @@ function CirclesApp() {
 
   /** Seamless handoff: the current layer recedes, then the next circle expands in. */
   const advanceToCircle = (def: CircleDef) => {
+    if (!canOpenCircle(journeys, def.id)) return;
     if (closeTimer.current) {
       clearTimeout(closeTimer.current);
       closeTimer.current = null;
@@ -270,7 +275,7 @@ function CirclesApp() {
   };
 
   return (
-    <main aria-busy={!artReady} className={`circles-app${expanded ? " layer-expanded" : ""}${artReady ? " art-ready" : " art-loading"}`} style={{ "--layer-scale": open?.scale ?? 1 } as React.CSSProperties}>
+    <main aria-busy={!artReady} className={`circles-app${openingHome ? " circles-opening" : ""}${expanded ? " layer-expanded" : ""}${artReady ? " art-ready" : " art-loading"}`} style={{ "--layer-scale": open?.scale ?? 1, "--home-spread": homeSpread } as React.CSSProperties}>
       {!artReady && <div className="circles-loading" role="status">
         <span className="circles-loading-name">The Mystic Method</span>
         {artError ? <Button variant="ghost" className="guide-next" onClick={() => setLoadAttempt((n) => n + 1)}>Try again</Button> : <span className="circles-loading-spinner" aria-label="Loading artwork" />}
@@ -281,6 +286,12 @@ function CirclesApp() {
           <span>Mystic</span>
           <span>Method</span>
         </h1>
+        {openingHome && <div className="circles-opening-copy">
+          <p className="circles-opening-approach">is a new approach to<br />getting what you want.</p>
+          <p className="circles-opening-business">That blends<br />business best practices</p>
+          <p className="circles-opening-mysticism">With mysticism <Sparkles aria-hidden="true" /></p>
+          <Button variant="ghost" className="guide-next circles-begin" onClick={() => { const self = CIRCLES[0]; if (self) startCircle(self); }} disabled={!artReady} tabIndex={open ? -1 : 0}>Begin circle 1 <ChevronDown aria-hidden="true" size={18} /></Button>
+        </div>}
       </header>
 
       {artReady && <nav className="app-menu">
@@ -308,16 +319,16 @@ function CirclesApp() {
 
       <div className="circles-stack">
         {CIRCLES.map((circle) => (
-          <button
+          <Button variant="ghost"
             key={circle.id}
             type="button"
             ref={(el) => {
               triggerRefs.current[circle.id] = el;
             }}
             className={`circle circle-${circle.num}${open?.def.id === circle.id ? " selected-layer" : ""}${open && open.def.id !== circle.id ? (circle.num < open.def.num ? " departing-inner" : " departing-outer") : ""}`}
-            tabIndex={open || !artReady ? -1 : 0}
-            disabled={!artReady}
-            aria-label={`Circle ${circle.num}: ${circle.name}. Open to explore it.`}
+            tabIndex={open || !artReady || !canOpenCircle(journeys, circle.id) ? -1 : 0}
+            disabled={!artReady || !canOpenCircle(journeys, circle.id)}
+            aria-label={`Circle ${circle.num}: ${circle.name}.${canOpenCircle(journeys, circle.id) ? " Open to explore it." : " Complete the earlier circles first."}`}
             onClick={(event) => openCircle(circle, event)}
           >
             {circle.id === "kumara" ? (
@@ -325,9 +336,10 @@ function CirclesApp() {
             ) : (
               <img src={circle.id === "self" ? heroCircle : CIRCLE_ART[circle.id]} alt="" width={1024} height={1024} />
             )}
-          </button>
+          </Button>
         ))}
         {CIRCLES.map((circle) => {
+          if (openingHome || !canOpenCircle(journeys, circle.id)) return null;
           const count = journeys[circle.id]?.currents.length ?? 0;
           return (
             <span key={circle.id} className={`stack-label stack-label-${circle.num}`} aria-hidden="true">
@@ -829,6 +841,7 @@ function CircleDetail({
           onBack={() => setCurrentView(null)}
         />
       ) : (
+        <>
         <Keepsake
           circle={circle}
           journey={journey}
@@ -840,6 +853,8 @@ function CircleDetail({
             setMode("guide");
           }}
         />
+        {nextCircle && <div className="circle-resume-next"><Button variant="ghost" className="guide-next" onClick={() => onAdvance(nextCircle)}>Move on to circle {nextCircle.num}</Button></div>}
+        </>
       )}
     </section>
   );

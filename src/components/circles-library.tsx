@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button";
 import {
   addListItem,
   CIRCLES,
+  canOpenCircle,
   MAX_BLOCKS,
   MAX_CURRENTS,
   removeListItem,
@@ -166,6 +167,7 @@ function CurrentsTab({ journeys, currents, onOpen, onPriority, onStartCircle }: 
       {view === "circle" ? (
         <ul className="lib-list">
           {CIRCLES.map((circle) => {
+            if (!canOpenCircle(journeys, circle.id)) return null;
             const items = currents.filter((c) => c.circleId === circle.id);
             const journey = journeys[circle.id];
             const empty = MAX_CURRENTS - items.filter((c) => !c.parent).length;
