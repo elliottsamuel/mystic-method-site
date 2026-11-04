@@ -399,13 +399,14 @@ function CircleDetail({
   const [stepIndex, setStepIndex] = useState(0);
   const [feelings, setFeelings] = useState<string[]>(journey?.feelings ?? []);
   const [lakeFeelings, setLakeFeelings] = useState<string[]>([]);
-  const [customFeelings, setCustomFeelings] = useState<string[]>(() => {
+  const [customFeelings, setCustomFeelings] = useState<Record<string, string[]>>(() => {
     const known = new Set(guide?.categories.flatMap((category) => category.options) ?? []);
-    return (journey?.feelings ?? []).filter((item) => !known.has(item));
+    const extras = (journey?.feelings ?? []).filter((item) => !known.has(item));
+    return extras.length > 0 ? { "your own": extras } : {};
   });
   const [customLake, setCustomLake] = useState<string[]>([]);
-  const [customGoals, setCustomGoals] = useState<string[]>([]);
-  const [otherFor, setOtherFor] = useState<"feel" | "reflect" | "river" | null>(null);
+  const [customGoals, setCustomGoals] = useState<Record<string, string[]>>({});
+  const [otherFor, setOtherFor] = useState<{ step: "feel" | "reflect" | "river"; category: string } | null>(null);
   const [lake, setLake] = useState(journey?.lake ?? "");
   const [currents, setCurrents] = useState<Current[]>(journey?.currents ?? []);
   const [currentView, setCurrentView] = useState<number | null>(null);
@@ -505,17 +506,21 @@ function CircleDetail({
       {riverVisible && <img className="guide-river-bg" src={guideRiver} alt="" aria-hidden="true" />}
       {otherFor && (
         <OtherQualitySheet
-          noun={otherFor === "river" ? "goal" : "quality"}
+          noun={otherFor.step === "river" ? "goal" : "quality"}
           onCancel={() => setOtherFor(null)}
           onAdd={(quality) => {
-            if (otherFor === "feel") {
-              setCustomFeelings((list) => (list.includes(quality) ? list : [...list, quality]));
+            const addToMap = (map: Record<string, string[]>) => {
+              const list = map[otherFor.category] ?? [];
+              return list.includes(quality) ? map : { ...map, [otherFor.category]: [...list, quality] };
+            };
+            if (otherFor.step === "feel") {
+              setCustomFeelings(addToMap);
               setFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality) ?? list));
-            } else if (otherFor === "reflect") {
+            } else if (otherFor.step === "reflect") {
               setCustomLake((list) => (list.includes(quality) || (LAKE_FEELINGS as readonly string[]).includes(quality) ? list : [...list, quality]));
               setLakeFeelings((list) => (list.includes(quality) ? list : toggleFeeling(list, quality, MAX_LAKE_FEELINGS) ?? list));
             } else {
-              setCustomGoals((list) => (list.includes(quality) ? list : [...list, quality]));
+              setCustomGoals(addToMap);
               setCurrents((list) => (list.some((item) => item.text === quality) ? list : addCurrent(list, quality) ?? list));
             }
             setOtherFor(null);
