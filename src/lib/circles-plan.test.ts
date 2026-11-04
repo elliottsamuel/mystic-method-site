@@ -47,7 +47,7 @@ describe("priorities", () => {
   it("shifts others to keep ranks unique", () => {
     let state = setPriority(journeys, emptyPlan(), "self:0", 1);
     state = setPriority(state.journeys, state.plan, "self:1", 1);
-    expect(state.journeys.self!.currents.map((c) => c.priority)).toEqual([2, 1]);
+    expect(state.journeys["self"]!.currents.map((c) => c.priority)).toEqual([2, 1]);
   });
 });
 

@@ -119,7 +119,7 @@ export function CirclesLibrary({ tab, journeys, plan, onTab, onChange, onPlan, o
 
 /* ---------- priority ---------- */
 
-function PriorityChip({ value, total, label, onSet }: { value?: number; total: number; label: string; onSet: (value: number | null) => void }) {
+function PriorityChip({ value, total, label, onSet }: { value?: number | undefined; total: number; label: string; onSet: (value: number | null) => void }) {
   const [open, setOpen] = useState(false);
   return (
     <span className="prio">

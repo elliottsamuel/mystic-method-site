@@ -77,7 +77,7 @@ export function addDrop(plan: Plan, text: string, parent: string | null, date?: 
   return { ...plan, drops: [...plan.drops, drop] };
 }
 
-export function updateDrop(plan: Plan, id: string, patch: Partial<Omit<PlanDrop, "id">>): Plan {
+export function updateDrop(plan: Plan, id: string, patch: { text?: string; parent?: string | null; date?: string | undefined }): Plan {
   return {
     ...plan,
     drops: plan.drops.map((d) => {
