@@ -3,7 +3,7 @@ import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
 import {
   BookOpen, Brain, Briefcase, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
   Expand, Flame, Gem, Gift, Globe, HandHeart, Heart, HeartHandshake, Leaf, Moon, Palette,
-  Pause, Play, Plus, Sparkles, Sprout, Star, Users, Waves, Zap,
+  LogIn, LogOut, Menu, Pause, Play, Plus, Sparkles, Sprout, Star, Users, Waves, Zap,
   type LucideIcon,
 } from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
@@ -41,6 +41,10 @@ import {
   type JourneyMap,
 } from "@/lib/circles";
 import { track } from "@/lib/track";
+import { supabase } from "@/integrations/supabase/client";
+import type { Json } from "@/integrations/supabase/types";
+import { AccountScreen } from "@/components/circles-account";
+import { CirclesLibrary, type LibraryTab } from "@/components/circles-library";
 import { Button } from "@/components/ui/button";
 import { CircleLake } from "@/components/circle-lake";
 import { decodeCircleArt } from "@/lib/circle-art";
@@ -135,6 +139,12 @@ function CirclesApp() {
   const [expanded, setExpanded] = useState(false);
   const [kumaraInfo, setKumaraInfo] = useState(false);
   const [journeys, setJourneys] = useState<JourneyMap>({});
+  const [userId, setUserId] = useState<string | null>(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [library, setLibrary] = useState<LibraryTab | null>(null);
+  const [accountOpen, setAccountOpen] = useState(false);
+  const [promptSkipped, setPromptSkipped] = useState(false);
+  const synced = useRef(false);
   const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const triggerRefs = useRef<Record<string, HTMLButtonElement | null>>({});
@@ -166,6 +176,36 @@ function CirclesApp() {
       /* storage unavailable — journeys stay session-only */
     }
   }, [journeys]);
+
+  // Accounts: track the session and pull saved progress when someone signs in.
+  useEffect(() => {
+    const load = async (id: string | null) => {
+      setUserId(id);
+      synced.current = false;
+      if (!id) return;
+      setAccountOpen(false);
+      const { data } = await supabase.from("app_progress").select("journeys").eq("user_id", id).maybeSingle();
+      const remote = parseJourneys(data ? JSON.stringify(data.journeys) : null);
+      setJourneys((local) => ({ ...remote, ...local }));
+      synced.current = true;
+    };
+    supabase.auth.getSession().then(({ data }) => load(data.session?.user.id ?? null));
+    const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
+      if (event === "SIGNED_IN" || event === "SIGNED_OUT") void load(session?.user.id ?? null);
+    });
+    return () => sub.subscription.unsubscribe();
+  }, []);
+
+  useEffect(() => {
+    if (!userId || !synced.current) return;
+    const timer = setTimeout(() => {
+      void supabase.from("app_progress").upsert({ user_id: userId, journeys: journeys as unknown as Json, updated_at: new Date().toISOString() });
+    }, 700);
+    return () => clearTimeout(timer);
+  }, [journeys, userId]);
+
+  const openLibrary = (tab: LibraryTab) => { setMenuOpen(false); setLibrary(tab); track("app_library_opened", { tab }); };
+  const signOut = async () => { setMenuOpen(false); await supabase.auth.signOut(); };
 
   const openCircle = (def: CircleDef, event: MouseEvent<HTMLButtonElement>) => {
     if (open || !artReady) return;
@@ -222,6 +262,29 @@ function CirclesApp() {
         </h1>
       </header>
 
+      <nav className="app-menu">
+        <button type="button" className="app-menu-toggle" aria-label="Menu" aria-expanded={menuOpen} tabIndex={open ? -1 : 0} onClick={() => setMenuOpen((v) => !v)}>
+          <Menu aria-hidden="true" />
+        </button>
+        {menuOpen && (
+          <>
+            <div className="app-menu-scrim" onClick={() => setMenuOpen(false)} />
+            <ul className="app-menu-list">
+              <li><button type="button" onClick={() => openLibrary("currents")}>Currents</button></li>
+              <li><button type="button" onClick={() => openLibrary("circles")}>Circles</button></li>
+              <li><button type="button" onClick={() => openLibrary("drops")}>Drops</button></li>
+              <li className="app-menu-divider">
+                {userId ? (
+                  <button type="button" onClick={signOut}><LogOut aria-hidden="true" /> Log out</button>
+                ) : (
+                  <button type="button" onClick={() => { setMenuOpen(false); setAccountOpen(true); }}><LogIn aria-hidden="true" /> Account</button>
+                )}
+              </li>
+            </ul>
+          </>
+        )}
+      </nav>
+
       <div className="circles-stack">
         {CIRCLES.map((circle) => (
           <button
@@ -258,16 +321,6 @@ function CirclesApp() {
           );
         })}
         <p className="circles-sub">the five circles</p>
-        <button
-          type="button"
-          className="kumara-info"
-          aria-label="What is Kumara?"
-          tabIndex={open || !artReady ? -1 : 0}
-          disabled={!artReady}
-          onClick={() => setKumaraInfo(true)}
-        >
-          <CircleHelp aria-hidden="true" />
-        </button>
       </div>
 
       {kumaraInfo && <KumaraInfoSheet onClose={() => setKumaraInfo(false)} />}
@@ -282,8 +335,15 @@ function CirclesApp() {
           onSaveJourney={(journey) => setJourneys((map) => ({ ...map, [open.def.id]: journey }))}
           onClose={closeCircle}
           onAdvance={advanceToCircle}
+          showAccountPrompt={!userId && !promptSkipped}
+          onCreateAccount={() => { track("app_account_prompt_clicked", { circle: open.def.id }); setAccountOpen(true); }}
+          onSkipAccount={() => setPromptSkipped(true)}
+          onKumaraInfo={() => setKumaraInfo(true)}
         />
       )}
+
+      {library && <CirclesLibrary tab={library} journeys={journeys} onTab={setLibrary} onChange={setJourneys} onClose={() => setLibrary(null)} />}
+      {accountOpen && <AccountScreen onClose={() => setAccountOpen(false)} />}
     </main>
   );
 }
@@ -351,7 +411,7 @@ function OtherQualitySheet({ noun = "quality", onAdd, onCancel }: { noun?: strin
     if (value) onAdd(value);
   };
   return createPortal(
-    <div className="current-sheet" role="dialog" aria-modal="true" aria-label="Add your own quality">
+    <div className="current-sheet current-sheet-center" role="dialog" aria-modal="true" aria-label="Add your own" onClick={(event) => { if (event.target === event.currentTarget) onCancel(); }}>
       <div className="current-sheet-card">
         <button type="button" className="current-sheet-close" aria-label="Close" onClick={onCancel}>×</button>
         <h3 className="current-sheet-title">Something else</h3>
@@ -381,6 +441,10 @@ function CircleDetail({
   onSaveJourney,
   onClose,
   onAdvance,
+  showAccountPrompt,
+  onCreateAccount,
+  onSkipAccount,
+  onKumaraInfo,
 }: {
   circle: CircleDef;
   expanded: boolean;
@@ -389,6 +453,10 @@ function CircleDetail({
   onSaveJourney: (journey: CircleJourney) => void;
   onClose: () => void;
   onAdvance: (def: CircleDef) => void;
+  showAccountPrompt: boolean;
+  onCreateAccount: () => void;
+  onSkipAccount: () => void;
+  onKumaraInfo: () => void;
 }) {
   const isKumara = circle.id === "kumara";
   const guide = CIRCLE_GUIDES[circle.id] ?? Object.values(CIRCLE_GUIDES)[0];
@@ -616,7 +684,7 @@ function CircleDetail({
                   {lakeFeelings.length > 0 ? `Feeling ${joinFeelings(lakeFeelings)} is available to you right now.` : "These feelings are available to you right now."}
                 </h2>
                 <p className="lake-copy">Press play for a guided meditation to feel more deeply into the inner qualities you want to cultivate today.</p>
-                <MeditationPlayer circleId={circle.id} />
+                <MeditationPlayer circleId={circle.id} onInfo={onKumaraInfo} />
               </>
             )}
 
@@ -676,6 +744,14 @@ function CircleDetail({
                       <DoneCurrent key={`${current.text}-${index}`} current={current} index={index} onAddDrop={(text) => addDropToCurrent(index, text)} />
                     ))}
                   </ul>
+                )}
+                {showAccountPrompt && (
+                  <section className="account-prompt" aria-label="Save your progress">
+                    <h3 className="account-prompt-title">Save your progress. Keep moving toward these goals.</h3>
+                    <p className="account-prompt-copy">A free account keeps your currents and drops safe, so you can come back anytime and track how far you've flowed.</p>
+                    <Button variant="ghost" className="guide-next account-prompt-cta" onClick={onCreateAccount}>Create an account</Button>
+                    <button type="button" className="guide-skip" onClick={onSkipAccount}>skip</button>
+                  </section>
                 )}
               </>
             )}
@@ -1153,7 +1229,7 @@ function formatTime(t: number) {
   return `${m}:${sec.toString().padStart(2, "0")}`;
 }
 
-function MeditationPlayer({ circleId }: { circleId: string }) {
+function MeditationPlayer({ circleId, onInfo }: { circleId: string; onInfo: () => void }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const [playing, setPlaying] = useState(false);
   const [time, setTime] = useState(0);
@@ -1184,7 +1260,10 @@ function MeditationPlayer({ circleId }: { circleId: string }) {
         {playing ? <Pause aria-hidden="true" /> : <Play aria-hidden="true" />}
       </button>
       <div className="guide-player-body">
-        <p className="guide-player-title">A Taste of Kumara</p>
+        <p className="guide-player-title">
+          A Taste of Kumara
+          <button type="button" className="kumara-info-inline" aria-label="What is Kumara?" onClick={onInfo}><CircleHelp aria-hidden="true" /></button>
+        </p>
         <input
           type="range"
           className="guide-player-scrub"
