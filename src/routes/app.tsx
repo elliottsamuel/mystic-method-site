@@ -146,7 +146,6 @@ function CirclesApp() {
   const [accountOpen, setAccountOpen] = useState(false);
   const [accountSuccess, setAccountSuccess] = useState(false);
   const [plan, setPlan] = useState<Plan>(emptyPlan);
-  const [promptSkipped, setPromptSkipped] = useState(false);
   const synced = useRef(false);
   const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -357,9 +356,8 @@ function CirclesApp() {
           onSaveJourney={(journey) => setJourneys((map) => ({ ...map, [open.def.id]: journey }))}
           onClose={closeCircle}
           onAdvance={advanceToCircle}
-          showAccountPrompt={!userId && !promptSkipped}
+          showAccountPrompt={!userId}
           onCreateAccount={() => { track("app_account_prompt_clicked", { circle: open.def.id }); setAccountOpen(true); }}
-          onSkipAccount={() => setPromptSkipped(true)}
           onKumaraInfo={() => setKumaraInfo(true)}
         />
       )}
@@ -379,17 +377,19 @@ function CirclesApp() {
 
 /* ---------- guided journey ---------- */
 
-function KumaraInfoSheet({ onClose }: { onClose: () => void }) {
+function KumaraInfoSheet({ onClose: finish }: { onClose: () => void }) {
   const [target, setTarget] = useState<HTMLElement | null>(null);
+  const [leaving, setLeaving] = useState(false);
+  const onClose = () => { if (leaving) return; setLeaving(true); setTimeout(finish, 260); };
   useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); onClose(); } };
     window.addEventListener("keydown", onKey, true);
     return () => window.removeEventListener("keydown", onKey, true);
-  }, [onClose]);
+  });
   if (!target) return null;
   return createPortal(
-    <div className="current-sheet" role="dialog" aria-modal="true" aria-label="What is Kumara?">
+    <div className={`current-sheet kumara-sheet${leaving ? " leaving" : ""}`} role="dialog" aria-modal="true" aria-label="What is Kumara?" onClick={(event) => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="current-sheet-card">
         <button type="button" className="current-sheet-close" aria-label="Close" onClick={onClose}>×</button>
         <h3 className="current-sheet-title">Kumara is where The Mystic Method came from.</h3>
@@ -472,7 +472,6 @@ function CircleDetail({
   onAdvance,
   showAccountPrompt,
   onCreateAccount,
-  onSkipAccount,
   onKumaraInfo,
 }: {
   circle: CircleDef;
@@ -484,7 +483,6 @@ function CircleDetail({
   onAdvance: (def: CircleDef) => void;
   showAccountPrompt: boolean;
   onCreateAccount: () => void;
-  onSkipAccount: () => void;
   onKumaraInfo: () => void;
 }) {
   const isKumara = circle.id === "kumara";

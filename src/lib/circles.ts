@@ -348,6 +348,10 @@ export interface FeelingCategory {
 export interface CircleGuide {
   headline: string;
   feelQuestion: string;
+  /** Optional line shown before the selection prompt. */
+  intro?: string;
+  /** Copy under the meditation headline. */
+  meditationCopy: string;
   /** Word the reflection sentence starts with, e.g. "A life". */
   reflectionSubject: string;
   categories: FeelingCategory[];
@@ -363,6 +367,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   self: {
     headline: "Circle 1 is all about what you want just for you.",
     feelQuestion: "things that you want to experience more of.",
+    meditationCopy: "While listening to the guided meditation below, reflect on your goals that are just for you, and how you want your personal life to feel.",
     reflectionSubject: "A life",
     categories: [
       { label: "desire", options: ["joy", "passion", "sex", "romance", "excitement", "pleasure", "confidence", "self-love", "peace", "playfulness"] },
@@ -390,6 +395,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   ohana: {
     headline: "Circle 2 is all about your people.",
     feelQuestion: "things that you want to experience more of in your relationships.",
+    meditationCopy: "While listening to the guided meditation below, reflect on your goals in your personal and professional relationships, and how you want them to feel.",
     reflectionSubject: "A circle of people",
     categories: [
       { label: "family", options: ["love", "trust", "being truly seen", "affection", "quality time", "feeling valued", "forgiveness", "safety", "warmth", "healthy boundaries"] },
@@ -416,6 +422,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   collective: {
     headline: "Circle 3 is all about the world you want to live in and the impact you want to have on humanity.",
     feelQuestion: "things that you want people in the world to experience more of.",
+    meditationCopy: "While listening to the guided meditation below, reflect on the impact you want to have on the world, and how it will feel to have the impact you dream of.",
     reflectionSubject: "A community",
     categories: [
       { label: "connection", options: ["belonging", "collaboration", "shared purpose", "solidarity", "trust", "diverse perspectives", "new connections", "mutual respect"] },
@@ -442,6 +449,7 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
   afterglow: {
     headline: "Circle 4 is all about how you want the world to be after you're gone.",
     feelQuestion: "things that you want the world to hold more of after you're gone.",
+    meditationCopy: "While listening to the guided meditation below, reflect on the legacy you leave behind, and how the idea of leaving a meaningful legacy makes you feel.",
     reflectionSubject: "A legacy",
     categories: [
       { label: "meaning", options: ["purpose", "fulfillment", "peace", "gratitude", "completion", "pride", "significance", "contentment"] },
@@ -466,8 +474,10 @@ export const CIRCLE_GUIDES: Record<string, CircleGuide> = {
     completionLine: "Circle 4 is where your light keeps moving after you leave the room.",
   },
   kumara: {
-    headline: "Circle 5 is all about everything.",
-    feelQuestion: "things that you want to experience more of in your relationship to the universe, spirituality, God—whatever you believe in.",
+    headline: "Circle 5 is for Kumara.",
+    intro: "Kumara represents what can't be labeled, defined or put in a box.",
+    feelQuestion: "things you want to experience in your relationship to your own Kumara.",
+    meditationCopy: "While listening to the guided meditation below, reflect on your relationship with whatever you believe in and how you want to feel in this relationship.",
     reflectionSubject: "A connection to everything",
     categories: [
       { label: "wonder", options: ["awe", "mystery", "magic", "beauty", "discovery", "synchronicity", "curiosity", "enchantment"] },
