@@ -87,6 +87,7 @@ function CirclesApp() {
   const [loadAttempt, setLoadAttempt] = useState(0);
   const [open, setOpen] = useState<OpenCircle | null>(null);
   const [expanded, setExpanded] = useState(false);
+  const [kumaraInfo, setKumaraInfo] = useState(false);
   const [journeys, setJourneys] = useState<JourneyMap>({});
   const hydrated = useRef(false);
   const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -211,7 +212,19 @@ function CirclesApp() {
           );
         })}
         <p className="circles-sub">the five circles</p>
+        <button
+          type="button"
+          className="kumara-info"
+          aria-label="What is Kumara?"
+          tabIndex={open || !artReady ? -1 : 0}
+          disabled={!artReady}
+          onClick={() => setKumaraInfo(true)}
+        >
+          <CircleHelp aria-hidden="true" />
+        </button>
       </div>
+
+      {kumaraInfo && <KumaraInfoSheet onClose={() => setKumaraInfo(false)} />}
 
       {open && (
         <CircleDetail
@@ -230,6 +243,27 @@ function CirclesApp() {
 }
 
 /* ---------- guided journey ---------- */
+
+function KumaraInfoSheet({ onClose }: { onClose: () => void }) {
+  const [target, setTarget] = useState<HTMLElement | null>(null);
+  useEffect(() => setTarget(document.querySelector<HTMLElement>(".circles-app")), []);
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => { if (event.key === "Escape") { event.stopPropagation(); onClose(); } };
+    window.addEventListener("keydown", onKey, true);
+    return () => window.removeEventListener("keydown", onKey, true);
+  }, [onClose]);
+  if (!target) return null;
+  return createPortal(
+    <div className="current-sheet" role="dialog" aria-modal="true" aria-label="What is Kumara?">
+      <div className="current-sheet-card">
+        <button type="button" className="current-sheet-close" aria-label="Close" onClick={onClose}>×</button>
+        <h3 className="current-sheet-title">Kumara is where The Mystic Method came from.</h3>
+        <p className="current-sheet-sub">Kumara is a place in the universe, a place in the energetic dimension, a place inside of each of us.</p>
+      </div>
+    </div>,
+    target,
+  );
+}
 
 function PillList({ options, selected, max, tone, onToggle }: { options: readonly string[]; selected: string[]; max: number; tone: number; onToggle: (option: string) => void }) {
   const full = selected.length >= max;
