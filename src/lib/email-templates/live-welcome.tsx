@@ -22,7 +22,7 @@ function LiveWelcome() {
 
 export const template = {
   component: LiveWelcome,
-  subject: "You’re in: Tuesday’s free Mystic Method call",
+  subject: "You’re in: Wednesday’s free Mystic Method call",
   displayName: "Live invitation welcome",
   previewData: {},
 } satisfies TemplateEntry;

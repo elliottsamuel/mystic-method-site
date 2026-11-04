@@ -32,7 +32,7 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>
         <Text style={{ ...text, marginTop: '18px' }}><a href={`${siteUrl}/callprep`} style={{ color: '#ED248E', textDecoration: 'underline' }}>Click here for information about preparing for a Mystic Method session.</a></Text>
-        <Signature lead="See you Tuesday," />
+        <Signature lead="See you Wednesday," />
       </Container>
     </Body>
   </Html>
