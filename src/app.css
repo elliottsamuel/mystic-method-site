@@ -861,7 +861,22 @@
   transform: translateY(-1px);
 }
 
-.feel-pill-other { --pill-color: transparent; border-style: dashed; }
+.feel-pill-other {
+  --pill-color: transparent;
+  border-style: dashed;
+  border-radius: 50%;
+  width: 2rem;
+  height: 2rem;
+  min-height: 2rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0.55;
+}
+
+.feel-pill-other:hover:not(:disabled),
+.feel-pill-other:focus-visible { opacity: 0.95; }
 
 .feel-pill:disabled {
   opacity: 0.45;
@@ -910,6 +925,7 @@
   .guide-feeling-opening .guide-title { font-size: 2.8rem; }
   .guide-feel-question { font-size: 1.2rem; }
   .feel-pill { font-size: .9rem; padding: .4rem .85rem; min-height: 2.25rem; }
+  .feel-pill-other { width: 2.25rem; height: 2.25rem; min-height: 2.25rem; padding: 0; }
   .feel-pills { gap: .5rem; }
   .lake-title { font-size: 4rem; }
   .guide-reflection { font-size: 3.5rem; }
@@ -923,7 +939,8 @@
   gap: 1rem;
 }
 
-/* floating bottom bar: nav stays put while pills scroll underneath */
+/* floating bottom bar: nav stays put while pills scroll underneath;
+   torn top edge keeps it feeling handmade, and it stays ghosted until a selection is made */
 .guide-bar {
   position: fixed;
   left: 0;
@@ -934,10 +951,22 @@
   flex-direction: column;
   align-items: center;
   gap: 0.3rem;
-  padding: 0.7rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
+  padding: 1.1rem 1rem calc(0.7rem + env(safe-area-inset-bottom, 0px));
   background: oklch(0.96 0.02 95 / 0.55);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 L0 8 L5 4 L11 9 L18 3 L26 8 L33 5 L41 10 L48 4 L56 9 L63 3 L71 8 L78 6 L86 10 L93 4 L101 9 L108 5 L115 8 L120 6 L120 14 Z' fill='%23000'/%3E%3C/svg%3E") top / 100% 14px no-repeat, linear-gradient(#000, #000);
+  mask-composite: intersect;
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='14' preserveAspectRatio='none'%3E%3Cpath d='M0 14 L0 8 L5 4 L11 9 L18 3 L26 8 L33 5 L41 10 L48 4 L56 9 L63 3 L71 8 L78 6 L86 10 L93 4 L101 9 L108 5 L115 8 L120 6 L120 14 Z' fill='%23000'/%3E%3C/svg%3E") top / 100% 14px no-repeat, linear-gradient(#000, #000);
+  -webkit-mask-composite: source-in;
+  transition: opacity 340ms ease, background-color 340ms ease, backdrop-filter 340ms ease;
+}
+
+.guide-bar.guide-bar-idle {
+  opacity: 0.3;
+  background: transparent;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
 }
 
 .guide-inner { padding-bottom: 6.5rem; }
