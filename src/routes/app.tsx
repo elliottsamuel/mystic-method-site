@@ -1,5 +1,10 @@
 import meditationTrack from "@/assets/taste-of-kumara.mp3.asset.json";
-import { Pause, Play, CircleHelp } from "lucide-react";
+import {
+  BookOpen, Brain, ChevronDown, Circle as CircleIcon, CircleHelp, Cloud, Compass, Dumbbell,
+  Expand, Flame, Gem, Gift, Globe, HandHeart, Heart, HeartHandshake, Leaf, Moon, Palette,
+  Pause, PenLine, Play, Sparkles, Sprout, Star, Users, Waves, Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { createPortal } from "react-dom";
