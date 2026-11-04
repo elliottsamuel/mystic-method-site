@@ -808,7 +808,12 @@
   color: inherit;
   text-transform: uppercase;
   letter-spacing: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
 }
+
+.feel-category-label svg { flex: none; opacity: 0.8; }
 
 .kumara-detail .feel-category-label, .circle-detail-ohana .feel-category-label { color: var(--circles-light); }
 
@@ -1110,21 +1115,18 @@
 
 .lake-feelings { width: min(100%, 26rem); }
 
-/* completion page: paper panel with black ink so it reads on every circle's art */
-.guide-done-panel {
-  width: min(100%, 26rem);
-  background: var(--circles-paper);
-  color: var(--circles-ink);
-  border-radius: 0.9rem;
-  padding: 1rem 1.1rem;
-  box-shadow: 4px 4px 0 oklch(0.24 0.03 60 / 0.25);
-  transform: rotate(-0.4deg);
+/* completion page: tappable current cards that expand to reveal drops */
+.guide-done-copy {
+  margin: 0;
+  font: 400 0.95rem/1.5 var(--font-sans);
+  color: inherit;
+  max-width: 26rem;
 }
 
-.guide-done-copy {
-  margin: 0 0 0.85rem;
-  font: 400 0.95rem/1.5 var(--font-sans);
-  color: var(--circles-ink);
+.circle-detail-ohana .guide-done-copy,
+.kumara-detail .guide-done-copy {
+  color: var(--circles-light);
+  text-shadow: var(--circles-lake-shadow);
 }
 
 .done-currents {
@@ -1133,24 +1135,65 @@
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 1rem;
+  gap: 0.6rem;
+  width: min(100%, 26rem);
 }
 
-.done-current-text {
-  margin: 0 0 0.4rem;
-  font-family: var(--font-hand);
-  font-size: 1.05rem;
-  line-height: 1.3;
+.done-card {
+  background: var(--circles-paper);
+  color: var(--circles-ink);
+  border: 2px solid var(--circles-ink);
+  border-radius: 0.7rem;
+  box-shadow: 3px 3px 0 oklch(0.24 0.03 60 / 0.28);
+  overflow: hidden;
+  text-align: left;
+}
+
+.done-card-head {
   display: flex;
-  flex-direction: column;
-  gap: 0.15rem;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  padding: 0.7rem 0.9rem;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
 }
 
-.done-current-label {
+.done-card-head:focus-visible { outline: 2px solid var(--circles-pink); outline-offset: -2px; }
+
+.done-card-label {
   font: 700 0.68rem/1 var(--font-condensed);
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--circles-pink);
+  white-space: nowrap;
+}
+
+.done-card-text {
+  flex: 1;
+  min-width: 0;
+  font: 600 1rem/1.3 var(--font-sans);
+}
+
+.done-card-chevron { flex: none; opacity: 0.6; transition: transform 200ms ease; }
+.done-card.open .done-card-chevron { transform: rotate(180deg); }
+
+.done-card-body {
+  padding: 0 0.9rem 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  animation: lake-copy-in 200ms ease both;
+}
+
+.done-card-explainer {
+  margin: 0;
+  font: 400 0.85rem/1.45 var(--font-sans);
+  opacity: 0.75;
 }
 
 /* darken busy backdrops (Kumara's universe) so guide copy stays readable */
