@@ -145,7 +145,7 @@ function DaaPage() {
       if (five && paragraph) {
         if (preference.matches || raw < 1) { fallStart.current = null; five.style.setProperty('--daa-fall', '0'); five.style.visibility = ''; }
         else {
-          if (fallStart.current === null && five.getBoundingClientRect().top > paragraph.getBoundingClientRect().bottom) fallStart.current = raw;
+          if (fallStart.current === null && five.getBoundingClientRect().bottom > paragraph.getBoundingClientRect().top) fallStart.current = Math.max(raw, 1.08);
           const t = fallStart.current === null ? 0 : Math.max(0, raw - fallStart.current);
           five.style.setProperty('--daa-fall', String(t));
           five.style.visibility = t > .9 ? 'hidden' : '';
