@@ -10,8 +10,8 @@ describe("live invitation signup", () => {
     expect(PROGRAM_START_LABEL).toBe("Thursday, November 5");
     expect(PROGRAM_CALL_TIME).toBe("noon PST");
   });
-  it("keeps the joining link unavailable until it is supplied again", () => {
-    expect(CALL_LINK).toBeNull();
+  it("uses the current Zoom joining link", () => {
+    expect(CALL_LINK).toBe("https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1");
   });
   it("saves only the normalized email and supported signup category, not personal answers", () => {
     expect(liveSignupRecord("  Visitor@Example.com  ")).toEqual({ email: "visitor@example.com", interest: "general" });
