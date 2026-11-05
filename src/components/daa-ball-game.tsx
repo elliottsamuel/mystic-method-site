@@ -107,7 +107,7 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
           smoothed += ((held.current || input.current) - smoothed) * .12;
           engine.gravity.x = smoothed * .55;
           Matter.Engine.update(engine, Math.min(1000 / 30, last ? now - last : 1000 / 60));
-          if (Math.abs(sphere.velocity.x) > 3) Matter.Body.setVelocity(sphere, { x: Math.sign(sphere.velocity.x) * 3, y: sphere.velocity.y });
+          if (Math.abs(sphere.velocity.x) > 1.8) Matter.Body.setVelocity(sphere, { x: Math.sign(sphere.velocity.x) * 1.8, y: sphere.velocity.y });
           const position = sphere.position;
           if (ball.current) ball.current.style.transform = `translate(${position.x - 10}px, ${position.y - 10}px) rotate(${sphere.angle}rad)`;
           const next = Math.max(0, Math.min(4, Math.floor((position.y - 35) / 64)));

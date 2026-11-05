@@ -65,7 +65,7 @@
 .live-apply-button { background: transparent; color: var(--live-ink); border-color: var(--live-line); }
 .live-closing .live-submit { width: min(100%, 29rem); }
 .live-closing > p:not(.live-consent) { text-align: center; }
-.live-closing > .live-promise { margin-top: 1.5rem; }
+.live-showcase .live-closing > .live-promise { margin-top: 1.5rem; }
 .live-program-link a { color: var(--live-accent); text-decoration: underline; text-underline-offset: 4px; }
 .live-showcase .live-footer a { color: var(--live-ink); text-shadow: none; }
 .live-presenter-overlay { background: color-mix(in oklab, var(--live-ink) 55%, transparent); backdrop-filter: blur(5px); }
