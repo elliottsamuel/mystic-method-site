@@ -110,7 +110,7 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
           if (Math.abs(sphere.velocity.x) > 1.8) Matter.Body.setVelocity(sphere, { x: Math.sign(sphere.velocity.x) * 1.8, y: sphere.velocity.y });
           const position = sphere.position;
           if (ball.current) ball.current.style.transform = `translate(${position.x - 10}px, ${position.y - 10}px) rotate(${sphere.angle}rad)`;
-          const next = Math.max(0, Math.min(4, Math.floor((position.y - 35) / 64)));
+          const next = Math.max(0, Math.min(4, Math.floor((position.y - 74) / 64) + 1));
           if (current !== next) { current = next; setLine(next); }
           if (position.x < -12 || position.x > width + 12 || position.y > 390) { setPhase('lost'); return; }
           if (position.y > 335 && position.x > width - Math.min(68, width * .19) - 8) { setPhase('won'); return; }
