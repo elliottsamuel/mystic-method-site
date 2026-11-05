@@ -75,6 +75,7 @@
   --daa-mint: oklch(.86 .09 165);
   --daa-berry: oklch(.48 .2 355);
   --daa-green: oklch(.43 .11 165);
+  --daa-ember: oklch(.55 .17 40);
   --daa-line: oklch(.19 .02 270 / .22);
   --daa-light-line: oklch(.995 .002 100 / .3);
   --daa-letter-shadow: 2px 3px 0 oklch(.19 .02 270 / .3), 6px 9px 15px oklch(.19 .02 270 / .2);
