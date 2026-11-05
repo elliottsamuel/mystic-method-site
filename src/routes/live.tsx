@@ -8,7 +8,7 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { NEXT_FREE_CALL } from "@/lib/practice";
 import { NEXT_CALL_LABEL } from "@/lib/callprep";
-import { activeChapter, coverProgress, DESIGN_ELEMENTS, LIVE_CHAPTERS, scrollPercent, STEVE_JOBS_CITATION, STEVE_JOBS_QUOTE } from "@/lib/live-story";
+import { activeChapter, coverProgress, holdProgress, shortCallDay, DESIGN_ELEMENTS, LIVE_CHAPTERS, scrollPercent, STEVE_JOBS_CITATION, STEVE_JOBS_QUOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import jobsSketch from "@/assets/live-jobs-sketch.jpg";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
@@ -38,6 +38,9 @@ function LivePage() {
   const [status, setStatus] = useState<"idle" | "saving" | "ready">("idle");
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
+  const [portraitOpen, setPortraitOpen] = useState(false);
+  const [atEnd, setAtEnd] = useState(false);
+  const endRef = useRef<HTMLElement>(null);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
@@ -49,15 +52,15 @@ function LivePage() {
   useEffect(() => { track("live_invitation_viewed", { variant, source: liveSource() }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
   useEffect(() => {
-    if (!open) return undefined;
-    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 260);
-    return () => clearTimeout(t);
-  }, [open]);
-  useEffect(() => {
-    if (!open) return undefined;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    if (!open && !portraitOpen) return undefined;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setPortraitOpen(false); } };
     addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
-  }, [open]);
+  }, [open, portraitOpen]);
+  useEffect(() => {
+    const end = endRef.current; if (!end) return undefined;
+    const io = new IntersectionObserver(([entry]) => setAtEnd(Boolean(entry?.isIntersecting)));
+    io.observe(end); return () => io.disconnect();
+  }, [status]);
 
   // Layer motion: each sheet recedes as the next one slides over it.
   useEffect(() => {
@@ -69,6 +72,8 @@ function LivePage() {
       sheets.forEach((sheet, i) => {
         const next = sheets[i + 1];
         sheet.style.setProperty("--cover", next ? coverProgress(next.getBoundingClientRect().top, innerHeight).toFixed(3) : "0");
+        const hold = sheet.nextElementSibling;
+        if (hold?.classList.contains("ls-hold")) { const rect = hold.getBoundingClientRect(); sheet.style.setProperty("--hold", holdProgress(rect.top, rect.height, innerHeight).toFixed(3)); }
       });
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
@@ -138,22 +143,24 @@ function LivePage() {
   </main>;
 
   return <main className="live-page ls-page" ref={pageRef}>
-    <header className="ls-header"><Link to="/" className="ls-brand">The Mystic Method</Link></header>
+    <header className="ls-header"><Link to="/" className="ls-brand ls-brand-pill">The Mystic Method</Link></header>
 
-    <section className="ls-sheet ls-paper ls-question" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
+    <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
       <div className="ls-inner">
         <h1 id="ls-q" className="ls-hero">Do you like <em>good design?</em></h1>
         <p className="ls-answer">Great, me too.</p>
         <p className="ls-followup">But what <em>is</em> good design?</p>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[1]} aria-label="Steve Jobs on design">
+    <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter={LIVE_CHAPTERS[1]} aria-label="Steve Jobs on design">
       <div className="ls-inner ls-jobs">
         <figure className="ls-print"><img src={jobsSketch} alt="Pencil sketch of Steve Jobs, hand on chin" width={896} height={1120} loading="eager" /></figure>
         <blockquote className="ls-quote"><p>“{STEVE_JOBS_QUOTE}”</p><footer>{STEVE_JOBS_CITATION}</footer></blockquote>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
     <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Why Apple succeeded">
       <div className="ls-inner">
@@ -161,6 +168,7 @@ function LivePage() {
         <p className="ls-statement ls-strong">It succeeded because it made personal computing feel <em>accessible.</em></p>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
     <section className="ls-sheet ls-kraft" data-chapter={LIVE_CHAPTERS[3]} aria-label="Good design is table stakes">
       <div className="ls-inner">
@@ -169,6 +177,7 @@ function LivePage() {
         <p className="ls-body">For every business, and for every person bringing their gifts to the world.</p>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
     <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="The classic elements of design">
       <div className="ls-inner">
@@ -178,39 +187,48 @@ function LivePage() {
         <h2 className="ls-title">But what matters more is <em>the thinking</em> behind them.</h2>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
     <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[5]} aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
-        <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
+        <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); }}>
+          <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
+        </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
         <p className="ls-body">I’ve had a 25-year creative career, first as an advertising art director making global campaigns, then as a UX designer creating apps used by millions of people around the world.</p>
         <p className="ls-body">Along the way, I developed an approach to design thinking that has helped countless designers do better work. I’ve taught it at Stanford University.</p>
         <p className="ls-body ls-strong">And now I want to teach it to you.</p>
       </div>
     </section>
+    <div className="ls-hold" aria-hidden="true" />
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        <p className="ls-kicker">A free live call · {NEXT_FREE_CALL}</p>
+        <p className="ls-kicker">A free live call · {shortCallDay(NEXT_FREE_CALL)}</p>
         <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for designing better stuff.</em></h2>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
           <li><span>02</span><div><h3>Learn the process.</h3><p>See how design thinking opens up stronger possibilities.</p></div></li>
           <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
         </ol>
-        <p className="ls-body">I’ll answer questions at the end of the call, including about my upcoming program, <Link to="/daa">Design an App in 5 Weeks.</Link></p>
+        <p className="ls-body">I’ll answer questions at the end about my upcoming program, <Link to="/daa">Design an App in 5 Weeks.</Link></p>
       </div>
     </section>
 
-    {open && <button type="button" className="ls-scrim" aria-label="Close" onClick={() => setOpen(false)} />}
-    <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
-      <div className="ls-dock-bar">
-        <div className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></div>
-        {open
-          ? <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
-          : <Button type="button" className="ls-dock-button" onClick={openFooter} aria-expanded={false}>Join the call</Button>}
-      </div>
-      <div className="ls-dock-panel" hidden={!open}>
+    <footer className="ls-end" ref={endRef}><Link to="/live/history" className="ls-history-link">Version history</Link></footer>
+
+    <button type="button" className={`ls-scrim${open ? " is-open" : ""}`} aria-label="Close" tabIndex={open ? 0 : -1} aria-hidden={!open} onClick={() => setOpen(false)} />
+    <aside className={`ls-dock${open ? " is-open" : ""}${atEnd && !open ? " is-raised" : ""}`} aria-label="Join the free call">
+      {open
+        ? <div className="ls-dock-bar">
+            <div className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></div>
+            <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
+          </div>
+        : <button type="button" className="ls-dock-bar ls-dock-trigger" onClick={openFooter} aria-expanded={false}>
+            <span className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></span>
+            <span className="ls-dock-button">Learn more</span>
+          </button>}
+      <div className="ls-dock-panel" inert={!open} aria-hidden={!open}><div className="ls-dock-panel-inner">
         <form className="live-form" onSubmit={join} noValidate>
           <label htmlFor="ls-email">Your email address</label>
           <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
@@ -218,7 +236,11 @@ function LivePage() {
           <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Save my place <ArrowRight size={18} /></>}</Button>
         </form>
         <p className="live-promise" id="ls-promise">I’ll send you the call details, plus a free {MEDITATION_MINUTES}-minute guided meditation to listen to right now. Unsubscribe anytime.</p>
-      </div>
+      </div></div>
     </aside>
+
+    {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => setPortraitOpen(false)}>
+      <img src={portrait.url} alt="Mystic, smiling outdoors" />
+    </div>}
   </main>;
 }
