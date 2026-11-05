@@ -155,7 +155,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-method-link { text-decoration: underline; }
 .daa-week-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin: 0 0 25px; }
 .daa-week-head .daa-kicker { margin: 0; }
-.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-week-color, var(--daa-berry)); color: #fff; margin-left: auto; margin-right: 12px; }
+.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-week-color, var(--daa-berry)); color: var(--daa-light); margin-left: auto; margin-right: 12px; }
 .daa-week { position: relative; }
 @media(max-width: 440px) {
   .daa-week-head { gap: 8px; }
