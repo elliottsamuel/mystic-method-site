@@ -20,3 +20,13 @@ describe("live story", () => {
     expect(STEVE_JOBS_QUOTE).toContain("fundamental soul of a man-made creation");
   });
 });
+
+import { holdProgress, shortCallDay } from "./live-story";
+describe("live pauses and call label", () => {
+  it("holds from 0 to 1 across the spacer", () => {
+    expect(holdProgress(800, 1000, 800)).toBe(0);
+    expect(holdProgress(300, 1000, 800)).toBe(0.5);
+    expect(holdProgress(-200, 1000, 800)).toBe(1);
+  });
+  it("shortens the weekday", () => { expect(shortCallDay("Thursday, Nov 5, noon PST")).toBe("Thu, Nov 5, noon PST"); });
+});
