@@ -14,6 +14,9 @@ import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/live.css";
 
+/** Untagged /live visits come from the Instagram bio link. */
+function liveSource() { return visitSource() ?? "ig-bio"; }
+
 export const Route = createFileRoute("/live")({
   validateSearch: (search: Record<string, unknown>): { v: "quiet" | "founder" } => ({
     v: search["v"] === "founder" ? "founder" : "quiet",
@@ -62,14 +65,14 @@ function LivePage() {
   const milestones = useRef(new Set<number>());
   const variant = "design-thinking";
   useEffect(() => {
-    track("live_invitation_viewed", { variant, source: visitSource() ?? "direct" }, true);
+    track("live_invitation_viewed", { variant, source: liveSource() }, true);
   }, [variant]);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
 
   const deliver = async (address: string) => {
     setDelivery("sending");
     try {
-      const result = await welcome({ data: { email: address } });
+      const result = await welcome({ data: { email: address, source: liveSource(), device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop", referrer: document.referrer ? new URL(document.referrer).hostname : "" } });
       setDelivery(result.sent ? "sent" : "failed");
       track("live_email_delivery", { sent: result.sent });
     } catch { setDelivery("failed"); track("live_email_delivery", { sent: false }); }
@@ -86,7 +89,7 @@ function LivePage() {
       const { error: signupError } = await supabase.from("waitlist_signups").insert(liveSignupRecord(parsed.data));
       if (signupError && signupError.code !== "23505") throw signupError;
       try { localStorage.setItem("mm-email", parsed.data.toLowerCase()); } catch { /* Optional convenience only. */ }
-      track("signup_completed", { source: "live", variant, returning: signupError?.code === "23505" });
+      track("signup_completed", { source: "live", channel: liveSource(), variant, returning: signupError?.code === "23505" });
       setStatus("ready");
       void deliver(parsed.data);
     } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); }

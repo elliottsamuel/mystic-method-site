@@ -12,7 +12,8 @@ function OwnerAlert({ kind = "signup", email = "", name, source, message }: Prop
       {name ? <Text><strong>Name:</strong> {name}</Text> : null}
       <Text><strong>Email:</strong> {email}</Text>
       {source ? <Text><strong>From:</strong> {source}</Text> : null}
-      {message ? <Text style={{ whiteSpace: "pre-wrap" }}><strong>Message:</strong><br />{message}</Text> : null}
+      {message ? <Text style={{ whiteSpace: "pre-wrap" }}><strong>{kind === "signup" ? "Details:" : "Message:"}</strong><br />{message}</Text> : null}
+      {email ? <Text><a href={`mailto:${email}`}>Reply to {email}</a></Text> : null}
     </Container></Body>
   </Html>;
 }
