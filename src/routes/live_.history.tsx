@@ -13,7 +13,7 @@ export const Route = createFileRoute("/live_/history")({
 });
 
 function LiveHistory() {
-  return <main className="min-h-screen bg-background px-6 py-16 text-foreground">
+  return <main className="min-h-screen bg-[var(--live-light)] px-6 py-16 text-[var(--live-ink)]">
     <article className="mx-auto max-w-2xl space-y-10 leading-relaxed">
       <header className="space-y-4">
         <p className="text-sm"><Link to="/live" search={{ v: "quiet" }} className="underline underline-offset-4">The Mystic Method</Link></p>
