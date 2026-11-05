@@ -15,6 +15,17 @@ export function coverProgress(nextSheetTop: number, viewportHeight: number) {
   return clamp(1 - nextSheetTop / viewportHeight);
 }
 
+/** Progress through a sheet's pause (0 = pause begins, 1 = next sheet about to enter), from its hold spacer. */
+export function holdProgress(spacerTop: number, spacerHeight: number, viewportHeight: number) {
+  if (spacerHeight <= 0) return 0;
+  return clamp((viewportHeight - spacerTop) / spacerHeight);
+}
+
+/** "Thursday, Nov 5, noon PST" → "Thu, Nov 5, noon PST" so the call line doesn't wrap. */
+export function shortCallDay(label: string) {
+  return label.replace(/^([A-Z][a-z]{2})[a-z]+/, "$1");
+}
+
 /** The chapter being read: the last sheet whose top has passed the middle of the screen. */
 export function activeChapter(sheetTops: readonly number[], viewportHeight: number): LiveChapter {
   let index = 0;

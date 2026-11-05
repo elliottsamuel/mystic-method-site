@@ -160,3 +160,39 @@
 @keyframes ls-fade { from { opacity: 0; } }
 @keyframes ls-open { from { opacity: 0; transform: translateY(16px); max-height: 0; } to { opacity: 1; transform: none; max-height: 24rem; } }
 @media (prefers-reduced-motion: reduce) { .ls-sheet, .ls-inner, .ls-elements li { transform: none !important; filter: none !important; opacity: 1 !important; } .ls-answer, .ls-followup, .ls-dock-panel, .ls-scrim { animation: none; } }
+/* Refinements: brand pill, pauses, Jobs frame, dock motion, portrait, version history */
+.ls-header { padding-top: calc(1.4rem + 14px); }
+.ls-brand-pill { display: inline-block; padding: .55rem 1.15rem .6rem; border-radius: 999px; background: color-mix(in oklab, var(--live-light) 82%, transparent); border: 1px solid var(--live-line); box-shadow: var(--live-shadow), 0 8px 22px -12px color-mix(in oklab, var(--live-ink) 45%, transparent); backdrop-filter: blur(8px); font-size: 1.15rem; }
+.ls-hero { line-height: 1.08; }
+.ls-hold { height: 140svh; pointer-events: none; }
+.ls-inner { transform: translateY(calc(var(--hold, 0) * -18px)) scale(calc(1 + var(--hold, 0) * .025)); }
+.ls-fade-under { opacity: clamp(0, calc((1 - var(--cover, 0)) * 5), 1); }
+.ls-jobs-sheet { padding: 5.5rem 1.5rem 7.5rem; }
+.ls-jobs-sheet .ls-jobs { gap: 1.4rem; }
+.ls-jobs-sheet .ls-print { width: min(50vw, 13.5rem, 27svh); padding: .6rem .6rem 1.8rem; }
+.ls-jobs-sheet .ls-quote p { font-size: clamp(1.35rem, 4.6vw, 2.2rem); }
+@media (min-width: 860px) { .ls-jobs-sheet .ls-print { width: min(22rem, 52svh); } }
+.ls-elements li { transform: rotate(calc((var(--i) - 2.5) * 2.4deg + var(--hold, 0) * (var(--i) - 2.5) * .5deg)) translateX(calc(var(--cover, 0) * (var(--i) - 2.5) * 40px)); }
+.ls-portrait-button { display: block; margin: 0 auto 1.5rem; border-radius: 50%; cursor: zoom-in; }
+.ls-portrait-button .ls-portrait { margin: 0; }
+.ls-portrait-button:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 4px; }
+.ls-lightbox { position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; background: color-mix(in oklab, var(--live-ink) 82%, transparent); cursor: zoom-out; animation: ls-fade .3s ease-out both; }
+.ls-lightbox img { width: min(86vw, 80svh, 36rem); aspect-ratio: 1; border-radius: 50%; object-fit: cover; object-position: 50% 30%; border: 8px solid var(--live-light); box-shadow: var(--live-shadow); animation: ls-pop .4s cubic-bezier(.2,.8,.2,1) both; }
+.ls-scrim { pointer-events: none; opacity: 0; animation: none; transition: opacity .35s ease; }
+.ls-scrim.is-open { pointer-events: auto; opacity: 1; }
+.ls-dock { transition: transform .45s cubic-bezier(.2,.8,.2,1), border-radius .3s ease, box-shadow .35s ease; }
+.ls-dock.is-raised { transform: translate(-50%, -3.25rem); }
+.ls-dock.is-open { box-shadow: var(--live-shadow), 0 28px 60px -18px color-mix(in oklab, var(--live-ink) 65%, transparent); }
+.ls-dock-trigger { width: 100%; text-align: left; cursor: pointer; border-radius: 16px; }
+.ls-dock-trigger:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 3px; }
+.ls-page .ls-dock-button { display: inline-block; font-size: .9rem; font-weight: 500; transition: transform .2s ease, background .2s ease; }
+.ls-dock-trigger:hover .ls-dock-button { background: var(--live-accent-hover); }
+.ls-dock-trigger:active .ls-dock-button { transform: scale(.96); }
+.ls-dock-panel { display: grid; grid-template-rows: 0fr; padding: 0; animation: none; transition: grid-template-rows .45s cubic-bezier(.2,.8,.2,1); }
+.ls-dock.is-open .ls-dock-panel { grid-template-rows: 1fr; }
+.ls-dock-panel-inner { min-height: 0; overflow: hidden; padding: 0 1rem; opacity: 0; transform: translateY(10px); transition: opacity .3s ease, transform .4s cubic-bezier(.2,.8,.2,1), padding .45s cubic-bezier(.2,.8,.2,1); }
+.ls-dock.is-open .ls-dock-panel-inner { opacity: 1; transform: none; padding-bottom: 1.1rem; transition-delay: .08s; }
+.ls-end { position: relative; z-index: 1; background: var(--live-ink); padding: 1.5rem 1.5rem calc(env(safe-area-inset-bottom) + 1rem); text-align: center; margin-bottom: -6rem; min-height: 6rem; display: flex; align-items: flex-end; justify-content: center; }
+.ls-history-link { color: var(--live-light); opacity: .75; font-size: .8rem; text-decoration: underline; text-underline-offset: 4px; }
+@keyframes ls-pop { from { opacity: 0; transform: scale(.6); } }
+@media (prefers-reduced-motion: reduce) { .ls-dock, .ls-dock-panel, .ls-dock-panel-inner, .ls-scrim { transition: none; } .ls-lightbox, .ls-lightbox img { animation: none; } }
