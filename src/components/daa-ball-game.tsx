@@ -20,6 +20,7 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
   const input = useRef(0);
   const held = useRef(0);
   const sensorCleanup = useRef<(() => void) | null>(null);
+  const permissionAttempt = useRef(0);
 
   useEffect(() => {
     if (!ready || phase !== 'intro') return;
@@ -50,8 +51,9 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
   }, [ready, phase]);
 
   useEffect(() => () => sensorCleanup.current?.(), []);
-  const dismiss = () => { sensorCleanup.current?.(); sensorCleanup.current = null; input.current = 0; held.current = 0; setPhase('dismissed'); };
+  const dismiss = () => { permissionAttempt.current += 1; sensorCleanup.current?.(); sensorCleanup.current = null; input.current = 0; held.current = 0; setPhase('dismissed'); };
   const play = async () => {
+    const attempt = ++permissionAttempt.current;
     // Permission must be requested synchronously from the Yes tap on iOS.
     const api = window.DeviceOrientationEvent as unknown as OrientationPermission | undefined;
     let permission: Promise<string>;
@@ -59,6 +61,7 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
     catch { permission = Promise.resolve('denied'); }
     setPhase('permission');
     const allowed = await permission.catch(() => 'denied');
+    if (attempt !== permissionAttempt.current) return;
     if (allowed === 'granted') {
       let neutral: number | null = null;
       let received = false;
@@ -104,6 +107,7 @@ export default function DaaBallGame({ ready }: { ready: boolean }) {
           smoothed += ((held.current || input.current) - smoothed) * .12;
           engine.gravity.x = smoothed * .55;
           Matter.Engine.update(engine, Math.min(1000 / 30, last ? now - last : 1000 / 60));
+          if (Math.abs(sphere.velocity.x) > 3) Matter.Body.setVelocity(sphere, { x: Math.sign(sphere.velocity.x) * 3, y: sphere.velocity.y });
           const position = sphere.position;
           if (ball.current) ball.current.style.transform = `translate(${position.x - 10}px, ${position.y - 10}px) rotate(${sphere.angle}rad)`;
           const next = Math.max(0, Math.min(4, Math.floor((position.y - 35) / 64)));
