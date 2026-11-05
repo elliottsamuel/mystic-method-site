@@ -1,3 +1,4 @@
+import { useNextCall } from "@/hooks/use-next-call";
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import * as DialogPrimitive from "@radix-ui/react-dialog";
@@ -6,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { readLoopEmail, saveLoopEmail } from "@/lib/membership";
-import { NEXT_FREE_CALL, practiceEmailSchema } from "@/lib/practice";
+import { practiceEmailSchema } from "@/lib/practice";
 import { optOutIfOwner, track } from "@/lib/track";
 import fireVideo from "@/assets/videos/daytime-fire.mp4.asset.json";
 import firePoster from "@/assets/videos/daytime-fire-poster.jpg.asset.json";
@@ -22,6 +23,7 @@ const screens = [
 
 /** The three-screen illustrated invitation, shared by the practice card and inline links. */
 function MembershipInvite({ open, onOpenChange, from, detailsLink = false }: { open: boolean; onOpenChange: (open: boolean) => void; from: string; detailsLink?: boolean }) {
+  const call = useNextCall();
   const [gate, setGate] = useState(false);
   const [index, setIndex] = useState(0);
   const [email, setEmail] = useState("");
@@ -86,7 +88,7 @@ function MembershipInvite({ open, onOpenChange, from, detailsLink = false }: { o
             <Button className="membership-invite-more" onClick={goToMembership}>Learn more<ArrowRight size={16} /></Button>
           </div>}
         </> : <form className="membership-invite-gate" onSubmit={saveAndGo}>
-          <p>Enter your email below to stay in the loop about {NEXT_FREE_CALL}.</p>
+          <p>Enter your email below to stay in the loop about {call.shortLabel}.</p>
           <label className="sr-only" htmlFor={`membership-gate-email-${from}`}>Email address</label>
           <input id={`membership-gate-email-${from}`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
           {error && <p className="membership-invite-error" role="alert">{error}</p>}

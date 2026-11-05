@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
+import { getNextCall } from "./call-schedule";
 
 const input = z.object({
   email: z.string().trim().email().max(255),
@@ -29,7 +30,7 @@ export const sendPracticeWelcome = createServerFn({ method: "POST" })
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
       const result = await sendTemplateEmail("practice-welcome", email, {
-        templateData: { toward: data.toward, goal: data.goal, feeling: data.feeling, present: data.present },
+        templateData: { toward: data.toward, goal: data.goal, feeling: data.feeling, present: data.present, callLabel: getNextCall().label },
         idempotencyKey: `practice-welcome-${row.id}`,
       });
       // Until today's call starts (10 AM Pacific, Oct 26 2026), follow up with the call prep page.

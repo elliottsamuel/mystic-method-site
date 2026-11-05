@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { liveEmailSchema } from "./live";
-import { NEXT_CALL_LABEL } from "./callprep";
+import { getNextCall } from "./call-schedule";
 
 const SOURCE_LABELS: Record<string, string> = {
   "ig-dm-follower": "Instagram DM (new follower)",
@@ -18,6 +18,7 @@ export const sendLiveWelcome = createServerFn({ method: "POST" })
     referrer: clean(data.referrer, 80),
   }))
   .handler(async ({ data }) => {
+    const call = getNextCall();
     const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
     const { data: rows, error } = await supabaseAdmin.from("waitlist_signups").select("id, created_at, interest").eq("email", data.email).order("created_at", { ascending: true });
     const signup = rows?.[0];
@@ -25,19 +26,20 @@ export const sendLiveWelcome = createServerFn({ method: "POST" })
     const time = new Date().toLocaleString("en-US", { timeZone: "America/Los_Angeles", dateStyle: "medium", timeStyle: "short" }) + " PT";
     const details = [
       `Channel: ${SOURCE_LABELS[data.source] ?? data.source} (ref=${data.source})`,
-      `Call: ${NEXT_CALL_LABEL}`,
+      `Call: ${call.label}`,
       `Status: ${rows.length > 1 ? `Returning — ${rows.length} sign-ups since ${new Date(signup.created_at).toLocaleDateString("en-US", { timeZone: "America/Los_Angeles" })} (${[...new Set(rows.map(r => r.interest))].join(", ")})` : "First-time sign-up"}`,
       `Signed up: ${time}`,
       data.device ? `Device: ${data.device}` : "",
       data.referrer ? `Referrer: ${data.referrer}` : "",
     ].filter(Boolean).join("\n");
     const { notifyOwner } = await import("./owner-alert.server");
-    await notifyOwner({ kind: "signup", email: data.email, source: `Free live call — ${SOURCE_LABELS[data.source] ?? data.source}`, message: details }, `owner-signup-${signup.id}-${NEXT_CALL_LABEL}`);
+    await notifyOwner({ kind: "signup", email: data.email, source: `Free live call — ${SOURCE_LABELS[data.source] ?? data.source}`, message: details }, `owner-signup-${signup.id}-${call.label}`);
     const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
     try {
       const result = await sendTemplateEmail("live-welcome", data.email, {
         senderName: "The Mystic",
-        idempotencyKey: `live-welcome-${signup.id}-${NEXT_CALL_LABEL}`,
+        templateData: { callLabel: call.label },
+        idempotencyKey: `live-welcome-${signup.id}-${call.label}`,
       });
       return { sent: result.sent };
     } catch {

@@ -1,7 +1,4 @@
-export const NEXT_CALL_LABEL = "Thursday, November 5, 2026 at noon PST";
-
-/** The live call URL. Until it is set, the Join button shows a "check back" modal. */
-export const CALL_LINK: string | null = "https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1";
+// Call dates and joining links are evaluated together in call-schedule.ts.
 // Previous call (Nov 3): https://us06web.zoom.us/j/87929559646?pwd=CObY9CPDeElyALH98qgBPSx8hULZUY.1
 // Previous call (Nov 2): https://us06web.zoom.us/j/82953695628?pwd=JHbU4bc8lSvt0cylpDcmAyRzWqNH0O.1
 // Previous call (Oct 30): https://us06web.zoom.us/j/84178392660?pwd=3hakvnThbGULiqda95w86EQRex4ML4.1

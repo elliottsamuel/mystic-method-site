@@ -1,16 +1,22 @@
 import { describe, expect, it } from "vitest";
-import { NEXT_CALL_LABEL } from "./callprep";
-import { NEXT_FREE_CALL, PROGRAM_START_LABEL } from "./practice";
+import { getNextCall } from "./call-schedule";
 
 describe("next live call labels", () => {
-  it("all point to Thursday, November 5 at noon PST", () => {
-    expect(NEXT_CALL_LABEL).toBe("Thursday, November 5, 2026 at noon PST");
-    expect(NEXT_FREE_CALL).toBe("Thursday, Nov 5, noon PST");
-    expect(PROGRAM_START_LABEL).toBe("Thursday, November 5");
-    for (const label of [NEXT_CALL_LABEL, NEXT_FREE_CALL, PROGRAM_START_LABEL]) {
-      expect(label).not.toContain("October 30");
-      expect(label).not.toContain("Oct 30");
-      expect(label).not.toContain("10:30");
-    }
+  it("keeps Thursday's noon call until 1 p.m. PST", () => {
+    const call = getNextCall(Date.parse("2026-11-05T20:59:59.999Z"));
+    expect(call.label).toBe("Thursday, November 5, 2026 at noon PST");
+    expect(call.shortLabel).toBe("Thursday, Nov 5, noon PST");
+    expect(call.link).toBe("https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1");
+  });
+  it("switches to Friday at 10:30 a.m. PST exactly at 1 p.m. PST Thursday", () => {
+    const call = getNextCall(Date.parse("2026-11-05T21:00:00Z"));
+    expect(call.label).toBe("Friday, November 6, 2026 at 10:30 a.m. PST");
+    expect(call.shortLabel).toBe("Friday, Nov 6, 10:30 a.m. PST");
+    expect(call.dayLabel).toBe("Friday, November 6");
+    expect(call.timeLabel).toBe("10:30 a.m. PST");
+  });
+  it("removes the previous Zoom link at the same cutoff", () => {
+    expect(getNextCall(Date.parse("2026-11-05T21:00:00Z")).link).toBeNull();
+    expect(getNextCall(Date.parse("2026-11-06T18:30:00Z")).link).toBeNull();
   });
 });

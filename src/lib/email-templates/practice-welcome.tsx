@@ -2,7 +2,7 @@ import * as React from 'react'
 import { Body, Button, Container, Head, Heading, Hr, Html, Preview, Section, Text } from '@react-email/components'
 import type { TemplateEntry } from './registry'
 import { Signature, SignatureFont } from './signature'
-import { NEXT_CALL_LABEL } from '../callprep'
+import { getNextCall } from '../call-schedule'
 
 interface Props {
   toward?: string
@@ -10,12 +10,13 @@ interface Props {
   feeling?: string
   present?: string
   siteUrl?: string
+  callLabel?: string
 }
 
-const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://mysticmethod.com' }: Props) => (
+const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://mysticmethod.com', callLabel = getNextCall().label }: Props) => (
   <Html lang="en" dir="ltr">
     <Head><SignatureFont /></Head>
-    <Preview>You did step one. Your next free call: {NEXT_CALL_LABEL}.</Preview>
+    <Preview>You did step one. Your next free call: {callLabel}.</Preview>
     <Body style={main}>
       <Container style={container}>
         <Text style={brand}>THE MYSTIC METHOD</Text>
@@ -27,12 +28,12 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         <Hr style={hr} />
         <Heading as="h2" style={h2}>Join the free Mystic Method call</Heading>
         <Text style={text}>The Mystic Method is a simple 5-step process for navigating a challenge or moving toward a goal in your life or business. Join Mystic to gain clarity, explore new possibilities, and see a path forward.</Text>
-        <Text style={text}>Our next call is {NEXT_CALL_LABEL}. Can’t make it live? Become a Mystic Method member for access to the replays.</Text>
+        <Text style={text}>Our next call is {callLabel}. Can’t make it live? Become a Mystic Method member for access to the replays.</Text>
         <Hr style={hr} />
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>
         <Text style={{ ...text, marginTop: '18px' }}><a href={`${siteUrl}/callprep`} style={{ color: '#ED248E', textDecoration: 'underline' }}>Click here for information about preparing for a Mystic Method session.</a></Text>
-        <Signature lead="See you Wednesday," />
+        <Signature lead="See you on the call," />
       </Container>
     </Body>
   </Html>

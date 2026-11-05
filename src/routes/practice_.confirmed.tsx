@@ -1,3 +1,4 @@
+import { useNextCall } from "@/hooks/use-next-call";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type React from "react";
@@ -6,7 +7,7 @@ import practiceCss from "@/practice.css?url";
 import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
-import { NEXT_FREE_CALL } from "@/lib/practice";
+import { getNextCall } from "@/lib/call-schedule";
 import { confirmationDestination } from "@/lib/practice-journey";
 import { PracticeLoading } from "@/components/practice-loading";
 import { ExperienceNote } from "@/components/experience-note";
@@ -15,7 +16,7 @@ import { MembershipCard, MembershipInviteLink } from "@/components/membership-ca
 export const Route = createFileRoute("/practice_/confirmed")({
   head: () => ({ links: [{ rel: "stylesheet", href: practiceCss }], meta: [
     { title: "You’re In—The Mystic Method Live Call" },
-    { name: "description", content: `Your place in the next free Mystic Method call is saved: ${NEXT_FREE_CALL}.` },
+    { name: "description", content: `Your place in the next free Mystic Method call is saved: ${getNextCall().shortLabel}.` },
     { property: "og:title", content: "You’re In—The Mystic Method Live Call" },
     { property: "og:description", content: "Explore a new perspective and find your own path forward with The Mystic Method." },
     { property: "og:type", content: "website" },
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/practice_/confirmed")({
 });
 
 function ConfirmedPage() {
+  const call = useNextCall();
   const [goal, setGoal] = useState<{ verb: string; gerund: string; person: string }>({ verb: "", gerund: "", person: "" });
   const [ready, setReady] = useState(false);
   useEffect(() => {
@@ -46,7 +48,7 @@ function ConfirmedPage() {
         <section className="practice-event" aria-labelledby="plan-title">
           <h2 id="plan-title">Make space for a new perspective.</h2>
           <ul className="practice-event-facts">
-            <li>Our next call is {NEXT_FREE_CALL}.</li>
+            <li>Our next call is {call.shortLabel}.</li>
             <li>Can’t make it live? <MembershipInviteLink from="confirmed-replays" className="practice-replays-link">Become a Mystic Method member for all the replays.</MembershipInviteLink></li>
           </ul>
           <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>

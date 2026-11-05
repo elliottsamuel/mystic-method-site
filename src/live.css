@@ -165,12 +165,12 @@
 .ls-brand-pill { display: inline-block; padding: .55rem 1.15rem .6rem; border-radius: 999px; background: color-mix(in oklab, var(--live-light) 82%, transparent); border: 1px solid var(--live-line); box-shadow: var(--live-shadow), 0 8px 22px -12px color-mix(in oklab, var(--live-ink) 45%, transparent); backdrop-filter: blur(8px); font-size: 1.15rem; }
 .ls-hero { line-height: 1.08; }
 .ls-hold { height: 140svh; pointer-events: none; }
-.ls-inner { transform: scale(calc(1 + var(--hold, 0) * .035)); transform-origin: center; }
+.ls-inner { transform: translateY(calc(var(--hold, 0) * -18px)); }
 .ls-fade-under { opacity: clamp(0, calc((1 - var(--cover, 0)) * 5), 1); }
 .ls-jobs-sheet { padding: 5.5rem 1.5rem 7.5rem; }
 .ls-jobs-sheet .ls-jobs { gap: 1.4rem; }
 .ls-jobs-sheet .ls-print { width: min(50vw, 13.5rem, 27svh); padding: .6rem .6rem 1.8rem; }
-.ls-jobs-sheet .ls-quote p { font-size: clamp(1.65rem, 5.2vw, 2.5rem); }
+.ls-jobs-sheet .ls-quote p { font-size: clamp(1.5rem, 4.8vw, 2.3rem); }
 @media (min-width: 860px) { .ls-jobs-sheet .ls-print { width: min(22rem, 52svh); } }
 .ls-elements li { transform: rotate(calc((var(--i) - 2.5) * 2.4deg + var(--hold, 0) * (var(--i) - 2.5) * .5deg)) translateX(calc(var(--hold, 0) * (var(--i) - 2.5) * 3px + var(--cover, 0) * (var(--i) - 2.5) * 40px)) translateY(calc(var(--hold, 0) * (var(--i) - 2.5) * 2px)); }
 .ls-portrait-button { display: block; margin: 0 auto 1.5rem; border-radius: 50%; cursor: zoom-in; }

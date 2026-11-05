@@ -1,3 +1,4 @@
+import { useNextCall } from "@/hooks/use-next-call";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { ArrowRight, Check, ChevronDown, Pencil } from "lucide-react";
@@ -5,7 +6,7 @@ import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/compone
 import { MembershipJoinSheet } from "@/components/membership-join-sheet";
 import { supabase } from "@/integrations/supabase/client";
 import { addPending, addVoted, avatars, emptyDraft, programs, readLoopEmail, readPending, readVoted, removePending, saveLoopEmail, shuffled, type NoteDraft, type ProgramId } from "@/lib/membership";
-import { NEXT_FREE_CALL, practiceEmailSchema } from "@/lib/practice";
+import { practiceEmailSchema } from "@/lib/practice";
 import { optOutIfOwner, sessionId, track } from "@/lib/track";
 import book from "@/assets/membership-book.png";
 import { Button } from "@/components/ui/button";
@@ -28,6 +29,7 @@ const ELITE_LINK = "https://form.jotform.com/252987984518075";
 type Modal = { program: ProgramId; step: "main" | "confirm" | "email" };
 
 function MembershipPage() {
+  const call = useNextCall();
   const [order, setOrder] = useState<typeof programs | null>(null);
   const [voted, setVoted] = useState<ProgramId[]>([]);
   const [pending, setPending] = useState<ProgramId[]>([]);
@@ -156,7 +158,7 @@ function MembershipPage() {
       <section className="mm-next-event" aria-labelledby="mm-next-event-title">
         <p className="mm-eyebrow">Next live event</p>
         <h2 id="mm-next-event-title">Free live call with Mystic</h2>
-        <p className="mm-next-event-time">{NEXT_FREE_CALL}</p>
+        <p className="mm-next-event-time">{call.shortLabel}</p>
         <Link to="/callprep" className="mm-next-event-link" onClick={() => track("membership_next_event_tap")}>Learn more<ArrowRight size={16} /></Link>
       </section>
     </main>
