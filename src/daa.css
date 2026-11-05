@@ -58,11 +58,11 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-week-number { align-self: start; font: 700 80px/1 var(--font-condensed); color: var(--daa-berry); }
 .daa-week:nth-child(3) .daa-week-number { color: var(--daa-blue); }
 .daa-week:nth-child(4) .daa-week-number { color: var(--daa-green); }
-.daa-week:nth-child(5) .daa-week-number { color: var(--daa-pink); --daa-week-color: var(--daa-pink); }
+.daa-week:nth-child(5) .daa-week-number { color: var(--daa-ember); }
 .daa-week:nth-child(6) .daa-week-number { color: var(--daa-blue); --daa-week-color: var(--daa-blue); }
 .daa-week:nth-child(3) { --daa-week-color: var(--daa-blue); }
 .daa-week:nth-child(4) { --daa-week-color: var(--daa-green); }
-.daa-week:nth-child(5) { --daa-week-color: var(--daa-pink); }
+.daa-week:nth-child(5) { --daa-week-color: var(--daa-ember); }
 .daa-week:nth-child(6) { --daa-week-color: var(--daa-blue); }
 .daa-week h3 { font: 600 37px/1.02 var(--font-condensed); margin: 0 0 16px; }
 .daa-week .daa-question { font: italic 400 26px/1.15 var(--font-display); margin: 0 0 15px; }
