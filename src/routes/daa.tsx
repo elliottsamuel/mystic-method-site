@@ -7,6 +7,7 @@ import PmfFreeSession from '@/components/pmf-free-session';
 import { DAA_PROGRAM, DAA_GLOSSARY, daaOpeningProgress } from '@/lib/daa-program';
 import { MEMBERSHIP_SUBSCRIBE_URL, PMF_PROGRAM } from '@/lib/pmf-program';
 import studio from '@/assets/daa-studio.jpg';
+import portraitStudio from '@/assets/daa-studio-portrait.jpg';
 import destination from '@/assets/pmf/step-destination.jpg';
 import path from '@/assets/pmf/step-course.jpg';
 import transformation from '@/assets/pmf/step-transformation.jpg';
@@ -63,7 +64,7 @@ function DaaPage() {
   return <main className="daa-page">
     <section className="daa-opening" ref={opening} aria-label="Design an app in five weeks">
       <div className="daa-stage" ref={stage}>
-        <img src={studio} width={1536} height={1024} className="daa-studio" alt="A playful design studio with colorful paper, clay and drafting tools on a blue tabletop" fetchPriority="high" />
+        <picture><source media="(max-aspect-ratio: 1/1)" srcSet={portraitStudio} /><img src={studio} width={1536} height={1024} className="daa-studio" alt="A playful design studio with colorful paper, clay and drafting tools on a blue tabletop" fetchPriority="high" /></picture>
         <header className="daa-top"><Link className="daa-brand" to="/">The Mystic Method</Link><Button variant="ghost" className="daa-nav-button" onClick={() => program.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>The five weeks <ArrowUpRight size={16} /></Button></header>
         <h1 className="sr-only">Design an app in five weeks</h1>
         <div className="daa-lockup" aria-hidden="true">{[['D', 'Design'], ['A', 'an'], ['A', 'app'], ['I', 'in'], ['5', 'five'], ['W', 'weeks']].map(([letter, word], index) => <div className="daa-letter" key={index}><b>{letter}</b><small>{word}</small></div>)}</div>
