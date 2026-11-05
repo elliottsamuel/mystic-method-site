@@ -1,17 +1,17 @@
 import { describe, expect, it } from "vitest";
 import { liveSignupRecord, MEDITATION_MINUTES } from "./live";
-import { NEXT_FREE_CALL, PROGRAM_START_LABEL, PROGRAM_CALL_TIME } from "./practice";
-import { NEXT_CALL_LABEL, CALL_LINK } from "./callprep";
+import { getNextCall } from "./call-schedule";
 
 describe("live invitation signup", () => {
   it("announces the Thursday November 5 call at noon PST consistently", () => {
-    expect(NEXT_FREE_CALL).toBe("Thursday, Nov 5, noon PST");
-    expect(NEXT_CALL_LABEL).toBe("Thursday, November 5, 2026 at noon PST");
-    expect(PROGRAM_START_LABEL).toBe("Thursday, November 5");
-    expect(PROGRAM_CALL_TIME).toBe("noon PST");
+    const call = getNextCall(Date.parse("2026-11-05T20:00:00Z"));
+    expect(call.shortLabel).toBe("Thursday, Nov 5, noon PST");
+    expect(call.label).toBe("Thursday, November 5, 2026 at noon PST");
+    expect(call.dayLabel).toBe("Thursday, November 5");
+    expect(call.timeLabel).toBe("noon PST");
   });
   it("uses the current Zoom joining link", () => {
-    expect(CALL_LINK).toBe("https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1");
+    expect(getNextCall(Date.parse("2026-11-05T20:00:00Z")).link).toBe("https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1");
   });
   it("saves only the normalized email and supported signup category, not personal answers", () => {
     expect(liveSignupRecord("  Visitor@Example.com  ")).toEqual({ email: "visitor@example.com", interest: "general" });
