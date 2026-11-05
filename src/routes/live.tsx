@@ -143,9 +143,8 @@ function LivePage() {
   </main>;
 
   return <main className="live-page ls-page" ref={pageRef}>
-    <header className="ls-header"><Link to="/" className="ls-brand ls-brand-pill">The Mystic Method</Link></header>
-
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
+      <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
         <h1 id="ls-q" className="ls-hero">Do you like <em>good design?</em></h1>
         <p className="ls-answer">Great, me too.</p>
@@ -181,7 +180,6 @@ function LivePage() {
 
     <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="The classic elements of design">
       <div className="ls-inner">
-        <p className="ls-kicker">So we study the classics</p>
         <ul className="ls-elements">{DESIGN_ELEMENTS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
         <p className="ls-body">These things matter.</p>
         <h2 className="ls-title">But what matters more is <em>the thinking</em> behind them.</h2>
@@ -195,8 +193,8 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">I’ve had a 25-year creative career, first as an advertising art director making global campaigns, then as a UX designer creating apps used by millions of people around the world.</p>
-        <p className="ls-body">Along the way, I developed an approach to design thinking that has helped countless designers do better work. I’ve taught it at Stanford University.</p>
+        <p className="ls-body">In 25 years of design, I’ve created global campaigns and apps used by millions.</p>
+        <p className="ls-body">I developed a design-thinking process to help designers do better work—and taught it at Stanford University.</p>
         <p className="ls-body ls-strong">And now I want to teach it to you.</p>
       </div>
     </section>
