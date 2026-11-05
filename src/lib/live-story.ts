@@ -1,0 +1,29 @@
+/** Chapters of the /live story, in scroll order. Ids are used for footer-open tracking. */
+export const LIVE_CHAPTERS = ["question", "jobs", "reframe", "table-stakes", "elements", "mystic", "call"] as const;
+export type LiveChapter = (typeof LIVE_CHAPTERS)[number];
+
+export const STEVE_JOBS_QUOTE = "Design is the fundamental soul of a man-made creation that ends up expressing itself in successive outer layers of the product or service.";
+export const STEVE_JOBS_CITATION = "Steve Jobs, Fortune, 2000";
+
+export const DESIGN_ELEMENTS = ["Hierarchy", "Typography", "Color theory", "Layout and grid", "White space", "Contrast"] as const;
+
+const clamp = (value: number) => Math.min(1, Math.max(0, value));
+
+/** How far the next sheet has slid over this one (0 = not at all, 1 = fully covered). */
+export function coverProgress(nextSheetTop: number, viewportHeight: number) {
+  if (viewportHeight <= 0) return 0;
+  return clamp(1 - nextSheetTop / viewportHeight);
+}
+
+/** The chapter being read: the last sheet whose top has passed the middle of the screen. */
+export function activeChapter(sheetTops: readonly number[], viewportHeight: number): LiveChapter {
+  let index = 0;
+  sheetTops.forEach((top, i) => { if (top <= viewportHeight * 0.5) index = i; });
+  return LIVE_CHAPTERS[Math.min(index, LIVE_CHAPTERS.length - 1)];
+}
+
+/** Whole-number percentage of the page scrolled, for analytics. */
+export function scrollPercent(scrollY: number, scrollHeight: number, viewportHeight: number) {
+  const range = scrollHeight - viewportHeight;
+  return range <= 0 ? 0 : Math.round(clamp(scrollY / range) * 100);
+}
