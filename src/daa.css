@@ -58,7 +58,12 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-week-number { align-self: start; font: 700 80px/1 var(--font-condensed); color: var(--daa-berry); }
 .daa-week:nth-child(3) .daa-week-number { color: var(--daa-blue); }
 .daa-week:nth-child(4) .daa-week-number { color: var(--daa-green); }
-.daa-week:nth-child(5) .daa-week-number { color: var(--daa-berry); }
+.daa-week:nth-child(5) .daa-week-number { color: var(--daa-pink); --daa-week-color: var(--daa-pink); }
+.daa-week:nth-child(6) .daa-week-number { color: var(--daa-blue); --daa-week-color: var(--daa-blue); }
+.daa-week:nth-child(3) { --daa-week-color: var(--daa-blue); }
+.daa-week:nth-child(4) { --daa-week-color: var(--daa-green); }
+.daa-week:nth-child(5) { --daa-week-color: var(--daa-pink); }
+.daa-week:nth-child(6) { --daa-week-color: var(--daa-blue); }
 .daa-week h3 { font: 600 37px/1.02 var(--font-condensed); margin: 0 0 16px; }
 .daa-week .daa-question { font: italic 400 26px/1.15 var(--font-display); margin: 0 0 15px; }
 .daa-week p { font-size: 16px; line-height: 1.7; }
@@ -150,7 +155,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-method-link { text-decoration: underline; }
 .daa-week-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin: 0 0 25px; }
 .daa-week-head .daa-kicker { margin: 0; }
-.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-pink); color: var(--daa-ink); }
+.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-week-color, var(--daa-berry)); color: #fff; margin-left: auto; margin-right: 12px; }
 .daa-week { position: relative; }
 @media(max-width: 440px) {
   .daa-week-head { gap: 8px; }
@@ -169,8 +174,8 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-time-form input { font: 400 16px/1.4 var(--font-sans); padding: 11px 13px; border: 1px solid var(--daa-line); border-radius: 6px; background: var(--daa-paper); color: var(--daa-ink); }
 .daa-time-form [role="alert"] { color: var(--daa-berry); font-size: 14px; margin: 0; }
 .daa-portrait-dialog > img { border-radius: 50%; aspect-ratio: 1; object-fit: cover; object-position: center 32%; width: min(calc(100vw - 40px), calc(100dvh - 64px), 560px); height: auto; max-height: none; }
-.daa-conversation > p.daa-aside { font-size: 48px; }
-@media(max-width: 800px) { .daa-conversation > p.daa-aside { font-size: 40px; } }
+.daa-conversation > p.daa-aside { font-size: 44px; }
+@media(max-width: 800px) { .daa-conversation > p.daa-aside { font-size: 37px; } }
 @media(prefers-reduced-motion: reduce) { .daa-stage { --daa-exit: 0 !important; } }
 
 .daa-program-heading .daa-glossary-link { display: inline; height: auto; padding: 0; font: inherit; color: inherit; background: transparent; border-radius: 0; border-bottom: 1px dotted currentColor; white-space: normal; vertical-align: baseline; text-decoration: none; }
