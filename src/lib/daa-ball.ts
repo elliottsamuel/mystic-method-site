@@ -8,10 +8,15 @@ export function normalizedTilt(beta: number | null, gamma: number | null, rotati
   return Math.abs(delta) < 2 ? 0 : Math.max(-1, Math.min(1, delta / 24));
 }
 
-export const BALL_LINES = ['An app? Me?', 'Yes, you.', 'Really.', 'Your idea.', 'Out in the world.'] as const;
+export type PageTextLine = { left: number; top: number; width: number; height: number };
 
-export function textPlatform(width: number, index: number, count: number) {
-  const gap = Math.min(68, width * .19);
+export function pageTextPlatform(row: PageTextLine, index: number, radius = 17) {
   const right = index % 2 === 0;
-  return { left: right ? 0 : gap, width: width - gap, top: 64 + index * (count > 0 ? 64 : 0), right };
+  return { left: row.left, top: row.top + Math.min(5, row.height * .12), width: row.width, right, start: right ? row.left + radius : row.left + row.width - radius, end: right ? row.left + row.width - radius : row.left + radius };
+}
+
+export function openingBallProgress(scroll: number, sourceTop: number, targetTop: number, viewport: number) {
+  const start = sourceTop - viewport * .5;
+  const end = Math.max(start + 1, targetTop - viewport * .55);
+  return Math.max(0, Math.min(1, (scroll - start) / (end - start)));
 }
