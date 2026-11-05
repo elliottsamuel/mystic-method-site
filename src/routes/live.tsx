@@ -29,7 +29,7 @@ export const Route = createFileRoute("/live")({
     { property: "og:description", content: "Great, me too. But what is good design? A free live call with Mystic on the thinking behind better design." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+  ], links: [{ rel: "preload", as: "image", href: jobsSketch }] }),
   component: LivePage,
 });
 
@@ -41,6 +41,8 @@ function LivePage() {
   const [open, setOpen] = useState(false);
   const [portraitOpen, setPortraitOpen] = useState(false);
   const [atEnd, setAtEnd] = useState(false);
+  const [sceneReady, setSceneReady] = useState(false);
+  const jobsRef = useRef<HTMLImageElement>(null);
   const endRef = useRef<HTMLElement>(null);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
   const welcome = useServerFn(sendLiveWelcome);
@@ -49,6 +51,27 @@ function LivePage() {
   const pageRef = useRef<HTMLElement>(null);
   const milestones = useRef(new Set<number>());
   const variant = "good-design";
+
+  useEffect(() => {
+    let cancelled = false;
+    let timeout: ReturnType<typeof setTimeout> | undefined;
+    const prepare = async () => {
+      const assets = Promise.allSettled([
+        jobsRef.current?.decode() ?? Promise.resolve(),
+        document.fonts.load('400 48px "Cormorant Infant"'),
+        document.fonts.load('italic 400 48px "Cormorant Infant"'),
+        document.fonts.load('600 24px "Cormorant Infant"'),
+        document.fonts.load('400 16px "DM Sans"'),
+      ]);
+      // A failed transfer must not leave visitors trapped on the loading screen.
+      await Promise.race([assets, new Promise<void>(resolve => { timeout = setTimeout(resolve, 10000); })]);
+      clearTimeout(timeout);
+      await new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      if (!cancelled) setSceneReady(true);
+    };
+    void prepare();
+    return () => { cancelled = true; clearTimeout(timeout); };
+  }, []);
 
   useEffect(() => { track("live_invitation_viewed", { variant, source: liveSource() }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
@@ -152,7 +175,12 @@ function LivePage() {
     </section>
   </main>;
 
-  return <main className="live-page ls-page" ref={pageRef}>
+  return <main className="live-page ls-page" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
+    <div className={`ls-loader${sceneReady ? " is-ready" : ""}`} role={sceneReady ? undefined : "status"} aria-label={sceneReady ? undefined : "Loading The Mystic Method"} aria-hidden={sceneReady}>
+      <div className="ls-loader-papers" aria-hidden="true"><i /><i /><i /></div>
+      <p>The Mystic Method</p>
+      <div className="ls-loader-track" aria-hidden="true"><i /></div>
+    </div>
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
       <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
@@ -165,7 +193,7 @@ function LivePage() {
 
     <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter={LIVE_CHAPTERS[1]} aria-label="Steve Jobs on design">
       <div className="ls-inner ls-jobs">
-        <figure className="ls-print"><img src={jobsSketch} alt="Pencil sketch of Steve Jobs, hand on chin" width={896} height={1120} loading="eager" /></figure>
+        <figure className="ls-print"><img ref={jobsRef} src={jobsSketch} alt="Pencil sketch of Steve Jobs, hand on chin" width={896} height={1120} loading="eager" fetchPriority="high" /></figure>
         <blockquote className="ls-quote"><p>“{STEVE_JOBS_QUOTE}”</p><footer>{STEVE_JOBS_CITATION}</footer></blockquote>
       </div>
     </section>
@@ -200,12 +228,12 @@ function LivePage() {
     <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[5]} aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
         <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); }}>
-          <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
+          <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a creative leader, I art directed global ad campaigns, and designed apps used by millions.</p>
-        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work, and that I’ve taught at Stanford University.</p>
-        <p className="ls-body ls-strong">And now I want to teach it to you.</p>
+        <p className="ls-body">In 25 years as a designer, I’ve created apps, campaigns, and experiences that have reached global audiences of millions.</p>
+        <p className="ls-body">Along the way, I developed a process for helping creative people do their best work, that I’ve used at the world’s biggest companies, and taught at Stanford University.</p>
+        <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
