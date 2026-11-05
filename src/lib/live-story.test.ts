@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { activeChapter, coverProgress, scrollPercent, STEVE_JOBS_QUOTE } from "./live-story";
+
+describe("live story", () => {
+  it("measures how far the next layer covers the current one", () => {
+    expect(coverProgress(800, 800)).toBe(0);
+    expect(coverProgress(400, 800)).toBe(0.5);
+    expect(coverProgress(-50, 800)).toBe(1);
+  });
+  it("reports the chapter whose sheet crossed the middle of the screen", () => {
+    expect(activeChapter([0, 900, 1800], 800)).toBe("question");
+    expect(activeChapter([-900, 300, 1200], 800)).toBe("jobs");
+  });
+  it("reports scroll position as a 0–100 percentage", () => {
+    expect(scrollPercent(0, 5000, 1000)).toBe(0);
+    expect(scrollPercent(2000, 5000, 1000)).toBe(50);
+    expect(scrollPercent(9000, 5000, 1000)).toBe(100);
+  });
+  it("uses the Steve Jobs quote about the soul of a man-made creation", () => {
+    expect(STEVE_JOBS_QUOTE).toContain("fundamental soul of a man-made creation");
+  });
+});

@@ -1,15 +1,16 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowRight, AudioLines, LoaderCircle } from "lucide-react";
+import { ArrowRight, AudioLines, LoaderCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/live";
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { NEXT_FREE_CALL } from "@/lib/practice";
 import { NEXT_CALL_LABEL } from "@/lib/callprep";
+import { activeChapter, coverProgress, DESIGN_ELEMENTS, LIVE_CHAPTERS, scrollPercent, STEVE_JOBS_CITATION, STEVE_JOBS_QUOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
-import scenery from "@/assets/live-lake.jpg";
+import jobsSketch from "@/assets/live-jobs-sketch.jpg";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/live.css";
@@ -22,52 +23,69 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "Improve the Design in Your Business | The Mystic Method" },
-    { name: "description", content: `Good design solves meaningful problems. Learn design thinking and The Mystic Method with Mystic, who has taught at Stanford University. Free call ${NEXT_CALL_LABEL}.` },
-    { property: "og:title", content: "Do you want to improve the design in your business?" },
-    { property: "og:description", content: `Learn a 5-step process for designing better stuff. Bring a design challenge and find an inspired path forward on a free call with Mystic.` },
+    { title: "Do You Like Good Design? | The Mystic Method" },
+    { name: "description", content: `Good design is table stakes. The thinking behind it is what matters. Join Mystic for a free live call on design thinking, ${NEXT_CALL_LABEL}.` },
+    { property: "og:title", content: "Do you like good design?" },
+    { property: "og:description", content: "Great, me too. But what is good design? A free live call with Mystic on the thinking behind better design." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: LivePage,
 });
 
-type SignupBlockProps = {
-  idPrefix: string;
-  email: string;
-  status: "idle" | "saving" | "ready";
-  error: string;
-  onEmail: (value: string) => void;
-  onSubmit: (event: FormEvent) => void;
-};
-
-function SignupBlock({ idPrefix, email, status, error, onEmail, onSubmit }: SignupBlockProps) {
-  return <>
-    <div className="live-call"><strong>{NEXT_CALL_LABEL}</strong><span>Learn The Mystic Method for free</span></div>
-    <form className="live-form" onSubmit={onSubmit} noValidate>
-      <label htmlFor={`${idPrefix}-email`}>Your email address</label>
-      <input id={`${idPrefix}-email`} name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={event => onEmail(event.target.value)} aria-invalid={Boolean(error)} aria-describedby={error ? `${idPrefix}-error` : `${idPrefix}-promise`} disabled={status === "saving"} required />
-      {error && <p className="live-error" id={`${idPrefix}-error`} role="alert">{error}</p>}
-      <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Join the free call <ArrowRight size={18} /></>}</Button>
-    </form>
-    <p className="live-promise" id={`${idPrefix}-promise`}>I’ll send you the call details. And a free {MEDITATION_MINUTES}-minute guided relaxation meditation is yours to listen to right now.</p>
-    <p className="live-consent">You’ll also receive updates from Mystic. Unsubscribe anytime.</p>
-  </>;
-}
-
 function LivePage() {
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "ready">("idle");
   const [error, setError] = useState("");
+  const [open, setOpen] = useState(false);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const pageRef = useRef<HTMLElement>(null);
   const milestones = useRef(new Set<number>());
-  const variant = "design-thinking";
-  useEffect(() => {
-    track("live_invitation_viewed", { variant, source: liveSource() }, true);
-  }, [variant]);
+  const variant = "good-design";
+
+  useEffect(() => { track("live_invitation_viewed", { variant, source: liveSource() }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 260);
+    return () => clearTimeout(t);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
+  }, [open]);
+
+  // Layer motion: each sheet recedes as the next one slides over it.
+  useEffect(() => {
+    const page = pageRef.current; if (!page) return undefined;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const sheets = Array.from(page.querySelectorAll<HTMLElement>(".ls-sheet"));
+      sheets.forEach((sheet, i) => {
+        const next = sheets[i + 1];
+        sheet.style.setProperty("--cover", next ? coverProgress(next.getBoundingClientRect().top, innerHeight).toFixed(3) : "0");
+      });
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(update); };
+    update();
+    addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);
+    return () => { removeEventListener("scroll", request); removeEventListener("resize", request); cancelAnimationFrame(frame); };
+  }, [status]);
+
+  const openFooter = () => {
+    const sheets = Array.from(pageRef.current?.querySelectorAll<HTMLElement>(".ls-sheet") ?? []);
+    track("live_footer_open", {
+      variant,
+      chapter: activeChapter(sheets.map(s => s.getBoundingClientRect().top), innerHeight),
+      scroll_percent: scrollPercent(scrollY, document.documentElement.scrollHeight, innerHeight),
+    });
+    setOpen(true);
+  };
 
   const deliver = async (address: string) => {
     setDelivery("sending");
@@ -90,58 +108,117 @@ function LivePage() {
       if (signupError && signupError.code !== "23505") throw signupError;
       try { localStorage.setItem("mm-email", parsed.data.toLowerCase()); } catch { /* Optional convenience only. */ }
       track("signup_completed", { source: "live", channel: liveSource(), variant, returning: signupError?.code === "23505" });
+      setOpen(false);
       setStatus("ready");
+      scrollTo({ top: 0 });
       void deliver(parsed.data);
     } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); }
   };
 
-
-  return <main className="live-page live-showcase">
-    <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
-    <div className="live-veil" aria-hidden="true" />
-    <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A better way to design</span></header>
-    <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
-      {status !== "ready" ? <>
-        <p className="live-eyebrow">For those doing their life’s work…</p>
-        <h1 className="live-showcase-title">Do you want to improve the design <em>in your business?</em></h1>
-        <p className="live-intro">Whether it’s your website, your products or your overall aesthetic, producing better quality design isn’t about hiring better designers. <strong>It’s about improving your design process.</strong></p>
-        <p className="live-alignment"><strong>Learn a 5-step process.</strong><br /><em>For designing better stuff.</em></p>
-        <SignupBlock idPrefix="live" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} />
-        <section className="live-story" aria-labelledby="live-story-title">
-          <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>25 years in design. A simpler way forward.</span></div></div>
-          <h2 id="live-story-title">I wanted to be<br /><em>a better designer, too.</em></h2>
-          <p>Good design isn’t simply the result of having the right set of skills. <strong>It’s the result of using a well-designed process for producing your best work.</strong></p>
-          <p>Through my design career, I created a simple process to support creative people across a variety of disciplines in doing their best work. I’ve used it to help lead design at some of the biggest companies in the world, and I’ve taught my approach at Stanford University.</p>
-          <p>The Mystic Method distills that approach into a simple 5-step process that you can learn in under an hour. Because the best approaches are also the ones that are the easiest to grasp.</p>
-        </section>
-        <section className="live-agenda" aria-labelledby="live-agenda-title">
-          <p className="live-eyebrow">A free call. A useful new perspective.</p>
-          <h2 id="live-agenda-title">Make the work<br /><em>mean something.</em></h2>
-          <ol>
-            <li><span>01</span><div><h3>Find a meaningful problem.</h3><p>Bring a design challenge you’re working on right now.</p></div></li>
-            <li><span>02</span><div><h3>Explore before you execute.</h3><p>See how a simple design-thinking process opens up stronger possibilities.</p></div></li>
-            <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
-          </ol>
-        </section>
-        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find an inspired path forward.</em></h2><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link"><strong>Want to put the process into practice?</strong> <Link to="/daa">Design an App in 5 Weeks.</Link> I’ll answer questions about this program at the end of the call.</p></section>
-      </> : <div className="live-listen">
+  if (status === "ready") return <main className="live-page ls-page ls-ready">
+    <section className="ls-sheet ls-paper ls-listen" aria-label="Your meditation and live call">
+      <div className="ls-inner">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
-        <h2 ref={successHeading} tabIndex={-1}>Take five.<br /><em>You’re in.</em></h2>
-        <p className="live-intro">Nothing to figure out right now.<br />Just get comfortable and listen.</p>
+        <h2 ref={successHeading} tabIndex={-1} className="ls-title">Take five.<br /><em>You’re in.</em></h2>
+        <p className="ls-body">Nothing to figure out right now. Just get comfortable and listen.</p>
         <audio className="live-audio" controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation"
           onPlay={() => track("live_meditation_started", {}, true)} onPause={() => track("live_meditation_paused")}
           onEnded={() => track("live_meditation_completed", {}, true)}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
         <div className="live-call"><strong>Your next live call with Mystic</strong><span>{NEXT_FREE_CALL}</span></div>
-        <p className="live-promise"><Link to="/daa">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about this program at the end of the call.</p>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>
           {delivery === "failed" && <Button variant="link" className="live-text-link" onClick={() => void deliver(email)}>Try sending the email again</Button>}
           <Link className="live-text-link" to="/relax" data-track="live_meditation_page">Open the meditation page</Link>
+          <p className="live-promise"><Link to="/daa">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
         </div>
-      </div>}
+      </div>
     </section>
-    <footer className="live-footer"><Link to="/" data-track="live_home_link">mysticmethod.com</Link></footer>
+  </main>;
+
+  return <main className="live-page ls-page" ref={pageRef}>
+    <header className="ls-header"><Link to="/" className="ls-brand">The Mystic Method</Link></header>
+
+    <section className="ls-sheet ls-paper ls-question" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
+      <div className="ls-inner">
+        <h1 id="ls-q" className="ls-hero">Do you like <em>good design?</em></h1>
+        <p className="ls-answer">Great, me too.</p>
+        <p className="ls-followup">But what <em>is</em> good design?</p>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[1]} aria-label="Steve Jobs on design">
+      <div className="ls-inner ls-jobs">
+        <figure className="ls-print"><img src={jobsSketch} alt="Pencil sketch of Steve Jobs, hand on chin" width={896} height={1120} loading="eager" /></figure>
+        <blockquote className="ls-quote"><p>“{STEVE_JOBS_QUOTE}”</p><footer>{STEVE_JOBS_CITATION}</footer></blockquote>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Why Apple succeeded">
+      <div className="ls-inner">
+        <p className="ls-statement">Apple didn’t succeed because its computers looked beautiful.</p>
+        <p className="ls-statement ls-strong">It succeeded because it made personal computing feel <em>accessible.</em></p>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-kraft" data-chapter={LIVE_CHAPTERS[3]} aria-label="Good design is table stakes">
+      <div className="ls-inner">
+        <p className="ls-kicker">Today</p>
+        <h2 className="ls-title">Good design is <em>table stakes.</em></h2>
+        <p className="ls-body">For every business, and for every person bringing their gifts to the world.</p>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="The classic elements of design">
+      <div className="ls-inner">
+        <p className="ls-kicker">So we study the classics</p>
+        <ul className="ls-elements">{DESIGN_ELEMENTS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
+        <p className="ls-body">These things matter.</p>
+        <h2 className="ls-title">But what matters more is <em>the thinking</em> behind them.</h2>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[5]} aria-labelledby="ls-hi">
+      <div className="ls-inner ls-mystic">
+        <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
+        <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
+        <p className="ls-body">I’ve had a 25-year creative career, first as an advertising art director making global campaigns, then as a UX designer creating apps used by millions of people around the world.</p>
+        <p className="ls-body">Along the way, I developed an approach to design thinking that has helped countless designers do better work. I’ve taught it at Stanford University.</p>
+        <p className="ls-body ls-strong">And now I want to teach it to you.</p>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
+      <div className="ls-inner">
+        <p className="ls-kicker">A free live call · {NEXT_FREE_CALL}</p>
+        <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for designing better stuff.</em></h2>
+        <ol className="ls-agenda">
+          <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
+          <li><span>02</span><div><h3>Learn the process.</h3><p>See how design thinking opens up stronger possibilities.</p></div></li>
+          <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
+        </ol>
+        <p className="ls-body">I’ll answer questions at the end of the call, including about my upcoming program, <Link to="/daa">Design an App in 5 Weeks.</Link></p>
+      </div>
+    </section>
+
+    {open && <button type="button" className="ls-scrim" aria-label="Close" onClick={() => setOpen(false)} />}
+    <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
+      <div className="ls-dock-bar">
+        <div className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></div>
+        {open
+          ? <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
+          : <Button type="button" className="ls-dock-button" onClick={openFooter} aria-expanded={false}>Join the call</Button>}
+      </div>
+      <div className="ls-dock-panel" hidden={!open}>
+        <form className="live-form" onSubmit={join} noValidate>
+          <label htmlFor="ls-email">Your email address</label>
+          <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
+          {error && <p className="live-error" id="ls-error" role="alert">{error}</p>}
+          <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Save my place <ArrowRight size={18} /></>}</Button>
+        </form>
+        <p className="live-promise" id="ls-promise">I’ll send you the call details, plus a free {MEDITATION_MINUTES}-minute guided meditation to listen to right now. Unsubscribe anytime.</p>
+      </div>
+    </aside>
   </main>;
 }
