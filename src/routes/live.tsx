@@ -240,14 +240,14 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        <p className="ls-kicker">A free live call · {shortCallDay(call.shortLabel)}</p>
-        <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for designing better stuff.</em></h2>
+        <p className="ls-kicker">A free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
+        <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for producing your best work.</em></h2>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
-          <li><span>02</span><div><h3>Learn the process.</h3><p>See how design thinking opens up stronger possibilities.</p></div></li>
-          <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
+          <li><span>02</span><div><h3>Learn the process.</h3><p>See new possibilities.</p></div></li>
+          <li><span>03</span><div><h3>Create from inspiration.</h3><p>Get your creative juices flowing in the right direction.</p></div></li>
         </ol>
-        <p className="ls-body">I’ll answer questions at the end about my upcoming program, <Link to="/daa" target="_blank" rel="noopener noreferrer">Design an App in 5 Weeks.</Link></p>
+        <p className="ls-body">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
       </div>
     </section>
 
