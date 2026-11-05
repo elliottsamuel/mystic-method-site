@@ -42,7 +42,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-silver-ball[data-phase="dismissed"] { opacity: 0; transition: opacity .4s; }
 .daa-ball-intro[data-dismissed="true"] .daa-ball-text { animation: daa-heading-away .9s ease-in forwards; }
 @keyframes daa-heading-away { 35% { transform: rotate(22deg) translateY(16px); } to { transform: translate(110vw, 70px) rotate(35deg); opacity: 0; } }
-.daa-ball-invitation { position: absolute; top: calc(100% + 8px); left: 0; z-index: 46; display: flex; align-items: center; gap: 20px; padding: 10px 14px; background: var(--daa-paper); box-shadow: var(--daa-popover-shadow); border: 1px solid var(--daa-line); border-radius: 6px; }
+.daa-ball-invitation { position: relative; margin-top: 18px; width: fit-content; z-index: 46; display: flex; align-items: center; gap: 20px; padding: 10px 14px; background: var(--daa-paper); box-shadow: var(--daa-popover-shadow); border: 1px solid var(--daa-line); border-radius: 6px; }
 .daa-ball-invitation strong { font: 600 22px/1.1 var(--font-condensed); white-space: nowrap; }
 .daa-ball-invitation > div { display: flex; gap: 4px; }
 .daa-page .daa-game-button, .daa-page .daa-game-steer { background: var(--daa-ink); color: var(--daa-light); min-height: 44px; border-radius: 5px; gap: 10px; }
