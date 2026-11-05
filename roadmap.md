@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Refine /daa curriculum definitions, November 16 start, teacher/enrollment/Elite copy and loading; update /live bio, invitation and November 5 at 9:30 a.m. PST details and welcome; verify rendered pages and signup.
 - [x] Create /daa with tactile scroll-revealed initials, five illustrated weeks, five learning pop-ups, teacher credentials, group/Elite, membership and free-call signup; refocus /live on better design. Phone/desktop, reverse/reduced motion, all art, navigation and real owner signup confirmations verified; ten tests pass and preview healthy. Avatar awaits user photo; next-call date awaits confirmation; external membership payment and inbox receipt not independently verified.
 - [x] Reframe /app with the zoomed yellow Circle One introduction and sequential circle unlocking; 59 tests pass, phone/desktop opening checked, real Circle One selections unlock Circle Two, menu gating and progress after reload verified; no page errors, preview build OK.
 - [x] Add the transparent Delta Bridging neon logo, edge-to-edge bridge cables, page icon and matching shared-link graphic; phone/desktop rendering, signup jump, public share-image URL and clean preview verified.
