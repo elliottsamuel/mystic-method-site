@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Refine /daa copy, glossary, spacing, supplied circular portrait and membership preview; move November 5 call to noon PST everywhere active, remove Zoom link and point call-prep membership to /daa. Phone/desktop portrait, definitions, single MVP underline, membership dialog, live time, pending Join modal and actual DAA navigation verified; 21 tests pass, no page errors or overflow, preview clean.
 - [x] Remove /daa ball game, extend opening artwork to the viewport bottom, revise AI copy and use heavier handwritten accents throughout the page. Phone/desktop opening exactly fills viewport, rendered copy confirmed, no game or page errors; six tests pass and preview clean.
 - [x] Replace the separate /daa game board with one photographic silver ball falling from the opening onto real text. Phone/desktop arrival, bounce/invitation, decline, keyboard play across 12 real lines and exit verified; 10 tests pass, no page errors or overflow, preview clean. Real phone tilt remains device-only verification.
 - [x] Polish /live headline, process invitation, agenda and closing; add an optional scroll-introduced silver-ball tilt game to /daa. Phone/desktop invitation, decline/reopen, keyboard play through all five lines to success, loss and reading-position restoration checked; 14 tests pass. Real phone sensors and Safari permission prompt remain device-only checks.
