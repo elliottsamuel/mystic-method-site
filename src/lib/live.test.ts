@@ -4,11 +4,11 @@ import { NEXT_FREE_CALL, PROGRAM_START_LABEL, PROGRAM_CALL_TIME } from "./practi
 import { NEXT_CALL_LABEL, CALL_LINK } from "./callprep";
 
 describe("live invitation signup", () => {
-  it("announces the Wednesday November 4 call at 10 a.m. PST consistently", () => {
-    expect(NEXT_FREE_CALL).toBe("Wednesday, Nov 4, 10:00am PST");
-    expect(NEXT_CALL_LABEL).toBe("Wednesday, November 4, 2026 at 10:00 a.m. PST");
-    expect(PROGRAM_START_LABEL).toBe("Wednesday, November 4");
-    expect(PROGRAM_CALL_TIME).toBe("10:00 a.m. PST");
+  it("announces the Thursday November 5 call at 9:30 a.m. PST consistently", () => {
+    expect(NEXT_FREE_CALL).toBe("Thursday, Nov 5, 9:30am PST");
+    expect(NEXT_CALL_LABEL).toBe("Thursday, November 5, 2026 at 9:30 a.m. PST");
+    expect(PROGRAM_START_LABEL).toBe("Thursday, November 5");
+    expect(PROGRAM_CALL_TIME).toBe("9:30 a.m. PST");
   });
   it("points the joining link at today's Zoom room", () => {
     expect(CALL_LINK).toBe("https://us06web.zoom.us/j/86539924170?pwd=BbUtwfRmJqXrPgqVQp5yRVuyHaZ0uU.1");

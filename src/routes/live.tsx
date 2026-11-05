@@ -107,9 +107,9 @@ function LivePage() {
         <section className="live-story" aria-labelledby="live-story-title">
           <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>25 years in design. A simpler way forward.</span></div></div>
           <h2 id="live-story-title">I wanted to be<br /><em>a better designer, too.</em></h2>
-          <p>For years, I thought the answer was getting better at hierarchy, typography and color theory. Those skills matter. But halfway through my 25-year design career, something clicked: <strong>good design isn’t simply the result of knowing those things. It’s the result of a process that solves the right problem.</strong></p>
-          <p>That’s what design thinking is about: understanding people, exploring possibilities and learning what actually works. I’ve taught design thinking at Stanford University, and designed an app used by more than 50 million people.</p>
-          <p>The Mystic Method brings that experience into a simple 5-step productivity framework. Business best practices meet a more intuitive approach to creative work—so you can focus your energy on making something meaningful.</p>
+          <p>Good design isn’t simply the result of having the right set of skills. <strong>It’s the result of using a well-designed process for producing your best work.</strong></p>
+          <p>Through my design career, I created a simple process to support creative people across a variety of disciplines in doing their best work. I’ve used it to help lead design at some of the biggest companies in the world, and I’ve taught my approach at Stanford University.</p>
+          <p>The Mystic Method distills that approach into a simple 5-step method that you can learn in under an hour. Because the best approaches are also the ones that are the easiest to grasp.</p>
         </section>
         <section className="live-agenda" aria-labelledby="live-agenda-title">
           <p className="live-eyebrow">A free call. A useful new perspective.</p>
@@ -120,7 +120,7 @@ function LivePage() {
             <li><span>03</span><div><h3>Create with clearer direction.</h3><p>Learn The Mystic Method and bring a new approach to your next creative challenge.</p></div></li>
           </ol>
         </section>
-        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find a better way.</em></h2><p>An app, a service, a campaign or something that doesn’t have a name yet. Bring a creative challenge and learn the framework for making it more effective.</p><p>You don’t need to call yourself a designer. Just bring something you care about creating.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link">Want to put the process into practice? <Link to="/daa">Design an app in five weeks.</Link></p></section>
+        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find a better way.</em></h2><p>Bring a creative challenge you’re currently working on to the call, and I’ll teach you a framework for solving it with greater creativity.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link">Want to put the process into practice? <Link to="/daa">Design an App in 5 Weeks.</Link> I can answer your questions about the program on the call.</p></section>
       </> : <div className="live-listen">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
         <h2 ref={successHeading} tabIndex={-1}>Take five.<br /><em>You’re in.</em></h2>
@@ -130,6 +130,7 @@ function LivePage() {
           onEnded={() => track("live_meditation_completed", {}, true)}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
         <div className="live-call"><strong>Your next live call with Mystic</strong><span>{NEXT_FREE_CALL}</span></div>
+        <p className="live-promise">I can also answer your questions about my upcoming program, <Link to="/daa">Design an App in 5 Weeks</Link>, on the call.</p>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>
