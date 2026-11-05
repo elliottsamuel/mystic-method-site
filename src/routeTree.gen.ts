@@ -27,6 +27,7 @@ import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as LiveHistoryRouteImport } from './routes/live_.history'
 import { Route as LiveV1RouteImport } from './routes/live_.v1'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
@@ -122,6 +123,11 @@ const TestimonialsRoute = TestimonialsRouteImport.update({
   path: '/testimonials',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LiveHistoryRoute = LiveHistoryRouteImport.update({
+  id: '/live_/history',
+  path: '/live/history',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const LiveV1Route = LiveV1RouteImport.update({
   id: '/live_/v1',
   path: '/live/v1',
@@ -163,6 +169,7 @@ export interface FileRoutesByFullPath {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -212,6 +220,7 @@ export interface FileRoutesById {
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/live_/history': typeof LiveHistoryRoute
   '/live_/v1': typeof LiveV1Route
   '/practice_/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
@@ -238,6 +247,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/live/history'
     | '/live/v1'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
@@ -262,6 +272,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/live/history'
     | '/live/v1'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
@@ -286,6 +297,7 @@ export interface FileRouteTypes {
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/live_/history'
     | '/live_/v1'
     | '/practice_/confirmed'
     | '/api/public/kit-sync'
@@ -311,6 +323,7 @@ export interface RootRouteChildren {
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  LiveHistoryRoute: typeof LiveHistoryRoute
   LiveV1Route: typeof LiveV1Route
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
@@ -445,6 +458,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TestimonialsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/live_/history': {
+      id: '/live_/history'
+      path: '/live/history'
+      fullPath: '/live/history'
+      preLoaderRoute: typeof LiveHistoryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/live_/v1': {
       id: '/live_/v1'
       path: '/live/v1'
@@ -495,6 +515,7 @@ const rootRouteChildren: RootRouteChildren = {
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
   TestimonialsRoute: TestimonialsRoute,
+  LiveHistoryRoute: LiveHistoryRoute,
   LiveV1Route: LiveV1Route,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
