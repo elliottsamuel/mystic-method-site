@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Restore subtle live slide movement, reduce Jobs quote, refine Mystic bio, and automatically switch shared call details and disable Zoom at November 5, 1 p.m. PST; verify before/after behavior.
 - [x] Refine live opening brand, anchored content scaling, Jobs quote, concise teacher copy and drifting classic cards; update history copy and archive Back navigation. Phone/desktop stationary brand, centered scale, clear closing copy, dock and history round trip verified; six tests pass, no page errors, preview clean.
 - [x] Refine DAA copy and learning definitions, dated weeks, e-commerce FAQ, Elite wording, and expandable portrait. Rendered copy, date ranges, new-window homepage link, glossary and portrait outside-close verified on phone and desktop; seven tests pass, no overflow or page errors, build clean.
 - [x] Refine /daa copy, glossary, spacing, supplied circular portrait and membership preview; move November 5 call to noon PST everywhere active, remove Zoom link and point call-prep membership to /daa. Phone/desktop portrait, definitions, single MVP underline, membership dialog, live time, pending Join modal and actual DAA navigation verified; 21 tests pass, no page errors or overflow, preview clean.
