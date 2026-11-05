@@ -8,16 +8,16 @@ const thursdayCall = {
   timeLabel: "noon PST",
   link: "https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1",
 };
-const fridayCall = {
-  label: "Friday, November 6, 2026 at 10:30 a.m. PST",
-  shortLabel: "Friday, Nov 6, 10:30 a.m. PST",
-  dayLabel: "Friday, November 6",
-  timeLabel: "10:30 a.m. PST",
+const mondayCall = {
+  label: "Monday, November 9, 2026 at 10:00 a.m. PST",
+  shortLabel: "Monday, Nov 9, 10:00 a.m. PST",
+  dayLabel: "Monday, November 9",
+  timeLabel: "10:00 a.m. PST",
   link: null,
 };
 export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null };
 
 /** Evaluate at use time, never at module load: long-lived pages and email workers stay current. */
 export function getNextCall(now = Date.now()): ScheduledCall {
-  return now < CALL_CHANGE_AT ? thursdayCall : fridayCall;
+  return now < CALL_CHANGE_AT ? thursdayCall : mondayCall;
 }
