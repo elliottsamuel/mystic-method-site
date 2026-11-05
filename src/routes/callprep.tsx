@@ -55,7 +55,7 @@ function CallPrepPage() {
         </section>
 
         <ShareGoal />
-        <MembershipCard from="callprep" detailsLink detailsTo="/pmf" />
+        <MembershipCard from="callprep" detailsLink detailsTo="/daa" />
       </div>
     </main>
   </div>;
