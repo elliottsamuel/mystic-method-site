@@ -46,7 +46,7 @@ function LearningCopy({ text, underlineMvp = false, underlineReviews = true, und
     const label = part.replace(/[.,]$/, '');
     const term = Object.keys(DAA_GLOSSARY).find(key => key.toLowerCase() === label.toLowerCase());
     const punctuation = part.slice(label.length);
-    return term && (term !== 'app' || underlineApp) && (term !== 'MVP' || underlineMvp) && (term !== 'reviews' || underlineReviews)
+    return term && (term !== 'marketing plan' || underlineReviews) && (term !== 'app' || underlineApp) && (term !== 'MVP' || underlineMvp) && (term !== 'reviews' || underlineReviews)
       ? <span className="daa-term-unit" key={index}><Glossary term={term as Term} label={label} />{punctuation}</span> : part;
   })}</>;
 }
