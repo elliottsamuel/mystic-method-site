@@ -7,3 +7,7 @@
 - Reassemble the same six glass panes into a distinct palette when a focus choice changes; on close, pull each pane rapidly through its nearest side edge with no crossing or full-field overlay.
 - Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
 - Build Social Content's first step as a progressive persona journey over the stationary glass field: manually page through three opening copy frames, then reveal age, inclusive gender, name, work, avatar, and voice-capable description with full-screen contextual guidance for each selected attribute.
+
+## Live (`live.tsx`)
+
+- Sticky sheets recede via per-sheet --cover from pure src/lib/live-story.ts; signup lives only in the fixed dock, opens tracked as live_footer_open with chapter and scroll percent.
