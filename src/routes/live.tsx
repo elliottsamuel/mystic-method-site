@@ -63,6 +63,15 @@ function LivePage() {
     io.observe(end); return () => io.disconnect();
   }, [status]);
 
+  useEffect(() => {
+    const sheet = pageRef.current?.querySelector<HTMLElement>(".ls-call-sheet");
+    if (!sheet) return undefined;
+    const measure = () => sheet.style.setProperty("--call-height", `${sheet.offsetHeight}px`);
+    const observer = new ResizeObserver(measure);
+    observer.observe(sheet); measure();
+    return () => observer.disconnect();
+  }, [status]);
+
   // Layer motion: each sheet recedes as the next one slides over it.
   useEffect(() => {
     const page = pageRef.current; if (!page) return undefined;
@@ -137,7 +146,7 @@ function LivePage() {
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>
           {delivery === "failed" && <Button variant="link" className="live-text-link" onClick={() => void deliver(email)}>Try sending the email again</Button>}
           <Link className="live-text-link" to="/relax" data-track="live_meditation_page">Open the meditation page</Link>
-          <p className="live-promise"><Link to="/daa">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
+          <p className="live-promise"><Link to="/daa" target="_blank" rel="noopener noreferrer">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
         </div>
       </div>
     </section>
@@ -194,8 +203,8 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a creative leader, I art directed global ad campaigns for the world’s biggest brands, and designed apps used by millions. I’ve taught my approach at Stanford University.</p>
-        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work.</p>
+        <p className="ls-body">Over 25 years as a creative leader, I art directed global ad campaigns, and designed apps used by millions.</p>
+        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work, and that I’ve taught at Stanford University.</p>
         <p className="ls-body ls-strong">And now I want to teach it to you.</p>
       </div>
     </section>
@@ -210,9 +219,11 @@ function LivePage() {
           <li><span>02</span><div><h3>Learn the process.</h3><p>See how design thinking opens up stronger possibilities.</p></div></li>
           <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
         </ol>
-        <p className="ls-body">I’ll answer questions at the end about my upcoming program, <Link to="/daa">Design an App in 5 Weeks.</Link></p>
+        <p className="ls-body">I’ll answer questions at the end about my upcoming program, <Link to="/daa" target="_blank" rel="noopener noreferrer">Design an App in 5 Weeks.</Link></p>
       </div>
     </section>
+
+    <div className="ls-ending-hold" aria-hidden="true" />
 
     <footer className="ls-end" ref={endRef}><Link to="/live/history" className="ls-history-link">Version history</Link></footer>
 
