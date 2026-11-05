@@ -98,6 +98,7 @@ function LivePage() {
 
 
   return <main className="live-page live-showcase">
+    <Link to="/live/history" className="live-archive-back">Back</Link>
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
     <div className="live-veil" aria-hidden="true" />
     <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A better way to design</span></header>

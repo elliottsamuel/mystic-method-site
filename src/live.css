@@ -165,14 +165,14 @@
 .ls-brand-pill { display: inline-block; padding: .55rem 1.15rem .6rem; border-radius: 999px; background: color-mix(in oklab, var(--live-light) 82%, transparent); border: 1px solid var(--live-line); box-shadow: var(--live-shadow), 0 8px 22px -12px color-mix(in oklab, var(--live-ink) 45%, transparent); backdrop-filter: blur(8px); font-size: 1.15rem; }
 .ls-hero { line-height: 1.08; }
 .ls-hold { height: 140svh; pointer-events: none; }
-.ls-inner { transform: translateY(calc(var(--hold, 0) * -18px)) scale(calc(1 + var(--hold, 0) * .025)); }
+.ls-inner { transform: scale(calc(1 + var(--hold, 0) * .035)); transform-origin: center; }
 .ls-fade-under { opacity: clamp(0, calc((1 - var(--cover, 0)) * 5), 1); }
 .ls-jobs-sheet { padding: 5.5rem 1.5rem 7.5rem; }
 .ls-jobs-sheet .ls-jobs { gap: 1.4rem; }
 .ls-jobs-sheet .ls-print { width: min(50vw, 13.5rem, 27svh); padding: .6rem .6rem 1.8rem; }
-.ls-jobs-sheet .ls-quote p { font-size: clamp(1.35rem, 4.6vw, 2.2rem); }
+.ls-jobs-sheet .ls-quote p { font-size: clamp(1.65rem, 5.2vw, 2.5rem); }
 @media (min-width: 860px) { .ls-jobs-sheet .ls-print { width: min(22rem, 52svh); } }
-.ls-elements li { transform: rotate(calc((var(--i) - 2.5) * 2.4deg + var(--hold, 0) * (var(--i) - 2.5) * .5deg)) translateX(calc(var(--cover, 0) * (var(--i) - 2.5) * 40px)); }
+.ls-elements li { transform: rotate(calc((var(--i) - 2.5) * 2.4deg + var(--hold, 0) * (var(--i) - 2.5) * .5deg)) translateX(calc(var(--hold, 0) * (var(--i) - 2.5) * 3px + var(--cover, 0) * (var(--i) - 2.5) * 40px)) translateY(calc(var(--hold, 0) * (var(--i) - 2.5) * 2px)); }
 .ls-portrait-button { display: block; margin: 0 auto 1.5rem; border-radius: 50%; cursor: zoom-in; }
 .ls-portrait-button .ls-portrait { margin: 0; }
 .ls-portrait-button:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 4px; }
@@ -194,5 +194,6 @@
 .ls-dock.is-open .ls-dock-panel-inner { opacity: 1; transform: none; padding-bottom: 1.1rem; transition-delay: .08s; }
 .ls-end { position: relative; z-index: 1; background: var(--live-ink); padding: 1.5rem 1.5rem calc(env(safe-area-inset-bottom) + 1rem); text-align: center; margin-bottom: -6rem; min-height: 6rem; display: flex; align-items: flex-end; justify-content: center; }
 .ls-history-link { color: var(--live-light); opacity: .75; font-size: .8rem; text-decoration: underline; text-underline-offset: 4px; }
+.live-archive-back { position: absolute; top: 1rem; left: 1.25rem; z-index: 2; color: var(--live-ink); font-size: .85rem; text-decoration: underline; text-underline-offset: 4px; }
 @keyframes ls-pop { from { opacity: 0; transform: scale(.6); } }
 @media (prefers-reduced-motion: reduce) { .ls-dock, .ls-dock-panel, .ls-dock-panel-inner, .ls-scrim { transition: none; } .ls-lightbox, .ls-lightbox img { animation: none; } }
