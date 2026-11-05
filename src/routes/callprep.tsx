@@ -10,7 +10,9 @@ import sky from "@/assets/mystic-prairie-loop-landscape.jpg.asset.json";
 import logo from "@/assets/mystic-wordmark.png";
 import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
-import { NEXT_CALL_LABEL, CALL_LINK, callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
+import { getNextCall } from "@/lib/call-schedule";
+import { useNextCall } from "@/hooks/use-next-call";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
@@ -27,6 +29,7 @@ export const Route = createFileRoute("/callprep")({
 });
 
 function CallPrepPage() {
+  const call = useNextCall();
   useEffect(() => { track("callprep_view", {}, true); }, []);
   return <div className="practice-world callprep-world">
     <div className="practice-landscape" aria-hidden="true"><img src={sky.url} alt="" /></div>
@@ -41,7 +44,7 @@ function CallPrepPage() {
 
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
           <h2 id="next-call-title">Next live call</h2>
-          <p className="callprep-call-time">{NEXT_CALL_LABEL}</p>
+          <p className="callprep-call-time">{call.label}</p>
           <JoinButton />
         </section>
 
@@ -72,7 +75,8 @@ function JoinButton() {
   return <>
     <Button type="button" className="practice-next" onClick={() => {
       track("callprep_join_tapped");
-      if (CALL_LINK) window.open(CALL_LINK, "_blank", "noopener,noreferrer");
+      const link = getNextCall().link;
+      if (link) window.open(link, "_blank", "noopener,noreferrer");
       else setOpen(true);
     }}>Join the call <ArrowRight size={17} /></Button>
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>

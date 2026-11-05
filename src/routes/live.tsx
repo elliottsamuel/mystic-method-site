@@ -6,8 +6,8 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/live";
 import { sendLiveWelcome } from "@/lib/live-email.functions";
-import { NEXT_FREE_CALL } from "@/lib/practice";
-import { NEXT_CALL_LABEL } from "@/lib/callprep";
+import { getNextCall } from "@/lib/call-schedule";
+import { useNextCall } from "@/hooks/use-next-call";
 import { activeChapter, coverProgress, holdProgress, shortCallDay, DESIGN_ELEMENTS, LIVE_CHAPTERS, scrollPercent, STEVE_JOBS_CITATION, STEVE_JOBS_QUOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import jobsSketch from "@/assets/live-jobs-sketch.jpg";
@@ -24,7 +24,7 @@ export const Route = createFileRoute("/live")({
   }),
   head: () => ({ meta: [
     { title: "Do You Like Good Design? | The Mystic Method" },
-    { name: "description", content: `Good design is table stakes. The thinking behind it is what matters. Join Mystic for a free live call on design thinking, ${NEXT_CALL_LABEL}.` },
+    { name: "description", content: `Good design is table stakes. The thinking behind it is what matters. Join Mystic for a free live call on design thinking, ${getNextCall().label}.` },
     { property: "og:title", content: "Do you like good design?" },
     { property: "og:description", content: "Great, me too. But what is good design? A free live call with Mystic on the thinking behind better design." },
     { property: "og:type", content: "website" },
@@ -34,6 +34,7 @@ export const Route = createFileRoute("/live")({
 });
 
 function LivePage() {
+  const call = useNextCall();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState<"idle" | "saving" | "ready">("idle");
   const [error, setError] = useState("");
@@ -130,7 +131,7 @@ function LivePage() {
           onPlay={() => track("live_meditation_started", {}, true)} onPause={() => track("live_meditation_paused")}
           onEnded={() => track("live_meditation_completed", {}, true)}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
-        <div className="live-call"><strong>Your next live call with Mystic</strong><span>{NEXT_FREE_CALL}</span></div>
+        <div className="live-call"><strong>Your next live call with Mystic</strong><span>{call.shortLabel}</span></div>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>
@@ -193,8 +194,8 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">In 25 years of design, I’ve created global campaigns and apps used by millions.</p>
-        <p className="ls-body">I developed a design-thinking process to help designers do better work—and taught it at Stanford University.</p>
+        <p className="ls-body">Over 25 years as a creative leader, I have art directed global ad campaigns and designed apps.</p>
+        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work—and I’ve taught it at Stanford University.</p>
         <p className="ls-body ls-strong">And now I want to teach it to you.</p>
       </div>
     </section>
@@ -202,7 +203,7 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        <p className="ls-kicker">A free live call · {shortCallDay(NEXT_FREE_CALL)}</p>
+        <p className="ls-kicker">A free live call · {shortCallDay(call.shortLabel)}</p>
         <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for designing better stuff.</em></h2>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
@@ -219,11 +220,11 @@ function LivePage() {
     <aside className={`ls-dock${open ? " is-open" : ""}${atEnd && !open ? " is-raised" : ""}`} aria-label="Join the free call">
       {open
         ? <div className="ls-dock-bar">
-            <div className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></div>
+            <div className="ls-dock-info"><strong>Free live call</strong><span>{call.shortLabel}</span></div>
             <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
           </div>
         : <button type="button" className="ls-dock-bar ls-dock-trigger" onClick={openFooter} aria-expanded={false}>
-            <span className="ls-dock-info"><strong>Free live call</strong><span>{NEXT_FREE_CALL}</span></span>
+            <span className="ls-dock-info"><strong>Free live call</strong><span>{call.shortLabel}</span></span>
             <span className="ls-dock-button">Learn more</span>
           </button>}
       <div className="ls-dock-panel" inert={!open} aria-hidden={!open}><div className="ls-dock-panel-inner">
