@@ -121,6 +121,8 @@ function DaaPage() {
       if (!section || !scene) return;
       const amount = preference.matches ? 1 : daaOpeningProgress(-section.getBoundingClientRect().top, (section.offsetHeight - scene.offsetHeight) * .8);
       scene.style.setProperty('--daa-reveal', String(amount));
+      const exit = preference.matches ? 0 : Math.max(0, Math.min(1, (-section.getBoundingClientRect().top - (section.offsetHeight - scene.offsetHeight)) / scene.offsetHeight));
+      scene.style.setProperty('--daa-exit', String(exit));
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(paint); };
     paint();
