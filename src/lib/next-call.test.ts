@@ -8,12 +8,13 @@ describe("next live call labels", () => {
     expect(call.shortLabel).toBe("Thursday, Nov 5, noon PST");
     expect(call.link).toBe("https://us06web.zoom.us/j/84736201462?pwd=ds4KwM6KaA4rCfClz7m312MjBHyxDp.1");
   });
-  it("switches to Friday at 10:30 a.m. PST exactly at 1 p.m. PST Thursday", () => {
+  it("shows Monday November 9 at 10 a.m. PST from 1 p.m. PST Thursday", () => {
     const call = getNextCall(Date.parse("2026-11-05T21:00:00Z"));
-    expect(call.label).toBe("Friday, November 6, 2026 at 10:30 a.m. PST");
-    expect(call.shortLabel).toBe("Friday, Nov 6, 10:30 a.m. PST");
-    expect(call.dayLabel).toBe("Friday, November 6");
-    expect(call.timeLabel).toBe("10:30 a.m. PST");
+    expect(call.label).toBe("Monday, November 9, 2026 at 10:00 a.m. PST");
+    expect(call.shortLabel).toBe("Monday, Nov 9, 10:00 a.m. PST");
+    expect(call.dayLabel).toBe("Monday, November 9");
+    expect(call.timeLabel).toBe("10:00 a.m. PST");
+    expect(getNextCall(Date.parse("2026-11-09T18:00:00Z")).label).toBe(call.label);
   });
   it("removes the previous Zoom link at the same cutoff", () => {
     expect(getNextCall(Date.parse("2026-11-05T21:00:00Z")).link).toBeNull();
