@@ -48,9 +48,13 @@ function LivePage() {
 
   useEffect(() => { track("live_invitation_viewed", { variant, source: liveSource() }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
-  useEffect(() => { if (open) { const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 260); return () => clearTimeout(t); } }, [open]);
   useEffect(() => {
-    if (!open) return;
+    if (!open) return undefined;
+    const t = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 260);
+    return () => clearTimeout(t);
+  }, [open]);
+  useEffect(() => {
+    if (!open) return undefined;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
     addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
   }, [open]);

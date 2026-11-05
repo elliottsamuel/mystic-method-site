@@ -19,7 +19,7 @@ export function coverProgress(nextSheetTop: number, viewportHeight: number) {
 export function activeChapter(sheetTops: readonly number[], viewportHeight: number): LiveChapter {
   let index = 0;
   sheetTops.forEach((top, i) => { if (top <= viewportHeight * 0.5) index = i; });
-  return LIVE_CHAPTERS[Math.min(index, LIVE_CHAPTERS.length - 1)];
+  return LIVE_CHAPTERS[Math.min(index, LIVE_CHAPTERS.length - 1)] ?? "question";
 }
 
 /** Whole-number percentage of the page scrolled, for analytics. */
