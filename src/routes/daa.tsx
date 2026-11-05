@@ -59,6 +59,7 @@ function DaaPage() {
       const image = studioImage.current;
       await Promise.allSettled([
         image?.decode() ?? Promise.resolve(),
+        ...Array.from(document.querySelectorAll<HTMLImageElement>('.daa-silver-ball')).map(ball => ball.decode()),
         document.fonts.load('800 32px "Barlow Condensed"'),
         document.fonts.load('600 32px "Cormorant Infant"'),
         document.fonts.load('400 16px "DM Sans"'),
@@ -100,7 +101,7 @@ function DaaPage() {
         <header className="daa-top"><Link className="daa-brand" to="/">The Mystic Method</Link><Button variant="ghost" className="daa-nav-button" onClick={() => program.current?.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' })}>The 5 weeks <ArrowUpRight size={16} /></Button></header>
         <h1 className="sr-only">Design an App in 5 Weeks</h1>
         <div className="daa-lockup" aria-hidden="true">{[['D', 'Design'], ['A', 'an'], ['A', 'app'], ['I', 'in'], ['5', '5'], ['W', 'weeks']].map(([letter, word], index) => <div className="daa-letter" key={index}><b>{letter}</b><small>{word}</small></div>)}</div>
-        <div className="daa-opening-bottom"><p>Your idea. Out in the world.<br /><em>Oh, the possibilities.</em></p><span className="daa-scroll">A little scroll. A big idea.<ArrowDown size={22} /></span></div>
+        <div className="daa-opening-bottom"><p>Your idea. Out in the world.<br /><em>Oh, the possibilities.</em></p></div>
       </div>
     </section>
     <section className="daa-section"><div className="daa-inner daa-conversation"><DaaBallGame ready={ready} /><h2>Yes, you.<br /><em>Really.</em></h2><p>Not long ago, building an app meant finding a developer, a big budget and a lot of patience.</p><p>Today, you can open a vibe-coding platform, describe an idea and have a working first version in an afternoon. Not just a pretty screen. A real app.</p><div className="daa-feature-list"><span><Users size={17} />User accounts</span><span><Database size={17} />Connected data</span><span><CreditCard size={17} />Payments</span><span><Bell size={17} />Notifications</span><span><LayoutDashboard size={17} />Dashboards</span></div><p>AI tools can handle the architecture and help connect all of those pieces. You don’t have to write a single line of code—or know what one means.</p><p className="daa-aside">So… what’s the catch?</p><p>Getting something built is easier than ever. <strong>Knowing what’s worth building is still the most important part.</strong> A prototype can happen fast. A useful, reliable app takes thoughtful design, testing and refinement.</p></div></section>
