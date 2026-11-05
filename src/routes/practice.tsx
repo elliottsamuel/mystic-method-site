@@ -1,3 +1,4 @@
+import { useNextCall } from "@/hooks/use-next-call";
 import { optOutIfOwner, track } from "@/lib/track";
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
@@ -12,7 +13,7 @@ import { completedAnswerKeys, needsSkipConfirmation, practiceFrames } from "@/li
 import { Button } from "@/components/ui/button";
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogFooter, AlertDialogCancel, AlertDialogAction } from "@/components/ui/alert-dialog";
 import { supabase } from "@/integrations/supabase/client";
-import { emptyPracticeAnswers, NEXT_FREE_CALL, practiceAnswerSchema, practiceEmailSchema, practiceSteps, type PracticeAnswers } from "@/lib/practice";
+import { emptyPracticeAnswers, practiceAnswerSchema, practiceEmailSchema, practiceSteps, type PracticeAnswers } from "@/lib/practice";
 import { reflectPractice, summarizeGoal } from "@/lib/practice-ai.functions";
 import { sendPracticeWelcome } from "@/lib/practice-email.functions";
 import { confirmationDestination } from "@/lib/practice-journey";
@@ -41,6 +42,7 @@ export const Route = createFileRoute("/practice")({
 });
 
 function PracticePage() {
+  const call = useNextCall();
   useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: "instant" }); }, []);
   const { area: areaId } = Route.useSearch();
   const navigate = useNavigate();
@@ -278,7 +280,7 @@ function PracticePage() {
         <section className="practice-event" aria-labelledby="event-title">
           <div className="practice-call-card">
             <h2 id="event-title">Learn The Mystic Method on a free call.</h2>
-            <p><span>Next call</span>{NEXT_FREE_CALL}</p>
+            <p><span>Next call</span>{call.shortLabel}</p>
           </div>
           {signupForm("main")}
           <button type="button" className="practice-more-info" onClick={() => { setInfoOpen(true); track("practice_more_info"); }}>More info</button>
@@ -289,7 +291,7 @@ function PracticePage() {
             <SheetDescription className="sr-only">Details about the free Mystic Method call.</SheetDescription>
             <ul className="practice-event-facts">
               <li>Explore The Mystic Method, a simple 5-step process for moving toward your goals with greater ease.</li>
-              <li>Our next call is {NEXT_FREE_CALL}. Can’t make it? Members can access the replay.</li>
+              <li>Our next call is {call.shortLabel}. Can’t make it? Members can access the replay.</li>
               <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
               <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
             </ul>
