@@ -19,7 +19,7 @@ import '@/daa.css';
 export const Route = createFileRoute('/daa')({
   head: () => ({ meta: [
     { title: 'Design an App in 5 Weeks | The Mystic Method' },
-    { name: 'description', content: 'Turn your gifts into an app that solves a meaningful problem. A five-week AI app-design program with Mystic, using The Mystic Method. No coding experience required.' },
+    { name: 'description', content: 'Turn your gifts into an app that solves a meaningful problem. A 5-week AI app-design program with Mystic, using The Mystic Method. Starts November 16. No coding experience required.' },
     { property: 'og:title', content: 'D-A-A / I-5-W · Design an App in 5 Weeks' },
     { property: 'og:description', content: 'Your idea. Real users. A working app. Learn a 5-step design process with Mystic in a group of up to 50, or work one-on-one in Elite.' },
     { property: 'og:type', content: 'website' },
