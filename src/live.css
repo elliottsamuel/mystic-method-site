@@ -137,7 +137,8 @@
   transform: rotate(calc((var(--i) - 2.5) * 2.4deg)) translateX(calc(var(--cover, 0) * (var(--i) - 2.5) * 40px)); }
 .ls-mystic .ls-portrait { width: 9.5rem; height: 9.5rem; border-radius: 50%; object-fit: cover; object-position: 50% 30%; margin: 0 auto 1.5rem; box-shadow: var(--live-shadow); border: 6px solid var(--live-light); }
 .ls-mystic .ls-body { text-align: left; }
-.ls-call-sheet { position: relative; }
+.ls-call-sheet { position: sticky; top: min(0px, calc(100svh - var(--call-height, 100svh))); }
+.ls-ending-hold { height: 100svh; pointer-events: none; }
 .ls-agenda { list-style: none; padding: 0; margin: 2rem 0; text-align: left; }
 .ls-agenda li { display: grid; grid-template-columns: 2.5rem 1fr; gap: 1rem; padding: 1.3rem 0; border-bottom: 1px solid color-mix(in oklab, var(--live-light) 22%, transparent); }
 .ls-agenda li > span { font: italic 400 1.6rem/1.2 var(--font-display); color: color-mix(in oklab, var(--live-accent) 55%, var(--live-light)); }
