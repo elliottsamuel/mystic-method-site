@@ -19,10 +19,10 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "Produce Better Design | The Mystic Method Free Call" },
+    { title: "Improve the Design in Your Business | The Mystic Method" },
     { name: "description", content: `Good design solves meaningful problems. Learn design thinking and The Mystic Method with Mystic, who has taught at Stanford University. Free call ${NEXT_CALL_LABEL}.` },
-    { property: "og:title", content: "Produce Better Design—The Mystic Method" },
-    { property: "og:description", content: `A five-step process for meaningful creative work. Bring a design challenge and find a better way forward with Mystic on a free live call.` },
+    { property: "og:title", content: "Do you want to improve the design in your business?" },
+    { property: "og:description", content: `Learn a 5-step process for designing better stuff. Bring a design challenge and find an inspired path forward on a free call with Mystic.` },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -99,28 +99,28 @@ function LivePage() {
     <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A better way to design</span></header>
     <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
-        <p className="live-eyebrow">For anyone with something meaningful to create.</p>
-        <h1 className="live-showcase-title">Produce<br /><em>better design.</em></h1>
-        <p className="live-intro">Not just something that looks good. Something that solves a meaningful problem—and makes a real difference to the people it’s for.</p>
-        <p className="live-alignment">Great design isn’t a mysterious talent.<br /><strong>It starts with a better process.</strong></p>
+        <p className="live-eyebrow">For those doing their life’s work…</p>
+        <h1 className="live-showcase-title">Do you want to improve the design <em>in your business?</em></h1>
+        <p className="live-intro">Whether it’s your website, your products or your overall aesthetic, producing better quality design isn’t about hiring better designers. <strong>It’s about improving your design process.</strong></p>
+        <p className="live-alignment"><strong>Learn a 5-step process.</strong><br /><em>For designing better stuff.</em></p>
         <SignupBlock idPrefix="live" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} />
         <section className="live-story" aria-labelledby="live-story-title">
           <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>25 years in design. A simpler way forward.</span></div></div>
           <h2 id="live-story-title">I wanted to be<br /><em>a better designer, too.</em></h2>
           <p>Good design isn’t simply the result of having the right set of skills. <strong>It’s the result of using a well-designed process for producing your best work.</strong></p>
           <p>Through my design career, I created a simple process to support creative people across a variety of disciplines in doing their best work. I’ve used it to help lead design at some of the biggest companies in the world, and I’ve taught my approach at Stanford University.</p>
-          <p>The Mystic Method distills that approach into a simple 5-step method that you can learn in under an hour. Because the best approaches are also the ones that are the easiest to grasp.</p>
+          <p>The Mystic Method distills that approach into a simple 5-step process that you can learn in under an hour. Because the best approaches are also the ones that are the easiest to grasp.</p>
         </section>
         <section className="live-agenda" aria-labelledby="live-agenda-title">
           <p className="live-eyebrow">A free call. A useful new perspective.</p>
           <h2 id="live-agenda-title">Make the work<br /><em>mean something.</em></h2>
           <ol>
-            <li><span>01</span><div><h3>Find a meaningful problem.</h3><p>Get clear on who your work is for and what you want to change for them.</p></div></li>
+            <li><span>01</span><div><h3>Find a meaningful problem.</h3><p>Bring a design challenge you’re working on right now.</p></div></li>
             <li><span>02</span><div><h3>Explore before you execute.</h3><p>See how a simple design-thinking process opens up stronger possibilities.</p></div></li>
-            <li><span>03</span><div><h3>Create with clearer direction.</h3><p>Learn The Mystic Method and bring a new approach to your next creative challenge.</p></div></li>
+            <li><span>03</span><div><h3>Create from inspiration.</h3><p>Learn The Mystic Method and get your creative juices flowing in the right direction.</p></div></li>
           </ol>
         </section>
-        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find a better way.</em></h2><p>Bring a creative challenge you’re currently working on to the call, and I’ll teach you a framework for solving it with greater creativity.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link">Want to put the process into practice? <Link to="/daa">Design an App in 5 Weeks.</Link> I can answer your questions about the program on the call.</p></section>
+        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find an inspired path forward.</em></h2><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link"><strong>Want to put the process into practice?</strong> <Link to="/daa">Design an App in 5 Weeks.</Link> I’ll answer questions about this program at the end of the call.</p></section>
       </> : <div className="live-listen">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
         <h2 ref={successHeading} tabIndex={-1}>Take five.<br /><em>You’re in.</em></h2>
@@ -130,7 +130,7 @@ function LivePage() {
           onEnded={() => track("live_meditation_completed", {}, true)}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
         <div className="live-call"><strong>Your next live call with Mystic</strong><span>{NEXT_FREE_CALL}</span></div>
-        <p className="live-promise">I can also answer your questions about my upcoming program, <Link to="/daa">Design an App in 5 Weeks</Link>, on the call.</p>
+        <p className="live-promise"><Link to="/daa">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about this program at the end of the call.</p>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>

@@ -80,6 +80,9 @@
   --daa-letter-shadow: 2px 3px 0 oklch(.19 .02 270 / .3), 6px 9px 15px oklch(.19 .02 270 / .2);
   --daa-button-shadow: 3px 4px 0 oklch(.19 .02 270 / .16);
   --daa-popover-shadow: 5px 7px 0 oklch(.19 .02 270 / .13);
+  --daa-ball-metal: radial-gradient(circle at 30% 24%, var(--daa-light) 0%, var(--steel-light) 18%, var(--steel-dark) 46%, var(--steel-ink) 62%, var(--steel-mid) 80%, var(--daa-light) 100%);
+  --daa-ball-shadow: 2px 5px 6px oklch(.19 .02 270 / .3), inset -2px -2px 3px oklch(.19 .02 270 / .2);
+  --daa-game-veil: oklch(.19 .02 270 / .35);
   --circles-pill-desire: oklch(.9 .075 355);
   --circles-pill-spark: oklch(.9 .08 165);
   --circles-pill-world: oklch(.91 .075 240);
