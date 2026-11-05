@@ -1,4 +1,6 @@
-.daa-page { color: var(--daa-ink); background: var(--daa-paper); overflow: clip; font-family: var(--font-sans); letter-spacing: 0; }
+@import "@fontsource/caveat/600.css";
+
+.daa-page { --font-hand: "Caveat", cursive; color: var(--daa-ink); background: var(--daa-paper); overflow: clip; font-family: var(--font-sans); letter-spacing: 0; }
 .daa-page p { text-wrap: pretty; }
 html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"]) { overflow: hidden; }
 .daa-content { opacity: 1; transition: opacity .35s ease; }
@@ -9,7 +11,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-loader-track i { display: block; width: 45%; height: 100%; background: var(--daa-yellow); animation: daa-loading 1.2s ease-in-out infinite alternate; }
 @keyframes daa-loading { from { transform: translateX(0); } to { transform: translateX(125%); } }
 .daa-opening { height: 185svh; position: relative; background: var(--daa-blue); color: var(--daa-light); }
-.daa-stage { position: sticky; top: 0; height: 96svh; min-height: 600px; isolation: isolate; display: flex; flex-direction: column; --daa-reveal: 0; }
+.daa-stage { position: sticky; top: 0; height: 100dvh; min-height: 600px; isolation: isolate; display: flex; flex-direction: column; --daa-reveal: 0; }
 .daa-studio { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -1; }
 .daa-top { display: flex; align-items: center; justify-content: space-between; padding: 26px 40px; gap: 20px; }
 .daa-brand { font: 600 28px/1 var(--font-display); }
@@ -27,7 +29,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-letter small { position: absolute; bottom: 0; font: 600 26px/1.1 var(--font-sans); opacity: var(--daa-reveal); transform: translateY(calc(18px * (1 - var(--daa-reveal)))); }
 .daa-opening-bottom { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 20px 40px 35px; }
 .daa-opening-bottom p { font-size: 15px; line-height: 1.5; margin: 0; }
-.daa-opening-bottom em { font: 400 24px/1.4 var(--font-hand); color: var(--daa-yellow); }
+.daa-opening-bottom em { font: 600 24px/1.4 var(--font-hand); color: var(--daa-yellow); }
 .daa-scroll { display: flex; align-items: center; gap: 12px; font-size: 12px; }
 .daa-inner { width: min(1100px, calc(100% - 80px)); margin: 0 auto; }
 .daa-section { padding: 95px 0; }
@@ -35,31 +37,14 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-page h2 { font: 600 76px/.98 var(--font-condensed); margin: 0 0 28px; text-wrap: balance; }
 .daa-page h2 em { font: italic 400 1em/1 var(--font-display); }
 .daa-conversation { max-width: 790px; }
-.daa-ball-intro { position: relative; padding-top: 26px; margin-bottom: 25px; min-height: 70px; }
-.daa-ball-intro .daa-ball-text { display: inline-block; margin: 0; font: 600 30px/1.2 var(--font-condensed); text-transform: none; transform-origin: left center; }
-/* The sphere stays over the real document; no duplicated game board. */
-.daa-silver-ball { position: fixed; top: 0; left: 0; width: 42px; height: 42px; z-index: 45; pointer-events: none; object-fit: contain; will-change: transform; }
-.daa-silver-ball[data-phase="dismissed"] { opacity: 0; transition: opacity .4s; }
-.daa-ball-intro[data-dismissed="true"] .daa-ball-text { animation: daa-heading-away .9s ease-in forwards; }
-@keyframes daa-heading-away { 35% { transform: rotate(22deg) translateY(16px); } to { transform: translate(110vw, 70px) rotate(35deg); opacity: 0; } }
-.daa-ball-invitation { position: relative; margin-top: 18px; width: fit-content; z-index: 46; display: flex; align-items: center; gap: 20px; padding: 10px 14px; background: var(--daa-paper); box-shadow: var(--daa-popover-shadow); border: 1px solid var(--daa-line); border-radius: 6px; }
-.daa-ball-invitation strong { font: 600 22px/1.1 var(--font-condensed); white-space: nowrap; }
-.daa-ball-invitation > div { display: flex; gap: 4px; }
-.daa-page .daa-game-button, .daa-page .daa-game-steer { background: var(--daa-ink); color: var(--daa-light); min-height: 44px; border-radius: 5px; gap: 10px; }
-.daa-page .daa-game-no { color: var(--daa-ink); min-height: 44px; gap: 7px; }
-.daa-page-game-controls { position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 50%; transform: translateX(-50%); width: min(360px, calc(100% - 28px)); z-index: 47; background: var(--daa-paper); border: 1px solid var(--daa-line); border-radius: 6px; box-shadow: var(--daa-popover-shadow); padding: 10px 14px; }
-.daa-game-guidance { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; color: var(--daa-berry); min-height: 30px; font: 600 14px/1.4 var(--font-sans); }
-.daa-game-guidance small { width: 100%; text-align: center; font-size: 11px; color: var(--daa-ink); }
-.daa-game-controls { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.daa-game-steer { width: 48px; flex-shrink: 0; touch-action: none; }
 .daa-conversation > p:not(.daa-kicker) { font-size: 20px; line-height: 1.65; max-width: 620px; margin: 22px 0; }
-.daa-conversation .daa-aside { font: 400 28px/1.5 var(--font-hand); color: var(--daa-berry); }
+.daa-conversation .daa-aside { font: 600 30px/1.5 var(--font-hand); color: var(--daa-berry); }
 .daa-feature-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 25px 0; }
 .daa-feature-list span { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--daa-line); padding: 10px 12px 10px 0; font-size: 14px; }
 .daa-punchline { background: var(--daa-yellow); padding: 80px 0; }
 .daa-punchline h2 { max-width: 870px; font-size: 88px; }
 .daa-punchline p { max-width: 610px; font-size: 20px; line-height: 1.65; }
-.daa-punchline .daa-hand { font: 400 31px/1.45 var(--font-hand); }
+.daa-punchline .daa-hand { font: 600 33px/1.45 var(--font-hand); }
 .daa-value { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; border-top: 1px solid var(--daa-line); margin-top: 45px; padding-top: 30px; }
 .daa-value h3 { font: 600 27px/1.1 var(--font-condensed); margin-bottom: 12px; }
 .daa-value p { font-size: 16px; }
