@@ -61,7 +61,7 @@ function LivePage() {
 
   // Layer motion: each sheet recedes as the next one slides over it.
   useEffect(() => {
-    const page = pageRef.current; if (!page) return;
+    const page = pageRef.current; if (!page) return undefined;
     let frame = 0;
     const update = () => {
       frame = 0;
