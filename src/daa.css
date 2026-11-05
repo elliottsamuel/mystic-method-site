@@ -1,6 +1,4 @@
-@import "@fontsource/caveat/600.css";
-
-.daa-page { --font-hand: "Caveat", cursive; color: var(--daa-ink); background: var(--daa-paper); overflow: clip; font-family: var(--font-sans); letter-spacing: 0; }
+.daa-page { color: var(--daa-ink); background: var(--daa-paper); overflow: clip; font-family: var(--font-sans); letter-spacing: 0; }
 .daa-page p { text-wrap: pretty; }
 html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"]) { overflow: hidden; }
 .daa-content { opacity: 1; transition: opacity .35s ease; }
@@ -29,7 +27,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-letter small { position: absolute; bottom: 0; font: 600 26px/1.1 var(--font-sans); opacity: var(--daa-reveal); transform: translateY(calc(18px * (1 - var(--daa-reveal)))); }
 .daa-opening-bottom { display: flex; align-items: end; justify-content: space-between; gap: 20px; padding: 20px 40px 35px; }
 .daa-opening-bottom p { font-size: 15px; line-height: 1.5; margin: 0; }
-.daa-opening-bottom em { font: 600 24px/1.4 var(--font-hand); color: var(--daa-yellow); }
+.daa-opening-bottom em { font: 400 24px/1.4 var(--font-hand); color: var(--daa-yellow); }
 .daa-scroll { display: flex; align-items: center; gap: 12px; font-size: 12px; }
 .daa-inner { width: min(1100px, calc(100% - 80px)); margin: 0 auto; }
 .daa-section { padding: 95px 0; }
@@ -38,7 +36,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-page h2 em { font: italic 400 1em/1 var(--font-display); }
 .daa-conversation { max-width: 790px; }
 .daa-conversation > p:not(.daa-kicker) { font-size: 20px; line-height: 1.65; max-width: 620px; margin: 22px 0; }
-.daa-conversation > p.daa-aside { font: 600 58px/1.2 var(--font-hand); color: var(--daa-berry); }
+.daa-conversation > p.daa-aside { font: 400 58px/1.2 var(--font-hand); color: var(--daa-berry); }
 .daa-feature-list { display: flex; flex-wrap: wrap; gap: 10px; margin: 25px 0; }
 .daa-feature-list span { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--daa-line); padding: 10px 12px 10px 0; font-size: 14px; }
 .daa-punchline { background: var(--daa-yellow); padding: 80px 0; }
@@ -46,7 +44,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-punchline h2 em { display: inline-block; margin-top: 18px; line-height: .9; }
 .daa-punchline .daa-button { margin-top: 28px; }
 .daa-punchline p { max-width: 610px; font-size: 20px; line-height: 1.65; }
-.daa-punchline .daa-hand { margin-top: 32px; font: 600 33px/1.45 var(--font-hand); }
+.daa-punchline .daa-hand { margin-top: 32px; font: 400 33px/1.45 var(--font-hand); }
 .daa-value { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; border-top: 1px solid var(--daa-line); margin-top: 45px; padding-top: 30px; }
 .daa-value h3 { font: 600 27px/1.1 var(--font-condensed); margin-bottom: 12px; }
 .daa-value p { font-size: 16px; }
@@ -152,15 +150,17 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-method-link { text-decoration: underline; }
 .daa-week-head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 12px; margin: 0 0 25px; }
 .daa-week-head .daa-kicker { margin: 0; }
-.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-ink); color: var(--daa-paper); }
+.daa-week-dates { display: inline-block; white-space: nowrap; font: 700 11px/1 'Space Mono', monospace; letter-spacing: .04em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; background: var(--daa-pink); color: var(--daa-ink); }
 .daa-week { position: relative; }
 @media(max-width: 440px) {
-  .daa-week-head { flex-wrap: nowrap; justify-content: space-between; align-items: flex-start; }
-  .daa-week-dates { white-space: normal; text-align: center; max-width: 7.5em; line-height: 1.3; border-radius: 12px; }
+  .daa-week-head { gap: 8px; }
+  .daa-week-dates { padding: 6px 8px; letter-spacing: 0; }
 }
 .daa-value > div { position: relative; }
 .daa-doodle { width: 64px; height: 58px; color: var(--daa-berry); margin-bottom: 12px; display: block; }
-@media(min-width: 1180px) { .daa-doodle { position: absolute; left: -82px; top: -6px; margin: 0; } }
+.daa-value > div { display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; align-items: start; }
+.daa-value > div > .daa-doodle { grid-row: span 2; margin: 0; }
+.daa-value > div > h3, .daa-value > div > p { grid-column: 2; }
 .daa-value > div:nth-child(2) .daa-doodle { color: var(--daa-blue); }
 .daa-value > div:nth-child(3) .daa-doodle { color: var(--daa-green); }
 .daa-workshops .daa-time-link { display: inline; height: auto; padding: 0; font: inherit; color: inherit; background: transparent; border-radius: 0; border-bottom: 1px dotted currentColor; white-space: normal; vertical-align: baseline; text-decoration: none; }
@@ -172,3 +172,12 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-conversation > p.daa-aside { font-size: 48px; }
 @media(max-width: 800px) { .daa-conversation > p.daa-aside { font-size: 40px; } }
 @media(prefers-reduced-motion: reduce) { .daa-stage { --daa-exit: 0 !important; } }
+
+.daa-program-heading .daa-glossary-link { display: inline; height: auto; padding: 0; font: inherit; color: inherit; background: transparent; border-radius: 0; border-bottom: 1px dotted currentColor; white-space: normal; vertical-align: baseline; text-decoration: none; }
+.daa-time-row { display: flex; gap: 10px; border: 0; padding: 0; margin: 0; }
+.daa-time-row legend { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.daa-time-row select { flex: 1; }
+.daa-time-form select { font: 400 16px/1.4 var(--font-sans); padding: 11px 13px; border: 1px solid var(--daa-line); border-radius: 6px; background: var(--daa-paper); color: var(--daa-ink); }
+/* The 5 keeps its opening drop, then accelerates off the page once it passes the first paragraph. */
+.daa-letter:nth-child(5) { --daa-fall: 0; translate: calc(var(--fx) * var(--daa-fly) * 1vw) calc(var(--fy) * var(--daa-fly) * 1vh + var(--daa-fall) * var(--daa-fall) * 260vh + var(--daa-fall) * 60vh); }
+.daa-letter:nth-child(5) small { opacity: calc(var(--daa-reveal) * (1 - min(1, var(--daa-exit) * 5))); }
