@@ -65,6 +65,27 @@ export type Database = {
         }
         Relationships: []
       }
+      daa_workshop_time_requests: {
+        Row: {
+          created_at: string
+          email: string
+          id: string
+          preferred_time: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          id?: string
+          preferred_time: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          id?: string
+          preferred_time?: string
+        }
+        Relationships: []
+      }
       delta_bridging_signups: {
         Row: {
           created_at: string
