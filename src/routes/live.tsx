@@ -231,8 +231,7 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">In 25 years as a designer, I’ve created apps, campaigns, and experiences that have reached global audiences of millions.</p>
-        <p className="ls-body">Along the way, I developed a process for helping creative people do their best work, that I’ve used at the world’s biggest companies, and taught at Stanford University.</p>
+        <p className="ls-body">Over 25 years as a designer, I learned that great work requires a well-designed process. So I invented one that I’ve used at some of the world’s biggest companies, and taught at Stanford University.</p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
@@ -240,7 +239,7 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        <p className="ls-kicker">A free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
+        <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
         <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for producing your best work.</em></h2>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
