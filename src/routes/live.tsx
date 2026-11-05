@@ -194,8 +194,8 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="eager" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a creative leader, I have art directed global ad campaigns and designed apps.</p>
-        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work—and I’ve taught it at Stanford University.</p>
+        <p className="ls-body">Over 25 years as a creative leader, I art directed global ad campaigns for the world’s biggest brands, and designed apps used by millions. I’ve taught my approach at Stanford University.</p>
+        <p className="ls-body">Along the way, I developed a process that has helped countless creative people do their best work.</p>
         <p className="ls-body ls-strong">And now I want to teach it to you.</p>
       </div>
     </section>
