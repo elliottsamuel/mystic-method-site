@@ -19,10 +19,10 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "Are You Working Too Hard | The Mystic Method Free Call" },
-    { name: "description", content: `Doing meaningful work but not seeing the results you want? Learn The Mystic Method: clarify your direction, see a path and find creative ways through barriers. Free call ${NEXT_CALL_LABEL}.` },
-    { property: "og:title", content: "Are You Working Too Hard—The Mystic Method" },
-    { property: "og:description", content: `The next level isn’t about working harder. Bring a challenge and explore a new, inspired way forward with Mystic. Free live call ${NEXT_CALL_LABEL}.` },
+    { title: "Produce Better Design | The Mystic Method Free Call" },
+    { name: "description", content: `Good design solves meaningful problems. Learn design thinking and The Mystic Method with Mystic, who has taught at Stanford University. Free call ${NEXT_CALL_LABEL}.` },
+    { property: "og:title", content: "Produce Better Design—The Mystic Method" },
+    { property: "og:description", content: `A five-step process for meaningful creative work. Bring a design challenge and find a better way forward with Mystic on a free live call.` },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -60,7 +60,7 @@ function LivePage() {
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
   const milestones = useRef(new Set<number>());
-  const variant = "energetic-alignment";
+  const variant = "design-thinking";
   useEffect(() => {
     track("live_invitation_viewed", { variant, source: visitSource() ?? "direct" }, true);
   }, [variant]);
@@ -96,31 +96,31 @@ function LivePage() {
   return <main className="live-page live-showcase">
     <img className="live-scenery" src={scenery} alt="" width={1920} height={1280} fetchPriority="high" />
     <div className="live-veil" aria-hidden="true" />
-    <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A new way forward</span></header>
+    <header className="live-header"><Link to="/" className="live-brand">The Mystic Method</Link><span className="live-edition">A better way to design</span></header>
     <section className="live-content" aria-label={status === "ready" ? "Your meditation and live call" : "Join the free live call"}>
       {status !== "ready" ? <>
-        <p className="live-eyebrow">For those doing their most meaningful work.</p>
-        <h1 className="live-showcase-title">Are you working<br /><em>too hard?</em></h1>
-        <p className="live-intro">If you’re putting a lot into your work, but not getting the results you want, or are simply ready for what’s next without knowing how to get there—</p>
-        <p className="live-alignment">The key isn’t more hard work.<br /><strong>It’s energetic alignment.</strong></p>
+        <p className="live-eyebrow">For anyone with something meaningful to create.</p>
+        <h1 className="live-showcase-title">Produce<br /><em>better design.</em></h1>
+        <p className="live-intro">Not just something that looks good. Something that solves a meaningful problem—and makes a real difference to the people it’s for.</p>
+        <p className="live-alignment">Great design isn’t a mysterious talent.<br /><strong>It starts with a better process.</strong></p>
         <SignupBlock idPrefix="live" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} />
         <section className="live-story" aria-labelledby="live-story-title">
-          <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>Creative leader. Designer. Following my bliss.</span></div></div>
-          <h2 id="live-story-title">A different way<br /><em>to do your best work.</em></h2>
-          <p>The Mystic Method is the result of over 25 years as a creative leader. It’s an approach that helped me build startups, create messaging campaigns that went around the world, and shape product experiences that reached millions.</p>
-          <p>At 47, I stepped away from a leadership role at a big tech company to explore what success could feel like on my own terms. It made something clear: <strong>where you put your energy matters more than how hard you push.</strong></p>
-          <p>The Mystic Method is a simple 5-step approach to bringing meaningful work into the world. It helps you focus on the things that matter most—so your energy serves your vision, instead of getting lost in the grind.</p>
+          <div className="live-host"><img src={portrait.url} alt="Mystic, smiling outdoors" width={112} height={112} loading="eager" /><div><strong>Hi, I’m Mystic.</strong><span>25 years in design. A simpler way forward.</span></div></div>
+          <h2 id="live-story-title">I wanted to be<br /><em>a better designer, too.</em></h2>
+          <p>For years, I thought the answer was getting better at hierarchy, typography and color theory. Those skills matter. But halfway through my 25-year design career, something clicked: <strong>good design isn’t simply the result of knowing those things. It’s the result of a process that solves the right problem.</strong></p>
+          <p>That’s what design thinking is about: understanding people, exploring possibilities and learning what actually works. I’ve taught design thinking at Stanford University, and designed an app used by more than 50 million people.</p>
+          <p>The Mystic Method brings that experience into a simple 5-step productivity framework. Business best practices meet a more intuitive approach to creative work—so you can focus your energy on making something meaningful.</p>
         </section>
         <section className="live-agenda" aria-labelledby="live-agenda-title">
-          <p className="live-eyebrow">Less pushing. More possibility.</p>
-          <h2 id="live-agenda-title">Find a<br /><em>new way forward.</em></h2>
+          <p className="live-eyebrow">A free call. A useful new perspective.</p>
+          <h2 id="live-agenda-title">Make the work<br /><em>mean something.</em></h2>
           <ol>
-            <li><span>01</span><div><h3>Clarify where you’re going.</h3><p>See what your next level of success could look like—and what makes it meaningful to you.</p></div></li>
-            <li><span>02</span><div><h3>See a path to get there.</h3><p>Discover possibilities you haven’t considered, and know where to put your focus.</p></div></li>
-            <li><span>03</span><div><h3>Find a creative way through.</h3><p>Explore a new, inspired approach to whatever barriers are standing in your way.</p></div></li>
+            <li><span>01</span><div><h3>Find a meaningful problem.</h3><p>Get clear on who your work is for and what you want to change for them.</p></div></li>
+            <li><span>02</span><div><h3>Explore before you execute.</h3><p>See how a simple design-thinking process opens up stronger possibilities.</p></div></li>
+            <li><span>03</span><div><h3>Create with clearer direction.</h3><p>Learn The Mystic Method and bring a new approach to your next creative challenge.</p></div></li>
           </ol>
         </section>
-        <section className="live-closing" aria-label="Save your place"><h2>Bring a challenge.<br /><em>Find a new way through.</em></h2><p>Join a free call to learn The Mystic Method. Bring something you’re navigating in your life or work—a decision, a stuck project, or a next chapter you can’t quite see yet.</p><p>You don’t need to have it figured out. That’s what we’ll explore together.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /></section>
+        <section className="live-closing" aria-label="Save your place"><h2>Bring an idea.<br /><em>Find a better way.</em></h2><p>An app, a service, a campaign or something that doesn’t have a name yet. Bring a creative challenge and learn the framework for making it more effective.</p><p>You don’t need to call yourself a designer. Just bring something you care about creating.</p><SignupBlock idPrefix="live-bottom" email={email} status={status} error={error} onEmail={value => { setEmail(value); setError(""); }} onSubmit={join} /><p className="live-program-link">Want to put the process into practice? <Link to="/daa">Design an app in five weeks.</Link></p></section>
       </> : <div className="live-listen">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
         <h2 ref={successHeading} tabIndex={-1}>Take five.<br /><em>You’re in.</em></h2>
