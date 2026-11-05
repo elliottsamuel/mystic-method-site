@@ -54,3 +54,4 @@
 - Capture PMF time/zone/email privately insert-only, including follow-up email requests; never allow public updates. Trigger captures supplied emails; analytics excludes emails.
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading tested and hydration-safe; share number/bar progress, retain decoded art, reserve 100% for readiness.
+- /live story: sticky full-screen sheets recede via a per-sheet --cover variable from pure functions in src/lib/live-story.ts; signup lives only in the fixed dock, whose opens are tracked as live_footer_open with chapter and scroll percent.
