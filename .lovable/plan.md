@@ -29,21 +29,20 @@ The cards, motion, footer bar and signup stay the same. Only the words change, p
 - Cards: Funnels. Algorithms. Hooks. Hustle. Ad spend. Posting schedules.
 - Body: "That's how marketing is usually taught."
 - Title: "But you're a spiritual being. *Market like one.*"
-- Little footnote: "*This one you can believe. –Mystic"
 
 **6. Hi, I'm Mystic**
-- "For 25 years, I made ad campaigns that went around the world and designed products used by millions. I've taught my approach at Stanford University. And I learned that the best marketing doesn't feel like marketing. It feels like *you.*"
+- "Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I've taught my approach at Stanford University. And I learned that the best marketing doesn't feel like marketing. It feels like *you.*"
 - Strong line: "Now I want to teach it to you."
 
 **7. The call**
 - Kicker: "Free live call · Mon, Nov 9, 10am PST"
-- Title: "Marketing for *spiritual beings.*"
+- Title: "Marketing for *starseeds.*"
 - 01 Bring what you offer. Your work, your service, your gift.
 - 02 Learn The Mystic Method. Marketing that's true to who you are.
 - 03 Reach the right people. Leave with an aligned next step.
 - Closing: "Ever thought about creating your own app? Today, it's easier than ever." (link stays)
 
-**Footer bar:** "Learn more" stays. Search and share title: "Marketing for spiritual beings."
+**Footer bar:** "Learn more" stays. Search and share title: "Marketing for starseeds."
 
 ## Technical details
 - In `src/routes/live.tsx`, swap the copy for all seven cards. Keep the chapter ids so tracking stays continuous.
