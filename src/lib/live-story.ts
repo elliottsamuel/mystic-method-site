@@ -1,5 +1,5 @@
 /** Chapters of the /live story, in scroll order. Ids are used for footer-open tracking. */
-export const LIVE_CHAPTERS = ["question", "jobs", "reframe", "table-stakes", "elements", "mystic", "call", "app"] as const;
+export const LIVE_CHAPTERS = ["question", "jobs", "reframe", "table-stakes", "elements", "mystic", "call"] as const;
 export type LiveChapter = (typeof LIVE_CHAPTERS)[number];
 
 export const STEVE_JOBS_QUOTE = "Design is the fundamental soul of a man-made creation that ends up expressing itself in successive outer layers of the product or service.";
@@ -24,6 +24,12 @@ export function coverProgress(nextSheetTop: number, viewportHeight: number) {
 export function holdProgress(spacerTop: number, spacerHeight: number, viewportHeight: number) {
   if (spacerHeight <= 0) return 0;
   return clamp((viewportHeight - spacerTop) / spacerHeight);
+}
+
+/** Hold the final call first, then reveal its below-dock invitation without a new sheet. */
+export function finalCallProgress(spacerTop: number, viewportHeight: number) {
+  if (viewportHeight <= 0) return 0;
+  return clamp((viewportHeight - spacerTop - viewportHeight * .65) / (viewportHeight * .7));
 }
 
 /** "Thursday, Nov 5, noon PST" → "Thu, Nov 5, noon PST" so the call line doesn't wrap. */

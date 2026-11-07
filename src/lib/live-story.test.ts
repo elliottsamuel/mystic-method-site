@@ -25,7 +25,7 @@ describe("live story", () => {
   });
 });
 
-import { holdProgress, shortCallDay } from "./live-story";
+import { holdProgress, finalCallProgress, shortCallDay } from "./live-story";
 describe("live pauses and call label", () => {
   it("holds from 0 to 1 across the spacer", () => {
     expect(holdProgress(800, 1000, 800)).toBe(0);
@@ -33,4 +33,12 @@ describe("live pauses and call label", () => {
     expect(holdProgress(-200, 1000, 800)).toBe(1);
   });
   it("shortens the weekday", () => { expect(shortCallDay("Thursday, Nov 5, noon PST")).toBe("Thu, Nov 5, noon PST"); });
+  it("holds the final call before revealing its invitation and reverses deterministically", () => {
+    expect(finalCallProgress(800, 800)).toBe(0);
+    expect(finalCallProgress(280, 800)).toBe(0);
+    expect(finalCallProgress(0, 800)).toBe(.5);
+    expect(finalCallProgress(-280, 800)).toBe(1);
+    expect(finalCallProgress(280, 800)).toBe(0);
+    expect(finalCallProgress(0, 0)).toBe(0);
+  });
 });

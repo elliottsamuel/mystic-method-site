@@ -8,10 +8,11 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
-import { activeChapter, coverProgress, holdProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
+import { activeChapter, coverProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
+import "@fontsource/caveat/400.css";
 import "@/live.css";
 
 /** Untagged /live visits come from the Instagram bio link. */
@@ -24,7 +25,7 @@ export const Route = createFileRoute("/live")({
   head: () => ({ meta: [
     { title: "Marketing for Starseeds | The Mystic Method" },
     { name: "description", content: `Two facts you've never heard together: you're a spiritual being having a human experience, and you need to understand marketing. Join Mystic for a free live call, ${getNextCall().label}.` },
-    { property: "og:title", content: "Marketing for starseeds" },
+    { property: "og:title", content: "Marketing for Starseeds" },
     { property: "og:description", content: "Two facts you've never heard together. A free live call with Mystic on marketing that feels like you." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -61,6 +62,7 @@ function LivePage() {
         document.fonts.load('italic 400 48px "Cormorant Infant"'),
         document.fonts.load('600 24px "Cormorant Infant"'),
         document.fonts.load('400 16px "DM Sans"'),
+        document.fonts.load('400 24px "Caveat"'),
       ]);
       // A failed transfer must not leave visitors trapped on the loading screen.
       await Promise.race([assets, new Promise<void>(resolve => { timeout = setTimeout(resolve, 10000); })]);
@@ -88,9 +90,15 @@ function LivePage() {
   useEffect(() => {
     const sheet = pageRef.current?.querySelector<HTMLElement>(".ls-call-sheet");
     if (!sheet) return undefined;
-    const measure = () => sheet.style.setProperty("--call-height", `${sheet.offsetHeight}px`);
+    const measure = () => {
+      sheet.style.setProperty("--call-height", `${sheet.offsetHeight}px`);
+      const invitation = sheet.querySelector<HTMLElement>(".ls-app-invitation");
+      if (invitation) pageRef.current?.style.setProperty("--app-height", `${invitation.offsetHeight}px`);
+    };
     const observer = new ResizeObserver(measure);
     observer.observe(sheet); measure();
+    const invitation = sheet.querySelector(".ls-app-invitation");
+    if (invitation) observer.observe(invitation);
     return () => observer.disconnect();
   }, [status]);
 
@@ -107,6 +115,8 @@ function LivePage() {
         const hold = sheet.nextElementSibling;
         if (hold?.classList.contains("ls-hold")) { const rect = hold.getBoundingClientRect(); sheet.style.setProperty("--hold", holdProgress(rect.top, rect.height, innerHeight).toFixed(3)); }
       });
+      const ending = page.querySelector(".ls-ending-hold");
+      if (ending) page.style.setProperty("--call-reveal", finalCallProgress(ending.getBoundingClientRect().top, innerHeight).toFixed(3));
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
@@ -174,7 +184,7 @@ function LivePage() {
     </section>
   </main>;
 
-  return <main className="live-page ls-page" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
+  return <main className="live-page ls-page ls-current" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
     <div className={`ls-loader${sceneReady ? " is-ready" : ""}`} role={sceneReady ? undefined : "status"} aria-label={sceneReady ? undefined : "Loading The Mystic Method"} aria-hidden={sceneReady}>
       <div className="ls-loader-papers" aria-hidden="true"><i /><i /><i /></div>
       <p>The Mystic Method</p>
@@ -241,21 +251,14 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
         <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
-        <h2 id="ls-call" className="ls-title">Marketing for <em>starseeds.</em></h2>
+        <h2 id="ls-call" className="ls-title">Marketing for <em>Starseeds.</em></h2>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your service, your gift.</p></div></li>
-          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>Marketing that’s true to who you are.</p></div></li>
+          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your service, your gifts.</p></div></li>
+          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>An approach that’s true to who you are.</p></div></li>
           <li><span>03</span><div><h3>Reach the right people.</h3><p>Leave with an aligned next step.</p></div></li>
         </ol>
       </div>
-    </section>
-
-    <section className="ls-sheet ls-kraft ls-app-sheet" data-chapter={LIVE_CHAPTERS[7]} aria-labelledby="ls-app">
-      <div className="ls-inner">
-        <p className="ls-kicker">One more thing</p>
-        <h2 id="ls-app" className="ls-title">Ever thought about creating <em>your own app?</em></h2>
-        <p className="ls-body"><Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
-      </div>
+      <p className="ls-body ls-app-invitation">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
     </section>
 
     <div className="ls-ending-hold" aria-hidden="true" />
