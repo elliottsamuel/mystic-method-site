@@ -13,4 +13,4 @@
 - Sticky sheets recede via per-sheet --cover from pure src/lib/live-story.ts; signup lives only in the fixed dock, opens tracked as live_footer_open with chapter and scroll percent.
 - Each sheet pauses via a following pointer-transparent `.ls-hold` spacer driving --hold; content drifts subtly without scaling up, and the opening brand stays inside its sticky sheet so the next sheet covers it. Past /live versions are frozen at `/live/vN` and listed on `/live/history`.
 - Gate /live scrolling and reveal on critical fonts and decoded hero art (when present) plus two painted frames, with a bounded failure fallback; preserve sheet layout and timeline and lazy-load later portraits.
-- Keep the closing invitation inside the call sheet; one pure ending-spacer timeline raises its copy and fixed signup dock together, with invitation height measured on resize rather than scroll to prevent layout feedback.
+- Keep closing invitation and history together inside the call sheet; smooth one pure ending-spacer target with a short frame-based settle, measure link height on resize, and preserve the same dock offset and bar height across open/close to prevent jumps.
