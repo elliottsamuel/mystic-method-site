@@ -1,7 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { activeChapter, coverProgress, scrollPercent, STEVE_JOBS_QUOTE, FACT_ONE, FACT_ONE_FOOTNOTE } from "./live-story";
+import { activeChapter, coverProgress, liveChromeProgress, scrollPercent, STEVE_JOBS_QUOTE, FACT_ONE, FACT_ONE_FOOTNOTE } from "./live-story";
 
 describe("live story", () => {
+  it("blends the screen surround only as the first rounded card reaches the top, in either direction", () => {
+    for (const top of [725, 96, 48, 0, -725, 0, 48, 96, 725]) {
+      expect(liveChromeProgress(top)).toBe(top >= 96 ? 0 : top <= 0 ? 1 : .5);
+    }
+  });
   it("measures how far the next layer covers the current one", () => {
     expect(coverProgress(800, 800)).toBe(0);
     expect(coverProgress(400, 800)).toBe(0.5);

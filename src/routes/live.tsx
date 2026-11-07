@@ -8,7 +8,7 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
-import { activeChapter, coverProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
+import { activeChapter, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
@@ -23,6 +23,7 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
+    { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
     { title: "Marketing for Starseeds | The Mystic Method" },
     { name: "description", content: `Two facts you've never heard together: you're a spiritual being having a human experience, and you need to understand marketing. Join Mystic for a free live call, ${getNextCall().label}.` },
     { property: "og:title", content: "Marketing for Starseeds" },
@@ -74,6 +75,45 @@ function LivePage() {
 
   useEffect(() => { track("live_invitation_viewed", { variant, source: liveSource() }, true); }, []);
   useEffect(() => { if (status === "ready") successHeading.current?.focus({ preventScroll: true }); }, [status]);
+  useEffect(() => {
+    const root = document.documentElement;
+    const theme = document.createElement("meta");
+    theme.name = "theme-color";
+    document.head.append(theme);
+    root.classList.add("live-screen");
+    // Resolve semantic colors to sRGB for Safari's browser-chrome metadata.
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    const tokens = getComputedStyle(root);
+    const rgb = (token: string) => {
+      if (!context) return undefined;
+      context.fillStyle = tokens.getPropertyValue(token).trim();
+      context.fillRect(0, 0, 1, 1);
+      return Array.from(context.getImageData(0, 0, 1, 1).data).slice(0, 3);
+    };
+    const light = rgb("--live-light");
+    const dark = rgb("--live-ink");
+    let frame = 0;
+    const paint = () => {
+      frame = 0;
+      const next = pageRef.current?.querySelectorAll<HTMLElement>(".ls-sheet")[1];
+      const progress = status === "ready" || !next ? 0 : liveChromeProgress(next.getBoundingClientRect().top);
+      if (!light || !dark) return;
+      const color = `rgb(${light.map((channel, i) => Math.round(channel + ((dark[i] ?? channel) - channel) * progress)).join(", ")})`;
+      root.style.setProperty("--live-chrome-color", color);
+      theme.content = color;
+    };
+    const request = () => { if (!frame) frame = requestAnimationFrame(paint); };
+    paint();
+    addEventListener("scroll", request, { passive: true });
+    addEventListener("resize", request);
+    return () => {
+      removeEventListener("scroll", request); removeEventListener("resize", request);
+      cancelAnimationFrame(frame); theme.remove();
+      root.classList.remove("live-screen"); root.style.removeProperty("--live-chrome-color");
+    };
+  }, [status]);
   useEffect(() => {
     if (!open && !portraitOpen) return undefined;
     const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setPortraitOpen(false); } };
@@ -251,7 +291,7 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body">Over 25 years as a designer, I art directed global ad campaigns and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>

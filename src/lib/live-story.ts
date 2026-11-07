@@ -20,6 +20,11 @@ export function coverProgress(nextSheetTop: number, viewportHeight: number) {
   return clamp(1 - nextSheetTop / viewportHeight);
 }
 
+/** The rounded-card surround reaches the notch over the final 96px of entry. */
+export function liveChromeProgress(nextSheetTop: number) {
+  return coverProgress(nextSheetTop, 96);
+}
+
 /** Progress through a sheet's pause (0 = pause begins, 1 = next sheet about to enter), from its hold spacer. */
 export function holdProgress(spacerTop: number, spacerHeight: number, viewportHeight: number) {
   if (spacerHeight <= 0) return 0;
