@@ -220,3 +220,6 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-asterisk { color: var(--brand-pink); font-size: .7em; margin-left: .05em; }
 .ls-footnote { font-family: "Nothing You Could Do", cursive; font-size: clamp(1.05rem, 4vw, 1.4rem); line-height: 1.2; opacity: .85; max-width: 22rem; transform: rotate(-2deg); }
 .ls-signature { color: var(--brand-pink); font-weight: 700; white-space: nowrap; }
+
+.ls-hero .ls-line { display: block; }
+.ls-fact .ls-footnote { margin-top: 3.5rem; max-width: 17rem; text-wrap: balance; }

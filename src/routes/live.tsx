@@ -183,8 +183,8 @@ function LivePage() {
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
       <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
-        <h1 id="ls-q" className="ls-hero">Two facts you’ve <em>never heard together.</em></h1>
-        <p className="ls-answer">But I think they should be.</p>
+        <h1 id="ls-q" className="ls-hero"><span className="ls-line">2 facts you’ve</span> <em><span className="ls-line">never heard</span> <span className="ls-line">together.</span></em></h1>
+        <p className="ls-answer">But they belong together.</p>
         <p className="ls-followup">Ready?</p>
       </div>
     </section>
@@ -202,8 +202,8 @@ function LivePage() {
     <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Fact number two">
       <div className="ls-inner">
         <p className="ls-kicker">Fact #2</p>
-        <p className="ls-statement">If you want to be more successful,</p>
-        <p className="ls-statement ls-strong">you need to understand <em>marketing.</em></p>
+        <p className="ls-statement">If you want to be more successful…</p>
+        <p className="ls-statement ls-strong">…you need to understand <em>marketing.</em></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -232,7 +232,7 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I’ve taught my approach at Stanford University. And I learned that the best marketing doesn’t feel like marketing. It feels like <em>you.</em></p>
+        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, so I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
