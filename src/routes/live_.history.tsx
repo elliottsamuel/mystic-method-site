@@ -25,8 +25,12 @@ function LiveHistory() {
         <p>This was the first version I put together quickly to get something out there. It didn’t get that many sign-ups, and I figured it was pretty lame—especially for a page talking about how to be a better designer. So I moved on to a more dynamic visual direction.</p>
       </section>
       <section className="space-y-2 border-t border-border pt-6">
-        <h2 className="text-2xl"><Link to="/live" search={{ v: "quiet" }} className="underline underline-offset-4">Version 2</Link></h2>
-        <p>This is the current version you see right now. Maybe I’ll iterate on it further in the future, but for now, I’m liking this new direction.</p>
+        <h2 className="text-2xl"><Link to="/live/v2" search={{ v: "quiet" }} className="underline underline-offset-4">Version 2</Link></h2>
+        <p>“Do you like good design?” A layered, story-led page about the thinking behind great design.</p>
+      </section>
+      <section className="space-y-2 border-t border-border pt-6">
+        <h2 className="text-2xl"><Link to="/live" search={{ v: "quiet" }} className="underline underline-offset-4">Version 3</Link></h2>
+        <p>This is the current version you see right now: two facts you’ve never heard together, and marketing for starseeds.</p>
       </section>
     </article>
   </main>;
