@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Update /live bio and large-viewport card coverage; blend the notch background reversibly from opening paper to the dark card surround. Rendered copy, forward/reverse colors, exit cleanup and zero drawer-collapse jump verified at 402×725, 375×667 and 1280×1800; nine tests pass and build OK. Actual iOS Safari browser-bar behavior remains device-only verification.
 - [x] Update /live copy; reveal app invitation and history together beneath the bar; smooth shared ending motion and retain the dock offset on collapse. Rendered wording and spacing checked at 402×725, 375×667 and 1280×1800; collapse bottom jump is zero, history opens, no overflow/page errors, eight timeline tests pass and preview build OK. Physical-phone feel remains unverified.
 - [x] Keep /live’s app invitation beneath the rising call bar on the final call screen; requested copy updated, phone/desktop reveal and reverse scrolling verified, signup drawer opens, eight timeline tests pass.
 - [x] Update current call details to Monday November 9 at 10 a.m. PST; refine /live readiness loader, Jobs spacing, supplied bio and pink. Phone/desktop delayed-art startup holds scrolling until readiness, first scroll updates motion, rendered bio and exact pink checked, drawer opens without focus, and preparation shows Monday with the check-back message; 18 tests pass, no page errors. Frozen versions unchanged.
