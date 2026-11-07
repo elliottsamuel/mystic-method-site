@@ -229,7 +229,7 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-current .ls-fact .ls-footnote { margin-top: 4.5rem; }
 .ls-current .ls-call-sheet { padding: 3rem 1.5rem 7rem; }
 .ls-current .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -3rem)); }
-.ls-current .ls-app-invitation { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: 4.5rem; margin: 0; font-size: 1.08rem; line-height: 1.7; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
+.ls-current .ls-app-invitation { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: 4.5rem; margin: 0; text-align: center; font-size: 1.08rem; line-height: 1.7; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
 .ls-current .ls-ending-hold { height: 200svh; }
 .ls-current .ls-dock:not(.is-open) { transform: translate(-50%, calc(var(--call-reveal, 0) * (var(--app-height, 6rem) + 4.25rem) * -1)); transition: border-radius .3s ease, box-shadow .35s ease; }
 @media (max-width: 600px) {
