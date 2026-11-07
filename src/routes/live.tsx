@@ -184,7 +184,7 @@ function LivePage() {
       <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
         <h1 id="ls-q" className="ls-hero"><span className="ls-line">2 facts you’ve</span> <em><span className="ls-line">never heard</span> <span className="ls-line">together.</span></em></h1>
-        <p className="ls-answer">But they belong together.</p>
+        <p className="ls-answer">Until now.</p>
         <p className="ls-followup">Ready?</p>
       </div>
     </section>

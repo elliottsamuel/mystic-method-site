@@ -222,4 +222,4 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-signature { color: var(--brand-pink); font-weight: 700; white-space: nowrap; }
 
 .ls-hero .ls-line { display: block; }
-.ls-fact .ls-footnote { margin-top: 3.5rem; max-width: 17rem; text-wrap: balance; }
+.ls-fact .ls-footnote { margin-top: 3.5rem; max-width: 21rem; text-wrap: balance; }
