@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Update /live copy; reveal app invitation and history together; smooth final call bar scrolling and drawer collapse, then verify on phone and desktop.
+- [x] Update /live copy; reveal app invitation and history together beneath the bar; smooth shared ending motion and retain the dock offset on collapse. Rendered wording and spacing checked at 402×725, 375×667 and 1280×1800; collapse bottom jump is zero, history opens, no overflow/page errors, eight timeline tests pass and preview build OK. Physical-phone feel remains unverified.
 - [x] Keep /live’s app invitation beneath the rising call bar on the final call screen; requested copy updated, phone/desktop reveal and reverse scrolling verified, signup drawer opens, eight timeline tests pass.
 - [x] Update current call details to Monday November 9 at 10 a.m. PST; refine /live readiness loader, Jobs spacing, supplied bio and pink. Phone/desktop delayed-art startup holds scrolling until readiness, first scroll updates motion, rendered bio and exact pink checked, drawer opens without focus, and preparation shows Monday with the check-back message; 18 tests pass, no page errors. Frozen versions unchanged.
 - [x] Restore subtle live slide movement, reduce Jobs quote and refine Mystic bio; shared schedule switches at November 5, 1 p.m. PST to Friday 10:30 a.m. PST and disables Zoom. Phone/desktop rendered copy and same-page deadline updates verified; call-prep joining action changes to check-back dialog; 18 tests pass. Publish before the cutoff to activate this on the public site.
