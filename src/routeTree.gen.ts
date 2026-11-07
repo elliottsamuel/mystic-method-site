@@ -29,6 +29,7 @@ import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as LiveHistoryRouteImport } from './routes/live_.history'
 import { Route as LiveV1RouteImport } from './routes/live_.v1'
+import { Route as LiveV2RouteImport } from './routes/live_.v2'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
@@ -133,6 +134,11 @@ const LiveV1Route = LiveV1RouteImport.update({
   path: '/live/v1',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LiveV2Route = LiveV2RouteImport.update({
+  id: '/live_/v2',
+  path: '/live/v2',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
   id: '/practice_/confirmed',
   path: '/practice/confirmed',
@@ -171,6 +177,7 @@ export interface FileRoutesByFullPath {
   '/testimonials': typeof TestimonialsRoute
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
+  '/live/v2': typeof LiveV2Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -196,6 +203,7 @@ export interface FileRoutesByTo {
   '/testimonials': typeof TestimonialsRoute
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
+  '/live/v2': typeof LiveV2Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -222,6 +230,7 @@ export interface FileRoutesById {
   '/testimonials': typeof TestimonialsRoute
   '/live_/history': typeof LiveHistoryRoute
   '/live_/v1': typeof LiveV1Route
+  '/live_/v2': typeof LiveV2Route
   '/practice_/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
@@ -249,6 +258,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/live/history'
     | '/live/v1'
+    | '/live/v2'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -274,6 +284,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/live/history'
     | '/live/v1'
+    | '/live/v2'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -299,6 +310,7 @@ export interface FileRouteTypes {
     | '/testimonials'
     | '/live_/history'
     | '/live_/v1'
+    | '/live_/v2'
     | '/practice_/confirmed'
     | '/api/public/kit-sync'
     | '/lovable/email/transactional/preview'
@@ -325,6 +337,7 @@ export interface RootRouteChildren {
   TestimonialsRoute: typeof TestimonialsRoute
   LiveHistoryRoute: typeof LiveHistoryRoute
   LiveV1Route: typeof LiveV1Route
+  LiveV2Route: typeof LiveV2Route
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
@@ -472,6 +485,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LiveV1RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/live_/v2': {
+      id: '/live_/v2'
+      path: '/live/v2'
+      fullPath: '/live/v2'
+      preLoaderRoute: typeof LiveV2RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice_/confirmed': {
       id: '/practice_/confirmed'
       path: '/practice/confirmed'
@@ -517,6 +537,7 @@ const rootRouteChildren: RootRouteChildren = {
   TestimonialsRoute: TestimonialsRoute,
   LiveHistoryRoute: LiveHistoryRoute,
   LiveV1Route: LiveV1Route,
+  LiveV2Route: LiveV2Route,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
