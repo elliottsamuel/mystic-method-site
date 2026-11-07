@@ -212,7 +212,7 @@ function LivePage() {
       <div className="ls-inner">
         <p className="ls-kicker">Now put them together</p>
         <h2 className="ls-title">Spiritual beings <em>need marketing too.</em></h2>
-        <p className="ls-body">Your gifts can’t help people who never hear about them.</p>
+        <p className="ls-body">Your gifts can’t help people who <span className="ls-break">never hear about them.</span></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -247,7 +247,14 @@ function LivePage() {
           <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>Marketing that’s true to who you are.</p></div></li>
           <li><span>03</span><div><h3>Reach the right people.</h3><p>Leave with an aligned next step.</p></div></li>
         </ol>
-        <p className="ls-body">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
+      </div>
+    </section>
+
+    <section className="ls-sheet ls-kraft ls-app-sheet" data-chapter={LIVE_CHAPTERS[7]} aria-labelledby="ls-app">
+      <div className="ls-inner">
+        <p className="ls-kicker">One more thing</p>
+        <h2 id="ls-app" className="ls-title">Ever thought about creating <em>your own app?</em></h2>
+        <p className="ls-body"><Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
       </div>
     </section>
 

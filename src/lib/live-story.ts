@@ -1,5 +1,5 @@
 /** Chapters of the /live story, in scroll order. Ids are used for footer-open tracking. */
-export const LIVE_CHAPTERS = ["question", "jobs", "reframe", "table-stakes", "elements", "mystic", "call"] as const;
+export const LIVE_CHAPTERS = ["question", "jobs", "reframe", "table-stakes", "elements", "mystic", "call", "app"] as const;
 export type LiveChapter = (typeof LIVE_CHAPTERS)[number];
 
 export const STEVE_JOBS_QUOTE = "Design is the fundamental soul of a man-made creation that ends up expressing itself in successive outer layers of the product or service.";
