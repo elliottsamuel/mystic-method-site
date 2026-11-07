@@ -228,6 +228,9 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 /* Reserve the largest Safari viewport without resizing sheets as its bars retract.
    Extra background lives below the small-viewport composition, keeping copy steady. */
 html.live-screen, html.live-screen body { background: var(--live-chrome-color, var(--live-light)); }
+/* Newer Safari samples the painted page rather than honoring theme-color.
+   Cover only the notch inset, leaving the card's rounded corners unchanged. */
+.ls-current .ls-safe-area { position: fixed; top: 0; inset-inline: 0; height: env(safe-area-inset-top, 0px); z-index: 85; pointer-events: none; background: var(--live-chrome-color, var(--live-light)); }
 .ls-current .ls-sheet { min-height: 100lvh; padding-bottom: calc(5rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
 .ls-current .ls-jobs-sheet { padding-bottom: calc(7.5rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
 .ls-current .ls-header { padding-top: calc(1.4rem + 14px + env(safe-area-inset-top)); }

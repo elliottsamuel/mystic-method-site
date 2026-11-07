@@ -234,11 +234,12 @@ function LivePage() {
   </main>;
 
   return <main className="live-page ls-page ls-current" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
-    <div className={`ls-loader${sceneReady ? " is-ready" : ""}`} role={sceneReady ? undefined : "status"} aria-label={sceneReady ? undefined : "Loading The Mystic Method"} aria-hidden={sceneReady}>
+    <div className="ls-safe-area" aria-hidden="true" />
+    {!sceneReady && <div className="ls-loader" role="status" aria-label="Loading The Mystic Method">
       <div className="ls-loader-papers" aria-hidden="true"><i /><i /><i /></div>
       <p>The Mystic Method</p>
       <div className="ls-loader-track" aria-hidden="true"><i /></div>
-    </div>
+    </div>}
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
       <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
