@@ -218,5 +218,5 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-fact { display: grid; gap: 1.5rem; justify-items: center; text-align: center; width: min(100%, 44rem); }
 .ls-fact .ls-quote p { font-size: clamp(2rem, 7.5vw, 3.6rem); line-height: 1.12; }
 .ls-asterisk { color: var(--brand-pink); font-size: .7em; margin-left: .05em; }
-.ls-footnote { font-family: "Caveat", cursive; font-size: clamp(1.25rem, 4.6vw, 1.7rem); line-height: 1.2; opacity: .85; max-width: 22rem; transform: rotate(-2deg); }
+.ls-footnote { font-family: "Nothing You Could Do", cursive; font-size: clamp(1.05rem, 4vw, 1.4rem); line-height: 1.2; opacity: .85; max-width: 22rem; transform: rotate(-2deg); }
 .ls-signature { color: var(--brand-pink); font-weight: 700; white-space: nowrap; }
