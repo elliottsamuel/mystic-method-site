@@ -1,62 +1,49 @@
-# /live: new direction for creative people
+# /live: reach a larger audience with your gifts
 
-Same design, motion, sheet order, footer bar and signup. Only the words, the quote and the portrait change. The current page is saved as V2 in Version history.
+The design, motion, footer bar and signup stay the same. Only the words and the quote change. The current page is saved as V2 in Version history.
 
-## The hook
-Speak straight to people with a creative project, promise a big result, and make it easy to say yes. Then name the barriers they already feel, back it up with credentials, and offer the fix for free.
+## Copy, sheet by sheet
 
-## Sheet by sheet
+**1. Opening**
+- Headline: "Do you want to reach *more people* with your gifts?"
+- Answer: "So many people need what you have to offer."
+- Follow-up: "Only *one thing* is standing in the way."
 
-**1. Opening (was "Do you like good design?")**
-- Headline: "Working on a creative project?"
-- Answer: "Before you take another step,"
-- Follow-up: "do these *three things* first."
+**2. Quote (replaces Steve Jobs, same sketch style)**
+- "We delight in the beauty of the butterfly, but rarely admit the changes it has gone through to achieve that beauty." (Maya Angelou)
+- Option: "Everything is energy and that's all there is to it." (often credited to Albert Einstein, but it can't be traced to him)
+- Option: "If you want to find the secrets of the universe, think in terms of energy, frequency and vibration." (often credited to Nikola Tesla, also unverified)
 
-**2. Quote (was Steve Jobs)**
-Same sketch portrait style, new artist. I'd lead with:
-- Maya Angelou: "You can't use up creativity. The more you use, the more you have."
+**3. The trap**
+- "It's not that you're not good enough."
+- Strong line: "If you're here, you're probably *one of the best* at what you do."
 
-Other options:
-- Pablo Picasso: "Inspiration exists, but it has to find you working."
-- Chuck Close: "Inspiration is for amateurs. The rest of us just show up and get to work."
+**4. The real issue**
+- Kicker: "So what is it?"
+- Title: "The thing you need to learn is *marketing.*"
+- Body: "That's what keeps the impact you want to have out of reach."
 
-**3. The promise (was the Apple reframe)**
-- "Talent isn't what holds most creative people back."
-- Strong line: "Do these three things, and you'll make *the best work of your life.*"
-
-**4. Proof (was "table stakes")**
-- Kicker: "How I know"
-- Title: "I've led creative work for *over 25 years.*"
-- Body: "Global ad campaigns. Big design teams in tech. Design classes at Stanford University."
-
-**5. The three barriers (was the floating design-element cards)**
-The same drifting cards, now naming what gets in the way:
-- Unclear destination. You don't know exactly what you're making, or why.
-- The inner critic. Fear of judgment stops you before you start.
-- No process. You wait for inspiration instead of following a path.
-
-Then: "Every creative person runs into these. *There's a way through.*"
+**5. A new way to see it (the drifting cards)**
+- Cards: Funnels. Algorithms. Hooks. Hustle. Ad spend. Posting schedules.
+- Body: "That's how marketing is usually taught."
+- Title: "But everything is *energy.* Including marketing."
 
 **6. Hi, I'm Mystic**
-- "Over 25 years, I've watched these three barriers stop brilliant people. So I created a simple process for getting past them. I've used it at some of the world's biggest companies and taught it at Stanford University."
+- "For 25 years, I made ad campaigns that went around the world and designed products used by millions. Along the way, I learned that the best marketing doesn't feel like marketing. It feels like *you.* I've taught my approach at Stanford University."
 - Strong line: "Now I want to teach it to you."
 
 **7. The call**
-- Kicker: "Free live call · Mon, Nov 9, 10am PST" (date and time stay automatic)
-- Title: "3 steps to *your best creative work.*"
-- 01 Bring your project. Anything you're working on right now.
-- 02 Clear the three barriers. Learn the process, step by step.
-- 03 Create from inspiration. Get your creative juices flowing in the right direction.
-- The app line stays: "Ever thought about creating your own app? Today, it's easier than ever."
+- Kicker: "Free live call · Mon, Nov 9, 10am PST"
+- Title: "Learn to market yourself *from the inside out.*"
+- 01 Bring what you offer. Your work, your service, your gift.
+- 02 Learn The Mystic Method. Marketing that's true to who you are and who you serve.
+- 03 Reach the right people. Leave with a clear, aligned next step.
+- Closing: "Ever thought about creating your own app? Today, it's easier than ever." (link stays)
 
-**Footer bar:** stays "Learn more." Search and share titles become "Do your best creative work."
-
-## Decision for you
-The Mystic Method has five steps, but this page promises three. On the call, I'd present the three barriers as the doorway into the method. If you'd rather keep "5" visible, sheet 7 can say "3 barriers. 1 simple process."
+**Footer bar:** "Learn more" stays. Search and share title: "Reach more people with your gifts."
 
 ## Technical details
-- In `src/routes/live.tsx`, replace the copy in all seven sheets. Keep chapter ids so tracking stays the same over time.
-- In `src/lib/live-story.ts`, replace `STEVE_JOBS_QUOTE` / `DESIGN_ELEMENTS` with `LIVE_QUOTE` and `CREATIVE_BARRIERS`, and update the tests.
-- Generate a new pencil-sketch portrait of the chosen artist to replace `live-jobs-sketch.jpg`, sized the same way so it still fits above the footer.
-- Freeze the current page at `/live/v2` and add a V3 entry to `/live/history`.
-- Update the page title and description, the memory note and the roadmap.
+- Replace the copy in all seven sheets of `src/routes/live.tsx`. Keep the chapter ids so tracking stays continuous.
+- In `src/lib/live-story.ts`, swap the quote and the element card constants, and update the tests.
+- Generate a new sketch portrait for the chosen quote's author.
+- Freeze the current page at `/live/v2` and add V3 to `/live/history`. Update the roadmap and the memory note.
