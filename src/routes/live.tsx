@@ -40,10 +40,8 @@ function LivePage() {
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const [portraitOpen, setPortraitOpen] = useState(false);
-  const [atEnd, setAtEnd] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const jobsRef = useRef<HTMLImageElement>(null);
-  const endRef = useRef<HTMLElement>(null);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
   const welcome = useServerFn(sendLiveWelcome);
   const successHeading = useRef<HTMLHeadingElement>(null);
@@ -82,22 +80,16 @@ function LivePage() {
     addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
   }, [open, portraitOpen]);
   useEffect(() => {
-    const end = endRef.current; if (!end) return undefined;
-    const io = new IntersectionObserver(([entry]) => setAtEnd(Boolean(entry?.isIntersecting)));
-    io.observe(end); return () => io.disconnect();
-  }, [status]);
-
-  useEffect(() => {
     const sheet = pageRef.current?.querySelector<HTMLElement>(".ls-call-sheet");
     if (!sheet) return undefined;
     const measure = () => {
       sheet.style.setProperty("--call-height", `${sheet.offsetHeight}px`);
-      const invitation = sheet.querySelector<HTMLElement>(".ls-app-invitation");
+      const invitation = sheet.querySelector<HTMLElement>(".ls-ending-links");
       if (invitation) pageRef.current?.style.setProperty("--app-height", `${invitation.offsetHeight}px`);
     };
     const observer = new ResizeObserver(measure);
     observer.observe(sheet); measure();
-    const invitation = sheet.querySelector(".ls-app-invitation");
+    const invitation = sheet.querySelector(".ls-ending-links");
     if (invitation) observer.observe(invitation);
     return () => observer.disconnect();
   }, [status]);
@@ -106,6 +98,20 @@ function LivePage() {
   useEffect(() => {
     const page = pageRef.current; if (!page) return undefined;
     let frame = 0;
+    let revealFrame = 0;
+    let reveal = 0;
+    let targetReveal = 0;
+    let lastPaint = performance.now();
+    const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const paintReveal = (now: number) => {
+      revealFrame = 0;
+      const elapsed = Math.min(64, now - lastPaint);
+      lastPaint = now;
+      reveal += (targetReveal - reveal) * (reducedMotion ? 1 : 1 - Math.exp(-elapsed / 85));
+      if (Math.abs(targetReveal - reveal) < .0001) reveal = targetReveal;
+      page.style.setProperty("--call-reveal", reveal.toFixed(5));
+      if (reveal !== targetReveal) revealFrame = requestAnimationFrame(paintReveal);
+    };
     const update = () => {
       frame = 0;
       const sheets = Array.from(page.querySelectorAll<HTMLElement>(".ls-sheet"));
@@ -116,12 +122,15 @@ function LivePage() {
         if (hold?.classList.contains("ls-hold")) { const rect = hold.getBoundingClientRect(); sheet.style.setProperty("--hold", holdProgress(rect.top, rect.height, innerHeight).toFixed(3)); }
       });
       const ending = page.querySelector(".ls-ending-hold");
-      if (ending) page.style.setProperty("--call-reveal", finalCallProgress(ending.getBoundingClientRect().top, innerHeight).toFixed(3));
+      if (ending) {
+        targetReveal = finalCallProgress(ending.getBoundingClientRect().top, innerHeight);
+        if (!revealFrame) { lastPaint = performance.now(); revealFrame = requestAnimationFrame(paintReveal); }
+      }
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(update); };
     update();
     addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);
-    return () => { removeEventListener("scroll", request); removeEventListener("resize", request); cancelAnimationFrame(frame); };
+    return () => { removeEventListener("scroll", request); removeEventListener("resize", request); cancelAnimationFrame(frame); cancelAnimationFrame(revealFrame); };
   }, [status]);
 
   const openFooter = () => {
@@ -222,7 +231,7 @@ function LivePage() {
       <div className="ls-inner">
         <p className="ls-kicker">Now put them together</p>
         <h2 className="ls-title">Spiritual beings <em>need marketing too.</em></h2>
-        <p className="ls-body">Your gifts can’t help people who <span className="ls-break">never hear about them.</span></p>
+        <p className="ls-body">Your gifts can’t help people who <span className="ls-break">don’t know about them.</span></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -242,7 +251,7 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, so I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
@@ -253,20 +262,21 @@ function LivePage() {
         <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
         <h2 id="ls-call" className="ls-title">Marketing for <em>Starseeds.</em></h2>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your service, your gifts.</p></div></li>
-          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>An approach that’s true to who you are.</p></div></li>
+          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your services, your gifts.</p></div></li>
+          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>An authentic approach.</p></div></li>
           <li><span>03</span><div><h3>Reach the right people.</h3><p>Leave with an aligned next step.</p></div></li>
         </ol>
       </div>
-      <p className="ls-body ls-app-invitation">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
+      <footer className="ls-ending-links">
+        <p className="ls-body ls-app-invitation">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
+        <Link to="/live/history" className="ls-history-link">Version history</Link>
+      </footer>
     </section>
 
     <div className="ls-ending-hold" aria-hidden="true" />
 
-    <footer className="ls-end" ref={endRef}><Link to="/live/history" className="ls-history-link">Version history</Link></footer>
-
     <button type="button" className={`ls-scrim${open ? " is-open" : ""}`} aria-label="Close" tabIndex={open ? 0 : -1} aria-hidden={!open} onClick={() => setOpen(false)} />
-    <aside className={`ls-dock${open ? " is-open" : ""}${atEnd && !open ? " is-raised" : ""}`} aria-label="Join the free call">
+    <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
       {open
         ? <div className="ls-dock-bar">
             <div className="ls-dock-info"><strong>Free live call</strong><span>{call.shortLabel}</span></div>
