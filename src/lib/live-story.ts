@@ -5,6 +5,11 @@ export type LiveChapter = (typeof LIVE_CHAPTERS)[number];
 export const STEVE_JOBS_QUOTE = "Design is the fundamental soul of a man-made creation that ends up expressing itself in successive outer layers of the product or service.";
 export const STEVE_JOBS_CITATION = "Steve Jobs, Fortune, 2000";
 
+export const FACT_ONE = "You’re a spiritual being having a human experience.";
+export const FACT_ONE_FOOTNOTE = "If you don’t believe this, you’re probably not on my website.";
+export const MARKETING_HABITS = ["Funnels", "Algorithms", "Hooks", "Hustle", "Ad spend", "Posting schedules"] as const;
+
+/** Frozen V2 copy (/live/v2). */
 export const DESIGN_ELEMENTS = ["Hierarchy", "Typography", "Color theory", "Layout and grid", "White space", "Contrast"] as const;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));

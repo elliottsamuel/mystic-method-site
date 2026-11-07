@@ -8,9 +8,8 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
-import { activeChapter, coverProgress, holdProgress, shortCallDay, DESIGN_ELEMENTS, LIVE_CHAPTERS, scrollPercent, STEVE_JOBS_CITATION, STEVE_JOBS_QUOTE } from "@/lib/live-story";
+import { activeChapter, coverProgress, holdProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
-import jobsSketch from "@/assets/live-jobs-sketch.jpg";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@/live.css";
@@ -23,13 +22,13 @@ export const Route = createFileRoute("/live")({
     v: search["v"] === "founder" ? "founder" : "quiet",
   }),
   head: () => ({ meta: [
-    { title: "Do You Like Good Design? | The Mystic Method" },
-    { name: "description", content: `Good design is table stakes. The thinking behind it is what matters. Join Mystic for a free live call on design thinking, ${getNextCall().label}.` },
-    { property: "og:title", content: "Do you like good design?" },
-    { property: "og:description", content: "Great, me too. But what is good design? A free live call with Mystic on the thinking behind better design." },
+    { title: "Marketing for Starseeds | The Mystic Method" },
+    { name: "description", content: `Two facts you've never heard together: you're a spiritual being having a human experience, and you need to understand marketing. Join Mystic for a free live call, ${getNextCall().label}.` },
+    { property: "og:title", content: "Marketing for starseeds" },
+    { property: "og:description", content: "Two facts you've never heard together. A free live call with Mystic on marketing that feels like you." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
-  ], links: [{ rel: "preload", as: "image", href: jobsSketch }] }),
+  ] }),
   component: LivePage,
 });
 
@@ -184,43 +183,45 @@ function LivePage() {
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
       <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
       <div className="ls-inner">
-        <h1 id="ls-q" className="ls-hero">Do you like <em>good design?</em></h1>
-        <p className="ls-answer">Great, me too.</p>
-        <p className="ls-followup">But what <em>is</em> good design?</p>
+        <h1 id="ls-q" className="ls-hero">Two facts you’ve <em>never heard together.</em></h1>
+        <p className="ls-answer">But I think they should be.</p>
+        <p className="ls-followup">Ready?</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter={LIVE_CHAPTERS[1]} aria-label="Steve Jobs on design">
-      <div className="ls-inner ls-jobs">
-        <figure className="ls-print"><img ref={jobsRef} src={jobsSketch} alt="Pencil sketch of Steve Jobs, hand on chin" width={896} height={1120} loading="eager" fetchPriority="high" /></figure>
-        <blockquote className="ls-quote"><p>“{STEVE_JOBS_QUOTE}”</p><footer>{STEVE_JOBS_CITATION}</footer></blockquote>
+    <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter={LIVE_CHAPTERS[1]} aria-label="Fact number one">
+      <div className="ls-inner ls-fact">
+        <p className="ls-kicker">Fact #1</p>
+        <blockquote className="ls-quote"><p>{FACT_ONE}<sup className="ls-asterisk">*</sup></p></blockquote>
+        <p className="ls-footnote">*{FACT_ONE_FOOTNOTE} <span className="ls-signature">–Mystic</span></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Why Apple succeeded">
+    <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Fact number two">
       <div className="ls-inner">
-        <p className="ls-statement">Apple didn’t succeed because its computers looked beautiful.</p>
-        <p className="ls-statement ls-strong">It succeeded because it made personal computing feel <em>accessible.</em></p>
+        <p className="ls-kicker">Fact #2</p>
+        <p className="ls-statement">If you want to be more successful,</p>
+        <p className="ls-statement ls-strong">you need to understand <em>marketing.</em></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-kraft" data-chapter={LIVE_CHAPTERS[3]} aria-label="Good design is table stakes">
+    <section className="ls-sheet ls-kraft" data-chapter={LIVE_CHAPTERS[3]} aria-label="Putting the two facts together">
       <div className="ls-inner">
-        <p className="ls-kicker">Today</p>
-        <h2 className="ls-title">Good design is <em>table stakes.</em></h2>
-        <p className="ls-body">For every business, and for every person bringing their gifts to the world.</p>
+        <p className="ls-kicker">Now put them together</p>
+        <h2 className="ls-title">Spiritual beings <em>need marketing too.</em></h2>
+        <p className="ls-body">Your gifts can’t help people who never hear about them.</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="The classic elements of design">
+    <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="How marketing is usually taught">
       <div className="ls-inner">
-        <ul className="ls-elements">{DESIGN_ELEMENTS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
-        <p className="ls-body">These things matter.</p>
-        <h2 className="ls-title">But what matters more is <em>the thinking</em> behind them.</h2>
+        <ul className="ls-elements">{MARKETING_HABITS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
+        <p className="ls-body">That’s how marketing is usually taught.</p>
+        <h2 className="ls-title">But you’re a spiritual being. <em>Market like one.</em></h2>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -231,7 +232,7 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a designer, I learned that great work requires a well-designed process. So I invented one that I’ve used at some of the world’s biggest companies, and taught at Stanford University.</p>
+        <p className="ls-body">Over 25 years as a designer, I art directed ad campaigns that reached global audiences and designed apps used by millions. I’ve taught my approach at Stanford University. And I learned that the best marketing doesn’t feel like marketing. It feels like <em>you.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
@@ -240,11 +241,11 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
         <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
-        <h2 id="ls-call" className="ls-title">Learn a 5-step process <em>for producing your best work.</em></h2>
+        <h2 id="ls-call" className="ls-title">Marketing for <em>starseeds.</em></h2>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Bring a design challenge.</h3><p>Something you’re working on right now.</p></div></li>
-          <li><span>02</span><div><h3>Learn the process.</h3><p>See new possibilities.</p></div></li>
-          <li><span>03</span><div><h3>Create from inspiration.</h3><p>Get your creative juices flowing in the right direction.</p></div></li>
+          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your service, your gift.</p></div></li>
+          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>Marketing that’s true to who you are.</p></div></li>
+          <li><span>03</span><div><h3>Reach the right people.</h3><p>Leave with an aligned next step.</p></div></li>
         </ol>
         <p className="ls-body">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
       </div>

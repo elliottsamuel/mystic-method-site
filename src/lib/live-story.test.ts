@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { activeChapter, coverProgress, scrollPercent, STEVE_JOBS_QUOTE } from "./live-story";
+import { activeChapter, coverProgress, scrollPercent, STEVE_JOBS_QUOTE, FACT_ONE, FACT_ONE_FOOTNOTE } from "./live-story";
 
 describe("live story", () => {
   it("measures how far the next layer covers the current one", () => {
@@ -15,6 +15,10 @@ describe("live story", () => {
     expect(scrollPercent(0, 5000, 1000)).toBe(0);
     expect(scrollPercent(2000, 5000, 1000)).toBe(50);
     expect(scrollPercent(9000, 5000, 1000)).toBe(100);
+  });
+  it("leads with the spiritual-being fact and Mystic's footnote", () => {
+    expect(FACT_ONE).toBe("You’re a spiritual being having a human experience.");
+    expect(FACT_ONE_FOOTNOTE).toContain("probably not on my website");
   });
   it("uses the Steve Jobs quote about the soul of a man-made creation", () => {
     expect(STEVE_JOBS_QUOTE).toContain("fundamental soul of a man-made creation");
