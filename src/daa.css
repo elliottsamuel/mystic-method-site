@@ -103,7 +103,7 @@ html:has(.daa-page[data-ready="false"]), body:has(.daa-page[data-ready="false"])
 .daa-enroll-dialog h2 { font: 600 34px/1.05 var(--font-condensed); }
 .daa-enroll-dialog p { font: 400 16px/1.65 var(--font-sans); }
 .daa-enroll-dialog .daa-button { background: var(--daa-ink); color: var(--daa-light); min-height: 52px; height: auto; white-space: normal; gap: 12px; margin-top: 12px; }
-.daa-price { font: 700 32px/1.2 var(--font-condensed); margin: 25px 0; }
+.daa-enrollment-note { font-size: 14px; opacity: .75; margin-top: 10px; }
 .daa-elite { border-left: 1px solid var(--daa-line); padding-left: 40px; }
 .daa-elite .daa-text-button { margin-top: 24px; }
 .daa-elite h3 { font: 600 43px/1 var(--font-condensed); margin: 25px 0; }
