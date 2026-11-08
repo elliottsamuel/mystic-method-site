@@ -11,6 +11,7 @@ import PmfFreeSession from '@/components/pmf-free-session';
 import { DAA_PROGRAM, DAA_GLOSSARY, daaOpeningProgress } from '@/lib/daa-program';
 import { PMF_PROGRAM } from '@/lib/pmf-program';
 import mysticPortrait from '@/assets/mystic-portrait.jpeg.asset.json';
+import daaOg from '@/assets/daa/daa-og.jpg.asset.json';
 import studio from '@/assets/daa-studio.jpg';
 import portraitStudio from '@/assets/daa-studio-portrait.jpg';
 import destination from '@/assets/pmf/step-destination.jpg';
@@ -27,7 +28,9 @@ export const Route = createFileRoute('/daa')({
     { property: 'og:title', content: 'D-A-A / I-5-W · Design an App in 5 Weeks' },
     { property: 'og:description', content: 'Your idea. Real users. A working app. Learn a 5-step design process with Mystic in a limited-attendance group, or work one-on-one in Elite.' },
     { property: 'og:type', content: 'website' },
+    { property: 'og:image', content: `https://mysticmethod.com${daaOg.url}` },
     { name: 'twitter:card', content: 'summary_large_image' },
+    { name: 'twitter:image', content: `https://mysticmethod.com${daaOg.url}` },
   ], links: [
     { rel: 'preload', as: 'image', href: portraitStudio, media: '(max-aspect-ratio: 1/1)' },
     { rel: 'preload', as: 'image', href: studio, media: '(min-aspect-ratio: 1/1)' },
