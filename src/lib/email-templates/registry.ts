@@ -1,6 +1,7 @@
 import { template as practiceWelcome } from './practice-welcome'
 import { template as callPrepReminder } from './call-prep-reminder'
 import { template as liveWelcome } from './live-welcome'
+import { template as daaEnrollmentDetails } from './daa-enrollment-details'
 import { template as ownerAlert } from './owner-alert'
 import type { ComponentType } from 'react'
 
@@ -25,6 +26,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'practice-welcome': practiceWelcome,
   'call-prep-reminder': callPrepReminder,
   'live-welcome': liveWelcome,
+  'daa-enrollment-details': daaEnrollmentDetails,
   'owner-alert': ownerAlert,
   // Add templates here as they are created, e.g.:
   // 'welcome': welcomeTemplate,
