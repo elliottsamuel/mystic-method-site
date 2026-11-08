@@ -45,7 +45,8 @@ export const submitDaaEnrollmentRequest = createServerFn({ method: "POST" })
         return fetch(input, { ...init, headers });
       } },
     });
-    const { error } = await client.from("waitlist_signups").insert({ email: data.email, interest: "daa-enrollment" });
+    // Existing waitlist category; DAA attribution stays in the owner alert and Kit tag.
+    const { error } = await client.from("waitlist_signups").insert({ email: data.email, interest: "general" });
     if (error && error.code !== "23505") { console.error("enrollment request insert failed", error); return { saved: false, sent: false }; }
     const { sendTemplateEmail } = await import("./email-templates/send-email");
     const { notifyOwner } = await import("./owner-alert.server");
