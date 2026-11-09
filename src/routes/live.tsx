@@ -320,7 +320,7 @@ function LivePage() {
     <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
       {open
         ? <div className="ls-dock-bar">
-            <div className="ls-dock-info is-expanded"><strong>Learn how to market yourself authentically with The Mystic Method</strong><em>On a free live call</em><span>{call.shortLabel}</span></div>
+            <div className="ls-dock-info is-expanded"><strong>Market yourself authentically with The Mystic Method</strong><span>{call.shortLabel} <em>Free</em></span></div>
             <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
           </div>
         : <button type="button" className="ls-dock-bar ls-dock-trigger" onClick={openFooter} aria-expanded={false}>

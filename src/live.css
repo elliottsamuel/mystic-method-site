@@ -240,7 +240,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-fact .ls-footnote { margin-top: 4.5rem; }
 .ls-current .ls-call-sheet { top: min(0px, calc(100dvh - var(--call-height, 100lvh))); padding: calc(3rem + env(safe-area-inset-top)) 1.5rem calc(7rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
 .ls-current .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -4rem)); }
-.ls-current .ls-ending-links { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: calc(1.5rem + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: 1rem; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
+.ls-current .ls-ending-links { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: calc(.6rem + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: 1.9rem; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
 .ls-current .ls-app-invitation { margin: 0; font-size: 1.08rem; line-height: 1.7; }
 .ls-current .ls-ending-hold { height: 200svh; }
 .ls-current .ls-dock { transform: translate(-50%, calc(var(--call-reveal, 0) * (var(--app-height, 6rem) + 2.5rem) * -1)); transition: border-radius .3s ease, box-shadow .35s ease; }
@@ -252,7 +252,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 
 /* Expanded dock headline: larger, then the closed bar returns to its compact look. */
 .ls-dock-info.is-expanded { gap: .3rem; padding-top: .35rem; animation: ls-dock-grow .4s cubic-bezier(.2,.8,.2,1) both; }
-.ls-dock-info.is-expanded strong { font-size: 1.35rem; line-height: 1.15; text-wrap: balance; }
+.ls-dock-info.is-expanded strong { font-size: 1.55rem; line-height: 1.15; text-wrap: balance; }
 .ls-dock-info.is-expanded em { font-style: normal; font-size: .95rem; font-weight: 600; color: var(--live-accent); }
 .ls-dock-info.is-expanded span { font-size: .9rem; }
 @keyframes ls-dock-grow { from { opacity: .4; transform: scale(.94); transform-origin: left top; } to { opacity: 1; transform: none; } }
