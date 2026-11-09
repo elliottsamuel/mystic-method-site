@@ -16,8 +16,8 @@ describe("next live call labels", () => {
     expect(call.timeLabel).toBe("10:00 a.m. PST");
     expect(getNextCall(Date.parse("2026-11-09T18:00:00Z")).label).toBe(call.label);
   });
-  it("removes the previous Zoom link at the same cutoff", () => {
-    expect(getNextCall(Date.parse("2026-11-05T21:00:00Z")).link).toBeNull();
-    expect(getNextCall(Date.parse("2026-11-06T18:30:00Z")).link).toBeNull();
+  it("carries Monday's Zoom link from the cutoff onward", () => {
+    expect(getNextCall(Date.parse("2026-11-05T21:00:00Z")).link).toBe("https://us06web.zoom.us/j/88664781881?pwd=Kx4q2nW2Ta5eJr1aBI1owdsQqbLMfK.1");
+    expect(getNextCall(Date.parse("2026-11-09T17:54:00Z")).link).toBe("https://us06web.zoom.us/j/88664781881?pwd=Kx4q2nW2Ta5eJr1aBI1owdsQqbLMfK.1");
   });
 });
