@@ -1,0 +1,28 @@
+.replays-page { min-height: 100svh; background: var(--live-light); color: var(--live-ink); padding: 0 1.25rem 5rem; }
+.replays-inner { max-width: 64rem; margin: auto; }
+.replays-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--live-line); font-size: .9rem; }
+.replays-header a { text-decoration: none; }
+.replays-title { margin: 2.5rem 0 1rem; font-size: 4rem; line-height: 1; }
+.replays-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
+.replays-heading h2 { font-size: 2rem; line-height: 1.1; }
+.replays-heading time { font-size: .9rem; color: var(--live-muted); }
+.replays-video { display: block; width: 100%; aspect-ratio: 16 / 9; background: var(--opening-night); object-fit: contain; border-radius: 8px; }
+.replays-notebook { max-width: 42rem; margin: 2.5rem auto 0; }
+.replays-notebook h3 { font-size: 2rem; }
+.replays-privacy { color: var(--live-muted); line-height: 1.6; margin: .75rem 0 1.5rem; }
+.replays-form { display: grid; gap: .75rem; }
+.replays-form label { font-weight: 600; }
+.replays-form textarea, .replays-form input[type=email] { width: 100%; background: var(--daa-light); color: var(--live-ink); border: 1px solid var(--live-line); border-radius: 4px; padding: .9rem 1rem; font: 1rem/1.5 var(--font-sans); outline-offset: 3px; }
+.replays-form textarea { min-height: 9rem; resize: vertical; }
+.replays-form textarea:focus, .replays-form input:focus { outline-color: var(--live-accent); }
+.replays-email-help { font-size: .875rem; color: var(--live-muted); }
+.replays-share { display: flex; gap: .65rem; align-items: center; margin: .5rem 0; font-size: .95rem; }
+.replays-share input { width: 1.1rem; height: 1.1rem; accent-color: var(--live-accent); }
+.replays-save { background: var(--live-accent) !important; color: var(--live-light) !important; min-height: 3.25rem; justify-self: start; }
+.replays-save:hover { background: var(--live-accent-hover) !important; }
+.replays-status { font-size: .95rem; line-height: 1.5; }
+.replays-saved { display: grid; gap: 1rem; margin: 1.5rem 0; padding: 0; list-style: none; }
+.replays-note { border-left: 3px solid var(--live-accent); padding: .75rem 1rem; background: var(--daa-light); border-radius: 4px; }
+.replays-note p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
+.replays-note small { display: block; color: var(--live-muted); margin-top: .5rem; }
+@media (max-width: 600px) { .replays-title { font-size: 3rem; margin-top: 2rem; } .replays-heading h2 { font-size: 1.75rem; } .replays-header { font-size: .8rem; } }
