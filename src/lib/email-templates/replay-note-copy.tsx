@@ -1,15 +1,16 @@
 import * as React from "react";
 import { Body, Container, Head, Heading, Html, Link, Preview, Text } from "@react-email/components";
 import type { TemplateEntry } from "./registry";
-import { REPLAY_TITLE } from "../replay-notes";
+import { REPLAY_TITLE, replayTimestamp } from "../replay-notes";
 
-function ReplayNoteCopy({ note = "", shared = false }: { note?: string; shared?: boolean }) {
-  return <Html lang="en"><Head /><Preview>Your private note from the Clarify replay.</Preview>
+function ReplayNoteCopy({ note = "", shared = false, sharedWithStudents = false, videoSeconds = 0 }: { note?: string; shared?: boolean; sharedWithStudents?: boolean; videoSeconds?: number }) {
+  return <Html lang="en"><Head /><Preview>Your note from the Clarify replay.</Preview>
     <Body style={{ backgroundColor: "#ffffff", fontFamily: "Arial, sans-serif", color: "#0b2219" }}>
       <Container style={{ padding: "32px 24px", maxWidth: "560px" }}>
         <Text>The Mystic Method</Text><Heading>Your replay note</Heading><Text>{REPLAY_TITLE}</Text>
+        <Link href={`https://mysticmethod.com/replays?t=${videoSeconds}`}>Video timestamp: {replayTimestamp(videoSeconds)}</Link>
         <Text style={{ whiteSpace: "pre-wrap", fontSize: "18px", lineHeight: "1.6" }}>{note}</Text>
-        <Text>{shared ? "You also chose to share this note with Mystic." : "This note is private and hasn’t been shared with Mystic."} It is not a public comment on the video.</Text>
+        <Text>{shared ? "You also chose to share this note with Mystic." : "This note hasn’t been shared with Mystic."} {sharedWithStudents ? "You also chose to share it with other students on the replay page." : "It hasn’t been shared with other students."}</Text>
         <Link href="https://mysticmethod.com/replays">Return to the replay and capture another note</Link>
         <Text>—Mystic</Text>
       </Container>
