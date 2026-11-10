@@ -13,7 +13,7 @@ const tuesdayCall = {
   shortLabel: "Tuesday, Nov 10, 10:00 a.m. PST",
   dayLabel: "Tuesday, November 10",
   timeLabel: "10:00 a.m. PST",
-  link: null,
+  link: "https://us06web.zoom.us/j/82711864171?pwd=9iAdjZTCQPjj5YsXP3KO6pY0RtkY3A.1",
 };
 export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null };
 
