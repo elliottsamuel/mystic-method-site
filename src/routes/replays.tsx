@@ -2,8 +2,9 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { LockKeyhole, Plus, Clock, Users } from "lucide-react";
+import { LockKeyhole, Plus, Clock, Users, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useNextCall } from "@/hooks/use-next-call";
 import { saveReplayNote, getStudentReplayNotes } from "@/lib/replay-notes.functions";
 import { REPLAY_ID, REPLAY_DURATION, replayTimestamp } from "@/lib/replay-notes";
 import recording from "@/assets/replays/clarify-november-9-2026.mp4.asset.json";
@@ -30,6 +31,7 @@ type SavedNote = { id: string; note: string; status: string; videoSeconds?: numb
 const STORAGE_KEY = "mm-replay-clarify-notes";
 
 function ReplaysPage() {
+  const call = useNextCall();
   const save = useServerFn(saveReplayNote);
   const { data: studentNotes, refetch, isFetching, isRefetchError } = useSuspenseQuery(studentNotesOptions);
   const { t } = Route.useSearch();
@@ -115,6 +117,10 @@ function ReplaysPage() {
         </form>
         </>}
       </section>
+      <aside className="replays-next-call" aria-labelledby="replay-next-call-heading">
+        <div><h3 id="replay-next-call-heading">Next free live call</h3><p>{call.shortLabel.replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/, day => day.slice(0, 3))}</p></div>
+        <Button asChild variant="link"><Link to="/callprep">Prepare for the call<ArrowRight size={16} /></Link></Button>
+      </aside>
     </section>
   </div></main>;
 }

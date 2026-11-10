@@ -35,4 +35,8 @@
 .replays-draft-time { display: flex; gap: .5rem; align-items: center; font-size: .875rem; color: var(--live-muted); font-variant-numeric: tabular-nums; }
 .replays-draft-time button { color: var(--live-accent); }
 .replays-empty { color: var(--live-muted); margin: 1.5rem 0; }
+.replays-next-call { max-width: 42rem; margin: 2.5rem auto 0; padding: 1.25rem; border: 1px solid var(--live-line); border-radius: 8px; background: var(--daa-light); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem; }
+.replays-next-call h3 { font-size: 1.25rem; }
+.replays-next-call p { margin-top: .4rem; font-size: .875rem; color: var(--live-muted); }
+.replays-next-call a { color: var(--live-accent); padding-inline: 0; }
 @media (max-width: 600px) { .replays-title { font-size: 3rem; margin-top: 2rem; } .replays-heading h2 { font-size: 1.75rem; } .replays-header { font-size: .8rem; } }
