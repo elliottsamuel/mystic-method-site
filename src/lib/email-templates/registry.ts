@@ -5,6 +5,7 @@ import { template as daaEnrollmentDetails } from './daa-enrollment-details'
 import { template as ownerAlert } from './owner-alert'
 import { template as replayNoteCopy } from './replay-note-copy'
 import { template as replayNoteOwner } from './replay-note-owner'
+import { template as ownerDailyDigest } from './owner-daily-digest'
 import type { ComponentType } from 'react'
 
 export interface TemplateEntry {
@@ -25,6 +26,7 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'owner-daily-digest': ownerDailyDigest,
   'replay-note-copy': replayNoteCopy,
   'replay-note-owner': replayNoteOwner,
   'practice-welcome': practiceWelcome,
