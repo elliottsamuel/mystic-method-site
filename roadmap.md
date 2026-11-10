@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Add replay timestamps with video seeking, default-off student sharing and switchable student/personal notes; date, header underline and copy refined. Personal/student timestamps seek to 2:05, reload preserves personal notes, private note excluded from student view, phone has no overflow; five tests pass and test notes removed.
 - [x] Add /replays with uploaded Clarify recording, private multiple-note capture, optional emailed copies and consent-based owner sharing; video playback, saved-note readback, phone/desktop and both managed email sends verified; three tests pass, build OK, test note removed.
 - [x] Correct /live notch tint with a painted safe-area cover and remove the invisible light loader after readiness; forward/reverse scrolling and departure cleanup verified at 402×725 and 1280×1800, nine tests pass, build OK. Native iPhone Safari tint remains device-only verification.
 - [x] /daa: removed "$1,000 / month" price, renamed button to "Get enrollment details", added "And a free guided meditation." line, replaced modal with email-capture form ("Send me the details") that saves the signup, alerts the owner, tags Kit, and sends the enrollment-details email (The program / How to join / Cost / What's included, Substack subscribe button, Taste of Kumara link). Form verified end to end on a phone viewport; test row deleted; 16 tests pass, build OK. Actual inbox delivery is production-only.

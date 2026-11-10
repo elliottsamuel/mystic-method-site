@@ -1,39 +1,57 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { useEffect, useRef, useState, type FormEvent } from "react";
-import { LockKeyhole, Plus } from "lucide-react";
+import { LockKeyhole, Plus, Clock, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { saveReplayNote } from "@/lib/replay-notes.functions";
-import { REPLAY_ID } from "@/lib/replay-notes";
+import { saveReplayNote, getStudentReplayNotes } from "@/lib/replay-notes.functions";
+import { REPLAY_ID, REPLAY_DURATION, replayTimestamp } from "@/lib/replay-notes";
 import recording from "@/assets/replays/clarify-november-9-2026.mp4.asset.json";
 import cover from "@/assets/replays/clarify-replay.jpg.asset.json";
 import "../replays.css";
 
+const studentNotesOptions = queryOptions({ queryKey: ["replay-student-notes", REPLAY_ID], queryFn: () => getStudentReplayNotes(), staleTime: 30_000 });
+
 export const Route = createFileRoute("/replays")({
+  validateSearch: (search: Record<string, unknown>) => ({ t: Math.min(REPLAY_DURATION, Math.max(0, Number(search["t"]) || 0)) }),
+  loader: ({ context }) => context.queryClient.ensureQueryData(studentNotesOptions),
   head: () => ({ meta: [
-    { title: "Replays & Private Notes | The Mystic Method" },
-    { name: "description", content: "Watch The Mystic Method's Clarify replay and capture your personal takeaways, with an optional emailed copy." },
-    { property: "og:title", content: "Replays & Private Notes | The Mystic Method" },
-    { property: "og:description", content: "Revisit Step 1: Clarify and capture your own private notes." },
+    { title: "Replays & Student Notes | The Mystic Method" },
+    { name: "description", content: "Watch the Clarify replay, capture timestamped takeaways, and optionally share notes with other students or receive an emailed copy." },
+    { property: "og:title", content: "Replays & Student Notes | The Mystic Method" },
+    { property: "og:description", content: "Revisit Step 1: Clarify, capture timestamped notes, and explore takeaways shared by other students." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: ReplaysPage,
 });
 
-type SavedNote = { id: string; note: string; status: string };
+type SavedNote = { id: string; note: string; status: string; videoSeconds?: number };
 const STORAGE_KEY = "mm-replay-clarify-notes";
 
 function ReplaysPage() {
   const save = useServerFn(saveReplayNote);
+  const { data: studentNotes, refetch, isFetching, isRefetchError } = useSuspenseQuery(studentNotesOptions);
+  const { t } = Route.useSearch();
   const [note, setNote] = useState("");
   const [email, setEmail] = useState("");
   const [share, setShare] = useState(true);
+  const [shareStudents, setShareStudents] = useState(false);
+  const [showStudents, setShowStudents] = useState(false);
+  const [draftSeconds, setDraftSeconds] = useState<number | null>(null);
   const [saved, setSaved] = useState<SavedNote[]>([]);
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState("");
   const sessionId = useRef("");
   const textarea = useRef<HTMLTextAreaElement>(null);
+  const video = useRef<HTMLVideoElement>(null);
+
+  function seek(seconds: number) {
+    const player = video.current;
+    if (!player) return;
+    player.currentTime = Math.min(Number.isFinite(player.duration) ? player.duration : REPLAY_DURATION, Math.max(0, seconds));
+    player.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "center" });
+  }
 
   useEffect(() => {
     try {
@@ -55,13 +73,15 @@ function ReplaysPage() {
     try {
       if (!sessionId.current) sessionId.current = crypto.randomUUID();
       const id = crypto.randomUUID();
-      const result = await save({ data: { id, sessionId: sessionId.current, replayId: REPLAY_ID, note: note.trim(), email: email.trim(), shareWithMystic: Boolean(email.trim()) && share } });
+      const videoSeconds = Math.min(REPLAY_DURATION, Math.max(0, Math.floor(draftSeconds ?? video.current?.currentTime ?? 0)));
+      const result = await save({ data: { id, sessionId: sessionId.current, replayId: REPLAY_ID, note: note.trim(), email: email.trim(), shareWithMystic: Boolean(email.trim()) && share, videoSeconds, shareWithStudents: shareStudents } });
       if (!result.saved) { setMessage("Your note wasn’t saved. Please wait a moment and try again."); return; }
-      const status = !email.trim() ? "Saved privately. No email sent." : `${result.copySent ? "A copy has been emailed to you." : "Saved, but your email copy couldn’t be sent."} ${share ? result.ownerSent ? "Shared with Mystic." : "It couldn’t be emailed to Mystic." : "Not shared with Mystic."}`;
-      const next = [...saved, { id, note: note.trim(), status }];
+      const status = `${!email.trim() ? "Saved. No email sent." : `${result.copySent ? "A copy has been emailed to you." : "Saved, but your email copy couldn’t be sent."} ${share ? result.ownerSent ? "Shared with Mystic." : "It couldn’t be emailed to Mystic." : "Not shared with Mystic."}`} ${shareStudents ? "Shared with other students." : "Not shared with other students."}`;
+      const next = [...saved, { id, note: note.trim(), status, videoSeconds }];
       setSaved(next);
       try { sessionStorage.setItem(STORAGE_KEY, JSON.stringify(next)); } catch { /* Saving still succeeds when browser storage is unavailable. */ }
-      setNote(""); setMessage(`${status} You can capture another takeaway below.`);
+      setNote(""); setDraftSeconds(null); setMessage(`${status} You can capture another takeaway below.`);
+      if (shareStudents) void refetch();
       textarea.current?.focus({ preventScroll: true });
     } catch { setMessage("Your note couldn’t be saved. Please try again; your writing is still here."); }
     finally { setBusy(false); }
@@ -71,22 +91,29 @@ function ReplaysPage() {
     <header className="replays-header"><Link to="/">The Mystic Method</Link><Button asChild variant="link"><Link to="/live" search={{ v: "quiet" }}>Next live call</Link></Button></header>
     <h1 className="replays-title">Replays</h1>
     <section aria-labelledby="clarify-heading">
-      <div className="replays-heading"><h2 id="clarify-heading">Step 1: Clarify</h2><time dateTime="2026-11-09">November 9, 2026 · 64 minutes</time></div>
-      <video className="replays-video" controls playsInline preload="metadata" poster={cover.url} aria-label="Step 1: Clarify replay"><source src={recording.url} type="video/mp4" />Your browser doesn’t support this video.</video>
+      <div className="replays-heading"><h2 id="clarify-heading">Step 1: Clarify</h2><time dateTime="2026-11-09">Monday, November 9th, 2026 · 64 minutes</time></div>
+      <video ref={video} onLoadedMetadata={() => { if (t && video.current) video.current.currentTime = t; }} className="replays-video" controls playsInline preload="metadata" poster={cover.url} aria-label="Step 1: Clarify replay"><source src={recording.url} type="video/mp4" />Your browser doesn’t support this video.</video>
       <section className="replays-notebook" aria-labelledby="notes-heading">
-        <h3 id="notes-heading">Your notes</h3>
-        <p className="replays-privacy"><LockKeyhole size={16} className="inline-block mr-2" aria-hidden="true" />Capture what stands out to you. These are personal notes, not public comments on the video. Share them with Mystic only if you choose.</p>
-        {saved.length > 0 && <ol className="replays-saved" aria-label="Your captured notes">{saved.map((entry, index) => <li className="replays-note" key={entry.id}><small>Note {index + 1}</small><p>{entry.note}</p><small>{entry.status}</small></li>)}</ol>}
+        <div className="replays-notes-heading"><h3 id="notes-heading">{showStudents ? "Notes from other students" : "Your notes"}</h3><Button variant="outline" className="replays-view-toggle" role="switch" aria-checked={showStudents} aria-label="Notes from other students" onClick={() => { setShowStudents(!showStudents); if (!showStudents) void refetch(); }}><Users size={16} />{showStudents ? "Your notes" : "Other students"}<span className="replays-toggle-light" aria-hidden="true" /></Button></div>
+        <p className="replays-privacy"><LockKeyhole size={16} className="inline-block mr-2" aria-hidden="true" />Capture what stands out to you. These are your personal notes. Share them with Mystic or other students only if you choose.</p>
+        {showStudents ? <div aria-live="polite">
+          {isRefetchError && <p className="replays-status">Student notes couldn’t be refreshed. <Button variant="link" onClick={() => void refetch()}>Try again</Button></p>}
+          {studentNotes.length > 0 ? <ol className="replays-saved" aria-label="Notes shared by students">{studentNotes.map(entry => <li className="replays-note" key={entry.id}><div className="replays-note-heading"><small>Student note</small><Button variant="link" className="replays-timestamp" onClick={() => seek(entry.video_seconds)} aria-label={`Go to ${replayTimestamp(entry.video_seconds)} in the video`}><Clock size={14} />{replayTimestamp(entry.video_seconds)}</Button></div><p>{entry.note}</p></li>)}</ol> : <p className="replays-empty">{isFetching ? "Loading student notes…" : "No student notes have been shared yet."}</p>}
+        </div> : <>
+        {saved.length > 0 && <ol className="replays-saved" aria-label="Your captured notes">{saved.map((entry, index) => <li className="replays-note" key={entry.id}><div className="replays-note-heading"><small>Note {index + 1}</small>{typeof entry.videoSeconds === "number" && <Button variant="link" className="replays-timestamp" onClick={() => seek(entry.videoSeconds ?? 0)} aria-label={`Go to ${replayTimestamp(entry.videoSeconds)} in the video`}><Clock size={14} />{replayTimestamp(entry.videoSeconds)}</Button>}</div><p>{entry.note}</p><small>{entry.status}</small></li>)}</ol>}
         <form className="replays-form" onSubmit={submit}>
           <label htmlFor="replay-note">What’s your takeaway?</label>
-          <textarea ref={textarea} id="replay-note" required maxLength={4000} value={note} onChange={e => setNote(e.target.value)} placeholder="Something I want to remember…" />
+          <textarea ref={textarea} id="replay-note" required maxLength={4000} value={note} onChange={e => { if (draftSeconds === null && e.target.value) setDraftSeconds(Math.floor(video.current?.currentTime ?? 0)); setNote(e.target.value); if (!e.target.value) setDraftSeconds(null); }} placeholder="Something I want to remember…" />
+          {draftSeconds !== null && <div className="replays-draft-time"><Clock size={14} />{replayTimestamp(draftSeconds)}<Button variant="link" size="sm" onClick={() => setDraftSeconds(Math.floor(video.current?.currentTime ?? 0))}>Use current time</Button></div>}
           <label htmlFor="replay-email">Email <span className="replays-email-help">(optional)</span></label>
           <input id="replay-email" type="email" maxLength={255} value={email} onChange={e => setEmail(e.target.value)} autoComplete="email" aria-describedby="replay-email-help" placeholder="Your email address" />
           <p id="replay-email-help" className="replays-email-help">Include your email to receive a copy of each note you save.</p>
           <label className="replays-share"><input type="checkbox" checked={share} disabled={!email.trim()} onChange={e => setShare(e.target.checked)} />Share this note with Mystic by email</label>
+          <label className="replays-share"><input type="checkbox" checked={shareStudents} onChange={e => setShareStudents(e.target.checked)} />Share this note with other students</label>
           <Button className="replays-save" size="lg" type="submit" disabled={busy || !note.trim()}><Plus size={18} />{busy ? "Saving…" : "Save note"}</Button>
           <p className="replays-status" role="status">{message || "You’re welcome to capture as many takeaways as you like."}</p>
         </form>
+        </>}
       </section>
     </section>
   </div></main>;
