@@ -1,5 +1,9 @@
 # Route-specific rules
 
+## Replays (`replays.tsx`)
+
+- Keep recordings CDN-hosted with native playback; private notes use insert-only storage and session-local readback, with emailed copies and consent-based owner sharing through fixed templates after saving.
+
 ## Social Content (`social-media.tsx`)
 
 - Keep Social Content as a lightweight full-screen stained-glass environment made from six broad angular CSS panes with restrained shared texture; do not use rendered glass-piece images or floating inner panes.
