@@ -113,6 +113,13 @@
       "when": 1794280893677,
       "tag": "0015_replay_timestamps_student_sharing",
       "breakpoints": true
+    },
+    {
+      "idx": 16,
+      "version": "7",
+      "when": 1794281044320,
+      "tag": "0016_replay_notes_insert_only_grants",
+      "breakpoints": true
     }
   ]
 }
