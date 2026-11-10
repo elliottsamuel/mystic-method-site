@@ -25,7 +25,7 @@ export const saveReplayNote = createServerFn({ method: "POST" })
     }
     const { sendTemplateEmail } = await import("./email-templates/send-email");
     const send = async (template: string) => {
-      try { return (await sendTemplateEmail(template, data.email || "", { templateData: { note: data.note, email: data.email, shared: delivery.owner }, idempotencyKey: `${template}-${data.id}`, ...(template === "replay-note-owner" ? { replyTo: data.email } : {}) })).sent; }
+      try { return (await sendTemplateEmail(template, data.email || "", { templateData: { note: data.note, email: data.email, shared: delivery.owner }, idempotencyKey: `${template}-${data.id}`, ...(template === "replay-note-owner" && data.email ? { replyTo: data.email } : {}) })).sent; }
       catch (error) { console.error("Replay note email failed", error instanceof Error ? error.name : "Email error"); return false; }
     };
     const [copySent, ownerSent] = await Promise.all([delivery.copy ? send("replay-note-copy") : false, delivery.owner ? send("replay-note-owner") : false]);

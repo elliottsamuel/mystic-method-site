@@ -11,6 +11,6 @@ export const replayNoteSchema = z.object({
   shareWithMystic: z.boolean(),
 });
 
-export function noteDelivery(input: { email?: string; shareWithMystic: boolean }) {
+export function noteDelivery(input: { email?: string | undefined; shareWithMystic: boolean }) {
   return { copy: Boolean(input.email), owner: Boolean(input.email) && input.shareWithMystic };
 }

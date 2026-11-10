@@ -68,7 +68,7 @@ function ReplaysPage() {
   }
 
   return <main className="replays-page"><div className="replays-inner">
-    <header className="replays-header"><Link to="/">The Mystic Method</Link><Button asChild variant="link"><Link to="/live">Next live call</Link></Button></header>
+    <header className="replays-header"><Link to="/">The Mystic Method</Link><Button asChild variant="link"><Link to="/live" search={{ v: "quiet" }}>Next live call</Link></Button></header>
     <h1 className="replays-title">Replays</h1>
     <section aria-labelledby="clarify-heading">
       <div className="replays-heading"><h2 id="clarify-heading">Step 1: Clarify</h2><time dateTime="2026-11-09">November 9, 2026 · 64 minutes</time></div>
