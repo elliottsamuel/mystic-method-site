@@ -275,6 +275,36 @@ export type Database = {
         }
         Relationships: []
       }
+      replay_notes: {
+        Row: {
+          created_at: string
+          email: string | null
+          id: string
+          note: string
+          replay_id: string
+          session_id: string
+          share_with_mystic: boolean
+        }
+        Insert: {
+          created_at?: string
+          email?: string | null
+          id: string
+          note: string
+          replay_id: string
+          session_id: string
+          share_with_mystic?: boolean
+        }
+        Update: {
+          created_at?: string
+          email?: string | null
+          id?: string
+          note?: string
+          replay_id?: string
+          session_id?: string
+          share_with_mystic?: boolean
+        }
+        Relationships: []
+      }
       show_contestant_applications: {
         Row: {
           challenge: string
