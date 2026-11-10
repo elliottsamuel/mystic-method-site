@@ -6,7 +6,8 @@
 
 # Roadmap
 - [x] Minimize replay student-note controls and heading, simplify introductory copy, and abbreviate the replay weekday; rendered phone copy and sharing tests checked.
-- [ ] Combine replay emails: automatic departure delivery with an hour fallback is unavailable through current managed sending; awaiting whether to use an explicit “Email my notes” button instead. Existing immediate sends remain unchanged.
+- [ ] Combine replay emails automatically on departure with an hour fallback: blocked by current managed sending lacking delayed delivery; user declines an explicit-send button. Existing immediate sends remain unchanged so saved notes are still emailed.
+- [ ] Add a compact next-call information card on /replays linking to call preparation.
 - [x] Add replay timestamps with video seeking, default-off student sharing and switchable student/personal notes; date, header underline and copy refined. Personal/student timestamps seek to 2:05, reload preserves personal notes, private note excluded from student view, phone has no overflow; five tests pass and test notes removed.
 - [x] Add /replays with uploaded Clarify recording, private multiple-note capture, optional emailed copies and consent-based owner sharing; video playback, saved-note readback, phone/desktop and both managed email sends verified; three tests pass, build OK, test note removed.
 - [x] Correct /live notch tint with a painted safe-area cover and remove the invisible light loader after readiness; forward/reverse scrolling and departure cleanup verified at 402×725 and 1280×1800, nine tests pass, build OK. Native iPhone Safari tint remains device-only verification.
