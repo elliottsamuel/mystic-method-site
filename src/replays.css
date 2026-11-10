@@ -27,9 +27,8 @@
 .replays-note p { white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.6; }
 .replays-note small { display: block; color: var(--live-muted); margin-top: .5rem; }
 .replays-notes-heading { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; }
-.replays-view-toggle { border-color: var(--live-line); color: var(--live-ink); background: var(--daa-light); }
-.replays-toggle-light { width: .5rem; height: .5rem; border: 1px solid var(--live-muted); border-radius: 50%; }
-.replays-view-toggle[aria-checked=true] .replays-toggle-light { background: var(--live-accent); border-color: var(--live-accent); }
+.replays-view-toggle { color: var(--live-muted); background: transparent; padding: 0; height: 2rem; gap: .35rem; font-size: .8rem; font-weight: 400; text-underline-offset: 3px; }
+.replays-view-toggle:hover { color: var(--live-ink); }
 .replays-note-heading { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
 .replays-timestamp { padding: 0; height: 2rem; color: var(--live-accent); text-decoration: underline; font-variant-numeric: tabular-nums; }
 .replays-draft-time { display: flex; gap: .5rem; align-items: center; font-size: .875rem; color: var(--live-muted); font-variant-numeric: tabular-nums; }
