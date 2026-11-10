@@ -24,6 +24,7 @@ import { Route as PmfRouteImport } from './routes/pmf'
 import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
+import { Route as ReplaysRouteImport } from './routes/replays'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
@@ -109,6 +110,11 @@ const RelaxRoute = RelaxRouteImport.update({
   path: '/relax',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ReplaysRoute = ReplaysRouteImport.update({
+  id: '/replays',
+  path: '/replays',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowRoute = ShowRouteImport.update({
   id: '/show',
   path: '/show',
@@ -172,6 +178,7 @@ export interface FileRoutesByFullPath {
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
+  '/replays': typeof ReplaysRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
@@ -198,6 +205,7 @@ export interface FileRoutesByTo {
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
+  '/replays': typeof ReplaysRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
@@ -225,6 +233,7 @@ export interface FileRoutesById {
   '/practice': typeof PracticeRoute
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
+  '/replays': typeof ReplaysRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
@@ -253,6 +262,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/prompts'
     | '/relax'
+    | '/replays'
     | '/show'
     | '/social-media'
     | '/testimonials'
@@ -279,6 +289,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/prompts'
     | '/relax'
+    | '/replays'
     | '/show'
     | '/social-media'
     | '/testimonials'
@@ -305,6 +316,7 @@ export interface FileRouteTypes {
     | '/practice'
     | '/prompts'
     | '/relax'
+    | '/replays'
     | '/show'
     | '/social-media'
     | '/testimonials'
@@ -332,6 +344,7 @@ export interface RootRouteChildren {
   PracticeRoute: typeof PracticeRoute
   PromptsRoute: typeof PromptsRoute
   RelaxRoute: typeof RelaxRoute
+  ReplaysRoute: typeof ReplaysRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
   TestimonialsRoute: typeof TestimonialsRoute
@@ -450,6 +463,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RelaxRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/replays': {
+      id: '/replays'
+      path: '/replays'
+      fullPath: '/replays'
+      preLoaderRoute: typeof ReplaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/show': {
       id: '/show'
       path: '/show'
@@ -532,6 +552,7 @@ const rootRouteChildren: RootRouteChildren = {
   PracticeRoute: PracticeRoute,
   PromptsRoute: PromptsRoute,
   RelaxRoute: RelaxRoute,
+  ReplaysRoute: ReplaysRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
   TestimonialsRoute: TestimonialsRoute,
