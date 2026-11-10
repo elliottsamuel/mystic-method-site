@@ -279,29 +279,38 @@ export type Database = {
         Row: {
           created_at: string
           email: string | null
+          hidden: boolean
           id: string
           note: string
           replay_id: string
           session_id: string
           share_with_mystic: boolean
+          share_with_students: boolean
+          video_seconds: number
         }
         Insert: {
           created_at?: string
           email?: string | null
+          hidden?: boolean
           id: string
           note: string
           replay_id: string
           session_id: string
           share_with_mystic?: boolean
+          share_with_students?: boolean
+          video_seconds?: number
         }
         Update: {
           created_at?: string
           email?: string | null
+          hidden?: boolean
           id?: string
           note?: string
           replay_id?: string
           session_id?: string
           share_with_mystic?: boolean
+          share_with_students?: boolean
+          video_seconds?: number
         }
         Relationships: []
       }
@@ -389,6 +398,15 @@ export type Database = {
     }
     Functions: {
       membership_board: { Args: never; Returns: Json }
+      replay_student_notes: {
+        Args: never
+        Returns: {
+          created_at: string
+          id: string
+          note: string
+          video_seconds: number
+        }[]
+      }
     }
     Enums: {
       [_ in never]: never
