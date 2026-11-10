@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Replace individual signup alerts with an end-of-day Los Angeles digest covering prior-24-hour traffic, signups and consented submitted form text; test sending and schedule.
 - [x] Minimize replay student-note controls and heading, simplify introductory copy, and abbreviate the replay weekday; rendered phone copy and sharing tests checked.
 - [ ] Combine replay emails automatically on departure with an hour fallback: blocked by current managed sending lacking delayed delivery; user declines an explicit-send button. Existing immediate sends remain unchanged so saved notes are still emailed.
 - [x] Add a compact next-call information card on /replays linking to call preparation; phone/desktop dates, fit and navigation verified.
