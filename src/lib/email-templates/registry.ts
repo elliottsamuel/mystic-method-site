@@ -3,6 +3,8 @@ import { template as callPrepReminder } from './call-prep-reminder'
 import { template as liveWelcome } from './live-welcome'
 import { template as daaEnrollmentDetails } from './daa-enrollment-details'
 import { template as ownerAlert } from './owner-alert'
+import { template as replayNoteCopy } from './replay-note-copy'
+import { template as replayNoteOwner } from './replay-note-owner'
 import type { ComponentType } from 'react'
 
 export interface TemplateEntry {
@@ -23,6 +25,8 @@ export interface TemplateEntry {
  *   // then add to TEMPLATES: 'welcome': welcomeTemplate
  */
 export const TEMPLATES: Record<string, TemplateEntry> = {
+  'replay-note-copy': replayNoteCopy,
+  'replay-note-owner': replayNoteOwner,
   'practice-welcome': practiceWelcome,
   'call-prep-reminder': callPrepReminder,
   'live-welcome': liveWelcome,
