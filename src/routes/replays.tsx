@@ -13,7 +13,7 @@ import "../replays.css";
 const studentNotesOptions = queryOptions({ queryKey: ["replay-student-notes", REPLAY_ID], queryFn: () => getStudentReplayNotes(), staleTime: 30_000 });
 
 export const Route = createFileRoute("/replays")({
-  validateSearch: (search: Record<string, unknown>) => ({ t: Math.min(REPLAY_DURATION, Math.max(0, Number(search.t) || 0)) }),
+  validateSearch: (search: Record<string, unknown>) => ({ t: Math.min(REPLAY_DURATION, Math.max(0, Number(search["t"]) || 0)) }),
   loader: ({ context }) => context.queryClient.ensureQueryData(studentNotesOptions),
   head: () => ({ meta: [
     { title: "Replays & Student Notes | The Mystic Method" },
