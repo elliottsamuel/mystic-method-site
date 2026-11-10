@@ -1,0 +1,3 @@
+# Reporting
+
+- Build owner digests from existing application submissions and instrumented site events in an authenticated managed cron route; use a Pacific-midnight gate across both UTC offsets and a date-based managed-email idempotency key, so reporting needs no queue and cannot expose private data publicly. Never include unshared replay notes or session-local journals, and label partial traffic coverage and signup/completion definitions.

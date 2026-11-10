@@ -33,6 +33,7 @@ import { Route as LiveV1RouteImport } from './routes/live_.v1'
 import { Route as LiveV2RouteImport } from './routes/live_.v2'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
+import { Route as ApiPublicOwnerDailyDigestRouteImport } from './routes/api/public/owner-daily-digest'
 import { Route as LovableEmailTransactionalPreviewRouteImport } from './routes/lovable/email/transactional/preview'
 
 const IndexRoute = IndexRouteImport.update({
@@ -155,6 +156,12 @@ const ApiPublicKitSyncRoute = ApiPublicKitSyncRouteImport.update({
   path: '/api/public/kit-sync',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ApiPublicOwnerDailyDigestRoute =
+  ApiPublicOwnerDailyDigestRouteImport.update({
+    id: '/api/public/owner-daily-digest',
+    path: '/api/public/owner-daily-digest',
+    getParentRoute: () => rootRouteImport,
+  } as any)
 const LovableEmailTransactionalPreviewRoute =
   LovableEmailTransactionalPreviewRouteImport.update({
     id: '/lovable/email/transactional/preview',
@@ -187,6 +194,7 @@ export interface FileRoutesByFullPath {
   '/live/v2': typeof LiveV2Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
+  '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesByTo {
@@ -214,6 +222,7 @@ export interface FileRoutesByTo {
   '/live/v2': typeof LiveV2Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
+  '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRoutesById {
@@ -242,6 +251,7 @@ export interface FileRoutesById {
   '/live_/v2': typeof LiveV2Route
   '/practice_/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
+  '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
   '/lovable/email/transactional/preview': typeof LovableEmailTransactionalPreviewRoute
 }
 export interface FileRouteTypes {
@@ -271,6 +281,7 @@ export interface FileRouteTypes {
     | '/live/v2'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
+    | '/api/public/owner-daily-digest'
     | '/lovable/email/transactional/preview'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -298,6 +309,7 @@ export interface FileRouteTypes {
     | '/live/v2'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
+    | '/api/public/owner-daily-digest'
     | '/lovable/email/transactional/preview'
   id:
     | '__root__'
@@ -325,6 +337,7 @@ export interface FileRouteTypes {
     | '/live_/v2'
     | '/practice_/confirmed'
     | '/api/public/kit-sync'
+    | '/api/public/owner-daily-digest'
     | '/lovable/email/transactional/preview'
   fileRoutesById: FileRoutesById
 }
@@ -353,6 +366,7 @@ export interface RootRouteChildren {
   LiveV2Route: typeof LiveV2Route
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
+  ApiPublicOwnerDailyDigestRoute: typeof ApiPublicOwnerDailyDigestRoute
   LovableEmailTransactionalPreviewRoute: typeof LovableEmailTransactionalPreviewRoute
 }
 
@@ -526,6 +540,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicKitSyncRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/api/public/owner-daily-digest': {
+      id: '/api/public/owner-daily-digest'
+      path: '/api/public/owner-daily-digest'
+      fullPath: '/api/public/owner-daily-digest'
+      preLoaderRoute: typeof ApiPublicOwnerDailyDigestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/lovable/email/transactional/preview': {
       id: '/lovable/email/transactional/preview'
       path: '/lovable/email/transactional/preview'
@@ -561,6 +582,7 @@ const rootRouteChildren: RootRouteChildren = {
   LiveV2Route: LiveV2Route,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
+  ApiPublicOwnerDailyDigestRoute: ApiPublicOwnerDailyDigestRoute,
   LovableEmailTransactionalPreviewRoute: LovableEmailTransactionalPreviewRoute,
 }
 export const routeTree = rootRouteImport
