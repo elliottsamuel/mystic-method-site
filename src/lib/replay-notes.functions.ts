@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 import { createClient } from "@supabase/supabase-js";
-import { noteDelivery, replayNoteSchema } from "./replay-notes";
+import { noteDelivery, replayNoteSchema, replayIdSchema } from "./replay-notes";
 
 export const saveReplayNote = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => replayNoteSchema.parse(input))
@@ -25,14 +25,14 @@ export const saveReplayNote = createServerFn({ method: "POST" })
     }
     const { sendTemplateEmail } = await import("./email-templates/send-email");
     const send = async (template: string) => {
-      try { return (await sendTemplateEmail(template, data.email || "", { templateData: { note: data.note, email: data.email, shared: delivery.owner, sharedWithStudents: data.shareWithStudents, videoSeconds: data.videoSeconds }, idempotencyKey: `${template}-${data.id}`, ...(template === "replay-note-owner" && data.email ? { replyTo: data.email } : {}) })).sent; }
+      try { return (await sendTemplateEmail(template, data.email || "", { templateData: { note: data.note, email: data.email, shared: delivery.owner, sharedWithStudents: data.shareWithStudents, videoSeconds: data.videoSeconds, replayId: data.replayId }, idempotencyKey: `${template}-${data.id}`, ...(template === "replay-note-owner" && data.email ? { replyTo: data.email } : {}) })).sent; }
       catch (error) { console.error("Replay note email failed", error instanceof Error ? error.name : "Email error"); return false; }
     };
     const [copySent, ownerSent] = await Promise.all([delivery.copy ? send("replay-note-copy") : false, delivery.owner ? send("replay-note-owner") : false]);
     return { saved: true, copySent, ownerSent };
   });
 
-export const getStudentReplayNotes = createServerFn({ method: "GET" }).handler(async () => {
+export const getStudentReplayNotes = createServerFn({ method: "GET" }).inputValidator((input: unknown) => replayIdSchema.parse(input)).handler(async ({ data: replayId }) => {
   const url = process.env["SUPABASE_URL"];
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"];
   if (!url || !key) throw new Error("Student notes unavailable");
@@ -45,7 +45,7 @@ export const getStudentReplayNotes = createServerFn({ method: "GET" }).handler(a
       return fetch(input, { ...init, headers });
     } },
   });
-  const { data, error } = await client.rpc("replay_student_notes");
+  const { data, error } = await client.rpc("replay_student_notes", { p_replay_id: replayId });
   if (error) throw new Error("Student notes unavailable");
   return (data || []) as { id: string; note: string; video_seconds: number; created_at: string }[];
 });
