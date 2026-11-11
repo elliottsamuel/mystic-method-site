@@ -11,7 +11,7 @@ function DaaEnrollmentDetails() {
       <Text>Hi,</Text>
       <Text>Thanks for your interest in Design an App in 5 Weeks. Here’s how it works.</Text>
       <Heading as="h2">The program</Heading>
-      <Text>5 weeks, starting Monday, November 16th. Over the 5 weeks, I’ll personally walk you through the same process I’ve used to design apps used by millions, and that I’ve taught at Stanford University. It ensures that what you create solves a meaningful problem for your audience and moves you toward your most meaningful business goals. At the end of the 5 weeks, you’ll have an app ready to share with others to help you grow your business and support your mission in the world.</Text>
+      <Text>5 weeks, starting Monday, January 11th, 2027. Over the 5 weeks, I’ll personally walk you through the same process I’ve used to design apps used by millions, and that I’ve taught at Stanford University. It ensures that what you create solves a meaningful problem for your audience and moves you toward your most meaningful business goals. At the end of the 5 weeks, you’ll have an app ready to share with others to help you grow your business and support your mission in the world.</Text>
       <Heading as="h2">How to join</Heading>
       <Text>The program is part of Mystic Method Membership, which is managed through the Substack platform. To guarantee a spot in the program, subscribe today, then upgrade to paid membership.</Text>
       <Heading as="h2">Cost</Heading>

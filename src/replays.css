@@ -4,6 +4,7 @@
 .replays-header a { text-decoration: none; }
 .replays-header a[href^="/live"] { text-decoration: underline; text-underline-offset: 4px; }
 .replays-title { margin: 2.5rem 0 1rem; font-size: 4rem; line-height: 1; }
+.replays-recording + .replays-recording { margin-top: 4rem; padding-top: 1rem; border-top: 1px solid var(--live-line); }
 .replays-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin: 2rem 0 1rem; flex-wrap: wrap; }
 .replays-heading h2 { font-size: 2rem; line-height: 1.1; }
 .replays-heading time { font-size: .9rem; color: var(--live-muted); }

@@ -398,15 +398,25 @@ export type Database = {
     }
     Functions: {
       membership_board: { Args: never; Returns: Json }
-      replay_student_notes: {
-        Args: never
-        Returns: {
-          created_at: string
-          id: string
-          note: string
-          video_seconds: number
-        }[]
-      }
+      replay_student_notes:
+        | {
+            Args: never
+            Returns: {
+              created_at: string
+              id: string
+              note: string
+              video_seconds: number
+            }[]
+          }
+        | {
+            Args: { p_replay_id: string }
+            Returns: {
+              created_at: string
+              id: string
+              note: string
+              video_seconds: number
+            }[]
+          }
     }
     Enums: {
       [_ in never]: never

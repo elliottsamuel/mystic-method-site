@@ -16,4 +16,12 @@ describe("next live call labels", () => {
     expect(call.timeLabel).toBe("10:00 a.m. PST");
     expect(call.link).toBe("https://us06web.zoom.us/j/82711864171?pwd=9iAdjZTCQPjj5YsXP3KO6pY0RtkY3A.1");
   });
+  it("announces Wednesday November 11 at 10 a.m. PST after Tuesday's call", () => {
+    const call = getNextCall(Date.parse("2026-11-11T00:52:00Z"));
+    expect(call.label).toBe("Wednesday, November 11, 2026 at 10:00 a.m. PST");
+    expect(call.shortLabel).toBe("Wednesday, Nov 11, 10:00 a.m. PST");
+    expect(call.dayLabel).toBe("Wednesday, November 11");
+    expect(call.timeLabel).toBe("10:00 a.m. PST");
+    expect(call.link).toBeNull();
+  });
 });

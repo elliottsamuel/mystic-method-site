@@ -3,6 +3,7 @@
 ## Replays (`replays.tsx`)
 
 - Keep recordings CDN-hosted with native playback; notes use insert-only storage and session-local personal readback, with emailed copies and consent-based owner sharing through fixed templates after saving. Capture playback time when writing begins; expose only opt-in student notes through the narrow replay_student_notes RPC, never emails or sessions, so timestamp seeking and public sharing preserve privacy.
+- Render each replay from the shared recording catalog with replay-scoped storage, query keys, duration validation and email timestamp links; parameterize the public opt-in notes RPC so recordings never mix notes and legacy Clarify links remain valid.
 
 ## Social Content (`social-media.tsx`)
 

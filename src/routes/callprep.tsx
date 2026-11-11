@@ -19,9 +19,9 @@ import { sessionId, track } from "@/lib/track";
 export const Route = createFileRoute("/callprep")({
   head: () => ({ meta: [
     { title: "Prepare for a Mystic Method Session" },
-    { name: "description", content: "Prepare for The Mystic Method's simple 5-step process for navigating an obstacle or moving towards a goal in your life or business." },
+    { name: "description", content: "Find an intuitive path towards your goals with The Mystic Method, blending practical business skills with mystical teachings." },
     { property: "og:title", content: "Prepare for a Mystic Method Session" },
-    { property: "og:description", content: "Gain greater clarity on your challenge or goal and see a new path forward. Prepare for your Mystic Method session." },
+    { property: "og:description", content: "Gain greater clarity on a challenge or goal and see a new path forward. Prepare for your Mystic Method session." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -38,8 +38,8 @@ function CallPrepPage() {
       <div className="practice-page practice-final callprep-page">
         <h1>Prepare for a Mystic Method session.</h1>
         <div className="callprep-intro">
-          <p className="practice-guidance callprep-tagline">The Mystic Method is a simple 5-step process for navigating an obstacle, or moving towards a goal, in your life or business.</p>
-          <p className="practice-guidance">In our session, you'll gain greater clarity on your challenge or goal and see a new path forward.</p>
+          <p className="practice-guidance callprep-tagline">The Mystic Method is a simple 5-step process for finding an intuitive path towards your goals that blends practical business skills with mystical teachings.</p>
+          <p className="practice-guidance">In our session, you'll gain greater clarity on a challenge or goal and see a new path forward.</p>
         </div>
 
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
