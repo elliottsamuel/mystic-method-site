@@ -120,6 +120,13 @@
       "when": 1794281044320,
       "tag": "0016_replay_notes_insert_only_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 17,
+      "version": "7",
+      "when": 1794358474808,
+      "tag": "0017_support_visualize_replay_notes",
+      "breakpoints": true
     }
   ]
 }
