@@ -30,6 +30,6 @@ describe("next live call labels", () => {
     expect(call.shortLabel).toBe("Thursday, Nov 12, 10:00 a.m. PST");
     expect(call.dayLabel).toBe("Thursday, November 12");
     expect(call.timeLabel).toBe("10:00 a.m. PST");
-    expect(call.link).toBeNull();
+    expect(call.link).toBe("https://us06web.zoom.us/j/83187651322?pwd=ade0mz8dlmJL2gKyhrbYy4ufmP9ucA.1");
   });
 });
