@@ -48,7 +48,7 @@ function ConfirmedPage() {
         <section className="practice-event" aria-labelledby="plan-title">
           <h2 id="plan-title">Make space for a new perspective.</h2>
           <ul className="practice-event-facts">
-            <li>Our next call is {call.shortLabel}.</li>
+            <li>{call.pending ? call.shortLabel : `Our next call is ${call.shortLabel}.`}</li>
             <li>Can’t make it live? <MembershipInviteLink from="confirmed-replays" className="practice-replays-link">Become a Mystic Method member for all the replays.</MembershipInviteLink></li>
           </ul>
           <Link to="/relax" className="practice-next inline-flex items-center gap-2 px-6 py-3">Get the 5-minute guided meditation <ArrowRight size={17} /></Link>

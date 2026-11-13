@@ -38,7 +38,7 @@ export const sendLiveWelcome = createServerFn({ method: "POST" })
     try {
       const result = await sendTemplateEmail("live-welcome", data.email, {
         senderName: "The Mystic",
-        templateData: { callLabel: call.label },
+        templateData: { callLabel: call.label, pending: Boolean(call.pending) },
         idempotencyKey: `live-welcome-${signup.id}-${call.label}`,
       });
       return { sent: result.sent };

@@ -1,3 +1,5 @@
 # Reporting
+- Keep MLAM's reversible opening on one viewport-based scroll timeline with route-isolated styles and bitmap poster/neon art; store signup form/source attribution privately beside the existing waitlist so daily reports identify consenting subscribers without putting emails in analytics.
+- Evaluate the shared call expiry at use time and recheck while pages remain open; after its one-hour grace period, expose only pending announcement copy and no joining URL so pages and emails agree.
 
 - Build owner digests from existing application submissions and instrumented site events in an authenticated managed cron route; use a Pacific-midnight gate across both UTC offsets and a date-based managed-email idempotency key, so reporting needs no queue and cannot expose private data publicly. Never include unshared replay notes or session-local journals, and label partial traffic coverage and signup/completion definitions.
