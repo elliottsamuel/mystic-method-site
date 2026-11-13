@@ -34,7 +34,7 @@ const friday13Call: ScheduledCall = {
   shortLabel: "Friday, Nov 13, 10:30 a.m. PST",
   dayLabel: "Friday, November 13",
   timeLabel: "10:30 a.m. PST",
-  link: null,
+  link: "https://us06web.zoom.us/j/84201853382?pwd=jbvbRjev4rrOs62lXTEl53waW9oHjT.1",
 };
 export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null; pending?: boolean; expiresAt?: number };
 export const CALL_PENDING_MESSAGE = "The next call will be announced shortly. Subscribe to be notified as soon as it is.";
