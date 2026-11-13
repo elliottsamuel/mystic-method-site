@@ -19,5 +19,5 @@ export function goalPhrase(goal: string) {
   return words.length > 14 ? words.slice(0, 14).join(" ") + "…" : t;
 }
 export function practiceReport(answers: PracticeAnswers) {
-  return ["THE MYSTIC METHOD", "", ...practiceSteps.flatMap(step => [step.label, answers[step.key], ""]), `Free live workshop begins ${getNextCall().dayLabel}.`].join("\n");
+  return ["THE MYSTIC METHOD", "", ...practiceSteps.flatMap(step => [step.label, answers[step.key], ""]), getNextCall().pending ? getNextCall().label : `Free live workshop begins ${getNextCall().dayLabel}.`].join("\n");
 }

@@ -82,8 +82,9 @@ function JoinButton() {
     {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
       <div className="callprep-modal" role="dialog" aria-modal="true" aria-labelledby="callprep-modal-title" onClick={(e) => e.stopPropagation()}>
         <Button type="button" variant="ghost" size="icon" className="callprep-modal-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></Button>
-        <h3 id="callprep-modal-title">Almost time.</h3>
-        <p>Check back on this page closer to the call for this link to become available.</p>
+        <h3 id="callprep-modal-title">{getNextCall().pending ? "Next call coming soon." : "Almost time."}</h3>
+        <p>{getNextCall().pending ? getNextCall().label : "Check back on this page closer to the call for this link to become available."}</p>
+        {getNextCall().pending && <Link to="/live" search={{ v: "quiet" }}>Subscribe for the next call</Link>}
       </div>
     </div>}
   </>;

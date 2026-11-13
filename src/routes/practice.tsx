@@ -291,7 +291,7 @@ function PracticePage() {
             <SheetDescription className="sr-only">Details about the free Mystic Method call.</SheetDescription>
             <ul className="practice-event-facts">
               <li>Explore The Mystic Method, a simple 5-step process for moving toward your goals with greater ease.</li>
-              <li>Our next call is {call.shortLabel}. Can’t make it? Members can access the replay.</li>
+              <li>{call.pending ? call.shortLabel : `Our next call is ${call.shortLabel}. Can’t make it? Members can access the replay.`}</li>
               <li>You’ll own the method for life, and can apply it to any challenge you’re navigating.</li>
               <li>Get a free 5-minute guided meditation when you sign up, to help you feel {feeling} today.</li>
             </ul>

@@ -9,7 +9,7 @@ import { useNextCall } from '@/hooks/use-next-call';
 import { MLAM_WEEKS, mlamOpening } from '@/lib/mlam';
 import { submitMlamSignup } from '@/lib/mlam-signup.functions';
 import { liveEmailSchema } from '@/lib/live';
-import { optOutIfOwner, isTrackingOptedOut, track, visitSource } from '@/lib/track';
+import { optOutIfOwner, isTrackingOptedOut, visitSource } from '@/lib/track';
 import { TESTIMONIALS } from '@/lib/testimonials';
 import portrait from '@/assets/mystic-portrait.jpeg.asset.json';
 import heart from '@/assets/mlam/heart-poster.jpg';
@@ -65,7 +65,7 @@ function MlamPage() {
   const [modal, setModal] = useState<'experience' | 'method' | null>(null);
   useEffect(() => {
     let frame = 0;
-    const paint = () => { frame = 0; if (!opening.current || !stage.current) return; const p = mlamOpening(-opening.current.getBoundingClientRect().top, stage.current.offsetHeight); Object.entries({ 'doc-exit': p.documentExit, heart: p.heart, 'heart-exit': p.heartExit, glam: p.glam }).forEach(([k,v]) => stage.current?.style.setProperty(`--${k}`, String(v))); };
+    const paint = () => { frame = 0; if (!opening.current || !stage.current) return; const travel = -opening.current.getBoundingClientRect().top / Math.max(1, stage.current.offsetHeight); const p = mlamOpening(-opening.current.getBoundingClientRect().top, stage.current.offsetHeight); Object.entries({ 'doc-exit': p.documentExit, heart: p.heart, 'heart-exit': p.heartExit, glam: p.glam, drift: Math.sin(Math.max(0, travel - 1.4) * 2) * 1.8 }).forEach(([k,v]) => stage.current?.style.setProperty(`--${k}`, String(v))); };
     const request = () => { if (!frame) frame = requestAnimationFrame(paint); };
     paint(); window.addEventListener('scroll', request, { passive: true }); window.addEventListener('resize', request);
     const observer = new IntersectionObserver(entries => { entries.forEach(entry => { entry.target.setAttribute('data-visible', String(entry.isIntersecting)); }); }, { threshold: .2 });

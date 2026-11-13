@@ -28,7 +28,7 @@ const PracticeWelcome = ({ toward, goal, feeling, present, siteUrl = 'https://my
         <Hr style={hr} />
         <Heading as="h2" style={h2}>Join the free Mystic Method call</Heading>
         <Text style={text}>The Mystic Method is a simple 5-step process for finding an intuitive path towards your goals that blends practical business skills with mystical teachings. Join Mystic to gain clarity, explore new possibilities, and see a path forward.</Text>
-        <Text style={text}>Our next call is {callLabel}. Can’t make it live? Become a Mystic Method member for access to the replays.</Text>
+        <Text style={text}>{getNextCall().pending ? callLabel : `Our next call is ${callLabel}. Can’t make it live? Become a Mystic Method member for access to the replays.`}</Text>
         <Hr style={hr} />
         <Text style={text}>What you want to feel is available to you right now. Use this meditation daily to embody it—and it will become yours.</Text>
         <Button href={`${siteUrl}/relax`} style={button}>Get the 5-minute guided meditation</Button>

@@ -88,7 +88,7 @@ function MembershipInvite({ open, onOpenChange, from, detailsLink = false }: { o
             <Button className="membership-invite-more" onClick={goToMembership}>Learn more<ArrowRight size={16} /></Button>
           </div>}
         </> : <form className="membership-invite-gate" onSubmit={saveAndGo}>
-          <p>Enter your email below to stay in the loop about {call.shortLabel}.</p>
+          <p>{call.pending ? call.shortLabel : `Enter your email below to stay in the loop about ${call.shortLabel}.`}</p>
           <label className="sr-only" htmlFor={`membership-gate-email-${from}`}>Email address</label>
           <input id={`membership-gate-email-${from}`} type="email" autoComplete="email" placeholder="Your email address" maxLength={255} required value={email} onChange={e => setEmail(e.target.value)} />
           {error && <p className="membership-invite-error" role="alert">{error}</p>}

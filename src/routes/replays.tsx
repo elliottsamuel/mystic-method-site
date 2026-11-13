@@ -38,7 +38,7 @@ function ReplaysPage() {
     <header className="replays-header"><Link to="/">The Mystic Method</Link><Button asChild variant="link"><Link to="/live" search={{ v: "quiet" }}>Next live call</Link></Button></header>
     <h1 className="replays-title">Replays</h1>
     {REPLAYS.map(replay => <ReplaySection key={replay.id} replay={replay} />)}
-    <aside className="replays-next-call" aria-labelledby="replay-next-call-heading"><div><h3 id="replay-next-call-heading">Next free live call</h3><p>{call.shortLabel.replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/, day => day.slice(0, 3))}</p></div><Button asChild variant="link"><Link to="/callprep">Prepare for the call<ArrowRight size={16} /></Link></Button></aside>
+    <aside className="replays-next-call" aria-labelledby="replay-next-call-heading"><div><h3 id="replay-next-call-heading">Next free live call</h3><p>{call.shortLabel.replace(/^(Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)/, day => day.slice(0, 3))}</p></div><Button asChild variant="link"><Link to="/live" search={{ v: "quiet" }}>{call.pending ? "Subscribe" : "Join the free call"}<ArrowRight size={16} /></Link></Button></aside>
   </div></main>;
 }
 

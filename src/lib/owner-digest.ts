@@ -1,5 +1,5 @@
 export const REPORT_TIME_ZONE = "America/Los_Angeles";
-export const REPORT_TABLES = ["waitlist_signups", "delta_bridging_signups", "call_prep_shares", "daa_workshop_time_requests", "elite_applications", "experience_notes", "live_presenter_applications", "membership_votes", "pmf_course_preorders", "pmf_session_time_requests", "replay_notes", "show_contestant_applications"] as const;
+export const REPORT_TABLES = ["waitlist_signups", "delta_bridging_signups", "call_prep_shares", "daa_workshop_time_requests", "elite_applications", "experience_notes", "live_presenter_applications", "membership_votes", "pmf_course_preorders", "pmf_session_time_requests", "replay_notes", "show_contestant_applications", "mlam_call_signups"] as const;
 export type ReportRow = Record<string, unknown>;
 export interface ReportEvent { session_id: string; event_name: string; path: string | null; device: string | null; referrer: string | null; properties: Record<string, unknown>; created_at: string }
 export function reportable(row: ReportRow, table: string) {

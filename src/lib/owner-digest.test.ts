@@ -1,7 +1,11 @@
 import { describe, expect, it, vi } from "vitest";
-import { digestWindow, reportable, submittedFields, summarizeEvents } from "./owner-digest";
+import { digestWindow, reportable, submittedFields, summarizeEvents, REPORT_TABLES } from "./owner-digest";
 
 describe("daily owner reporting", () => {
+  it("includes private MLAM form attribution with the subscriber email in the owner report", () => {
+    expect(REPORT_TABLES).toContain('mlam_call_signups');
+    expect(submittedFields({ email: 'student@example.com', form_id: 'mlam-after-testimonials', source: 'instagram' })).toEqual([{ label: 'email', value: 'student@example.com' }, { label: 'form id', value: 'mlam-after-testimonials' }, { label: 'source', value: 'instagram' }]);
+  });
   it("reports precisely the prior 24 hours at Pacific midnight in winter", () => {
     expect(digestWindow(new Date("2026-11-10T08:05:20Z"))).toEqual({ start: "2026-11-09T08:00:00.000Z", end: "2026-11-10T08:00:00.000Z", previousStart: "2026-11-08T08:00:00.000Z", key: "2026-11-10" });
     expect(digestWindow(new Date("2026-11-10T07:05:00Z"))).toBeNull();

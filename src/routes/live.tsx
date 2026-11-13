@@ -332,9 +332,9 @@ function LivePage() {
           <label htmlFor="ls-email">Your email address</label>
           <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
           {error && <p className="live-error" id="ls-error" role="alert">{error}</p>}
-          <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>Save my place <ArrowRight size={18} /></>}</Button>
+          <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>{call.pending ? "Notify me" : "Save my place"} <ArrowRight size={18} /></>}</Button>
         </form>
-        <p className="live-promise" id="ls-promise">I’ll send you the call details, plus a free {MEDITATION_MINUTES}-minute guided meditation to listen to right now. Unsubscribe anytime.</p>
+        <p className="live-promise" id="ls-promise">{call.pending ? "Subscribe to be notified when the next call is announced" : "I’ll send you the call details"}, plus a free {MEDITATION_MINUTES}-minute guided meditation to listen to right now. Unsubscribe anytime.</p>
       </div></div>
     </aside>
 

@@ -44,7 +44,7 @@ export default function PmfFreeSession({ inline = false }: { inline?: boolean })
   };
   const confirmation = <div className="pmf-inline-confirmation" role="status">
     <h3>Take five. You’re in.</h3>
-    <p>Your next free live session: {call.shortLabel}.</p>
+    <p>{call.pending ? call.shortLabel : `Your next free live session: ${call.shortLabel}.`}</p>
     <audio controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation" onPlay={() => track('live_meditation_started', { source: 'pmf' }, true)} />
     <p>{delivery === 'sent' ? 'We’ve sent you an email with the call details.' : delivery === 'sending' ? 'Your place is saved. Sending your email…' : 'Your place is saved, but we couldn’t send your email.'}</p>
     {delivery === 'failed' && <Button variant="link" onClick={() => void deliver(email)}>Try sending again</Button>}
@@ -59,7 +59,7 @@ export default function PmfFreeSession({ inline = false }: { inline?: boolean })
       {joined ? <><p>You’re in the loop for the next call.</p><Button variant="link" onClick={() => setOpen(true)}>View confirmation</Button></> : <form onSubmit={submit} noValidate className="pmf-free-form">
         <label htmlFor={`${id}-email`}>Your email address</label>
         <div><Input id={`${id}-email`} type="email" autoComplete="email" inputMode="email" placeholder="you@example.com" maxLength={255} value={email} onChange={event => { setEmail(event.target.value); setError(''); }} aria-invalid={Boolean(error)} aria-describedby={error ? `${id}-error` : `${id}-consent`} disabled={saving} required />
-        <Button type="submit" className="pmf-enroll-button" disabled={saving}>{saving ? <><LoaderCircle className="animate-spin" size={18} />Saving…</> : <>Join the free call<ArrowUpRight size={18} /></>}</Button></div>
+        <Button type="submit" className="pmf-enroll-button" disabled={saving}>{saving ? <><LoaderCircle className="animate-spin" size={18} />Saving…</> : <>{call.pending ? "Notify me" : "Join the free call"}<ArrowUpRight size={18} /></>}</Button></div>
         {error && <p id={`${id}-error`} role="alert">{error}</p>}
         <p>I’ll send you the call details. And a free {MEDITATION_MINUTES}-minute guided relaxation meditation is yours to listen to right after signing up.</p>
         <p id={`${id}-consent`}>You’ll also receive updates from Mystic. Unsubscribe anytime.</p>
@@ -68,7 +68,7 @@ export default function PmfFreeSession({ inline = false }: { inline?: boolean })
     </div>
     {!inline && <Dialog open={open} onOpenChange={setOpen}><DialogContent overlayClassName="pmf-modal-backdrop" className="pmf-dialog pmf-free-confirmation" onOpenAutoFocus={event => event.preventDefault()}>
       <DialogTitle>Take five. You’re in.</DialogTitle>
-      <DialogDescription>Your next free live session: {call.shortLabel}.</DialogDescription>
+      <DialogDescription>{call.pending ? call.shortLabel : `Your next free live session: ${call.shortLabel}.`}</DialogDescription>
       <audio controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation" onPlay={() => track('live_meditation_started', { source: 'pmf' }, true)} />
       <p role="status">{delivery === 'sent' ? 'We’ve sent you an email with the call details.' : delivery === 'sending' ? 'Your place is saved. Sending your email…' : 'Your place is saved, but we couldn’t send your email. You can still find the call details on the preparation page.'}</p>
       {delivery === 'failed' && <><Button variant="link" onClick={() => void deliver(email)}>Try sending again</Button><Button variant="link" asChild><Link to="/callprep">View call details</Link></Button></>}
