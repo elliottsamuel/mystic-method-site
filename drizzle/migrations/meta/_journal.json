@@ -127,6 +127,13 @@
       "when": 1794358474808,
       "tag": "0017_support_visualize_replay_notes",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1794566191308,
+      "tag": "0018_mlam_private_call_signups",
+      "breakpoints": true
     }
   ]
 }

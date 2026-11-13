@@ -5,6 +5,8 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [ ] Build /mlam: document controls, psychedelic heart transition, neon title, outcomes, five-week agenda, teacher, two attributed call signup forms and testimonials; verify desktop/mobile and stored/email delivery.
+- [ ] Expire shared next-call details one hour after start on current pages and emails, with pending announcement/subscription copy and boundary tests.
 - [x] Add November 10 Step 2: Visualize replay above Step 1 with isolated notes; update next call to Wednesday November 11 at 10 a.m. PST and requested preparation copy; move DAA to January 11–February 14, 2027, including email dates. Playback, private save/readback/reload/seek, phone fit and rendered replay/call/program dates verified; 26 tests pass and preview clean. Wednesday's new Zoom link is pending; Tuesday's expired link is removed.
 - [x] Replace individual signup alerts with an end-of-day Los Angeles digest covering prior-24-hour tracked traffic, signup/conversion comparisons and saved, consented form text; 12 tests pass, protected handler rejects unauthorized/invalid requests, real digest send confirmed, managed schedule active for 12:05 a.m. Pacific with summer/winter gating. Publish required for production changes; traffic coverage explicitly labeled partial, private unshared notes excluded. Existing viewer copies and explicit presenter/preorder alerts remain unchanged.
 - [x] Minimize replay student-note controls and heading, simplify introductory copy, and abbreviate the replay weekday; rendered phone copy and sharing tests checked.

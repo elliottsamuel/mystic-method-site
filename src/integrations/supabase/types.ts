@@ -227,6 +227,30 @@ export type Database = {
         }
         Relationships: []
       }
+      mlam_call_signups: {
+        Row: {
+          created_at: string
+          email: string
+          form_id: string
+          id: string
+          source: string
+        }
+        Insert: {
+          created_at?: string
+          email: string
+          form_id: string
+          id?: string
+          source?: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+          form_id?: string
+          id?: string
+          source?: string
+        }
+        Relationships: []
+      }
       pmf_course_preorders: {
         Row: {
           courses: number[]
