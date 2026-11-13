@@ -2,6 +2,15 @@ import { describe, expect, it } from "vitest";
 import { getNextCall } from "./call-schedule";
 
 describe("next live call labels", () => {
+  it("keeps Friday's 10:30 a.m. PST call through exactly one hour after start", () => {
+    expect(getNextCall(Date.parse("2026-11-13T19:30:00Z")).timeLabel).toBe("10:30 a.m. PST");
+    expect(getNextCall(Date.parse("2026-11-13T19:30:00.001Z")).pending).toBe(true);
+  });
+  it("remains pending and never exposes an expired joining link until a new call is supplied", () => {
+    const call = getNextCall(Date.parse("2027-01-01T12:00:00Z"));
+    expect(call.link).toBeNull();
+    expect(call.label).toBe("The next call will be announced shortly. Subscribe to be notified as soon as it is.");
+  });
   it("keeps Thursday's noon call until 1 p.m. PST", () => {
     const call = getNextCall(Date.parse("2026-11-05T20:59:59.999Z"));
     expect(call.label).toBe("Thursday, November 5, 2026 at noon PST");

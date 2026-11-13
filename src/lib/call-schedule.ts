@@ -36,12 +36,15 @@ const friday13Call: ScheduledCall = {
   timeLabel: "10:30 a.m. PST",
   link: null,
 };
-export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null };
+export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null; pending?: boolean; expiresAt?: number };
+export const CALL_PENDING_MESSAGE = "The next call will be announced shortly. Subscribe to be notified as soon as it is.";
+export const CURRENT_CALL_EXPIRES_AT = Date.parse("2026-11-13T19:30:00Z");
 
 /** Evaluate at use time, never at module load: long-lived pages and email workers stay current. */
 export function getNextCall(now = Date.now()): ScheduledCall {
+  if (now > CURRENT_CALL_EXPIRES_AT) return { label: CALL_PENDING_MESSAGE, shortLabel: CALL_PENDING_MESSAGE, dayLabel: "To be announced", timeLabel: "", link: null, pending: true };
   if (now < CALL_CHANGE_AT) return november5Call;
   if (now < Date.parse("2026-11-10T19:00:00Z")) return tuesdayCall;
   if (now < Date.parse("2026-11-11T19:00:00Z")) return wednesdayCall;
-  return now < Date.parse("2026-11-12T19:00:00Z") ? thursday12Call : friday13Call;
+  return now < Date.parse("2026-11-12T19:00:00Z") ? thursday12Call : { ...friday13Call, expiresAt: CURRENT_CALL_EXPIRES_AT };
 }
