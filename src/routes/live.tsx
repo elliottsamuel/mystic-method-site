@@ -274,7 +274,7 @@ function LivePage() {
       <div className="ls-inner">
         <p className="ls-kicker">Fact #2</p>
         <p className="ls-statement">If you want to be more successful…</p>
-        <p className="ls-statement ls-strong">…you need to better understand <em>marketing.</em></p>
+        <p className="ls-statement ls-strong">…you need to understand <em>marketing.</em></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -312,12 +312,12 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.<br /><span>Subscribe to be in the loop.</span></p> : <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>}
+        {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>}
         <h2 id="ls-call" className="ls-title">Market like <em>a Mystic.</em></h2>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your services, your gifts.</p></div></li>
-          <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>An authentic approach.</p></div></li>
-          <li><span>03</span><div><h3>Reach the right people.</h3><p>Leave with an aligned next step.</p></div></li>
+          <li><span>01</span><div><h3>Bring what you offer.</h3></div></li>
+          <li><span>02</span><div><h3>Learn The Mystic Method.</h3></div></li>
+          <li><span>03</span><div><h3>Reach the right people.</h3></div></li>
         </ol>
       </div>
       <footer className="ls-ending-links">
