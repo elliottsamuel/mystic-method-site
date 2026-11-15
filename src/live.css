@@ -225,6 +225,11 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-fact .ls-footnote { margin-top: 3.5rem; max-width: 21rem; text-wrap: balance; }
 @media (max-width: 600px) { .ls-break { display: block; } }
 .ls-current { --live-note-font: "Caveat", cursive; padding-bottom: 0; }
+.ls-current .ls-jobs-sheet { background: var(--brand-yellow); color: var(--brand-pink); }
+.ls-current .ls-jobs-sheet .ls-signature { color: var(--daa-blue); }
+.ls-current .ls-pending-intro { max-width: 28rem; margin: 0 auto 1.5rem; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
+.ls-current .ls-pending-intro span { display: block; margin-top: .35rem; }
+.ls-current .ls-dock-button { white-space: nowrap; flex-shrink: 0; }
 /* Reserve the largest Safari viewport without resizing sheets as its bars retract.
    Extra background lives below the small-viewport composition, keeping copy steady. */
 html.live-screen, html.live-screen body { background: var(--live-chrome-color, var(--live-light)); }
