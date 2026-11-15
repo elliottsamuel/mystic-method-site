@@ -5,7 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
-- [ ] Enlarge live facts, refine gray footnote/label and bio, and instrument live-page chapters, program clicks, signup and meditation interactions.
+- [x] Enlarge live facts, refine gray footnote/label and bio, and instrument live-page chapters, program clicks, signup and meditation interactions; phone/desktop text and event handlers checked, catalog valid, 14 tests pass.
 - [x] Refine call-prep and /live copy, pending-only invitations, Fact One colors, and shared Market like a Mystic promo links; rendered phone/desktop text, expanded bar, links and no overflow verified.
 - [x] Build /mlam: document controls, psychedelic heart transition, neon title, outcomes, five-week agenda, teacher, two attributed call signup forms and testimonials; verify desktop/mobile and stored/email delivery.
 - [x] Expire shared next-call details one hour after start on current pages and emails, with pending announcement/subscription copy and boundary tests.
