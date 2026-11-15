@@ -232,7 +232,6 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-current [aria-label="Fact number two"] .ls-statement { font-size: 2.25rem; }
 @media (min-width: 601px) { .ls-current .ls-fact .ls-quote p, .ls-current [aria-label="Fact number two"] .ls-statement { font-size: 4rem; } }
 .ls-current .ls-pending-intro { max-width: 28rem; margin: 0 auto 1.5rem; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
-.ls-current .ls-pending-intro span { display: block; margin-top: .35rem; }
 .ls-current .ls-dock-button { white-space: nowrap; flex-shrink: 0; }
 /* Reserve the largest Safari viewport without resizing sheets as its bars retract.
    Extra background lives below the small-viewport composition, keeping copy steady. */
@@ -251,14 +250,18 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-fact .ls-footnote { margin-top: 4.5rem; }
 .ls-current .ls-call-sheet { top: min(0px, calc(100dvh - var(--call-height, 100lvh))); padding: calc(3rem + env(safe-area-inset-top)) 1.5rem calc(7rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
 .ls-current .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -4rem)); }
+.ls-current .ls-agenda { margin: 2.5rem auto 0; max-width: 36rem; }
+.ls-current .ls-agenda li { align-items: center; padding: 1.6rem 0; }
+.ls-current .ls-agenda li:last-child { border-bottom: 0; }
+.ls-current .ls-agenda h3 { margin: 0; text-wrap: balance; }
 .ls-current .ls-ending-links { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: calc(.6rem + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: 1.9rem; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
 .ls-current .ls-app-invitation { margin: 0; font-size: 1.08rem; line-height: 1.7; }
 .ls-current .ls-ending-hold { height: 200svh; }
 .ls-current .ls-dock { transform: translate(-50%, calc(var(--call-reveal, 0) * (var(--app-height, 6rem) + 2.5rem) * -1)); transition: border-radius .3s ease, box-shadow .35s ease; }
 .ls-current .ls-dock-bar { min-height: 62px; }
 @media (max-width: 600px) {
-  .ls-current .ls-agenda { margin: 1.2rem 0; }
-  .ls-current .ls-agenda li { padding: 1rem 0; }
+  .ls-current .ls-agenda { margin-top: 2rem; }
+  .ls-current .ls-agenda li { padding: 1.35rem 0; gap: .75rem; }
 }
 
 /* Expanded dock headline: larger, then the closed bar returns to its compact look. */
