@@ -1,6 +1,114 @@
 {
   "schema_version": 1,
   "events": {
+    "project.live_action": {
+      "event_schema_version": 1,
+      "description": "A visitor opens the live signup invitation or controls the meditation.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "action"
+        ],
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "signup_open",
+              "signup_close",
+              "form_engaged",
+              "portrait_open",
+              "portrait_close",
+              "program_2027_click",
+              "brand_click",
+              "history_click",
+              "callprep_click",
+              "meditation_page_click",
+              "daa_click",
+              "meditation_play",
+              "meditation_pause",
+              "meditation_complete",
+              "meditation_progress",
+              "email_sent",
+              "email_failed"
+            ]
+          },
+          "chapter": {
+            "type": "string"
+          },
+          "percent": {
+            "type": "number",
+            "enum": [
+              25,
+              50,
+              75
+            ]
+          }
+        }
+      }
+    },
+    "project.live_chapter_reached": {
+      "event_schema_version": 1,
+      "description": "A live-page story chapter first reaches the reading position during a visit.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "chapter"
+        ],
+        "properties": {
+          "chapter": {
+            "type": "string",
+            "enum": [
+              "question",
+              "jobs",
+              "reframe",
+              "table-stakes",
+              "elements",
+              "mystic",
+              "call"
+            ]
+          }
+        }
+      }
+    },
+    "project.live_signup": {
+      "event_schema_version": 1,
+      "description": "A visitor attempts or completes a free live Mystic Method call signup; no email is collected in analytics.",
+      "privacy": {
+        "contains_pii": false,
+        "purpose": "product_analytics"
+      },
+      "properties_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "result"
+        ],
+        "properties": {
+          "result": {
+            "type": "string",
+            "enum": [
+              "started",
+              "success",
+              "invalid_email",
+              "save_failed"
+            ]
+          },
+          "returning": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
     "project.mlam_call_signup": {
       "event_schema_version": 1,
       "description": "A visitor successfully signs up for a free Mystic Method call through Market like a Mystic.",
