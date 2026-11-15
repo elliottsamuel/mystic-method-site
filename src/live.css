@@ -226,12 +226,14 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 @media (max-width: 600px) { .ls-break { display: block; } }
 .ls-current { --live-note-font: "Caveat", cursive; padding-bottom: 0; }
 .ls-current .ls-jobs-sheet { background: var(--brand-yellow); color: var(--brand-pink); }
-.ls-current .ls-jobs-sheet .ls-signature { color: var(--daa-blue); }
-.ls-current .ls-jobs-sheet .ls-kicker, .ls-current .ls-jobs-sheet .ls-footnote { color: var(--live-fact-muted); opacity: 1; }
+.ls-current .ls-jobs-sheet .ls-signature { color: var(--live-fact-muted); }
+.ls-current .ls-jobs-sheet .ls-kicker { color: var(--live-fact-muted); opacity: 1; }
+.ls-current .ls-jobs-sheet .ls-footnote { color: var(--daa-blue); opacity: 1; }
 .ls-current .ls-fact .ls-quote p { font-size: 2.25rem; }
 .ls-current [aria-label="Fact number two"] .ls-statement { font-size: 2.25rem; }
 @media (min-width: 601px) { .ls-current .ls-fact .ls-quote p, .ls-current [aria-label="Fact number two"] .ls-statement { font-size: 4rem; } }
-.ls-current .ls-pending-intro { max-width: 28rem; margin: 0 auto 1.5rem; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
+.ls-current .ls-pending-intro { position: relative; top: -1.5rem; max-width: 28rem; margin: 0 auto 1.5rem; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
+.ls-current .ls-signup-announcement { width: min(100%, 29rem); margin: .35rem auto 1rem; font-size: .95rem; line-height: 1.5; text-wrap: balance; }
 .ls-current .ls-dock-button { white-space: nowrap; flex-shrink: 0; }
 /* Reserve the largest Safari viewport without resizing sheets as its bars retract.
    Extra background lives below the small-viewport composition, keeping copy steady. */
@@ -248,7 +250,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-elements-sheet .ls-title em { display: block; margin-top: 1.25rem; }
 .ls-current .ls-signature { display: block; margin-top: 1.2rem; font: 400 1.8rem/1.2 var(--live-note-font); }
 .ls-current .ls-fact .ls-footnote { margin-top: 4.5rem; }
-.ls-current .ls-call-sheet { top: min(0px, calc(100dvh - var(--call-height, 100lvh))); padding: calc(3rem + env(safe-area-inset-top)) 1.5rem calc(7rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
+.ls-current .ls-call-sheet { top: min(0px, calc(100dvh - var(--call-height, 100lvh))); padding: calc(3rem + env(safe-area-inset-top)) 1.5rem calc(7rem + 100lvh - 100svh + env(safe-area-inset-bottom)); border-radius: calc(22px * (1 - var(--call-reveal, 0))) calc(22px * (1 - var(--call-reveal, 0))) 0 0; }
 .ls-current .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -4rem)); }
 .ls-current .ls-agenda { margin: 2.5rem auto 0; max-width: 36rem; }
 .ls-current .ls-agenda li { align-items: center; padding: 1.6rem 0; }
