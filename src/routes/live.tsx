@@ -196,8 +196,9 @@ function LivePage() {
     try {
       const result = await welcome({ data: { email: address, source: liveSource(), device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop", referrer: document.referrer ? new URL(document.referrer).hostname : "" } });
       setDelivery(result.sent ? "sent" : "failed");
+      if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: result.sent ? "email_sent" : "email_failed" });
       track("live_email_delivery", { sent: result.sent });
-    } catch { setDelivery("failed"); track("live_email_delivery", { sent: false }); }
+    } catch { setDelivery("failed"); track("live_email_delivery", { sent: false }); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "email_failed" }); }
   };
   const join = async (event: FormEvent) => {
     event.preventDefault();
@@ -230,14 +231,14 @@ function LivePage() {
         <audio className="live-audio" controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation"
           onPlay={() => { track("live_meditation_started", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_play" }); }} onPause={() => { track("live_meditation_paused"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_pause" }); }}
           onEnded={() => { track("live_meditation_completed", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_complete" }); }}
-          onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
+          onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_progress", percent }); } } }} />
         <div className="live-call"><strong>Your next live call with Mystic</strong><span>{call.shortLabel}</span></div>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
-          <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation">Prepare for the call <ArrowRight size={18} /></Link></Button>
+          <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "callprep_click" }); }}>Prepare for the call <ArrowRight size={18} /></Link></Button>
           {delivery === "failed" && <Button variant="link" className="live-text-link" onClick={() => void deliver(email)}>Try sending the email again</Button>}
-          <Link className="live-text-link" to="/relax" data-track="live_meditation_page">Open the meditation page</Link>
-          <p className="live-promise"><Link to="/daa" target="_blank" rel="noopener noreferrer">Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
+          <Link className="live-text-link" to="/relax" data-track="live_meditation_page" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_page_click" }); }}>Open the meditation page</Link>
+          <p className="live-promise"><Link to="/daa" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "daa_click" }); }}>Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
         </div>
       </div>
     </section>
@@ -251,7 +252,7 @@ function LivePage() {
       <div className="ls-loader-track" aria-hidden="true"><i /></div>
     </div>}
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
-      <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill">The Mystic Method</a></header>
+      <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "brand_click" }); }}>The Mystic Method</a></header>
       <div className="ls-inner">
         <h1 id="ls-q" className="ls-hero"><span className="ls-line">2 facts you’ve</span> <em><span className="ls-line">never heard</span> <span className="ls-line">together.</span></em></h1>
         <p className="ls-answer">Until now.</p>
@@ -298,7 +299,7 @@ function LivePage() {
 
     <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[5]} aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
-        <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); }}>
+        <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
@@ -320,19 +321,19 @@ function LivePage() {
         </ol>
       </div>
       <footer className="ls-ending-links">
-        <p className="ls-body ls-app-invitation">Looking to start 2027 with a fresh approach? <a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer">Click here.</a></p>
-        <Link to="/live/history" className="ls-history-link">Version history</Link>
+        <p className="ls-body ls-app-invitation">Looking to start 2027 with a fresh approach? <a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Click here.</a></p>
+        <Link to="/live/history" className="ls-history-link" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "history_click" }); }}>Version history</Link>
       </footer>
     </section>
 
     <div className="ls-ending-hold" aria-hidden="true" />
 
-    <button type="button" className={`ls-scrim${open ? " is-open" : ""}`} aria-label="Close" tabIndex={open ? 0 : -1} aria-hidden={!open} onClick={() => setOpen(false)} />
+    <button type="button" className={`ls-scrim${open ? " is-open" : ""}`} aria-label="Close" tabIndex={open ? 0 : -1} aria-hidden={!open} onClick={() => { setOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "signup_close" }); }} />
     <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
       {open
         ? <div className="ls-dock-bar">
             <div className="ls-dock-info is-expanded"><strong>Market yourself authentically with The Mystic Method</strong>{!call.pending && <span>{call.shortLabel} <em>Free</em></span>}</div>
-            <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
+            <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => { setOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "signup_close" }); }}><X size={18} /></button>
           </div>
         : <button type="button" className="ls-dock-bar ls-dock-trigger" onClick={openFooter} aria-expanded={false}>
             <span className="ls-dock-info"><strong>Free live call</strong><span>{call.pending ? "To be announced shortly" : call.shortLabel}</span></span>
@@ -341,7 +342,7 @@ function LivePage() {
       <div className="ls-dock-panel" inert={!open} aria-hidden={!open}><div className="ls-dock-panel-inner">
         <form className="live-form" onSubmit={join} noValidate>
           <label htmlFor="ls-email">Your email address</label>
-          <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
+          <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onFocus={() => { if (!formEngaged.current && !isTrackingOptedOut()) { formEngaged.current = true; window.__lovableEvents?.track?.("project.live_action", { action: "form_engaged" }); } }} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
           {error && <p className="live-error" id="ls-error" role="alert">{error}</p>}
           <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>{call.pending ? "Notify me" : "Save my place"} <ArrowRight size={18} /></>}</Button>
         </form>
@@ -349,7 +350,7 @@ function LivePage() {
       </div></div>
     </aside>
 
-    {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => setPortraitOpen(false)}>
+    {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => { setPortraitOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_close" }); }}>
       <img src={portrait.url} alt="Mystic, smiling outdoors" />
     </div>}
   </main>;
