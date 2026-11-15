@@ -245,6 +245,8 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-header { padding-top: calc(1.4rem + 14px + env(safe-area-inset-top)); }
 .ls-current .ls-sheet { padding-top: calc(5rem + env(safe-area-inset-top)); }
 .ls-current .ls-jobs-sheet { padding-top: calc(5.5rem + env(safe-area-inset-top)); }
+.ls-current .ls-sheet:has(.ls-mystic) { padding-top: calc(1.5rem + env(safe-area-inset-top)); padding-bottom: calc(8.5rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
+.ls-current .ls-elements-sheet .ls-title em { display: block; margin-top: 1.25rem; }
 .ls-current .ls-signature { display: block; margin-top: 1.2rem; font: 400 1.8rem/1.2 var(--live-note-font); }
 .ls-current .ls-fact .ls-footnote { margin-top: 4.5rem; }
 .ls-current .ls-call-sheet { top: min(0px, calc(100dvh - var(--call-height, 100lvh))); padding: calc(3rem + env(safe-area-inset-top)) 1.5rem calc(7rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
