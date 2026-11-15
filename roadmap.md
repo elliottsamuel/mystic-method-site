@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Refine call-prep and /live copy, pending-only invitations, Fact One colors, and shared Market like a Mystic promo links; rendered phone/desktop text, expanded bar, links and no overflow verified.
 - [x] Build /mlam: document controls, psychedelic heart transition, neon title, outcomes, five-week agenda, teacher, two attributed call signup forms and testimonials; verify desktop/mobile and stored/email delivery.
 - [x] Expire shared next-call details one hour after start on current pages and emails, with pending announcement/subscription copy and boundary tests.
 - [x] Add November 10 Step 2: Visualize replay above Step 1 with isolated notes; update next call to Wednesday November 11 at 10 a.m. PST and requested preparation copy; move DAA to January 11–February 14, 2027, including email dates. Playback, private save/readback/reload/seek, phone fit and rendered replay/call/program dates verified; 26 tests pass and preview clean. Wednesday's new Zoom link is pending; Tuesday's expired link is removed.

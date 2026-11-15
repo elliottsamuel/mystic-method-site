@@ -110,20 +110,16 @@ export function MembershipInviteLink({ from, className, children }: { from: stri
 }
 
 /** Practice-flow membership teaser. The invitation stays in-flow; full details are an explicit choice. */
-export function MembershipCard({ from, detailsLink = false, detailsTo }: { from: string; detailsLink?: boolean; detailsTo?: string }) {
-  const [open, setOpen] = useState(false);
-  const navigate = useNavigate();
-
+export function MembershipCard({ from }: { from: string; detailsLink?: boolean; detailsTo?: string }) {
   return <>
     <aside className="membership-card" aria-labelledby={`membership-card-${from}`}>
       <video className="membership-card-media" autoPlay muted loop playsInline preload="metadata" poster={firePoster.url} aria-hidden="true">
         <source src={fireVideo.url} type="video/mp4" />
       </video>
       <div className="membership-card-body">
-        <h2 id={`membership-card-${from}`}>Learn about Mystic Method Membership</h2>
-        <Button variant="secondary" className="membership-card-button" onClick={() => { track("membership_card_tap", { from }); if (detailsTo) void navigate({ to: detailsTo }); else setOpen(true); }}>Learn more<ArrowRight size={16} /></Button>
+        <h2 id={`membership-card-${from}`}>Find your tribe in 5 weeks</h2>
+        <Button asChild variant="secondary" className="membership-card-button"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => track("membership_card_tap", { from })}>Learn more<ArrowRight size={16} /></a></Button>
       </div>
     </aside>
-    <MembershipInvite open={open} onOpenChange={setOpen} from={from} detailsLink={detailsLink} />
   </>;
 }

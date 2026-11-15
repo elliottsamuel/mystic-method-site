@@ -24,9 +24,9 @@ export const Route = createFileRoute("/live")({
   }),
   head: () => ({ meta: [
     { name: "viewport", content: "width=device-width, initial-scale=1, viewport-fit=cover" },
-    { title: "Marketing for Starseeds | The Mystic Method" },
+    { title: "Market like a Mystic | The Mystic Method" },
     { name: "description", content: `Two facts you've never heard together: you're a spiritual being having a human experience, and you need to understand marketing. Join Mystic for a free live call, ${getNextCall().label}.` },
-    { property: "og:title", content: "Marketing for Starseeds" },
+    { property: "og:title", content: "Market like a Mystic" },
     { property: "og:description", content: "Two facts you've never heard together. A free live call with Mystic on marketing that feels like you." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
@@ -280,7 +280,7 @@ function LivePage() {
     <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="How marketing is usually taught">
       <div className="ls-inner">
         <ul className="ls-elements">{MARKETING_HABITS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
-        <p className="ls-body">That’s how marketing is usually taught.</p>
+        <p className="ls-body">Others obsess over these things.</p>
         <h2 className="ls-title">But you’re a spiritual being. <em>Market like one.</em></h2>
       </div>
     </section>
@@ -300,8 +300,8 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
       <div className="ls-inner">
-        <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>
-        <h2 id="ls-call" className="ls-title">Marketing for <em>Starseeds.</em></h2>
+        {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.<br /><span>Subscribe to be in the loop.</span></p> : <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>}
+        <h2 id="ls-call" className="ls-title">Market like <em>a Mystic.</em></h2>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Bring what you offer.</h3><p>Your work, your services, your gifts.</p></div></li>
           <li><span>02</span><div><h3>Learn The Mystic Method.</h3><p>An authentic approach.</p></div></li>
@@ -309,7 +309,7 @@ function LivePage() {
         </ol>
       </div>
       <footer className="ls-ending-links">
-        <p className="ls-body ls-app-invitation">Ever thought about creating your own app? <Link to="/daa" target="_blank" rel="noopener noreferrer">Today, it’s easier than ever.</Link></p>
+        <p className="ls-body ls-app-invitation">Looking to start 2027 with a fresh approach? <a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer">Click here.</a></p>
         <Link to="/live/history" className="ls-history-link">Version history</Link>
       </footer>
     </section>
@@ -320,11 +320,11 @@ function LivePage() {
     <aside className={`ls-dock${open ? " is-open" : ""}`} aria-label="Join the free call">
       {open
         ? <div className="ls-dock-bar">
-            <div className="ls-dock-info is-expanded"><strong>Market yourself authentically with The Mystic Method</strong><span>{call.shortLabel} <em>Free</em></span></div>
+            <div className="ls-dock-info is-expanded"><strong>Market yourself authentically with The Mystic Method</strong>{!call.pending && <span>{call.shortLabel} <em>Free</em></span>}</div>
             <button type="button" className="ls-dock-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></button>
           </div>
         : <button type="button" className="ls-dock-bar ls-dock-trigger" onClick={openFooter} aria-expanded={false}>
-            <span className="ls-dock-info"><strong>Free live call</strong><span>{call.shortLabel}</span></span>
+            <span className="ls-dock-info"><strong>Free live call</strong><span>{call.pending ? "To be announced shortly" : call.shortLabel}</span></span>
             <span className="ls-dock-button">Learn more</span>
           </button>}
       <div className="ls-dock-panel" inert={!open} aria-hidden={!open}><div className="ls-dock-panel-inner">
@@ -334,7 +334,7 @@ function LivePage() {
           {error && <p className="live-error" id="ls-error" role="alert">{error}</p>}
           <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>{call.pending ? "Notify me" : "Save my place"} <ArrowRight size={18} /></>}</Button>
         </form>
-        <p className="live-promise" id="ls-promise">{call.pending ? "Subscribe to be notified when the next call is announced" : "I’ll send you the call details"}, plus a free {MEDITATION_MINUTES}-minute guided meditation to listen to right now. Unsubscribe anytime.</p>
+        <p className="live-promise" id="ls-promise">{call.pending ? `Get a free ${MEDITATION_MINUTES}-minute guided meditation to listen to right now.` : `I’ll send you the call details, plus a free ${MEDITATION_MINUTES}-minute guided meditation to listen to right now.`} Unsubscribe anytime.</p>
       </div></div>
     </aside>
 
