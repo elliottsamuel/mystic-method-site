@@ -125,6 +125,7 @@
   --live-ink: oklch(.23 .035 165);
   --live-light: oklch(.985 .008 85);
   --live-muted: oklch(.4 .025 165);
+  --live-fact-muted: oklch(.65 0 0);
   --live-accent: oklch(.57 .21 353);
   --live-accent-hover: oklch(.5 .21 353);
   --live-story-accent-hover: color-mix(in srgb, var(--brand-pink) 85%, var(--live-ink));

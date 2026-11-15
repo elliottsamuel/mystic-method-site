@@ -227,6 +227,10 @@ html:has(.ls-page[data-loading="true"]), body:has(.ls-page[data-loading="true"])
 .ls-current { --live-note-font: "Caveat", cursive; padding-bottom: 0; }
 .ls-current .ls-jobs-sheet { background: var(--brand-yellow); color: var(--brand-pink); }
 .ls-current .ls-jobs-sheet .ls-signature { color: var(--daa-blue); }
+.ls-current .ls-jobs-sheet .ls-kicker, .ls-current .ls-jobs-sheet .ls-footnote { color: var(--live-fact-muted); opacity: 1; }
+.ls-current .ls-fact .ls-quote p { font-size: 2.25rem; }
+.ls-current [aria-label="Fact number two"] .ls-statement { font-size: 2.25rem; }
+@media (min-width: 601px) { .ls-current .ls-fact .ls-quote p, .ls-current [aria-label="Fact number two"] .ls-statement { font-size: 4rem; } }
 .ls-current .ls-pending-intro { max-width: 28rem; margin: 0 auto 1.5rem; font-size: 1.05rem; line-height: 1.5; text-wrap: balance; }
 .ls-current .ls-pending-intro span { display: block; margin-top: .35rem; }
 .ls-current .ls-dock-button { white-space: nowrap; flex-shrink: 0; }

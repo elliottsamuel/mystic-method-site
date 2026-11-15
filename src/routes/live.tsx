@@ -9,7 +9,7 @@ import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
 import { activeChapter, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
-import { optOutIfOwner, track, visitSource } from "@/lib/track";
+import { isTrackingOptedOut, optOutIfOwner, track, visitSource } from "@/lib/track";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
 import "@fontsource/caveat/400.css";
@@ -49,6 +49,8 @@ function LivePage() {
   const inputRef = useRef<HTMLInputElement>(null);
   const pageRef = useRef<HTMLElement>(null);
   const milestones = useRef(new Set<number>());
+  const seenChapters = useRef(new Set<string>());
+  const formEngaged = useRef(false);
   const variant = "good-design";
 
   useEffect(() => {
@@ -155,6 +157,11 @@ function LivePage() {
     const update = () => {
       frame = 0;
       const sheets = Array.from(page.querySelectorAll<HTMLElement>(".ls-sheet"));
+      const chapter = activeChapter(sheets.map(sheet => sheet.getBoundingClientRect().top), innerHeight);
+      if (sceneReady && !document.hidden && !seenChapters.current.has(chapter) && !isTrackingOptedOut()) {
+        seenChapters.current.add(chapter);
+        window.__lovableEvents?.track?.("project.live_chapter_reached", { chapter });
+      }
       sheets.forEach((sheet, i) => {
         const next = sheets[i + 1];
         sheet.style.setProperty("--cover", next ? coverProgress(next.getBoundingClientRect().top, innerHeight).toFixed(3) : "0");
@@ -171,7 +178,7 @@ function LivePage() {
     update();
     addEventListener("scroll", request, { passive: true }); addEventListener("resize", request);
     return () => { removeEventListener("scroll", request); removeEventListener("resize", request); cancelAnimationFrame(frame); cancelAnimationFrame(revealFrame); };
-  }, [status]);
+  }, [status, sceneReady]);
 
   const openFooter = () => {
     const sheets = Array.from(pageRef.current?.querySelectorAll<HTMLElement>(".ls-sheet") ?? []);
@@ -181,6 +188,7 @@ function LivePage() {
       scroll_percent: scrollPercent(scrollY, document.documentElement.scrollHeight, innerHeight),
     });
     setOpen(true);
+    if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "signup_open", chapter: activeChapter(sheets.map(s => s.getBoundingClientRect().top), innerHeight) });
   };
 
   const deliver = async (address: string) => {
@@ -195,20 +203,22 @@ function LivePage() {
     event.preventDefault();
     if (status === "saving") return;
     const parsed = liveEmailSchema.safeParse(email);
-    if (!parsed.success) { setError("Please enter a valid email address."); track("live_signup_error", { reason: "invalid_email" }); return; }
+    if (!parsed.success) { setError("Please enter a valid email address."); track("live_signup_error", { reason: "invalid_email" }); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_signup", { result: "invalid_email" }); return; }
     optOutIfOwner(parsed.data);
     setStatus("saving"); setError("");
     track("live_signup_started", { variant });
+    if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_signup", { result: "started" });
     try {
       const { error: signupError } = await supabase.from("waitlist_signups").insert(liveSignupRecord(parsed.data));
       if (signupError && signupError.code !== "23505") throw signupError;
       try { localStorage.setItem("mm-email", parsed.data.toLowerCase()); } catch { /* Optional convenience only. */ }
       track("signup_completed", { source: "live", channel: liveSource(), variant, returning: signupError?.code === "23505" });
+      if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_signup", { result: "success", returning: signupError?.code === "23505" });
       setOpen(false);
       setStatus("ready");
       scrollTo({ top: 0 });
       void deliver(parsed.data);
-    } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); }
+    } catch { setError("We couldn’t save your email. Please try again."); setStatus("idle"); track("live_signup_error", { reason: "save_failed" }); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_signup", { result: "save_failed" }); }
   };
 
   if (status === "ready") return <main className="live-page ls-page ls-ready">
@@ -218,8 +228,8 @@ function LivePage() {
         <h2 ref={successHeading} tabIndex={-1} className="ls-title">Take five.<br /><em>You’re in.</em></h2>
         <p className="ls-body">Nothing to figure out right now. Just get comfortable and listen.</p>
         <audio className="live-audio" controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation"
-          onPlay={() => track("live_meditation_started", {}, true)} onPause={() => track("live_meditation_paused")}
-          onEnded={() => track("live_meditation_completed", {}, true)}
+          onPlay={() => { track("live_meditation_started", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_play" }); }} onPause={() => { track("live_meditation_paused"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_pause" }); }}
+          onEnded={() => { track("live_meditation_completed", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_complete" }); }}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); } } }} />
         <div className="live-call"><strong>Your next live call with Mystic</strong><span>{call.shortLabel}</span></div>
         <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
@@ -263,7 +273,7 @@ function LivePage() {
       <div className="ls-inner">
         <p className="ls-kicker">Fact #2</p>
         <p className="ls-statement">If you want to be more successful…</p>
-        <p className="ls-statement ls-strong">…you need to understand <em>marketing.</em></p>
+        <p className="ls-statement ls-strong">…you need to better understand <em>marketing.</em></p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -292,7 +302,8 @@ function LivePage() {
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
-        <p className="ls-body">Over 25 years as a designer, I art directed global ad campaigns and designed apps used by millions. I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body">Over 25 years as a designer, I art directed global ad campaigns and designed product experiences enjoyed by millions.</p>
+        <p className="ls-body">I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
