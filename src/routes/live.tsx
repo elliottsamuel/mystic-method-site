@@ -340,6 +340,7 @@ function LivePage() {
             <span className="ls-dock-button">Learn more</span>
           </button>}
       <div className="ls-dock-panel" inert={!open} aria-hidden={!open}><div className="ls-dock-panel-inner">
+        {call.pending && <p className="ls-signup-announcement">The next free call will be announced soon.</p>}
         <form className="live-form" onSubmit={join} noValidate>
           <label htmlFor="ls-email">Your email address</label>
           <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onFocus={() => { if (!formEngaged.current && !isTrackingOptedOut()) { formEngaged.current = true; window.__lovableEvents?.track?.("project.live_action", { action: "form_engaged" }); } }} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
