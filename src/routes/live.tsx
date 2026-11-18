@@ -8,7 +8,7 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
-import { activeChapter, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
+import { activeChapter, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
 import { isTrackingOptedOut, optOutIfOwner, track, visitSource } from "@/lib/track";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
@@ -310,18 +310,19 @@ function LivePage() {
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-labelledby="ls-call">
+    <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-label="The free live call">
       <div className="ls-inner">
-        {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free live call · {shortCallDay(call.shortLabel).replace("10:00 a.m.", "10am")}</p>}
-        <h2 id="ls-call" className="ls-title">Market like <em>a Mystic.</em></h2>
+        {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free live call · {call.shortLabel}</p>}
+        <p className="ls-body ls-call-intro">Over 25 years as a creative leader, I identified the 3 main things that keep people from having a bigger impact:</p>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Bring what you offer.</h3></div></li>
-          <li><span>02</span><div><h3>Learn The Mystic Method.</h3></div></li>
-          <li><span>03</span><div><h3>Reach the right people.</h3></div></li>
+          <li><span>01</span><div><h3>Lack of clarity</h3></div></li>
+          <li><span>02</span><div><h3>Unclear direction</h3></div></li>
+          <li><span>03</span><div><h3>Emotional blocks</h3></div></li>
         </ol>
+        <p className="ls-body ls-call-outro">On this 1-hour call, you’ll learn how to overcome all 3 with a simple 5-step process I call “The Mystic Method.”</p>
       </div>
       <footer className="ls-ending-links">
-        <p className="ls-body ls-app-invitation">Looking to start 2027 with a fresh approach? <a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Click here.</a></p>
+        <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic · Next 5-week workshop begins Jan 11, 2027</a></p>
         <Link to="/live/history" className="ls-history-link" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "history_click" }); }}>Version history</Link>
       </footer>
     </section>

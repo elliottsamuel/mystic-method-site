@@ -3,8 +3,16 @@ import { getNextCall } from "./call-schedule";
 
 describe("next live call labels", () => {
   it("keeps Friday's 10:30 a.m. PST call through exactly one hour after start", () => {
-    expect(getNextCall(Date.parse("2026-11-13T19:30:00Z")).timeLabel).toBe("10:30 a.m. PST");
-    expect(getNextCall(Date.parse("2026-11-13T19:30:00.001Z")).pending).toBe(true);
+    expect(getNextCall(Date.parse("2026-11-20T19:30:00Z")).timeLabel).toBe("10:30 a.m. PST");
+    expect(getNextCall(Date.parse("2026-11-20T19:30:00.001Z")).pending).toBe(true);
+  });
+  it("announces Friday November 20 at 10:30 a.m. PST with no link after the November 13 call", () => {
+    const call = getNextCall(Date.parse("2026-11-13T19:30:00.001Z"));
+    expect(call.label).toBe("Friday, November 20, 2026 at 10:30 a.m. PST");
+    expect(call.shortLabel).toBe("Friday, Nov 20, 10:30 a.m. PST");
+    expect(call.dayLabel).toBe("Friday, November 20");
+    expect(call.timeLabel).toBe("10:30 a.m. PST");
+    expect(call.link).toBeNull();
   });
   it("remains pending and never exposes an expired joining link until a new call is supplied", () => {
     const call = getNextCall(Date.parse("2027-01-01T12:00:00Z"));
