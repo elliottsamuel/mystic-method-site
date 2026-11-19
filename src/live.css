@@ -267,7 +267,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-dock-bar { min-height: 62px; }
 @media (max-width: 600px) {
   .ls-current .ls-agenda { margin-top: 1.25rem; }
-  .ls-current .ls-agenda li { padding: 1rem 0; gap: .75rem; }
+  .ls-current .ls-agenda li { padding: .8rem 0; gap: .75rem; }
   .ls-current .ls-call-outro { margin-top: 1.75rem; }
 }
 
