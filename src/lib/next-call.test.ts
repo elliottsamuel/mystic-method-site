@@ -58,3 +58,10 @@ describe("next live call labels", () => {
     expect(call.link).toBe("https://us06web.zoom.us/j/84201853382?pwd=jbvbRjev4rrOs62lXTEl53waW9oHjT.1");
   });
 });
+
+import { getNextCall as gnc } from "./call-schedule";
+describe("Nov 20 Zoom link timing", () => {
+  it("hides the link before 10:20am PST", () => { expect(gnc(Date.parse("2026-11-20T18:19:59Z")).link).toBeNull(); });
+  it("shows the link from 10:20am PST", () => { expect(gnc(Date.parse("2026-11-20T18:20:00Z")).link).toContain("88959335506"); });
+  it("is pending after 11:30am PST", () => { expect(gnc(Date.parse("2026-11-20T19:30:01Z")).pending).toBe(true); });
+});

@@ -41,8 +41,10 @@ const friday20Call: ScheduledCall = {
   shortLabel: "Friday, Nov 20, 10:30 a.m. PST",
   dayLabel: "Friday, November 20",
   timeLabel: "10:30 a.m. PST",
-  link: null,
+  link: "https://us06web.zoom.us/j/88959335506?pwd=ZnwalZjjmy4rEjbmANm9n7wR8W2ovY.1",
 };
+/** The Zoom link becomes available 10 minutes before the 10:30 a.m. PST start. */
+export const CURRENT_CALL_LINK_OPENS_AT = Date.parse("2026-11-20T18:20:00Z");
 export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null; pending?: boolean; expiresAt?: number };
 export const CALL_PENDING_MESSAGE = "The next call will be announced shortly. Subscribe to be notified as soon as it is.";
 export const CURRENT_CALL_EXPIRES_AT = Date.parse("2026-11-20T19:30:00Z");
@@ -54,5 +56,5 @@ export function getNextCall(now = Date.now()): ScheduledCall {
   if (now < Date.parse("2026-11-10T19:00:00Z")) return tuesdayCall;
   if (now < Date.parse("2026-11-11T19:00:00Z")) return wednesdayCall;
   if (now < Date.parse("2026-11-12T19:00:00Z")) return thursday12Call;
-  return now <= Date.parse("2026-11-13T19:30:00Z") ? friday13Call : { ...friday20Call, expiresAt: CURRENT_CALL_EXPIRES_AT };
+  return now <= Date.parse("2026-11-13T19:30:00Z") ? friday13Call : { ...friday20Call, link: now >= CURRENT_CALL_LINK_OPENS_AT ? friday20Call.link : null, expiresAt: CURRENT_CALL_EXPIRES_AT };
 }

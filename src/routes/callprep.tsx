@@ -1,7 +1,7 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import type React from "react";
-import { ArrowRight, Check, Plus, NotebookPen, Compass, Sun } from "lucide-react";
+import { ArrowRight, X, Check, Plus, NotebookPen, Compass, Sun } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MembershipCard } from "@/components/membership-card";
 import "@/practice.css";
@@ -12,6 +12,7 @@ import tornEdge from "@/assets/practice-torn-edge.png";
 import { practiceAreas } from "@/lib/practice-areas";
 import { callPrepExtraQuestions, markPrepArrival } from "@/lib/callprep";
 import { useNextCall } from "@/hooks/use-next-call";
+import { getNextCall } from "@/lib/call-schedule";
 import { supabase } from "@/integrations/supabase/client";
 import { sessionId, track } from "@/lib/track";
 
@@ -44,7 +45,7 @@ function CallPrepPage() {
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
           <h2 id="next-call-title">Next live call</h2>
           <p className="callprep-call-time">{call.pending ? "The next call will be announced shortly." : call.label}</p>
-          <Button asChild className="practice-next"><Link to="/live" search={{ v: "quiet" }} onClick={() => track("callprep_join_tapped")}>Learn More <ArrowRight size={17} /></Link></Button>
+          {call.pending ? <Button asChild className="practice-next"><Link to="/live" search={{ v: "quiet" }} onClick={() => track("callprep_join_tapped")}>Learn More <ArrowRight size={17} /></Link></Button> : <JoinButton />}
         </section>
 
         <section className="practice-event" aria-labelledby="how-title">
@@ -138,4 +139,30 @@ function ShareGoal() {
 
 function Choice({ selected, onClick, children }: { selected: boolean; onClick: () => void; children: React.ReactNode }) {
   return <Button type="button" variant="ghost" className="callprep-choice" aria-pressed={selected} data-selected={selected} onClick={onClick}><span className="callprep-check" aria-hidden="true"><Check size={13} /></span>{children}</Button>;
+}
+
+function JoinButton() {
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") setOpen(false); };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+  return <>
+    <Button type="button" className="practice-next" onClick={() => {
+      track("callprep_join_tapped");
+      const link = getNextCall().link;
+      if (link) window.open(link, "_blank", "noopener,noreferrer");
+      else setOpen(true);
+    }}>Join call <ArrowRight size={17} /></Button>
+    {open && <div className="callprep-modal-backdrop" role="presentation" onClick={() => setOpen(false)}>
+      <div className="callprep-modal" role="dialog" aria-modal="true" aria-labelledby="callprep-modal-title" onClick={(e) => e.stopPropagation()}>
+        <Button type="button" variant="ghost" size="icon" className="callprep-modal-close" aria-label="Close" onClick={() => setOpen(false)}><X size={18} /></Button>
+        <h3 id="callprep-modal-title">{getNextCall().pending ? "Next call coming soon." : "Almost time."}</h3>
+        <p>{getNextCall().pending ? getNextCall().label : "Check back on this page closer to the call for this link to become available."}</p>
+        {getNextCall().pending && <Link to="/live" search={{ v: "quiet" }}>Subscribe for the next call</Link>}
+      </div>
+    </div>}
+  </>;
 }
