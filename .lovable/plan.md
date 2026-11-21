@@ -5,7 +5,9 @@
 **Kicker (unchanged):** Free call · Fri, Nov 20, 10:30am PST (or whatever the next call date is)
 
 **Intro:**
-Marketing is the biggest barrier to having the impact you want. On our call, you'll come away with 3 things:
+The biggest barrier to having the impact you want isn't working harder. It's having your marketing be an authentic expression of what you bring to the world.
+
+On our call, you'll come away with 3 things:
 
 **01 Clarity**
 What an authentic marketing approach could look like for you.
@@ -14,11 +16,13 @@ What an authentic marketing approach could look like for you.
 Inspiration for new ways to express and share your work.
 
 **03 Transformation**
-A deeper understanding of the core transformation behind your work.
+A deeper understanding of how to convey the core transformation behind your work.
 
 **Removed:** "On a 1-hour call, I'll teach you an intuitive path through all 3."
 
 ## Layout
+- The intro is two separate lines with a break before "On our call...".
+- The sign-up bar and its wording stay the same.
 - Add the short subtext back under each numbered heading, in a smaller, quieter style.
 - Keep the dividers only between 1–2 and 2–3.
 - Re-space the frame so the bar never covers any text when it slides up at the end, on phone and desktop.
