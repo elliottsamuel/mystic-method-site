@@ -5,7 +5,7 @@
 **Kicker (unchanged):** Free call · Fri, Nov 20, 10:30am PST (or whatever the next call date is)
 
 **Intro:**
-The biggest barrier to having the impact you want isn't working harder. It's having your marketing be an authentic expression of what you bring to the world.
+The biggest barrier to having the impact you want isn't more hard work. It's having your marketing be an authentic expression of what you bring to the world.
 
 On our call, you'll come away with 3 things:
 
