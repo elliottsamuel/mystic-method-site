@@ -313,13 +313,13 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro">There are 3 main things that keep visionaries—like you—from having a bigger impact:</p>
+        <p className="ls-body ls-call-intro">The biggest barrier to having the impact you want isn’t more hard work. It’s having your marketing be an authentic expression of what you bring to the world.</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our call, you’ll come away with 3 things:</p>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Lack of clarity</h3></div></li>
-          <li><span>02</span><div><h3>Unclear direction</h3></div></li>
-          <li><span>03</span><div><h3>Emotional blocks</h3></div></li>
+          <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
+          <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
+          <li><span>03</span><div><h3>Transformation</h3><p>A deeper understanding of how to convey the core transformation behind your work.</p></div></li>
         </ol>
-        <p className="ls-body ls-call-outro">On a 1-hour call, I’ll teach you an intuitive path through all 3.</p>
       </div>
       <footer className="ls-ending-links">
         <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · Next 5-week workshop begins Jan 11, 2027</p>

@@ -259,6 +259,8 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-agenda li { align-items: center; padding: 1.6rem 0; }
 .ls-current .ls-agenda li:last-child { border-bottom: 0; }
 .ls-current .ls-agenda h3 { margin: 0; text-wrap: balance; }
+.ls-current .ls-agenda h3 + p { margin-top: .3rem; font-size: .95rem; line-height: 1.45; opacity: .72; text-wrap: pretty; }
+.ls-current .ls-call-lead { margin-top: 1.25rem; }
 .ls-current .ls-ending-links { position: absolute; width: min(100% - 3rem, 32rem); left: 50%; bottom: calc(.6rem + env(safe-area-inset-bottom)); text-align: center; display: grid; gap: 1.9rem; opacity: var(--call-reveal, 0); transform: translate(-50%, calc((1 - var(--call-reveal, 0)) * 7rem)); }
 .ls-current .ls-app-invitation { margin: 0; font-size: 1.08rem; line-height: 1.7; }
 .ls-current .ls-app-invitation a { color: inherit; text-decoration: underline; text-underline-offset: 4px; }
@@ -267,8 +269,13 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current .ls-dock-bar { min-height: 62px; }
 @media (max-width: 600px) {
   .ls-current .ls-agenda { margin-top: 1.25rem; }
-  .ls-current .ls-agenda li { padding: .8rem 0; gap: .75rem; }
-  .ls-current .ls-call-outro { margin-top: 1.75rem; }
+  .ls-current .ls-agenda li { padding: .5rem 0; gap: .75rem; }
+  .ls-current .ls-agenda h3 { font-size: 1.25rem; }
+  .ls-current .ls-agenda { margin-top: .9rem; }
+  .ls-current .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -6.5rem)); }
+  .ls-current .ls-call-intro { font-size: 1rem; line-height: 1.5; }
+  .ls-current .ls-call-lead { margin-top: .9rem; }
+  .ls-current .ls-agenda h3 + p { font-size: .88rem; }
 }
 
 /* Expanded dock headline: larger, then the closed bar returns to its compact look. */
