@@ -52,7 +52,7 @@ export function track(event: string, properties: Record<string, string | number 
   void supabase.from("site_events").insert({
     session_id: sessionId(),
     event_name: event,
-    properties: source ? { ...properties, visit_source: source } : properties,
+    properties: { ...properties, host: location.hostname, ...(source ? { visit_source: source } : {}) },
     path: location.pathname,
     device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop",
     referrer: document.referrer ? new URL(document.referrer).hostname : null,

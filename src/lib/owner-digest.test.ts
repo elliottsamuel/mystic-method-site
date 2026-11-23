@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { digestWindow, reportable, submittedFields, summarizeEvents, REPORT_TABLES } from "./owner-digest";
+import { digestWindow, reportable, submittedFields, summarizeEvents, summarizeLiveFunnel, ownerTraffic, REPORT_TABLES } from "./owner-digest";
 
 describe("daily owner reporting", () => {
   it("includes private MLAM form attribution with the subscriber email in the owner report", () => {
@@ -37,5 +37,63 @@ describe("daily owner reporting", () => {
     await notifyOwner({ kind: "signup", email: "student@example.com" });
     expect(sender).not.toHaveBeenCalled();
     vi.doUnmock("./email-templates/send-email");
+  });
+});
+
+describe("live-first daily funnel", () => {
+  const event = (session: string, name: string, path = "/live", properties: Record<string, unknown> = {}, time = "2026-11-23T09:00:00Z") => ({ session_id: session, event_name: name, path, properties, created_at: time, device: "mobile", referrer: null });
+  it("omits retired course voting from the report's source tables", () => {
+    expect(REPORT_TABLES).not.toContain("membership_votes");
+  });
+  it("uses observed arrivals, dedupes sessions, and separates new from returning", () => {
+    const report = summarizeLiveFunnel([
+      event("new", "page_view"), event("new", "live_invitation_viewed"), event("new", "page_view"),
+      event("new", "signup_completed", "/live", { returning: false }), event("new", "signup_completed", "/live", { returning: false }),
+      event("returning", "page_view"), event("returning", "signup_completed", "/live", { returning: true }),
+      event("no-arrival", "signup_completed", "/live", { returning: false }),
+    ]);
+    expect(report.visits).toBe(2); expect(report.views).toBe(3);
+    expect(report.newSignups).toBe(1); expect(report.returning).toBe(1);
+    expect(report.conversion).toBe("50.0%"); expect(report.unpairedCompletions).toBe(1);
+  });
+  it("requires preparation after signup in the same session", () => {
+    const report = summarizeLiveFunnel([
+      event("a", "page_view"), event("a", "page_view", "/callprep", {}, "2026-11-23T08:00:00Z"),
+      event("a", "signup_completed", "/live", { returning: false }),
+      event("a", "page_view", "/callprep", {}, "2026-11-23T10:00:00Z"),
+      event("b", "page_view"), event("b", "page_view", "/callprep", {}, "2026-11-23T08:00:00Z"),
+      event("b", "signup_completed", "/live", { returning: false }),
+      event("separate", "page_view", "/callprep"),
+    ]);
+    expect(report.prepAfterSignup).toBe(1); expect(report.prepVisits).toBe(3);
+  });
+  it("counts only explicit Zoom openings as joining actions", () => {
+    const report = summarizeLiveFunnel([
+      event("a", "page_view"), event("a", "signup_completed", "/live", { returning: false }),
+      event("a", "callprep_join_tapped", "/callprep", { outcome: "zoom_opened" }, "2026-11-23T10:00:00Z"),
+      event("b", "callprep_join_tapped", "/callprep", { outcome: "check_back" }),
+      event("c", "callprep_join_tapped", "/callprep", { outcome: "pending_navigation" }),
+      event("d", "callprep_join_tapped", "/callprep"),
+    ]);
+    expect(report.join).toEqual({ zoom: 1, checkBack: 1, pending: 1, unknown: 1 });
+    expect(report.zoomAfterSignup).toBe(1);
+  });
+  it("does not treat signup-panel opening as scrolling to the end", () => {
+    const report = summarizeLiveFunnel([event("a", "page_view"), event("a", "live_footer_open", "/live", { chapter: "question" }), event("a", "live_chapter_reached", "/live", { chapter: "question" })]);
+    expect(report.opened).toBe(1); expect(report.endReached).toBe(0);
+    expect(report.chapters.find(c => c.id === "call")?.visits).toBe(0);
+  });
+  it("uses one arrival source per session, not one per event", () => {
+    const report = summarizeLiveFunnel([event("a", "page_view", "/live", { visit_source: "ig-comment-mystic" }), event("a", "signup_completed", "/live", { returning: false, channel: "ig-bio" }, "2026-11-23T10:00:00Z")]);
+    expect(report.sources).toEqual([{ source: 'Instagram “Mystic” comment', visits: 1, newSignups: 1, completions: 1, conversion: "100.0%" }]);
+  });
+  it("labels absent reading coverage rather than claiming no one scrolled", () => {
+    expect(summarizeLiveFunnel([event("a", "page_view")]).hasReading).toBe(false);
+  });
+  it("excludes preview-origin traffic while preserving older unknown-origin rows", () => {
+    expect(ownerTraffic([event("a", "page_view", "/live", { host: "localhost" }), event("b", "page_view", "/live", { host: "mysticmethod.com" }), event("c", "page_view")]).map(e => e.session_id)).toEqual(["b", "c"]);
+  });
+  it("turns saved optional answers into readable question-answer fields without inferred email", () => {
+    expect(submittedFields({ name: "Iffy", extra: [{ question: "What would help?", answer: "Clarity" }], session_id: "private" })).toEqual([{ label: "name", value: "Iffy" }, { label: "What would help?", value: "Clarity" }]);
   });
 });

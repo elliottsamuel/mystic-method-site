@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Report latest post-update signups and Iffy's response; redesign daily email around /live traffic, reading drop-off, signup conversion, chronological same-session call-prep progression and readable named answers; remove voting. 45 tests pass, real-data email rendered at phone/desktop widths and preview accepted by managed sending. New reading/end/program markers and pending-call outcomes read back from stored activity; unauthorized report request rejects with 401. Published traffic and smaller opt-in email sample distinguished; publish to activate recurring email changes.
 - [x] Enlarge live facts, refine gray footnote/label and bio, and instrument live-page chapters, program clicks, signup and meditation interactions; phone/desktop text and event handlers checked, catalog valid, 14 tests pass.
 - [x] Refine call-prep and /live copy, pending-only invitations, Fact One colors, and shared Market like a Mystic promo links; rendered phone/desktop text, expanded bar, links and no overflow verified.
 - [x] Build /mlam: document controls, psychedelic heart transition, neon title, outcomes, five-week agenda, teacher, two attributed call signup forms and testimonials; verify desktop/mobile and stored/email delivery.

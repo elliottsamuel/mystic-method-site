@@ -50,6 +50,7 @@ function LivePage() {
   const pageRef = useRef<HTMLElement>(null);
   const milestones = useRef(new Set<number>());
   const seenChapters = useRef(new Set<string>());
+  const endReached = useRef(false);
   const formEngaged = useRef(false);
   const variant = "good-design";
 
@@ -160,6 +161,7 @@ function LivePage() {
       const chapter = activeChapter(sheets.map(sheet => sheet.getBoundingClientRect().top), innerHeight);
       if (sceneReady && !document.hidden && !seenChapters.current.has(chapter) && !isTrackingOptedOut()) {
         seenChapters.current.add(chapter);
+        if (status !== "ready") track("live_chapter_reached", { chapter });
         window.__lovableEvents?.track?.("project.live_chapter_reached", { chapter });
       }
       sheets.forEach((sheet, i) => {
@@ -171,6 +173,7 @@ function LivePage() {
       const ending = page.querySelector(".ls-ending-hold");
       if (ending) {
         targetReveal = finalCallProgress(ending.getBoundingClientRect().top, innerHeight);
+        if (sceneReady && status !== "ready" && !document.hidden && targetReveal >= .99 && !endReached.current) { endReached.current = true; track("live_story_end_reached"); }
         if (!revealFrame) { lastPaint = performance.now(); revealFrame = requestAnimationFrame(paintReveal); }
       }
     };
@@ -322,7 +325,7 @@ function LivePage() {
         </ol>
       </div>
       <footer className="ls-ending-links">
-        <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · Next 5-week workshop begins Jan 11, 2027</p>
+        <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { track("live_program_clicked"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · Next 5-week workshop begins Jan 11, 2027</p>
         <Link to="/live/history" className="ls-history-link" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "history_click" }); }}>Version history</Link>
       </footer>
     </section>
@@ -344,7 +347,7 @@ function LivePage() {
         {call.pending && <p className="ls-signup-announcement">The next free call will be announced soon.</p>}
         <form className="live-form" onSubmit={join} noValidate>
           <label htmlFor="ls-email">Your email address</label>
-          <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onFocus={() => { if (!formEngaged.current && !isTrackingOptedOut()) { formEngaged.current = true; window.__lovableEvents?.track?.("project.live_action", { action: "form_engaged" }); } }} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
+          <input ref={inputRef} id="ls-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="you@example.com" value={email} onFocus={() => { if (!formEngaged.current && !isTrackingOptedOut()) { formEngaged.current = true; track("live_form_engaged"); window.__lovableEvents?.track?.("project.live_action", { action: "form_engaged" }); } }} onChange={e => { setEmail(e.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "ls-error" : "ls-promise"} disabled={status === "saving"} required />
           {error && <p className="live-error" id="ls-error" role="alert">{error}</p>}
           <Button type="submit" className="live-submit" disabled={status === "saving"} data-track="live_join">{status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Saving your place…</> : <>{call.pending ? "Notify me" : "Save my place"} <ArrowRight size={18} /></>}</Button>
         </form>

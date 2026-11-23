@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { authenticateCronRequest } from "@/integrations/supabase/cron-auth";
-import { digestWindow, REPORT_TABLES, REPORT_TIME_ZONE, reportable, submittedFields, summarizeEvents } from "@/lib/owner-digest";
+import { digestWindow, REPORT_TABLES, REPORT_TIME_ZONE, reportable, submittedFields, summarizeEvents, summarizeLiveFunnel, ownerTraffic } from "@/lib/owner-digest";
 import type { ReportEvent, ReportRow } from "@/lib/owner-digest";
 
 export const Route = createFileRoute("/api/public/owner-daily-digest")({
@@ -29,19 +29,22 @@ export const Route = createFileRoute("/api/public/owner-daily-digest")({
       ]);
       // Remove identifiable creator/test sessions as well as their individual rows.
       const excludedSessions = new Set(eventRows.filter(row => !reportable(row, "site_events")).map(row => String(row["session_id"])));
-      const events = eventRows.filter(row => !excludedSessions.has(String(row["session_id"]))).map(row => ({ ...row, properties: row["properties"] && typeof row["properties"] === "object" ? row["properties"] : {} })) as unknown as ReportEvent[];
+      const events = ownerTraffic(eventRows.filter(row => !excludedSessions.has(String(row["session_id"]))).map(row => ({ ...row, properties: row["properties"] && typeof row["properties"] === "object" ? row["properties"] : {} })) as unknown as ReportEvent[]);
       const current = (row: ReportRow) => String(row["created_at"]) >= window.start;
       const signupSets = sets.filter(s => s.table === "waitlist_signups" || s.table === "delta_bridging_signups");
       const signupRows = signupSets.flatMap(s => s.rows.filter(current));
       const metrics = summarizeEvents(events.filter(e => e.created_at >= window.start));
       const previousMetrics = summarizeEvents(events.filter(e => e.created_at < window.start));
+      const funnel = summarizeLiveFunnel(events.filter(e => e.created_at >= window.start));
+      const previousFunnel = summarizeLiveFunnel(events.filter(e => e.created_at < window.start));
       const format = (time: string) => new Date(time).toLocaleString("en-US", { timeZone: REPORT_TIME_ZONE, weekday: "short", month: "short", day: "numeric", year: "numeric", hour: "numeric", minute: "2-digit", timeZoneName: "short" });
       const period = `${format(window.start)} to ${format(window.end)} (prior 24 hours)`;
       const { sendTemplateEmail } = await import("@/lib/email-templates/send-email");
       const result = await sendTemplateEmail("owner-daily-digest", "guide@midlife-mystic.com", {
         senderName: "The Mystic Method", idempotencyKey: `owner-daily-digest-${window.key}`,
-        templateData: { period, metrics, previous: { visits: previousMetrics.visits, views: previousMetrics.views, signups: signupSets.reduce((n, s) => n + s.rows.filter(row => !current(row)).length, 0) }, signups: signupRows.length, uniqueEmails: new Set(signupRows.map(r => String(r["email"]).trim().toLowerCase())).size,
-          forms: sets.map(s => ({ name: s.table.replaceAll("_", " "), entries: s.rows.filter(current).map(row => ({ time: format(String(row["created_at"])), fields: submittedFields(row) })) })),
+        templateData: { period, metrics, funnel, previousFunnel, previous: { visits: previousMetrics.visits, views: previousMetrics.views, signups: signupSets.reduce((n, s) => n + s.rows.filter(row => !current(row)).length, 0) }, signups: signupRows.length, uniqueEmails: new Set(signupRows.map(r => String(r["email"]).trim().toLowerCase())).size,
+          subscribers: signupRows.map(row => ({ email: String(row["email"]), time: format(String(row["created_at"])) })),
+          forms: sets.filter(s => !["waitlist_signups", "delta_bridging_signups"].includes(s.table) && s.rows.some(current)).map(s => ({ name: s.table.replaceAll("_", " "), entries: s.rows.filter(current).map(row => ({ time: format(String(row["created_at"])), fields: submittedFields(row) })) })),
         },
       });
       return Response.json({ sent: result.sent, ...(result.sent ? {} : { reason: result.reason }) });

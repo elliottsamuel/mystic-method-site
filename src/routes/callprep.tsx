@@ -45,7 +45,7 @@ function CallPrepPage() {
         <section className="practice-event callprep-call" aria-labelledby="next-call-title">
           <h2 id="next-call-title">Next live call</h2>
           <p className="callprep-call-time">{call.pending ? "The next call will be announced shortly." : call.label}</p>
-          {call.pending ? <Button asChild className="practice-next"><Link to="/live" search={{ v: "quiet" }} onClick={() => track("callprep_join_tapped")}>Learn More <ArrowRight size={17} /></Link></Button> : <JoinButton />}
+          {call.pending ? <Button asChild className="practice-next"><Link to="/live" search={{ v: "quiet" }} onClick={() => track("callprep_join_tapped", { outcome: "pending_navigation" })}>Learn More <ArrowRight size={17} /></Link></Button> : <JoinButton />}
         </section>
 
         <section className="practice-event" aria-labelledby="how-title">
@@ -151,8 +151,8 @@ function JoinButton() {
   }, [open]);
   return <>
     <Button type="button" className="practice-next" onClick={() => {
-      track("callprep_join_tapped");
       const link = getNextCall().link;
+      track("callprep_join_tapped", { outcome: link ? "zoom_opened" : "check_back" });
       if (link) window.open(link, "_blank", "noopener,noreferrer");
       else setOpen(true);
     }}>Join call <ArrowRight size={17} /></Button>
