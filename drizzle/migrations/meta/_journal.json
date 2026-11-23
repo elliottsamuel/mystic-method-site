@@ -148,6 +148,13 @@
       "when": 1795467621580,
       "tag": "0020_create_tasks",
       "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "7",
+      "when": 1795470525815,
+      "tag": "0021_task_outcomes_and_paths",
+      "breakpoints": true
     }
   ]
 }

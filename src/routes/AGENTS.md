@@ -23,4 +23,4 @@
 
 ## App (`app.tsx`)
 
-- `/app` is a minimal account-based task list over RLS-owned `tasks` rows with isolated `todo.css`; the earlier circles journey is frozen at `/app/v1`. Keep ordering rules pure in `src/lib/tasks.ts` so future currents/drops can attach to tasks without migrating data.
+- `/app` is a guest-first item list with optional account sync over RLS-owned `tasks` rows and isolated `todo.css`; the earlier circles journey is frozen at `/app/v1`. Keep ordering and five-slot normalization pure in `src/lib/tasks.ts`, and use pointer-handle dragging plus keyboard-accessible reorder buttons.

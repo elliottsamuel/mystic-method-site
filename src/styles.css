@@ -66,6 +66,18 @@
 }
 
 :root {
+  --item-paper: oklch(.985 .002 170);
+  --item-surface: oklch(1 0 0);
+  --item-ink: oklch(.25 .018 170);
+  --item-muted: oklch(.53 .012 170);
+  --item-line: oklch(.91 .008 170);
+  --item-wash: oklch(.955 .012 170);
+  --item-accent: oklch(.53 .18 354);
+  --item-blush: oklch(.96 .025 354);
+  --item-mint: oklch(.94 .032 168);
+  --item-veil: oklch(.2 .02 170 / .3);
+  --item-shadow: 0 12px 60px oklch(.2 .02 170 / .14);
+  --item-button-shadow: 0 4px 12px oklch(.53 .18 354 / .16);
   --mlam-paper: oklch(1 0 0);
   --mlam-ink: oklch(.18 0 0);
   --mlam-toolbar: oklch(.96 0 0);

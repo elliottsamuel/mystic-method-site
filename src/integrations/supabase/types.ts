@@ -397,33 +397,45 @@ export type Database = {
       }
       tasks: {
         Row: {
+          barriers: string
           created_at: string
           current_id: string | null
           done: boolean
           done_at: string | null
+          due_date: string | null
           id: string
+          path_steps: string[]
+          point_a: string
           position: number
           title: string
           updated_at: string
           user_id: string
         }
         Insert: {
+          barriers?: string
           created_at?: string
           current_id?: string | null
           done?: boolean
           done_at?: string | null
+          due_date?: string | null
           id?: string
+          path_steps?: string[]
+          point_a?: string
           position?: number
           title: string
           updated_at?: string
           user_id?: string
         }
         Update: {
+          barriers?: string
           created_at?: string
           current_id?: string | null
           done?: boolean
           done_at?: string | null
+          due_date?: string | null
           id?: string
+          path_steps?: string[]
+          point_a?: string
           position?: number
           title?: string
           updated_at?: string
