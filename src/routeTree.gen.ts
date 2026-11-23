@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as R5RouteImport } from './routes/5'
 import { Route as AppRouteImport } from './routes/app'
+import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CallprepRouteImport } from './routes/callprep'
 import { Route as DaaRouteImport } from './routes/daa'
 import { Route as Home_001RouteImport } from './routes/home_001'
@@ -26,9 +27,11 @@ import { Route as PracticeRouteImport } from './routes/practice'
 import { Route as PromptsRouteImport } from './routes/prompts'
 import { Route as RelaxRouteImport } from './routes/relax'
 import { Route as ReplaysRouteImport } from './routes/replays'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
+import { Route as AppV1RouteImport } from './routes/app_.v1'
 import { Route as LiveHistoryRouteImport } from './routes/live_.history'
 import { Route as LiveV1RouteImport } from './routes/live_.v1'
 import { Route as LiveV2RouteImport } from './routes/live_.v2'
@@ -50,6 +53,11 @@ const R5Route = R5RouteImport.update({
 const AppRoute = AppRouteImport.update({
   id: '/app',
   path: '/app',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CallprepRoute = CallprepRouteImport.update({
@@ -122,6 +130,11 @@ const ReplaysRoute = ReplaysRouteImport.update({
   path: '/replays',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShowRoute = ShowRouteImport.update({
   id: '/show',
   path: '/show',
@@ -135,6 +148,11 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppV1Route = AppV1RouteImport.update({
+  id: '/app_/v1',
+  path: '/app/v1',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LiveHistoryRoute = LiveHistoryRouteImport.update({
@@ -179,6 +197,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/app': typeof AppRoute
+  '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
   '/home_001': typeof Home_001Route
@@ -193,9 +212,11 @@ export interface FileRoutesByFullPath {
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
   '/replays': typeof ReplaysRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/app/v1': typeof AppV1Route
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/live/v2': typeof LiveV2Route
@@ -208,6 +229,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/app': typeof AppRoute
+  '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
   '/home_001': typeof Home_001Route
@@ -222,9 +244,11 @@ export interface FileRoutesByTo {
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
   '/replays': typeof ReplaysRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/app/v1': typeof AppV1Route
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/live/v2': typeof LiveV2Route
@@ -238,6 +262,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/5': typeof R5Route
   '/app': typeof AppRoute
+  '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
   '/home_001': typeof Home_001Route
@@ -252,9 +277,11 @@ export interface FileRoutesById {
   '/prompts': typeof PromptsRoute
   '/relax': typeof RelaxRoute
   '/replays': typeof ReplaysRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
   '/testimonials': typeof TestimonialsRoute
+  '/app_/v1': typeof AppV1Route
   '/live_/history': typeof LiveHistoryRoute
   '/live_/v1': typeof LiveV1Route
   '/live_/v2': typeof LiveV2Route
@@ -269,6 +296,7 @@ export interface FileRouteTypes {
     | '/'
     | '/5'
     | '/app'
+    | '/auth'
     | '/callprep'
     | '/daa'
     | '/home_001'
@@ -283,9 +311,11 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/relax'
     | '/replays'
+    | '/reset-password'
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/app/v1'
     | '/live/history'
     | '/live/v1'
     | '/live/v2'
@@ -298,6 +328,7 @@ export interface FileRouteTypes {
     | '/'
     | '/5'
     | '/app'
+    | '/auth'
     | '/callprep'
     | '/daa'
     | '/home_001'
@@ -312,9 +343,11 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/relax'
     | '/replays'
+    | '/reset-password'
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/app/v1'
     | '/live/history'
     | '/live/v1'
     | '/live/v2'
@@ -327,6 +360,7 @@ export interface FileRouteTypes {
     | '/'
     | '/5'
     | '/app'
+    | '/auth'
     | '/callprep'
     | '/daa'
     | '/home_001'
@@ -341,9 +375,11 @@ export interface FileRouteTypes {
     | '/prompts'
     | '/relax'
     | '/replays'
+    | '/reset-password'
     | '/show'
     | '/social-media'
     | '/testimonials'
+    | '/app_/v1'
     | '/live_/history'
     | '/live_/v1'
     | '/live_/v2'
@@ -357,6 +393,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   R5Route: typeof R5Route
   AppRoute: typeof AppRoute
+  AuthRoute: typeof AuthRoute
   CallprepRoute: typeof CallprepRoute
   DaaRoute: typeof DaaRoute
   Home_001Route: typeof Home_001Route
@@ -371,9 +408,11 @@ export interface RootRouteChildren {
   PromptsRoute: typeof PromptsRoute
   RelaxRoute: typeof RelaxRoute
   ReplaysRoute: typeof ReplaysRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
   TestimonialsRoute: typeof TestimonialsRoute
+  AppV1Route: typeof AppV1Route
   LiveHistoryRoute: typeof LiveHistoryRoute
   LiveV1Route: typeof LiveV1Route
   LiveV2Route: typeof LiveV2Route
@@ -404,6 +443,13 @@ declare module '@tanstack/react-router' {
       path: '/app'
       fullPath: '/app'
       preLoaderRoute: typeof AppRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/callprep': {
@@ -504,6 +550,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReplaysRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/show': {
       id: '/show'
       path: '/show'
@@ -523,6 +576,13 @@ declare module '@tanstack/react-router' {
       path: '/testimonials'
       fullPath: '/testimonials'
       preLoaderRoute: typeof TestimonialsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/app_/v1': {
+      id: '/app_/v1'
+      path: '/app/v1'
+      fullPath: '/app/v1'
+      preLoaderRoute: typeof AppV1RouteImport
       parentRoute: typeof rootRouteImport
     }
     '/live_/history': {
@@ -581,6 +641,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   R5Route: R5Route,
   AppRoute: AppRoute,
+  AuthRoute: AuthRoute,
   CallprepRoute: CallprepRoute,
   DaaRoute: DaaRoute,
   Home_001Route: Home_001Route,
@@ -595,9 +656,11 @@ const rootRouteChildren: RootRouteChildren = {
   PromptsRoute: PromptsRoute,
   RelaxRoute: RelaxRoute,
   ReplaysRoute: ReplaysRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
   TestimonialsRoute: TestimonialsRoute,
+  AppV1Route: AppV1Route,
   LiveHistoryRoute: LiveHistoryRoute,
   LiveV1Route: LiveV1Route,
   LiveV2Route: LiveV2Route,
