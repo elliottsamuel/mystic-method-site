@@ -55,3 +55,4 @@
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading tested and hydration-safe; share number/bar progress, retain decoded art, reserve 100% for readiness.
 - Keep current /app guest-first: hydrate browser-local items, merge them idempotently into RLS-owned tasks on sign-in, and clear guest storage only after a successful transfer; this preserves work without public database writes. Keep the archived circles page unchanged.
+- Give app dialogs explicit scoped transform positioning and matching animation endpoints rather than inherited utility translations; this keeps Safari placement stable. Carry call-sheet intent through validated auth search and register signed-in call interest through the existing insert-only waitlist so email invitations use the established subscription flow.

@@ -3,9 +3,12 @@ import { useEffect, useState, type FormEvent } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { lovable } from "@/integrations/lovable/index";
 import { useSession } from "@/hooks/use-session";
+import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { Button } from "@/components/ui/button";
 import "@/todo.css";
 
 export const Route = createFileRoute("/auth")({
+  validateSearch: (search: Record<string, unknown>): { mode: "signup" | "signin"; next: "app" | "call" } => ({ mode: search['mode'] === "signin" ? "signin" : "signup", next: search['next'] === "call" ? "call" : "app" }),
   head: () => ({
     meta: [
       { title: "Sign in · The Mystic Method" },
@@ -24,19 +27,23 @@ const G = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fil
 function AuthPage() {
   const session = useSession();
   const navigate = useNavigate();
-  const [mode, setMode] = useState<"signup" | "signin" | "forgot">("signup");
+  const search = Route.useSearch();
+  const reduced = useReducedMotion();
+  const [mode, setMode] = useState<"signup" | "signin" | "forgot">(search.mode);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
-  useEffect(() => { if (session) void navigate({ to: "/app", replace: true }); }, [session, navigate]);
+  useEffect(() => { if (session) void navigate({ to: "/app", search: { call: search.next === "call" }, replace: true }); }, [session, navigate, search.next]);
+  useEffect(() => { setMode(search.mode); }, [search.mode]);
+  function changeMode(next: "signup" | "signin" | "forgot") { setMsg(null); setMode(next); }
 
   async function submit(e: FormEvent) {
     e.preventDefault(); setBusy(true); setMsg(null);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/app` } });
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/app${search.next === "call" ? "?call=true" : ""}` } });
         setMsg(error ? error.message : "Check your email to confirm your account, then come back here.");
       } else if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
@@ -49,7 +56,7 @@ function AuthPage() {
   }
 
   async function google() {
-    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth` });
+    const r = await lovable.auth.signInWithOAuth("google", { redirect_uri: `${window.location.origin}/auth?next=${search.next}` });
     if (r.error) setMsg("Google sign-in didn't work. Please try again.");
   }
 
@@ -57,28 +64,28 @@ function AuthPage() {
   return (
     <main className="td"><div className="td-wrap">
       <header className="td-head"><Link to="/" className="td-brand">The Mystic Method</Link></header>
-      <h1 className="td-title">{heading}</h1>
-      <p className="td-sub">One simple place for what you're doing today.</p>
-      <div className="td-auth">
+      <AnimatePresence mode="wait" initial={false}><motion.div key={mode} initial={{ opacity: 0, y: reduced ? 0 : 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: reduced ? 0 : -5 }} transition={{ duration: reduced ? 0 : .18 }}>
+      <h1 className="td-title td-auth-title">{heading}</h1>
+      <motion.div layout={!reduced} className="td-auth" transition={{ duration: .22 }}>
         {mode !== "forgot" && <>
-          <button type="button" className="td-google" onClick={google}>
+          <Button type="button" variant="outline" className="td-google" onClick={google}>
             <span aria-hidden="true" style={{ width: 18, height: 18, display: "inline-flex" }} dangerouslySetInnerHTML={{ __html: G }} />
             Continue with Google
-          </button>
+          </Button>
           <div className="td-or">or with email</div>
         </>}
         <form className="td-auth" onSubmit={submit}>
           <input className="td-field" type="email" required autoComplete="email" placeholder="Email" aria-label="Email" value={email} onChange={e => setEmail(e.target.value)} />
           {mode !== "forgot" && <input className="td-field" type="password" required minLength={6} autoComplete={mode === "signup" ? "new-password" : "current-password"} placeholder="Password" aria-label="Password" value={password} onChange={e => setPassword(e.target.value)} />}
-          <button className="td-btn" disabled={busy}>{mode === "signup" ? "Create account" : mode === "signin" ? "Sign in" : "Send reset link"}</button>
+          <Button type="submit" className="td-btn" disabled={busy}>{mode === "signup" ? "Create Account" : mode === "signin" ? "Sign In" : "Send reset link"}</Button>
         </form>
         {msg && <p className="td-msg" role="status">{msg}</p>}
         <p className="td-foot">
-          {mode === "signup" && <>Have an account? <button className="td-link" onClick={() => setMode("signin")}>Sign in</button></>}
-          {mode === "signin" && <><button className="td-link" onClick={() => setMode("forgot")}>Forgot password?</button> · <button className="td-link" onClick={() => setMode("signup")}>Create account</button></>}
-          {mode === "forgot" && <button className="td-link" onClick={() => setMode("signin")}>Back to sign in</button>}
+          {mode === "signup" && <>Have an account? <Button variant="link" className="td-link" onClick={() => changeMode("signin")}>Sign In</Button></>}
+          {mode === "signin" && <><Button variant="link" className="td-link" onClick={() => changeMode("forgot")}>Forgot password?</Button> · <Button variant="link" className="td-link" onClick={() => changeMode("signup")}>Create Account</Button></>}
+          {mode === "forgot" && <Button variant="link" className="td-link" onClick={() => changeMode("signin")}>Back to sign in</Button>}
         </p>
-      </div>
+      </motion.div></motion.div></AnimatePresence>
     </div></main>
   );
 }

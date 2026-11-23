@@ -2,15 +2,19 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useState, type FormEvent } from "react";
 import { AnimatePresence, motion, Reorder, useDragControls, useReducedMotion } from "motion/react";
-import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronDown, ChevronRight, GripVertical, Plus, Sparkles, Trash2, UserRound } from "lucide-react";
+import { ArrowDown, ArrowUp, CalendarDays, Check, ChevronDown, ChevronRight, GripVertical, Plus, Trash2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { supabase } from "@/integrations/supabase/client";
 import { useSession } from "@/hooks/use-session";
+import { useNextCall } from "@/hooks/use-next-call";
+import { liveSignupRecord } from "@/lib/live";
+import logo from "@/assets/mystic-wordmark.png";
 import { emptyPath, GUEST_TASK_KEY, movedPosition, nextPosition, readGuestTasks, shouldPromptAccount, splitTasks, type Task } from "@/lib/tasks";
 import "@/todo.css";
 
 export const Route = createFileRoute("/app")({
+  validateSearch: (search: Record<string, unknown>): { call?: boolean } => ({ call: search['call'] === true || search['call'] === 'true' }),
   head: () => ({ meta: [
     { title: "Your items · The Mystic Method" },
     { name: "description", content: "Find your next step. Capture outcomes, clarify where you are, and visualize a five-part path with The Mystic Method." },
@@ -36,6 +40,8 @@ function ItemRow({ item, index, count, edit, toggle, move }: { item: Task; index
 
 function AppPage() {
   const session = useSession();
+  const call = useNextCall();
+  const search = Route.useSearch();
   const qc = useQueryClient();
   const userId = session?.user.id;
   const key = ["tasks", userId ?? "guest"];
@@ -43,8 +49,21 @@ function AppPage() {
   const [ready, setReady] = useState(false);
   const [editor, setEditor] = useState<Task | "new" | null>(null);
   const [account, setAccount] = useState(false);
+  const [callOpen, setCallOpen] = useState(search.call ?? false);
+  const [loopStatus, setLoopStatus] = useState<"idle" | "saving" | "saved" | "error">("idle");
   const [showDone, setShowDone] = useState(false);
   const [error, setError] = useState("");
+  useEffect(() => { if (search.call) setCallOpen(true); }, [search.call]);
+  useEffect(() => {
+    const email = session?.user.email;
+    if (!callOpen || !email) return;
+    let active = true;
+    setLoopStatus("saving");
+    void supabase.from("waitlist_signups").insert(liveSignupRecord(email)).then(({ error }) => {
+      if (active) setLoopStatus(error && error.code !== "23505" ? "error" : "saved");
+    });
+    return () => { active = false; };
+  }, [callOpen, session?.user.email]);
   useEffect(() => {
     try { setGuest(readGuestTasks(localStorage.getItem(GUEST_TASK_KEY))); } catch { setError("This browser can't save your items. Please enable browser storage."); }
     setReady(true);
@@ -99,18 +118,19 @@ function AppPage() {
   const reorder = (items: Task[]) => persist([...items.map((t, i) => ({ ...t, position: i })), ...done]);
   const busy = !ready || (!!userId && isPending);
   return <main className="td mi"><div className="mi-wrap">
-    <header className="mi-head"><Link to="/" className="mi-brand">The Mystic Method<span className="mi-brand-star" aria-hidden="true">✳</span></Link><Button variant="ghost" size="icon" className="mi-account" aria-label={userId ? "Your account" : "Create account or sign in"} title={userId ? "Your account" : "Create account or sign in"} onClick={() => setAccount(true)}><UserRound size={19} />{userId && <span className="mi-account-dot" />}</Button></header>
+    <header className="mi-head"><Link to="/" className="mi-brand"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link><Button variant="ghost" size="icon" className="mi-account" aria-label={userId ? "Your account" : "Create account or sign in"} title={userId ? "Your account" : "Create account or sign in"} onClick={() => setAccount(true)}><UserRound size={19} />{userId && <span className="mi-account-dot" />}</Button></header>
     <section className="mi-items"><div className="mi-section-head"><h1>Your items</h1><span>{open.length ? String(open.length).padStart(2, "0") : ""}</span></div>
       {(error || isError) && <p className="td-msg" role="alert">{error || "Your saved items couldn't load. Please try refreshing."}</p>}
       {busy ? <div className="mi-loading" role="status">Loading your items…</div> : <>
-        {!open.length && <motion.div className="mi-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><div className="mi-empty-art" aria-hidden="true"><span>✳</span></div><h2>{done.length ? "A little room for what's next." : "Every path begins somewhere."}</h2><p>{done.length ? "Your completed items are saved below." : "What's one thing you'd like to move toward?"}</p></motion.div>}
+        {!open.length && <motion.div className="mi-empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }}><h2>{done.length ? "A little room for what's next." : "Every path begins somewhere."}</h2><p>{done.length ? "Your completed items are saved below." : "What's one thing you'd like to move toward?"}</p></motion.div>}
         <Reorder.Group axis="y" values={open} onReorder={reorder} className="mi-list"><AnimatePresence initial={false}>{open.map((t, i) => <ItemRow key={t.id} item={t} index={i} count={open.length} edit={() => setEditor(t)} toggle={() => toggle(t)} move={dir => move(t, dir)} />)}</AnimatePresence></Reorder.Group>
         {!!done.length && <><Button variant="ghost" className="mi-done-toggle" onClick={() => setShowDone(!showDone)} aria-expanded={showDone}><ChevronDown size={15} className={showDone ? "mi-rotate" : ""} />Completed <span>{done.length}</span></Button><AnimatePresence>{showDone && <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="mi-done-list"><Reorder.Group axis="y" values={done} onReorder={() => {}} className="mi-list">{done.map((t, i) => <ItemRow key={t.id} item={t} index={i} count={done.length} edit={() => setEditor(t)} toggle={() => toggle(t)} move={() => {}} />)}</Reorder.Group></motion.div>}</AnimatePresence></>}
       </>}
     </section>
-    <footer className="mi-footer"><Link to="/live" search={{ v: "quiet" }}>Practice together <span>Join a live call <ChevronRight size={12} /></span></Link><Link to="/app/v1" className="mi-archive">Earlier version</Link></footer>
+    <footer className="mi-footer"><Button variant="ghost" className="mi-call-trigger" onClick={() => setCallOpen(true)}>Practice together <span>Join a live call <ChevronRight size={12} /></span></Button></footer>
     <div className="mi-add-dock"><Button className="mi-add" disabled={busy} onClick={() => setEditor("new")}><Plus size={26} strokeWidth={1.5} />Add New Item</Button></div>
-    <Dialog open={account} onOpenChange={setAccount}><DialogContent className="mi-dialog mi-account-dialog" overlayClassName="mi-overlay"><Sparkles className="mi-dialog-spark" size={28} /><DialogTitle className="mi-dialog-title">{userId ? "Your account" : "Keep your path with you."}</DialogTitle><DialogDescription className="mi-description">{userId ? session?.user.email : "Create a free account to save your items across devices. You can keep going without one."}</DialogDescription>{userId ? <Button className="mi-save" onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); setAccount(false); }}>Sign out</Button> : <><Button asChild className="mi-save"><Link to="/auth">Create account / Sign in</Link></Button><Button variant="ghost" className="mi-not-now" onClick={() => setAccount(false)}>Keep going for now</Button></>}</DialogContent></Dialog>
+    <Dialog open={account} onOpenChange={setAccount}><DialogContent className="mi-dialog mi-account-dialog" overlayClassName="mi-overlay" onOpenAutoFocus={e => e.preventDefault()}><DialogTitle className="mi-dialog-title">{userId ? "Your account" : "Create an account to track your progress towards your goals."}</DialogTitle><DialogDescription className={userId ? "mi-description" : "sr-only"}>{userId ? session?.user.email : "Create an account or sign in."}</DialogDescription>{userId ? <Button className="mi-save" onClick={async () => { await qc.cancelQueries(); qc.clear(); await supabase.auth.signOut(); setAccount(false); }}>Sign out</Button> : <><Button asChild className="mi-save"><Link to="/auth" search={{ mode: "signup", next: "app" }}>Create Account</Link></Button><Button asChild variant="ghost" className="mi-not-now"><Link to="/auth" search={{ mode: "signin", next: "app" }}>Sign In</Link></Button></>}</DialogContent></Dialog>
+    <Dialog open={callOpen} onOpenChange={setCallOpen}><DialogContent className="mi-dialog mi-call-sheet" overlayClassName="mi-overlay" onOpenAutoFocus={e => e.preventDefault()}><div className="mi-sheet-handle" aria-hidden="true" /><CalendarDays className="mi-call-icon" size={25} /><DialogTitle className="mi-dialog-title">Join a live call</DialogTitle><DialogDescription className="mi-description mi-call-time">{call.pending ? "The next call will be announced soon." : call.shortLabel}</DialogDescription>{session === undefined ? <p className="mi-description" role="status">Checking your account…</p> : userId ? <><p className="mi-description" role="status">{loopStatus === "saved" ? "You'll receive an email when the next call is announced. You can also check here for the latest date and time." : loopStatus === "error" ? "We couldn't add you to call updates. Please close this sheet and try again. You can also check here for the next call." : "Adding you to the loop…"}</p>{!call.pending && <Button asChild className="mi-save"><Link to="/callprep">Prepare for the call</Link></Button>}</> : <><p className="mi-description">Create an account to be in the loop for the next call.</p><Button asChild className="mi-save"><Link to="/auth" search={{ mode: "signup", next: "call" }}>Create Account</Link></Button><Button asChild variant="ghost" className="mi-not-now"><Link to="/auth" search={{ mode: "signin", next: "call" }}>Sign In</Link></Button></>}</DialogContent></Dialog>
     <Dialog open={editor !== null} onOpenChange={v => { if (!v) setEditor(null); }}>{editor !== null && <ItemEditor key={editor === "new" ? "new" : editor.id} item={editor === "new" ? null : editor} position={nextPosition(open)} onSave={save} onDelete={id => { persist(tasks.filter(t => t.id !== id), id); setEditor(null); }} />}</Dialog>
   </div></main>;
 }
