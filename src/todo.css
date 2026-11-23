@@ -101,7 +101,7 @@
 .mi-sheet > .mi-description { margin-bottom: 12px; }
 .mi-sheet-handle { display: none; }
 .mi-form { display: flex; flex-direction: column; min-height: 0; }
-.mi-editor-scroll { overflow-y: auto; overscroll-behavior: contain; padding: 4px 32px 24px; }
+.mi-editor-scroll { overflow-y: auto; overflow-x: hidden; overscroll-behavior: contain; min-width: 0; padding: 4px 32px 24px; }
 .mi-label { display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 500; margin: 24px 0 12px; }
 .mi-label:first-child { margin-top: 8px; }
 .mi-label small { display: block; font-weight: 400; font-size: 12px; line-height: 1.5; color: var(--item-muted); margin-top: 3px; }
@@ -184,7 +184,30 @@
 @keyframes mi-rise-in { from { opacity: .4; translate: 0 100%; } to { opacity: 1; translate: 0 0; } }
 @keyframes mi-rise-out { to { opacity: 0; translate: 0 100%; } }
 .mi-head { align-items: center; padding: calc(8px + env(safe-area-inset-top)) 0 8px; }
-.mi-brand img { width: auto; height: 52px; }
-@media (min-width: 768px) { .mi-head { padding-top: 12px; } .mi-brand img { height: 60px; } }
+.mi-brand img { width: auto; height: 64px; }
+@media (min-width: 768px) { .mi-head { padding-top: 12px; } .mi-brand img { height: 72px; } }
 .mi-account-dialog { height: auto !important; bottom: auto !important; top: max(24px, calc(50% - 160px)) !important; margin: 0 auto !important; }
 @media (min-width: 601px) { .mi-sheet { height: auto !important; bottom: auto !important; top: 32px !important; margin: 0 auto !important; } }
+
+/* Outcome and emotion sheet: shrink the scroll region, never the fixed actions. */
+.mi-sheet { overflow: hidden; min-width: 0; }
+.mi-form { overflow: hidden; min-width: 0; }
+.mi-editor-scroll > * { max-width: 100%; }
+.mi-emotions { border: 0; padding: 0; margin: 24px 0 0; min-width: 0; }
+.mi-emotions legend { font: 600 25px/1.15 "Cormorant Infant", Georgia, serif; }
+.mi-emotions p { font-size: 12px; line-height: 1.55; color: var(--item-muted); margin: 6px 0 12px; }
+.mi-emotion-pills { display: flex; flex-wrap: wrap; gap: 8px; min-width: 0; }
+.mi-emotion-pill { border-radius: 999px; border: 1px solid var(--item-line); background: var(--item-paper); color: var(--item-ink); min-height: 36px; height: auto; max-width: 100%; padding: 7px 12px 7px 9px; gap: 5px; font-size: 12px; font-weight: 500; white-space: normal; text-align: left; transition: background .2s, border-color .2s, color .2s; }
+.mi-emotion-pill span { min-width: 0; overflow-wrap: anywhere; }
+.mi-emotion-pill svg { flex: none; }
+.mi-emotion-check { opacity: 0; transform: scale(.6); transition: opacity .2s, transform .2s; }
+.mi-emotion-pill[aria-pressed=true] .mi-emotion-check { opacity: 1; transform: scale(1); }
+.mi-kumara .mi-emotion-pill:hover, .mi-kumara .mi-emotion-pill[aria-pressed=true] { background: var(--item-mint); border-color: var(--item-muted); }
+.mi-aramuk .mi-emotion-pill:hover, .mi-aramuk .mi-emotion-pill[aria-pressed=true] { background: var(--item-blush); border-color: var(--item-accent); }
+.mi-custom-pill { background: transparent; color: var(--item-muted); border-style: dashed; }
+.mi-custom-emotion { display: flex; align-items: center; gap: 8px; overflow: hidden; min-width: 0; }
+.mi-custom-emotion .mi-input { margin-top: 10px; min-width: 0; flex: 1; }
+.mi-custom-emotion button { margin-top: 10px; flex: none; color: var(--item-accent); }
+.mi-meditation { margin: 24px 0 0; padding-top: 18px; border-top: 1px solid var(--item-line); }
+.mi-meditation figcaption { font-size: 12px; line-height: 1.55; color: var(--item-muted); margin-bottom: 12px; }
+.mi-meditation audio { display: block; width: 100%; min-width: 0; max-width: 100%; height: 44px; }

@@ -1,8 +1,21 @@
 import { describe, expect, it } from "vitest";
-import { emptyPath, readGuestTasks, shouldPromptAccount, movedPosition, nextPosition, splitTasks, type Task } from "./tasks";
+import { readEmotions, saveEmotions, emptyPath, readGuestTasks, shouldPromptAccount, movedPosition, nextPosition, splitTasks, type Task } from "./tasks";
 const t = (id: string, position: number, done = false, done_at: string | null = null): Task => ({ id, title: id, done, done_at, position, created_at: "2026-11-23T00:00:00Z", point_a: "", due_date: null, barriers: "", path_steps: emptyPath() });
 
 describe("tasks", () => {
+  it("keeps towards-goal and away-from-goal emotions separate through guest storage", () => {
+    const item = { ...t("a", 0), title: "Launch my book", point_a: saveEmotions(["Joy", "Confidence", "Anticipation"], ""), barriers: saveEmotions(["Fear", "Doubt"], "") };
+    const saved = readGuestTasks(JSON.stringify([item]))[0];
+    expect(readEmotions(saved?.point_a ?? "")).toEqual(["Joy", "Confidence", "Anticipation"]);
+    expect(readEmotions(saved?.barriers ?? "")).toEqual(["Fear", "Doubt"]);
+  });
+  it("preserves earlier answers when emotions are added or edited", () => {
+    const first = saveEmotions(["Hope"], "My first draft is ready");
+    const second = saveEmotions(["Curiosity"], first);
+    expect(JSON.parse(second.slice("mm-emotions-v1:".length)).legacy).toBe("My first draft is ready");
+    expect(readEmotions(second)).toEqual(["Curiosity"]);
+    expect(readEmotions("My first draft is ready")).toEqual([]);
+  });
   it("offers an optional account after the fifth item, only once", () => {
     expect(shouldPromptAccount(4, false)).toBe(false);
     expect(shouldPromptAccount(5, false)).toBe(true);

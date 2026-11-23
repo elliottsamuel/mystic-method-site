@@ -4,6 +4,31 @@ export const GUEST_TASK_KEY = "mm-guest-items-v2";
 export const emptyPath = () => Array.from({ length: 5 }, () => "");
 export const shouldPromptAccount = (created: number, prompted: boolean) => created >= 5 && !prompted;
 
+export const KUMARA_EMOTIONS = ["Excitement", "Joy", "Hope", "Confidence", "Curiosity", "Love"];
+export const ARAMUK_EMOTIONS = ["Fear", "Doubt", "Anxiety", "Overwhelm", "Guilt", "Frustration"];
+const EMOTION_PREFIX = "mm-emotions-v1:";
+
+export function readEmotions(raw: string): string[] {
+  if (!raw.startsWith(EMOTION_PREFIX)) return [];
+  try {
+    const value: unknown = JSON.parse(raw.slice(EMOTION_PREFIX.length));
+    if (!value || typeof value !== "object" || !("emotions" in value) || !Array.isArray(value.emotions)) return [];
+    return [...new Set(value.emotions.filter((v): v is string => typeof v === "string" && !!v.trim()).map(v => v.trim()))];
+  } catch { return []; }
+}
+
+/** Keep earlier free-text answers intact inside the versioned field envelope. */
+export function saveEmotions(emotions: string[], previous: string): string {
+  let legacy = previous;
+  if (previous.startsWith(EMOTION_PREFIX)) {
+    try {
+      const value: unknown = JSON.parse(previous.slice(EMOTION_PREFIX.length));
+      legacy = value && typeof value === "object" && "legacy" in value && typeof value.legacy === "string" ? value.legacy : "";
+    } catch { /* Preserve malformed existing content rather than discard it. */ }
+  }
+  return EMOTION_PREFIX + JSON.stringify({ emotions: [...new Set(emotions.map(v => v.trim()).filter(Boolean))], legacy });
+}
+
 export function readGuestTasks(raw: string | null): Task[] {
   try {
     const parsed: unknown = JSON.parse(raw ?? "[]");

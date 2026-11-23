@@ -10,14 +10,15 @@ import { useSession } from "@/hooks/use-session";
 import { useNextCall } from "@/hooks/use-next-call";
 import { liveSignupRecord } from "@/lib/live";
 import logo from "@/assets/mystic-wordmark.png";
-import { emptyPath, GUEST_TASK_KEY, movedPosition, nextPosition, readGuestTasks, shouldPromptAccount, splitTasks, type Task } from "@/lib/tasks";
+import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
+import { ARAMUK_EMOTIONS, KUMARA_EMOTIONS, readEmotions, saveEmotions, emptyPath, GUEST_TASK_KEY, movedPosition, nextPosition, readGuestTasks, shouldPromptAccount, splitTasks, type Task } from "@/lib/tasks";
 import "@/todo.css";
 
 export const Route = createFileRoute("/app")({
   validateSearch: (search: Record<string, unknown>): { call?: boolean } => ({ call: search['call'] === true || search['call'] === 'true' }),
   head: () => ({ meta: [
     { title: "Your items · The Mystic Method" },
-    { name: "description", content: "Find your next step. Capture outcomes, clarify where you are, and visualize a five-part path with The Mystic Method." },
+    { name: "description", content: "Clarify your desired outcome and the emotions moving you toward or away from it with The Mystic Method." },
     { property: "og:title", content: "Your items · The Mystic Method" },
     { property: "og:description", content: "A calm place to clarify your goals and take your next step. No account needed to begin." },
     { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary" },
@@ -31,7 +32,7 @@ function ItemRow({ item, index, count, edit, toggle, move }: { item: Task; index
     <Button variant="ghost" size="icon" className="mi-check" onClick={toggle} aria-label={item.done ? `Reopen ${item.title}` : `Complete ${item.title}`} title={item.done ? "Reopen item" : "Complete item"}>{item.done ? <Check size={16} /> : <span />}</Button>
     <Button variant="ghost" className="mi-item-main" onClick={edit}>
       <span className="mi-item-title">{item.title}</span>
-      {(item.due_date || item.path_steps.some(Boolean)) && <span className="mi-item-meta">{item.due_date && <span><CalendarDays size={12} />{new Date(`${item.due_date}T12:00:00`).toLocaleDateString("en-US", { month: "short", day: "numeric" })}</span>}{item.path_steps.some(Boolean) && <span>{item.path_steps.filter(Boolean).length}/5 steps</span>}</span>}
+
     </Button>
     {!item.done && <div className="mi-reorder"><div className="mi-arrows"><Button variant="ghost" size="icon" aria-label={`Move ${item.title} up`} title="Move up" disabled={index === 0} onClick={() => move(-1)}><ArrowUp size={13} /></Button><Button variant="ghost" size="icon" aria-label={`Move ${item.title} down`} title="Move down" disabled={index === count - 1} onClick={() => move(1)}><ArrowDown size={13} /></Button></div><Button variant="ghost" size="icon" className="mi-grip" aria-label={`Reorder ${item.title}`} title="Drag to reorder" onPointerDown={e => controls.start(e)}><GripVertical size={17} /></Button></div>}
     {item.done && <ChevronRight size={16} className="mi-muted" />}
@@ -137,22 +138,37 @@ function AppPage() {
 
 function ItemEditor({ item, position, onSave, onDelete }: { item: Task | null; position: number; onSave: (t: Task, isNew: boolean) => void; onDelete: (id: string) => void }) {
   const [title, setTitle] = useState(item?.title ?? "");
-  const [pointA, setPointA] = useState(item?.point_a ?? "");
-  const [date, setDate] = useState(item?.due_date ?? "");
-  const [barriers, setBarriers] = useState(item?.barriers ?? "");
-  const [steps, setSteps] = useState(item?.path_steps ?? emptyPath());
+  const [kumara, setKumara] = useState(() => readEmotions(item?.point_a ?? ""));
+  const [aramuk, setAramuk] = useState(() => readEmotions(item?.barriers ?? ""));
   const [confirmDelete, setConfirmDelete] = useState(false);
   function submit(e: FormEvent) {
     e.preventDefault();
     if (!title.trim()) return;
-    onSave({ ...(item ?? { id: crypto.randomUUID(), done: false, done_at: null, position, created_at: new Date().toISOString() }), title: title.trim(), point_a: pointA.trim(), due_date: date || null, barriers: barriers.trim(), path_steps: steps.map(s => s.trim()) }, !item);
+    onSave({ ...(item ?? { id: crypto.randomUUID(), done: false, done_at: null, position, created_at: new Date().toISOString() }), title: title.trim(), point_a: saveEmotions(kumara, item?.point_a ?? ""), due_date: item?.due_date ?? null, barriers: saveEmotions(aramuk, item?.barriers ?? ""), path_steps: item?.path_steps ?? emptyPath() }, !item);
   }
-  return <DialogContent className="mi-dialog mi-sheet" overlayClassName="mi-overlay" onOpenAutoFocus={e => e.preventDefault()}><div className="mi-sheet-handle" aria-hidden="true" /><DialogTitle className="mi-dialog-title">{item ? "Your path" : "A new beginning"}</DialogTitle><DialogDescription className="mi-description">{item ? "Clarify your outcome. Find your next step." : "Start with where you'd like to be."}</DialogDescription>
+  return <DialogContent className="mi-dialog mi-sheet" overlayClassName="mi-overlay" onOpenAutoFocus={e => e.preventDefault()}><div className="mi-sheet-handle" aria-hidden="true" /><DialogTitle className="mi-dialog-title">{item ? "Your goal" : "A new goal"}</DialogTitle><DialogDescription className="sr-only">Your desired outcome and the emotions around it.</DialogDescription>
     <form onSubmit={submit} className="mi-form"><div className="mi-editor-scroll">
-      <label className="mi-label" htmlFor="mi-b"><span className="mi-point">B</span><span>Point B<small>Desired outcome</small></span></label><textarea id="mi-b" className="mi-input mi-outcome" rows={2} required maxLength={500} placeholder="What would you like to accomplish?" value={title} onChange={e => setTitle(e.target.value)} />
-      <label className="mi-label" htmlFor="mi-a"><span className="mi-point mi-point-a">A</span><span>Point A<small>Where are you now in regards to this goal?</small></span></label><textarea id="mi-a" className="mi-input" rows={2} maxLength={5000} placeholder="Your starting point…" value={pointA} onChange={e => setPointA(e.target.value)} />
-      <label className="mi-date-label" htmlFor="mi-date"><CalendarDays size={17} />Assign a date <span>Optional</span></label><input id="mi-date" className="mi-input mi-date" type="date" value={date} onChange={e => setDate(e.target.value)} />
-      {item && <section className="mi-path"><h2>Visualize the path <span>5 steps</span></h2><label htmlFor="mi-barriers" className="mi-field-label">What are your biggest barriers?</label><textarea id="mi-barriers" className="mi-input" rows={2} maxLength={5000} placeholder="What's standing in your way?" value={barriers} onChange={e => setBarriers(e.target.value)} /><p className="mi-field-label mi-step-intro">What needs to happen to reach Point B?</p><div className="mi-steps">{steps.map((s, i) => <label className="mi-step" key={i}><span>{String(i + 1).padStart(2, "0")}</span><textarea className="mi-input" rows={2} maxLength={2000} aria-label={`Path step ${i + 1}`} placeholder={`Step ${i + 1}`} value={s} onChange={e => setSteps(old => old.map((v, n) => n === i ? e.target.value : v))} /></label>)}</div></section>}
-    </div><div className="mi-sheet-actions">{item && <Button type="button" variant="ghost" size="icon" className="mi-delete" aria-label={confirmDelete ? "Confirm delete item" : "Delete item"} title={confirmDelete ? "Tap again to delete" : "Delete item"} onClick={() => { if (confirmDelete) onDelete(item.id); else setConfirmDelete(true); }}>{confirmDelete ? <Check size={18} /> : <Trash2 size={18} />}</Button>}{confirmDelete && <span className="mi-delete-note">Tap again to delete</span>}<Button type="submit" className="mi-save" disabled={!title.trim()}>{item ? "Save changes" : "Create item"}{!item && <Plus size={18} />}</Button></div></form>
+      <label className="mi-label" htmlFor="mi-b">Desired outcome</label><textarea id="mi-b" className="mi-input mi-outcome" rows={2} required maxLength={500} placeholder="What would you like to accomplish?" value={title} onChange={e => setTitle(e.target.value)} />
+      <EmotionChoices name="Kumara" description="Your Kumara is the emotions that move you towards your goal." options={KUMARA_EMOTIONS} selected={kumara} onChange={setKumara} />
+      <EmotionChoices name="Aramuk" description="Your Aramuk is the emotions that attempt to keep you from your goal." options={ARAMUK_EMOTIONS} selected={aramuk} onChange={setAramuk} />
+      <figure className="mi-meditation"><figcaption>Use this simple meditation to align your feelings with your goals.</figcaption><audio controls preload="metadata" src={meditation.url} aria-label="Kumara meditation">Your browser does not support audio playback.</audio></figure>
+    </div><div className="mi-sheet-actions">{item && <Button type="button" variant="ghost" size="icon" className="mi-delete" aria-label={confirmDelete ? "Confirm delete item" : "Delete item"} title={confirmDelete ? "Tap again to delete" : "Delete item"} onClick={() => { if (confirmDelete) onDelete(item.id); else setConfirmDelete(true); }}>{confirmDelete ? <Check size={18} /> : <Trash2 size={18} />}</Button>}{confirmDelete && <span className="mi-delete-note">Tap again to delete</span>}<Button type="submit" className="mi-save" disabled={!title.trim()}>{item ? "Save changes" : "Create goal"}{!item && <Plus size={18} />}</Button></div></form>
   </DialogContent>;
+}
+
+
+function EmotionChoices({ name, description, options, selected, onChange }: { name: string; description: string; options: string[]; selected: string[]; onChange: (values: string[]) => void }) {
+  const [customOpen, setCustomOpen] = useState(false);
+  const [custom, setCustom] = useState("");
+  const choices = [...options, ...selected.filter(value => !options.includes(value))];
+  function addCustom() {
+    const value = custom.trim();
+    if (!value) return;
+    const existing = choices.find(choice => choice.toLowerCase() === value.toLowerCase());
+    const next = existing ?? value;
+    if (!selected.includes(next)) onChange([...selected, next]);
+    setCustom("");
+    setCustomOpen(false);
+  }
+  return <fieldset className={`mi-emotions mi-${name.toLowerCase()}`}><legend>{name}</legend><p>{description}</p><div className="mi-emotion-pills">{choices.map(value => <Button key={value} type="button" variant="ghost" className="mi-emotion-pill" aria-pressed={selected.includes(value)} onClick={() => onChange(selected.includes(value) ? selected.filter(v => v !== value) : [...selected, value])}><Check size={13} className="mi-emotion-check" aria-hidden="true" /><span>{value}</span></Button>)}<Button type="button" variant="ghost" className="mi-emotion-pill mi-custom-pill" aria-expanded={customOpen} onClick={() => setCustomOpen(!customOpen)}><Plus size={14} />Your own</Button></div><AnimatePresence initial={false}>{customOpen && <motion.div className="mi-custom-emotion" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} transition={{ duration: .2 }}><label className="sr-only" htmlFor={`mi-custom-${name}`}>Your own {name} emotion</label><input id={`mi-custom-${name}`} className="mi-input" placeholder="Name your emotion" maxLength={60} value={custom} onChange={e => setCustom(e.target.value)} onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); addCustom(); } }} /><Button variant="ghost" type="button" size="icon" aria-label={`Add ${name} emotion`} title="Add emotion" disabled={!custom.trim()} onClick={addCustom}><Check size={18} /></Button></motion.div>}</AnimatePresence></fieldset>;
 }
