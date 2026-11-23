@@ -20,3 +20,7 @@
 - Gate /live scrolling and reveal on critical fonts and decoded hero art (when present) plus two painted frames, with a bounded failure fallback; preserve sheet layout and timeline and lazy-load later portraits.
 - Keep closing invitation and history together inside the call sheet; smooth one pure ending-spacer target with a short frame-based settle, measure link height on resize, and preserve the same dock offset and bar height across open/close to prevent jumps.
 - Size current live sheets to the large viewport while reserving the difference below their small-viewport copy; derive the route-scoped screen background, painted fixed notch inset and Safari theme color reversibly from the first rounded card reaching the top, cleaning up on departure. Unmount the ready loader so Safari cannot sample its invisible light full-screen background.
+
+## App (`app.tsx`)
+
+- `/app` is a minimal account-based task list over RLS-owned `tasks` rows with isolated `todo.css`; the earlier circles journey is frozen at `/app/v1`. Keep ordering rules pure in `src/lib/tasks.ts` so future currents/drops can attach to tasks without migrating data.

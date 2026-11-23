@@ -1157,3 +1157,10 @@
 @keyframes opening-copy-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 @media (max-width: 360px) { .opening-path-buttons { gap: 8px; } .opening-path-buttons button { padding: 12px 10px; font-size: 12px; } }
 @media (prefers-reduced-motion: reduce) { .opening-path-buttons button { transition: opacity .15s; } .opening-paths:not([data-path="choose"]) .opening-path-buttons button { transform: none; opacity: 0; } .opening-paths:not([data-path="choose"]) .opening-path-choice h2 { transition-delay: .15s; } .opening-skywriting, .opening-landed, .opening-skywriting > svg:last-child { animation: none; } }
+
+:root {
+  --todo-ink: oklch(.25 .075 320);
+  --todo-field: oklch(.995 .01 310);
+  --todo-focus: oklch(.49 .15 320);
+  --todo-chalk: oklch(.97 .02 90);
+}
