@@ -349,3 +349,15 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-method-steps h3 { font-size: 1.55rem; line-height: 1.1; }
 .ls-method-steps li p { font-size: .9rem; color: var(--live-muted); margin-top: .2rem; }
 .ls-method-steps { max-width: none; width: 100%; }
+
+/* Nov 24 spacing pass */
+.ls-yogi .ls-mystic .ls-portrait-button { margin-top: 0; margin-bottom: 1.4rem; }
+.ls-yogi .ls-mystic .ls-title { margin-bottom: .5rem; }
+.ls-yogi .ls-mystic-sub { font-size: clamp(1.85rem, 7.6vw, 2.6rem); line-height: 1.12; max-width: 12ch; margin: 0 auto 1.6rem; }
+.ls-yogi .ls-mystic .ls-body { margin-bottom: 1.1rem; }
+.ls-current .ls-sheet:has(.ls-mystic) { padding-top: calc(2.5rem + env(safe-area-inset-top)); padding-bottom: calc(8rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
+.ls-yogi .ls-pending-intro, .ls-yogi .ls-call-sheet .ls-kicker { margin-top: 0; margin-bottom: 1.9rem; }
+.ls-yogi .ls-call-lead { margin-bottom: 1.5rem; }
+.ls-current.ls-yogi .ls-call-sheet { padding-top: calc(2rem + env(safe-area-inset-top)); }
+.ls-current.ls-yogi .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -1.5rem)); }
+.ls-yogi .ls-mystic-sub { max-width: 16ch; }
