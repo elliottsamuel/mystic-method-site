@@ -11,7 +11,6 @@ export function MysticMethodSheet({ open, onClose }: { open: boolean; onClose: (
   }, []);
   return <Dialog open={open} onOpenChange={value => { if (!value) onClose(); }}>
     <DialogContent className="ls-method-sheet" onOpenAutoFocus={event => event.preventDefault()}>
-      <p className="ls-method-eyebrow">Market like a Mystic</p>
       <DialogTitle className="ls-method-title">The Mystic Method</DialogTitle>
       <DialogDescription className="ls-method-intro">The Mystic Method is a simple 5-step process for doing your best work.</DialogDescription>
       <ol className="ls-method-steps">

@@ -384,18 +384,17 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 /* Serif + modal matched to marketlikeamystic.com */
 .ls-yogi, .ls-method-sheet { --font-display: Georgia, "Times New Roman", serif; --live-hot-pink: oklch(.58 .27 356); }
 .ls-yogi .ls-nothing-line { font-weight: 400; }
-.ls-method-sheet.ls-method-sheet { border-radius: .75rem; padding: 2rem 1.6rem 1.6rem; box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--live-ink) 50%, transparent); font-family: "DM Sans", sans-serif; }
-.ls-method-eyebrow { margin: 0 0 .9rem; font: 400 .8rem/1 "DM Sans", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--live-muted); }
-.ls-method-sheet .ls-method-title { font: 400 2.4rem/1.05 var(--font-display); }
-.ls-method-sheet .ls-method-intro { font: 400 1.05rem/1.55 "DM Sans", sans-serif; color: var(--live-ink); margin: .9rem 0 0; }
-.ls-method-sheet .ls-method-steps { margin-top: 1.5rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
-.ls-method-sheet .ls-method-steps li { grid-template-columns: 2.4rem 1fr; gap: 0; align-items: baseline; padding: 1rem 0; border-top: 1px solid color-mix(in oklab, var(--live-ink) 15%, transparent); }
+.ls-method-sheet.ls-method-sheet { border-radius: .75rem; padding: 1.5rem 1.6rem 1.25rem; box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--live-ink) 50%, transparent); font-family: "DM Sans", sans-serif; }
+.ls-method-sheet .ls-method-title { font: 400 2rem/1.05 var(--font-display); }
+.ls-method-sheet .ls-method-intro { font: 400 .95rem/1.5 "DM Sans", sans-serif; color: var(--live-ink); margin: .6rem 0 0; }
+.ls-method-sheet .ls-method-steps { margin-top: 1rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ls-method-sheet .ls-method-steps li { grid-template-columns: 2.1rem 1fr; gap: 0; align-items: baseline; padding: .62rem 0; border-top: 1px solid color-mix(in oklab, var(--live-ink) 15%, transparent); }
 .ls-method-sheet .ls-method-steps li:first-child { border-top: 1px solid color-mix(in oklab, var(--live-ink) 15%, transparent); }
 .ls-method-sheet .ls-method-steps li:last-child { border-bottom: 0; }
-.ls-method-num { font: 400 1.05rem/1 "DM Sans", sans-serif; color: var(--live-hot-pink); }
-.ls-method-sheet .ls-method-steps h3 { font: 400 1.55rem/1.15 var(--font-display); margin: 0; }
-.ls-method-sheet .ls-method-steps li p { font: 400 .95rem/1.4 "DM Sans", sans-serif; color: var(--live-muted); margin: .25rem 0 0; }
-.ls-method-sheet .ls-method-try { border-radius: .45rem; background: var(--live-hot-pink); color: var(--live-light); padding: 1rem; margin-top: 1.5rem; font: 500 1.05rem/1 "DM Sans", sans-serif; box-shadow: none; }
+.ls-method-num { font: 400 .95rem/1 "DM Sans", sans-serif; color: var(--live-hot-pink); }
+.ls-method-sheet .ls-method-steps h3 { font: 400 1.3rem/1.15 var(--font-display); margin: 0; }
+.ls-method-sheet .ls-method-steps li p { font: 400 .88rem/1.35 "DM Sans", sans-serif; color: var(--live-muted); margin: .15rem 0 0; }
+.ls-method-sheet .ls-method-try { border-radius: .45rem; background: var(--live-hot-pink); color: var(--live-light); padding: .85rem; margin-top: 1.1rem; font: 500 1rem/1 "DM Sans", sans-serif; box-shadow: none; }
 
 /* Nov 24 size pass: opening, "For too long", "That's about to change" and the Mystic intro headlines. */
 .ls-yogi .ls-hero { font-size: clamp(2.2rem, 8.8vw, 5.5rem); }
