@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, AudioLines, LoaderCircle, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
@@ -22,11 +22,20 @@ function liveSource() { return visitSource() ?? "ig-bio"; }
 
 const AUDIENCE = [{ one: "yogi", many: "Yogis" }, { one: "artist", many: "Artists" }, { one: "healer", many: "Healers" }] as const;
 
-/** Word that rolls upward when it changes; the outgoing word exits above as the new one rises in. */
+/** Word that rolls upward when it changes; its box width eases to the new word so neighbours glide. */
 function RollingWord({ word }: { word: string }) {
   const [shown, setShown] = useState({ current: word, previous: "" });
+  const [width, setWidth] = useState<number>();
+  const measureRef = useRef<HTMLSpanElement>(null);
   useEffect(() => { setShown(s => s.current === word ? s : { current: word, previous: s.current }); }, [word]);
-  return <span className="ls-roll">
+  useLayoutEffect(() => {
+    const measure = () => { if (measureRef.current) setWidth(measureRef.current.getBoundingClientRect().width); };
+    measure();
+    void document.fonts?.ready.then(measure);
+    addEventListener("resize", measure); return () => removeEventListener("resize", measure);
+  }, [shown.current]);
+  return <span className="ls-roll" style={width ? { width: `${width}px` } : undefined}>
+    <span ref={measureRef} className="ls-roll-measure" aria-hidden="true">{shown.current}</span>
     {shown.previous && <span key={`out-${shown.previous}-${shown.current}`} className="ls-roll-out" aria-hidden="true">{shown.previous}</span>}
     <span key={`in-${shown.current}`} className={shown.previous ? "ls-roll-in" : undefined}>{shown.current}</span>
   </span>;
@@ -62,7 +71,7 @@ function LivePage() {
     const observer = new IntersectionObserver(entries => {
       if (!entries.some(e => e.isIntersecting) || timer !== undefined) return;
       observer.disconnect();
-      const step = () => { setWordIndex(i => (i + 1) % AUDIENCE.length); timer = window.setTimeout(step, 2600); };
+      const step = () => { setWordIndex(i => (i + 1) % AUDIENCE.length); timer = window.setTimeout(step, 5000); };
       timer = window.setTimeout(step, 5000);
     }, { threshold: 0.6 });
     observer.observe(target);
@@ -323,7 +332,7 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro ls-call-lead">On our free call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button></span>{" "}and you’ll come away with:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button></span>{" "}for free, and you’ll come away with:</p>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
           <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>

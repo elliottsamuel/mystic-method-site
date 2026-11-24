@@ -361,3 +361,22 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-current.ls-yogi .ls-call-sheet { padding-top: calc(2rem + env(safe-area-inset-top)); }
 .ls-current.ls-yogi .ls-call-sheet > .ls-inner { transform: translateY(calc(var(--call-reveal, 0) * -1.5rem)); }
 .ls-yogi .ls-mystic-sub { max-width: 16ch; }
+
+/* Rolling audience word: width eases so surrounding words glide and the line stays centered. */
+.ls-roll { position: relative; justify-content: center; transition: width .7s cubic-bezier(.4,0,.2,1); }
+.ls-roll-measure { position: absolute; left: 0; top: 0; visibility: hidden; pointer-events: none; }
+.ls-roll-in { animation-duration: .7s; }
+.ls-roll-out { animation-duration: .7s; }
+@media (prefers-reduced-motion: reduce) { .ls-roll { transition: none; } }
+
+/* Mystic frame: shift content up so the closing line clears the bar. */
+.ls-yogi .ls-inner.ls-mystic { transform: translateY(calc(var(--hold, 0) * -18px - 2.75rem)); }
+
+/* Five-step modal: recessed step tray and Try it button. */
+.ls-method-sheet { box-shadow: 0 30px 60px -20px color-mix(in oklab, var(--live-ink) 45%, transparent); }
+.ls-method-sheet .ls-method-intro { margin: .6rem 0 0; font-size: .98rem; }
+.ls-method-sheet .ls-method-steps { margin-top: 1.25rem; padding: .25rem 1rem; border-radius: 1.1rem; background: color-mix(in oklab, var(--live-ink) 6%, var(--live-light)); box-shadow: inset 0 2px 6px color-mix(in oklab, var(--live-ink) 14%, transparent), inset 0 -1px 0 color-mix(in oklab, var(--live-light) 70%, transparent); }
+.ls-method-sheet .ls-method-steps li:first-child { border-top: 0; }
+.ls-method-sheet .ls-method-steps li:last-child { border-bottom: 0; }
+.ls-method-try { display: block; margin: 1.25rem auto 0; width: 100%; text-align: center; padding: .9rem 1rem; border-radius: 999px; background: var(--live-ink); color: var(--live-light); font: 600 1rem/1 var(--font-body, inherit); text-decoration: none; box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--live-ink) 60%, transparent); }
+.ls-method-try:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 3px; }
