@@ -278,6 +278,20 @@ function LivePage() {
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
+    <section className="ls-sheet ls-gallery" data-chapter="gifts" aria-label="Your valuable gifts">
+      <div className="ls-inner">
+        <h2 className="ls-title ls-gifts">Whether you’re a yogi, an artist, or a mystic, you have <em>valuable gifts</em> to share with the world.</h2>
+      </div>
+    </section>
+    <div className="ls-hold" aria-hidden="true" />
+
+    <section className="ls-sheet ls-ink" data-chapter="marketing" aria-label="The key to a bigger impact">
+      <div className="ls-inner">
+        <h2 className="ls-title ls-marketer">And the key to having a bigger impact is becoming a <em>better marketer.</em></h2>
+      </div>
+    </section>
+    <div className="ls-hold" aria-hidden="true" />
+
     <section className="ls-sheet ls-gallery" data-chapter="mystic" aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
         <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>

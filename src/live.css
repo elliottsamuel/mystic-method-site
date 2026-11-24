@@ -297,6 +297,8 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-yogi .ls-nothing-line { font: italic 600 clamp(1.9rem, 8vw, 3.6rem)/1.1 var(--font-display); color: var(--live-hot-pink); margin: 1.1rem auto 0; max-width: 18ch; text-wrap: balance; }
 .ls-yogi .ls-change { color: var(--live-light); font-size: clamp(3rem, 12vw, 6.5rem); line-height: 1.02; text-wrap: balance; }
 .ls-yogi .ls-change em { color: var(--live-accent); font-style: italic; }
+.ls-yogi .ls-gifts, .ls-yogi .ls-marketer { font-size: clamp(2.3rem, 8.6vw, 4.6rem); line-height: 1.08; text-wrap: balance; }
+.ls-yogi .ls-gifts em, .ls-yogi .ls-marketer em { color: var(--live-hot-pink); font-style: italic; }
 .ls-yogi .ls-pending-intro { top: -2.5rem; }
 .ls-yogi .ls-call-lead { margin-top: 0; }
 .ls-method-link { font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
