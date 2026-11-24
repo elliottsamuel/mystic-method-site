@@ -308,6 +308,20 @@ function LivePage() {
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
+    <section className="ls-sheet ls-ink" data-chapter="too-long" aria-label="For too long">
+      <div className="ls-inner">
+        <h2 className="ls-title ls-gifts">For too long, too many <em>talented people</em>—like you—have failed to reach a larger audience, for a simple reason…</h2>
+      </div>
+    </section>
+    <div className="ls-hold" aria-hidden="true" />
+
+    <section className="ls-sheet ls-gallery" data-chapter="great-marketing" aria-label="They don’t have great marketing">
+      <div className="ls-inner">
+        <h2 className="ls-title ls-marketer">They don’t have <em>great marketing.</em></h2>
+      </div>
+    </section>
+    <div className="ls-hold" aria-hidden="true" />
+
     <section className="ls-sheet ls-ink" data-chapter="change" aria-label="That’s about to change">
       <div className="ls-inner">
         <h2 className="ls-title ls-change">That’s about to <em>change.</em></h2>

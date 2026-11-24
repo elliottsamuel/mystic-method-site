@@ -59,7 +59,7 @@ export function submittedFields(row: ReportRow) {
 }
 
 export const READING_CHAPTERS = [
-  { id: "question", label: "Opening" }, { id: "nothing", label: "Nothing! Yogis don’t talk about marketing" },
+  { id: "question", label: "Opening" }, { id: "nothing", label: "Nothing! Yogis don’t talk about marketing" }, { id: "too-long", label: "For too long, talented people…" }, { id: "great-marketing", label: "They don’t have great marketing" },
   { id: "change", label: "That’s about to change" }, { id: "gifts", label: "Valuable gifts to share (earlier version)" }, { id: "marketing", label: "Becoming a better marketer (earlier version)" },
   { id: "jobs", label: "Fact #1: spiritual being (earlier version)" },
   { id: "reframe", label: "Fact #2: marketing (earlier version)" }, { id: "table-stakes", label: "Your gifts need to be seen (earlier version)" },

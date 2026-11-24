@@ -316,7 +316,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-yogi .ls-nothing-word { font-size: clamp(3.8rem, 18vw, 8.5rem); }
 .ls-yogi .ls-nothing-line { margin-top: 1.9rem; }
 .ls-yogi .ls-hero { font-size: clamp(2.4rem, 9.6vw, 6rem); }
-.ls-roll { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ls-roll { display: inline-grid; vertical-align: bottom; overflow: visible; clip-path: inset(0 -1.5em); padding-bottom: .12em; margin-bottom: -.12em; }
 .ls-roll > span { grid-area: 1 / 1; white-space: nowrap; }
 .ls-roll-in { animation: ls-roll-in .6s cubic-bezier(.2,.8,.2,1) both; }
 .ls-roll-out { animation: ls-roll-out .6s cubic-bezier(.4,0,.2,1) both; }
