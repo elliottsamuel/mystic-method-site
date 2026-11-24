@@ -383,8 +383,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 
 /* Serif + modal matched to marketlikeamystic.com */
 .ls-yogi, .ls-method-sheet { --font-display: Georgia, "Times New Roman", serif; --live-hot-pink: oklch(.58 .27 356); }
-.ls-yogi .ls-hero, .ls-yogi .ls-marketer, .ls-yogi .ls-nothing-line { font-size: clamp(3rem, 12vw, 6.5rem); line-height: 1.02; }
-.ls-yogi .ls-nothing-line { font-weight: 400; max-width: 14ch; }
+.ls-yogi .ls-nothing-line { font-weight: 400; }
 .ls-method-sheet.ls-method-sheet { border-radius: .75rem; padding: 2rem 1.6rem 1.6rem; box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--live-ink) 50%, transparent); font-family: "DM Sans", sans-serif; }
 .ls-method-eyebrow { margin: 0 0 .9rem; font: 400 .8rem/1 "DM Sans", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--live-muted); }
 .ls-method-sheet .ls-method-title { font: 400 2.4rem/1.05 var(--font-display); }
