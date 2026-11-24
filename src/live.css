@@ -334,3 +334,18 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-method-steps h3 span { color: var(--live-hot-pink); font-style: italic; margin-right: .35rem; }
 .ls-nowrap { white-space: nowrap; }
 .ls-yogi .ls-call-lead { text-wrap: pretty; }
+
+/* Nov 24 tightening */
+.ls-yogi .ls-mystic .ls-portrait { width: 8rem; height: 8rem; }
+.ls-yogi .ls-mystic .ls-portrait-button { margin-top: -1.5rem; margin-bottom: 1rem; }
+.ls-yogi .ls-mystic .ls-title { margin-bottom: 0; }
+.ls-yogi .ls-mystic-sub { margin: .1rem 0 .9rem; }
+.ls-yogi .ls-mystic .ls-body { margin-top: 0; margin-bottom: .75rem; }
+.ls-current .ls-sheet:has(.ls-mystic) { padding-bottom: calc(10.5rem + 100lvh - 100svh + env(safe-area-inset-bottom)); }
+.ls-yogi .ls-pending-intro { top: 0; margin-top: 0; margin-bottom: 1.25rem; }
+.ls-method-steps { gap: 0; }
+.ls-method-steps li { padding: .85rem 0; border-top: 1px solid color-mix(in oklab, var(--live-ink) 14%, transparent); }
+.ls-method-steps li:last-child { border-bottom: 1px solid color-mix(in oklab, var(--live-ink) 14%, transparent); }
+.ls-method-steps h3 { font-size: 1.55rem; line-height: 1.1; }
+.ls-method-steps li p { font-size: .9rem; color: var(--live-muted); margin-top: .2rem; }
+.ls-method-steps { max-width: none; width: 100%; }

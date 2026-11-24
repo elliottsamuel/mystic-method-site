@@ -10,7 +10,7 @@ export function MysticMethodSheet({ open, onClose }: { open: boolean; onClose: (
       <ol className="ls-method-steps">
         {MYSTIC_METHOD_STEPS.map((step, i) => <li key={step.title}>
           <img src={step.image} alt="" width={1024} height={1024} loading="lazy" decoding="async" />
-          <h3><span>{String(i + 1).padStart(2, "0")}</span> {step.title}</h3>
+          <div><h3><span>{String(i + 1).padStart(2, "0")}</span> {step.title.split(" ")[0]}</h3><p>{step.title}</p></div>
         </li>)}
       </ol>
     </DialogContent>

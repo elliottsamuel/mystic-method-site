@@ -313,8 +313,8 @@ function LivePage() {
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
         <p className="ls-mystic-sub">And I want to teach you marketing.</p>
-        <p className="ls-body">Over 25 years as a designer, I art directed global ad campaigns and designed product experiences enjoyed by millions.</p>
-        <p className="ls-body">Along the way, I created my own approach to marketing that’s memorable and authentic. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body">I spent 25 years as a designer for many of the world’s biggest brands.</p>
+        <p className="ls-body">In that time, I developed my own unique approach to producing creative work that holds attention and fosters transformation. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
@@ -323,7 +323,7 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro ls-call-lead">On our free call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>a new approach to marketing</button>,</span>{" "}and you’ll come away with:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our free call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button></span>{" "}and you’ll come away with:</p>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
           <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
