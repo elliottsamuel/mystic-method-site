@@ -9,7 +9,7 @@ export const getRouter = () => {
     routeTree,
     context: { queryClient },
     // The homepage is one long scroll timeline: restoring/resetting its scroll during hydration yanked early scrollers back to the flames.
-    scrollRestoration: ({ location }) => location.pathname !== "/",
+    scrollRestoration: ({ location }) => location.pathname !== "/app",
     defaultPreloadStaleTime: 0,
   });
 

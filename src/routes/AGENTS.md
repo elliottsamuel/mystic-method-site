@@ -13,7 +13,7 @@
 - Keep the Social Content glass field stationary across its two-screen journey; move and crossfade only the foreground copy, without a connector line.
 - Build Social Content's first step as a progressive persona journey over the stationary glass field: manually page through three opening copy frames, then reveal age, inclusive gender, name, work, avatar, and voice-capable description with full-screen contextual guidance for each selected attribute.
 
-## Live (`live.tsx`)
+## Live (`index.tsx`, served at `/`; `/live` redirects there and analytics still record it as `/live`)
 
 - Sticky sheets recede via per-sheet --cover from pure src/lib/live-story.ts; signup lives only in the fixed dock, opens tracked as live_footer_open with chapter and scroll percent.
 - Each sheet pauses via a following pointer-transparent `.ls-hold` spacer driving --hold; content drifts subtly without scaling up, and the opening brand stays inside its sticky sheet so the next sheet covers it. Past /live versions are frozen at `/live/vN` and listed on `/live/history`.
@@ -21,6 +21,6 @@
 - Keep closing invitation and history together inside the call sheet; smooth one pure ending-spacer target with a short frame-based settle, measure link height on resize, and preserve the same dock offset and bar height across open/close to prevent jumps.
 - Size current live sheets to the large viewport while reserving the difference below their small-viewport copy; derive the route-scoped screen background, painted fixed notch inset and Safari theme color reversibly from the first rounded card reaching the top, cleaning up on departure. Unmount the ready loader so Safari cannot sample its invisible light full-screen background.
 
-## App (`app.tsx`)
+## Tasks (`tasks.tsx`)
 
-- `/app` is a guest-first item list with optional account sync over RLS-owned `tasks` rows and isolated `todo.css`; the earlier circles journey is frozen at `/app/v1`. Keep ordering and five-slot normalization pure in `src/lib/tasks.ts`, and use pointer-handle dragging plus keyboard-accessible reorder buttons.
+- `/tasks` is a guest-first item list with optional account sync over RLS-owned `tasks` rows and isolated `todo.css`; the earlier circles journey is frozen at `/app/v1`. Keep ordering and five-slot normalization pure in `src/lib/tasks.ts`, and use pointer-handle dragging plus keyboard-accessible reorder buttons.

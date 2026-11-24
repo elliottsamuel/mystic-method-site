@@ -235,7 +235,7 @@ function PracticePage() {
         </video>
       </div>
     </div>
-    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
+    <header className="practice-top" style={{ "--torn-edge": `url(${tornEdge})` } as React.CSSProperties}>{step === 0 && <Link to="/app" hash="try-mystic-method" resetScroll={false} className="practice-home" aria-label="Back to Try The Mystic Method"><ArrowLeft size={20} /></Link>}<Link className="practice-brand" to="/app" hash="try-mystic-method" resetScroll={false} aria-label="The Mystic Method home"><img src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link></header>
     <main className="practice-main">
       {!textReady ? <div className="practice-page" key="loading"><PracticeLoading label="Preparing your next page" /></div> : safety ? <div className="practice-page" key="safety">
         <h1 tabIndex={-1} ref={heading}>Some things are too heavy to carry alone.</h1>

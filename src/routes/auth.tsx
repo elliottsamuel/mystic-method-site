@@ -35,7 +35,7 @@ function AuthPage() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState<string | null>(null);
 
-  useEffect(() => { if (session) void navigate({ to: "/app", search: { call: search.next === "call" }, replace: true }); }, [session, navigate, search.next]);
+  useEffect(() => { if (session) void navigate({ to: "/tasks", search: { call: search.next === "call" }, replace: true }); }, [session, navigate, search.next]);
   useEffect(() => { setMode(search.mode); }, [search.mode]);
   function changeMode(next: "signup" | "signin" | "forgot") { setMsg(null); setMode(next); }
 
@@ -43,7 +43,7 @@ function AuthPage() {
     e.preventDefault(); setBusy(true); setMsg(null);
     try {
       if (mode === "signup") {
-        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/app${search.next === "call" ? "?call=true" : ""}` } });
+        const { error } = await supabase.auth.signUp({ email, password, options: { emailRedirectTo: `${window.location.origin}/tasks${search.next === "call" ? "?call=true" : ""}` } });
         setMsg(error ? error.message : "Check your email to confirm your account, then come back here.");
       } else if (mode === "signin") {
         const { error } = await supabase.auth.signInWithPassword({ email, password });

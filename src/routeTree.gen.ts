@@ -30,6 +30,7 @@ import { Route as ReplaysRouteImport } from './routes/replays'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ShowRouteImport } from './routes/show'
 import { Route as SocialMediaRouteImport } from './routes/social-media'
+import { Route as TasksRouteImport } from './routes/tasks'
 import { Route as TestimonialsRouteImport } from './routes/testimonials'
 import { Route as AppV1RouteImport } from './routes/app_.v1'
 import { Route as LiveHistoryRouteImport } from './routes/live_.history'
@@ -145,6 +146,11 @@ const SocialMediaRoute = SocialMediaRouteImport.update({
   path: '/social-media',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TasksRoute = TasksRouteImport.update({
+  id: '/tasks',
+  path: '/tasks',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const TestimonialsRoute = TestimonialsRouteImport.update({
   id: '/testimonials',
   path: '/testimonials',
@@ -215,6 +221,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/tasks': typeof TasksRoute
   '/testimonials': typeof TestimonialsRoute
   '/app/v1': typeof AppV1Route
   '/live/history': typeof LiveHistoryRoute
@@ -247,6 +254,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/tasks': typeof TasksRoute
   '/testimonials': typeof TestimonialsRoute
   '/app/v1': typeof AppV1Route
   '/live/history': typeof LiveHistoryRoute
@@ -280,6 +288,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/show': typeof ShowRoute
   '/social-media': typeof SocialMediaRoute
+  '/tasks': typeof TasksRoute
   '/testimonials': typeof TestimonialsRoute
   '/app_/v1': typeof AppV1Route
   '/live_/history': typeof LiveHistoryRoute
@@ -314,6 +323,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/show'
     | '/social-media'
+    | '/tasks'
     | '/testimonials'
     | '/app/v1'
     | '/live/history'
@@ -346,6 +356,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/show'
     | '/social-media'
+    | '/tasks'
     | '/testimonials'
     | '/app/v1'
     | '/live/history'
@@ -378,6 +389,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/show'
     | '/social-media'
+    | '/tasks'
     | '/testimonials'
     | '/app_/v1'
     | '/live_/history'
@@ -411,6 +423,7 @@ export interface RootRouteChildren {
   ResetPasswordRoute: typeof ResetPasswordRoute
   ShowRoute: typeof ShowRoute
   SocialMediaRoute: typeof SocialMediaRoute
+  TasksRoute: typeof TasksRoute
   TestimonialsRoute: typeof TestimonialsRoute
   AppV1Route: typeof AppV1Route
   LiveHistoryRoute: typeof LiveHistoryRoute
@@ -571,6 +584,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SocialMediaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/tasks': {
+      id: '/tasks'
+      path: '/tasks'
+      fullPath: '/tasks'
+      preLoaderRoute: typeof TasksRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/testimonials': {
       id: '/testimonials'
       path: '/testimonials'
@@ -659,6 +679,7 @@ const rootRouteChildren: RootRouteChildren = {
   ResetPasswordRoute: ResetPasswordRoute,
   ShowRoute: ShowRoute,
   SocialMediaRoute: SocialMediaRoute,
+  TasksRoute: TasksRoute,
   TestimonialsRoute: TestimonialsRoute,
   AppV1Route: AppV1Route,
   LiveHistoryRoute: LiveHistoryRoute,

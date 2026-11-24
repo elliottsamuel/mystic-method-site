@@ -53,7 +53,7 @@ export function track(event: string, properties: Record<string, string | number 
     session_id: sessionId(),
     event_name: event,
     properties: { ...properties, host: location.hostname, ...(source ? { visit_source: source } : {}) },
-    path: location.pathname,
+    path: location.pathname === "/" ? "/live" : location.pathname,
     device: innerWidth < 768 ? "mobile" : innerWidth < 1100 ? "tablet" : "desktop",
     referrer: document.referrer ? new URL(document.referrer).hostname : null,
   }).then(() => {}, () => {});

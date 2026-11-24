@@ -24,7 +24,7 @@ function ResetPage() {
   async function submit(e: FormEvent) {
     e.preventDefault();
     const { error } = await supabase.auth.updateUser({ password });
-    if (error) setMsg(error.message); else void navigate({ to: "/app", replace: true });
+    if (error) setMsg(error.message); else void navigate({ to: "/tasks", replace: true });
   }
   return (
     <main className="td"><div className="td-wrap">

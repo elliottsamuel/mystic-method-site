@@ -75,7 +75,7 @@ export function summarizeLiveFunnel(input: ReportEvent[]) {
   const events = ownerTraffic(input).filter(e => e.session_id !== "anonymous").sort((a, b) => a.created_at.localeCompare(b.created_at));
   const sessions = new Map<string, ReportEvent[]>();
   for (const e of events) { const group = sessions.get(e.session_id) ?? []; group.push(e); sessions.set(e.session_id, group); }
-  const hasView = (e: ReportEvent, path: string) => e.path === path && (e.event_name === "page_view" || (path === "/live" && e.event_name === "live_invitation_viewed") || (path === "/callprep" && e.event_name === "callprep_view") || (path === "/" && e.event_name === "homepage_view") || (!["/live", "/callprep", "/"].includes(path) && VIEW_EVENTS.has(e.event_name)));
+  const hasView = (e: ReportEvent, path: string) => e.path === path && (e.event_name === "page_view" || (path === "/live" && e.event_name === "live_invitation_viewed") || (path === "/callprep" && e.event_name === "callprep_view") || (path === "/app" && e.event_name === "homepage_view") || (!["/live", "/callprep", "/app"].includes(path) && VIEW_EVENTS.has(e.event_name)));
   const liveSessions = [...sessions.values()].filter(group => group.some(e => hasView(e, "/live")));
   const liveEvents = events.filter(e => e.path === "/live");
   const completed = (e: ReportEvent) => e.path === "/live" && e.event_name === "signup_completed";
