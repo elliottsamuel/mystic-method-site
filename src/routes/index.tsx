@@ -8,7 +8,9 @@ import { liveEmailSchema, liveSignupRecord, MEDITATION_MINUTES } from "@/lib/liv
 import { sendLiveWelcome } from "@/lib/live-email.functions";
 import { getNextCall } from "@/lib/call-schedule";
 import { useNextCall } from "@/hooks/use-next-call";
-import { activeChapter, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, shortCallDay, LIVE_CHAPTERS, MARKETING_HABITS, scrollPercent, FACT_ONE, FACT_ONE_FOOTNOTE } from "@/lib/live-story";
+import { chapterAt, coverProgress, liveChromeProgress, holdProgress, finalCallProgress, shortCallDay, scrollPercent } from "@/lib/live-story";
+import { MysticMethodSheet } from "@/components/mystic-method-sheet";
+import logo from "@/assets/mystic-wordmark.png";
 import { isTrackingOptedOut, optOutIfOwner, track, visitSource } from "@/lib/track";
 import portrait from "@/assets/mystic-showcase-portrait.jpeg.asset.json";
 import meditation from "@/assets/taste-of-kumara.mp3.asset.json";
@@ -39,6 +41,7 @@ function LivePage() {
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const [portraitOpen, setPortraitOpen] = useState(false);
+  const [methodOpen, setMethodOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const jobsRef = useRef<HTMLImageElement>(null);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
@@ -156,7 +159,7 @@ function LivePage() {
     const update = () => {
       frame = 0;
       const sheets = Array.from(page.querySelectorAll<HTMLElement>(".ls-sheet"));
-      const chapter = activeChapter(sheets.map(sheet => sheet.getBoundingClientRect().top), innerHeight);
+      const chapter = chapterAt(sheets, innerHeight);
       if (sceneReady && !document.hidden && !seenChapters.current.has(chapter) && !isTrackingOptedOut()) {
         seenChapters.current.add(chapter);
         if (status !== "ready") track("live_chapter_reached", { chapter });
@@ -185,11 +188,11 @@ function LivePage() {
     const sheets = Array.from(pageRef.current?.querySelectorAll<HTMLElement>(".ls-sheet") ?? []);
     track("live_footer_open", {
       variant,
-      chapter: activeChapter(sheets.map(s => s.getBoundingClientRect().top), innerHeight),
+      chapter: chapterAt(sheets, innerHeight),
       scroll_percent: scrollPercent(scrollY, document.documentElement.scrollHeight, innerHeight),
     });
     setOpen(true);
-    if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "signup_open", chapter: activeChapter(sheets.map(s => s.getBoundingClientRect().top), innerHeight) });
+    if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "signup_open", chapter: chapterAt(sheets, innerHeight) });
   };
 
   const deliver = async (address: string) => {
@@ -245,60 +248,37 @@ function LivePage() {
     </section>
   </main>;
 
-  return <main className="live-page ls-page ls-current" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
+  return <main className="live-page ls-page ls-current ls-yogi" ref={pageRef} data-loading={!sceneReady} aria-busy={!sceneReady}>
     <div className="ls-safe-area" aria-hidden="true" />
     {!sceneReady && <div className="ls-loader" role="status" aria-label="Loading The Mystic Method">
       <div className="ls-loader-papers" aria-hidden="true"><i /><i /><i /></div>
       <p>The Mystic Method</p>
       <div className="ls-loader-track" aria-hidden="true"><i /></div>
     </div>}
-    <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter={LIVE_CHAPTERS[0]} aria-labelledby="ls-q">
-      <header className="ls-header"><a href="https://mysticmethod.com" target="_blank" rel="noopener noreferrer" className="ls-brand ls-brand-pill" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "brand_click" }); }}>The Mystic Method</a></header>
+    <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter="question" aria-labelledby="ls-q">
+      <header className="ls-header"><img className="ls-logo" src={logo} alt="The Mystic Method" width={1536} height={1024} /></header>
       <div className="ls-inner">
-        <h1 id="ls-q" className="ls-hero"><span className="ls-line">2 facts you’ve</span> <em><span className="ls-line">never heard</span> <span className="ls-line">together.</span></em></h1>
-        <p className="ls-answer">Until now.</p>
-        <p className="ls-followup">Ready?</p>
+        <h1 id="ls-q" className="ls-hero"><span className="ls-line">Did you hear</span> <span className="ls-line">what the yogi said</span> <em><span className="ls-line">about marketing?</span></em></h1>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter={LIVE_CHAPTERS[1]} aria-label="Fact number one">
-      <div className="ls-inner ls-fact">
-        <p className="ls-kicker">Fact #1</p>
-        <blockquote className="ls-quote"><p>{FACT_ONE}<sup className="ls-asterisk">*</sup></p></blockquote>
-        <p className="ls-footnote">*{FACT_ONE_FOOTNOTE} <span className="ls-signature">–Mystic</span></p>
+    <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter="nothing" aria-labelledby="ls-nothing">
+      <div className="ls-inner ls-nothing">
+        <h2 id="ls-nothing" className="ls-nothing-word">Nothing!</h2>
+        <p className="ls-nothing-line">Yogis don’t talk about marketing.</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-ink" data-chapter={LIVE_CHAPTERS[2]} aria-label="Fact number two">
+    <section className="ls-sheet ls-ink" data-chapter="change" aria-label="That’s about to change">
       <div className="ls-inner">
-        <p className="ls-kicker">Fact #2</p>
-        <p className="ls-statement">If you want to be more successful…</p>
-        <p className="ls-statement ls-strong">…you need to understand <em>marketing.</em></p>
+        <h2 className="ls-title ls-change">That’s about to <em>change.</em></h2>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-kraft" data-chapter={LIVE_CHAPTERS[3]} aria-label="Putting the two facts together">
-      <div className="ls-inner">
-        <p className="ls-kicker">Now put them together</p>
-        <h2 className="ls-title">Spiritual beings <em>need marketing too.</em></h2>
-        <p className="ls-body">Your gifts can’t help people who <span className="ls-break">don’t know about them.</span></p>
-      </div>
-    </section>
-    <div className="ls-hold" aria-hidden="true" />
-
-    <section className="ls-sheet ls-paper ls-elements-sheet" data-chapter={LIVE_CHAPTERS[4]} aria-label="How marketing is usually taught">
-      <div className="ls-inner">
-        <ul className="ls-elements">{MARKETING_HABITS.map((item, i) => <li key={item} style={{ ["--i" as string]: i }}>{item}</li>)}</ul>
-        <p className="ls-body">Others obsess over these things.</p>
-        <h2 className="ls-title">But you’re a spiritual being. <em>Market like one.</em></h2>
-      </div>
-    </section>
-    <div className="ls-hold" aria-hidden="true" />
-
-    <section className="ls-sheet ls-gallery" data-chapter={LIVE_CHAPTERS[5]} aria-labelledby="ls-hi">
+    <section className="ls-sheet ls-gallery" data-chapter="mystic" aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
         <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
@@ -311,11 +291,10 @@ function LivePage() {
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-ink ls-call-sheet" data-chapter={LIVE_CHAPTERS[6]} aria-label="The free live call">
+    <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro">The biggest barrier to having the impact you want isn’t more hard work. It’s having your marketing be an authentic expression of what you bring to the world.</p>
-        <p className="ls-body ls-call-intro ls-call-lead">On our call, you’ll come away with 3 things:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll teach you <button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button> for free. And you’ll also come away with:</p>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
           <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
@@ -324,7 +303,6 @@ function LivePage() {
       </div>
       <footer className="ls-ending-links">
         <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { track("live_program_clicked"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · Next 5-week workshop begins Jan 11, 2027</p>
-        <Link to="/live/history" className="ls-history-link" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "history_click" }); }}>Version history</Link>
       </footer>
     </section>
 
@@ -352,6 +330,8 @@ function LivePage() {
         <p className="live-promise" id="ls-promise">{call.pending ? `Get a free ${MEDITATION_MINUTES}-minute guided meditation to listen to right now.` : `I’ll send you the call details, plus a free ${MEDITATION_MINUTES}-minute guided meditation to listen to right now.`} Unsubscribe anytime.</p>
       </div></div>
     </aside>
+
+    <MysticMethodSheet open={methodOpen} onClose={() => setMethodOpen(false)} />
 
     {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => { setPortraitOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_close" }); }}>
       <img src={portrait.url} alt="Mystic, smiling outdoors" />

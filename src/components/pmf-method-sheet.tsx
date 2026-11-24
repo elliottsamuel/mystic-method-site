@@ -7,7 +7,7 @@ import transformation from '@/assets/pmf/cutout-transformation.png';
 import strategy from '@/assets/pmf/cutout-strategy.png';
 import yourself from '@/assets/pmf/cutout-yourself.png';
 
-const steps = [
+export const MYSTIC_METHOD_STEPS = [
   { title: 'Clarify Your Destination', skill: "clarifying where you are and where you're going.", body: "Name exactly what you're building toward and what has to change to get there. With the destination clear, every decision gets easier.", image: destination, alt: 'A giant red pencil beside a doorway into a garden city, with a tiny architect.' },
   { title: 'Chart the Course', skill: 'tapping universal resourcefulness.', body: 'See the many paths to your goal, and the people and resources ready to help. Nothing big gets built alone.', image: course, alt: 'A handmade world of floating islands, where people build colorful ribbon bridges together.' },
   { title: 'Feel the Transformation', skill: 'identifying the deeper transformation.', body: "Get past what you're making to the real change it creates, for you and the people you serve. That change is what people actually buy.", image: transformation, alt: 'A coral glass butterfly emerging from a broken turquoise cocoon.' },
@@ -20,7 +20,7 @@ export function PmfMethodSheet({ step, onClose }: { step: number | null; onClose
   const touchStart = useRef<{ x: number; y: number } | null>(null);
   if (step !== null) lastStep.current = step;
   const visibleStep = step ?? lastStep.current;
-  const detail = visibleStep ? steps[visibleStep - 1] : undefined;
+  const detail = visibleStep ? MYSTIC_METHOD_STEPS[visibleStep - 1] : undefined;
   const sentences = detail?.body.split(/(?<=\.)\s+/) ?? [];
   return <Sheet open={step !== null} onOpenChange={open => { if (!open) onClose(); }}>
     <SheetContent side="bottom" overlayClassName="pmf-modal-backdrop" className={`pmf-info-sheet${detail ? ' pmf-step-sheet' : ''}`} data-step={detail ? visibleStep : undefined} onOpenAutoFocus={event => event.preventDefault()}

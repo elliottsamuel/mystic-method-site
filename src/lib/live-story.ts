@@ -54,3 +54,10 @@ export function scrollPercent(scrollY: number, scrollHeight: number, viewportHei
   const range = scrollHeight - viewportHeight;
   return range <= 0 ? 0 : Math.round(clamp(scrollY / range) * 100);
 }
+
+/** Chapter id of the sheet whose top has passed mid-viewport, read from each sheet's data-chapter. */
+export function chapterAt(sheets: readonly HTMLElement[], viewportHeight: number): string {
+  let chapter = sheets[0]?.dataset["chapter"] ?? "question";
+  sheets.forEach(sheet => { if (sheet.getBoundingClientRect().top <= viewportHeight * 0.5) chapter = sheet.dataset["chapter"] ?? chapter; });
+  return chapter;
+}

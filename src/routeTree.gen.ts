@@ -36,6 +36,7 @@ import { Route as AppV1RouteImport } from './routes/app_.v1'
 import { Route as LiveHistoryRouteImport } from './routes/live_.history'
 import { Route as LiveV1RouteImport } from './routes/live_.v1'
 import { Route as LiveV2RouteImport } from './routes/live_.v2'
+import { Route as LiveV3RouteImport } from './routes/live_.v3'
 import { Route as PracticeConfirmedRouteImport } from './routes/practice_.confirmed'
 import { Route as ApiPublicKitSyncRouteImport } from './routes/api/public/kit-sync'
 import { Route as ApiPublicOwnerDailyDigestRouteImport } from './routes/api/public/owner-daily-digest'
@@ -176,6 +177,11 @@ const LiveV2Route = LiveV2RouteImport.update({
   path: '/live/v2',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LiveV3Route = LiveV3RouteImport.update({
+  id: '/live_/v3',
+  path: '/live/v3',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const PracticeConfirmedRoute = PracticeConfirmedRouteImport.update({
   id: '/practice_/confirmed',
   path: '/practice/confirmed',
@@ -227,6 +233,7 @@ export interface FileRoutesByFullPath {
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/live/v2': typeof LiveV2Route
+  '/live/v3': typeof LiveV3Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
@@ -260,6 +267,7 @@ export interface FileRoutesByTo {
   '/live/history': typeof LiveHistoryRoute
   '/live/v1': typeof LiveV1Route
   '/live/v2': typeof LiveV2Route
+  '/live/v3': typeof LiveV3Route
   '/practice/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
@@ -294,6 +302,7 @@ export interface FileRoutesById {
   '/live_/history': typeof LiveHistoryRoute
   '/live_/v1': typeof LiveV1Route
   '/live_/v2': typeof LiveV2Route
+  '/live_/v3': typeof LiveV3Route
   '/practice_/confirmed': typeof PracticeConfirmedRoute
   '/api/public/kit-sync': typeof ApiPublicKitSyncRoute
   '/api/public/owner-daily-digest': typeof ApiPublicOwnerDailyDigestRoute
@@ -329,6 +338,7 @@ export interface FileRouteTypes {
     | '/live/history'
     | '/live/v1'
     | '/live/v2'
+    | '/live/v3'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/api/public/owner-daily-digest'
@@ -362,6 +372,7 @@ export interface FileRouteTypes {
     | '/live/history'
     | '/live/v1'
     | '/live/v2'
+    | '/live/v3'
     | '/practice/confirmed'
     | '/api/public/kit-sync'
     | '/api/public/owner-daily-digest'
@@ -395,6 +406,7 @@ export interface FileRouteTypes {
     | '/live_/history'
     | '/live_/v1'
     | '/live_/v2'
+    | '/live_/v3'
     | '/practice_/confirmed'
     | '/api/public/kit-sync'
     | '/api/public/owner-daily-digest'
@@ -429,6 +441,7 @@ export interface RootRouteChildren {
   LiveHistoryRoute: typeof LiveHistoryRoute
   LiveV1Route: typeof LiveV1Route
   LiveV2Route: typeof LiveV2Route
+  LiveV3Route: typeof LiveV3Route
   PracticeConfirmedRoute: typeof PracticeConfirmedRoute
   ApiPublicKitSyncRoute: typeof ApiPublicKitSyncRoute
   ApiPublicOwnerDailyDigestRoute: typeof ApiPublicOwnerDailyDigestRoute
@@ -626,6 +639,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LiveV2RouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/live_/v3': {
+      id: '/live_/v3'
+      path: '/live/v3'
+      fullPath: '/live/v3'
+      preLoaderRoute: typeof LiveV3RouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/practice_/confirmed': {
       id: '/practice_/confirmed'
       path: '/practice/confirmed'
@@ -685,6 +705,7 @@ const rootRouteChildren: RootRouteChildren = {
   LiveHistoryRoute: LiveHistoryRoute,
   LiveV1Route: LiveV1Route,
   LiveV2Route: LiveV2Route,
+  LiveV3Route: LiveV3Route,
   PracticeConfirmedRoute: PracticeConfirmedRoute,
   ApiPublicKitSyncRoute: ApiPublicKitSyncRoute,
   ApiPublicOwnerDailyDigestRoute: ApiPublicOwnerDailyDigestRoute,

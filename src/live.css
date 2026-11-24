@@ -285,3 +285,27 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-dock-info.is-expanded span { font-size: .9rem; }
 @keyframes ls-dock-grow { from { opacity: .4; transform: scale(.94); transform-origin: left top; } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .ls-dock-info.is-expanded { animation: none; } }
+
+/* V4 yogi direction (homepage only; .ls-yogi keeps /live/v3 untouched). */
+.ls-yogi { --live-hot-pink: oklch(.58 .27 356); }
+.ls-yogi .ls-logo { display: block; width: clamp(8.5rem, 34vw, 12rem); height: auto; margin: 0 auto; pointer-events: none; }
+.ls-yogi .ls-hero { font-size: clamp(2.6rem, 10.6vw, 6.5rem); }
+.ls-yogi .ls-hero .ls-line { white-space: nowrap; }
+.ls-yogi .ls-hero em { color: var(--live-hot-pink); }
+.ls-yogi .ls-nothing { text-align: center; }
+.ls-yogi .ls-nothing-word { font: 400 clamp(4.5rem, 22vw, 10rem)/.95 var(--font-display); color: var(--live-ink); margin: 0; }
+.ls-yogi .ls-nothing-line { font: italic 600 clamp(1.9rem, 8vw, 3.6rem)/1.1 var(--font-display); color: var(--live-hot-pink); margin: 1.1rem auto 0; max-width: 18ch; text-wrap: balance; }
+.ls-yogi .ls-change { color: var(--live-light); font-size: clamp(3rem, 12vw, 6.5rem); line-height: 1.02; text-wrap: balance; }
+.ls-yogi .ls-change em { color: var(--live-accent); font-style: italic; }
+.ls-yogi .ls-pending-intro { top: -2.5rem; }
+.ls-yogi .ls-call-lead { margin-top: 0; }
+.ls-method-link { font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
+.ls-method-sheet { max-height: 88dvh; overflow-y: auto; overflow-x: hidden; border-radius: 1.5rem 1.5rem 0 0; background: var(--live-light); color: var(--live-ink); padding: 1.75rem 1.4rem calc(1.75rem + env(safe-area-inset-bottom)); }
+.ls-method-title { font: 400 2.2rem/1 var(--font-display); color: var(--live-ink); }
+.ls-method-intro { font-size: 1rem; line-height: 1.5; color: var(--live-muted); margin-top: .5rem; }
+.ls-method-steps { list-style: none; margin: 1.25rem auto 0; padding: 0; display: grid; gap: 1.1rem; max-width: 38rem; }
+.ls-method-steps li { display: grid; grid-template-columns: 4.25rem 1fr; gap: .9rem; align-items: center; }
+.ls-method-steps img { width: 4.25rem; height: 4.25rem; object-fit: contain; }
+.ls-method-steps h3 { font: 600 1.3rem/1.15 var(--font-display); margin: 0 0 .2rem; }
+.ls-method-steps h3 span { color: var(--live-accent); }
+.ls-method-steps p { font-size: .93rem; line-height: 1.45; margin: 0; }

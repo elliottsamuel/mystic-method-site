@@ -59,9 +59,10 @@ export function submittedFields(row: ReportRow) {
 }
 
 export const READING_CHAPTERS = [
-  { id: "question", label: "Opening" }, { id: "jobs", label: "Fact #1: spiritual being" },
-  { id: "reframe", label: "Fact #2: marketing" }, { id: "table-stakes", label: "Your gifts need to be seen" },
-  { id: "elements", label: "Market like one" }, { id: "mystic", label: "Meet Mystic" },
+  { id: "question", label: "Opening" }, { id: "nothing", label: "Nothing! Yogis don’t talk about marketing" },
+  { id: "change", label: "That’s about to change" }, { id: "jobs", label: "Fact #1: spiritual being (earlier version)" },
+  { id: "reframe", label: "Fact #2: marketing (earlier version)" }, { id: "table-stakes", label: "Your gifts need to be seen (earlier version)" },
+  { id: "elements", label: "Market like one (earlier version)" }, { id: "mystic", label: "Meet Mystic" },
   { id: "call", label: "Call invitation" },
 ] as const;
 const sourceNames: Record<string, string> = { "ig-bio": "Instagram bio / untagged live link", "ig-comment-mystic": 'Instagram “Mystic” comment', "ig-dm-follower": "Instagram follower DM", substack: "Substack" };
