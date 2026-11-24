@@ -20,7 +20,8 @@ import "@/live.css";
 /** Untagged /live visits come from the Instagram bio link. */
 function liveSource() { return visitSource() ?? "ig-bio"; }
 
-const AUDIENCE = [{ one: "yogi", many: "Yogis" }, { one: "artist", many: "Artists" }, { one: "healer", many: "Healers" }] as const;
+/** Fixed rotation order: artists → yogis → healers. */
+const AUDIENCE = [{ one: "artist", many: "Artists" }, { one: "yogi", many: "Yogis" }, { one: "healer", many: "Healers" }] as const;
 
 /** Word that rolls upward when it changes; its box width eases to the new word so neighbours glide. */
 function RollingWord({ word }: { word: string }) {
@@ -62,8 +63,7 @@ function LivePage() {
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
   const [wordIndex, setWordIndex] = useState(0);
-  // Pick a random starting audience word; start cycling once the "Nothing!" frame is reached.
-  useEffect(() => { setWordIndex(Math.floor(Math.random() * AUDIENCE.length)); }, []);
+  // Always open on "artists"; start cycling once the "Nothing!" frame is reached.
   useEffect(() => {
     const target = pageRef.current?.querySelector('[data-chapter="nothing"]');
     if (!target) return undefined;
@@ -350,7 +350,7 @@ function LivePage() {
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
           <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
-          <li><span>03</span><div><h3>Transformation</h3><p>A deeper understanding of how to convey the core transformation behind your work.</p></div></li>
+          <li><span>03</span><div><h3>Transformation</h3><p>An understanding of how to produce marketing that fosters transformation.</p></div></li>
         </ol>
       </div>
       <footer className="ls-ending-links">
