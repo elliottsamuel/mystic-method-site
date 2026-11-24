@@ -302,7 +302,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-yogi .ls-pending-intro { top: -2.5rem; }
 .ls-yogi .ls-call-lead { margin-top: 0; }
 .ls-method-link { font: inherit; color: inherit; text-decoration: underline; text-underline-offset: 4px; background: none; border: 0; padding: 0; cursor: pointer; }
-.ls-method-sheet { max-height: 88dvh; overflow-y: auto; overflow-x: hidden; border-radius: 1.5rem 1.5rem 0 0; background: var(--live-light); color: var(--live-ink); padding: 1.75rem 1.4rem calc(1.75rem + env(safe-area-inset-bottom)); }
+.ls-method-sheet { width: calc(100vw - 2.5rem); max-width: 26rem; max-height: 86dvh; overflow-y: auto; overflow-x: hidden; border-radius: 1.5rem; border: 0; background: var(--live-light); color: var(--live-ink); padding: 1.75rem 1.5rem; }
 .ls-method-title { font: 400 2.2rem/1 var(--font-display); color: var(--live-ink); }
 .ls-method-intro { font-size: 1rem; line-height: 1.5; color: var(--live-muted); margin-top: .5rem; }
 .ls-method-steps { list-style: none; margin: 1.25rem auto 0; padding: 0; display: grid; gap: 1.1rem; max-width: 38rem; }
@@ -311,3 +311,26 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-method-steps h3 { font: 600 1.3rem/1.15 var(--font-display); margin: 0 0 .2rem; }
 .ls-method-steps h3 span { color: var(--live-accent); }
 .ls-method-steps p { font-size: .93rem; line-height: 1.45; margin: 0; }
+
+/* Nov 24 refinements */
+.ls-yogi .ls-nothing-word { font-size: clamp(3.8rem, 18vw, 8.5rem); }
+.ls-yogi .ls-nothing-line { margin-top: 1.9rem; }
+.ls-yogi .ls-hero { font-size: clamp(2.4rem, 9.6vw, 6rem); }
+.ls-roll { display: inline-grid; vertical-align: bottom; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.ls-roll > span { grid-area: 1 / 1; white-space: nowrap; }
+.ls-roll-in { animation: ls-roll-in .6s cubic-bezier(.2,.8,.2,1) both; }
+.ls-roll-out { animation: ls-roll-out .6s cubic-bezier(.4,0,.2,1) both; }
+@keyframes ls-roll-in { from { transform: translateY(105%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ls-roll-out { from { transform: none; opacity: 1; } to { transform: translateY(-105%); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ls-roll-in, .ls-roll-out { animation-duration: .01s; } }
+.ls-mystic-sub { font: italic 500 clamp(1.35rem, 5.4vw, 1.9rem)/1.2 var(--font-display); color: var(--live-hot-pink); margin: .4rem 0 1.1rem; text-wrap: balance; }
+.ls-yogi .ls-call-sheet .ls-kicker { margin-top: -1.25rem; margin-bottom: 1.6rem; }
+.ls-yogi .ls-pending-intro { top: -3.75rem; }
+.ls-yogi .ls-call-lead { margin-bottom: 1.25rem; }
+.ls-yogi .ls-agenda li { padding-top: 1.05rem; padding-bottom: 1.05rem; }
+.ls-method-steps li { grid-template-columns: 3.75rem 1fr; }
+.ls-method-steps img { width: 3.75rem; height: 3.75rem; }
+.ls-method-steps h3 { font: 500 1.3rem/1.2 var(--font-display); margin: 0; }
+.ls-method-steps h3 span { color: var(--live-hot-pink); font-style: italic; margin-right: .35rem; }
+.ls-nowrap { white-space: nowrap; }
+.ls-yogi .ls-call-lead { text-wrap: pretty; }

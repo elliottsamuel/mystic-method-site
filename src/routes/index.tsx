@@ -20,6 +20,18 @@ import "@/live.css";
 /** Untagged /live visits come from the Instagram bio link. */
 function liveSource() { return visitSource() ?? "ig-bio"; }
 
+const AUDIENCE = [{ one: "yogi", many: "Yogis" }, { one: "artist", many: "Artists" }, { one: "healer", many: "Healers" }] as const;
+
+/** Word that rolls upward when it changes; the outgoing word exits above as the new one rises in. */
+function RollingWord({ word }: { word: string }) {
+  const [shown, setShown] = useState({ current: word, previous: "" });
+  useEffect(() => { setShown(s => s.current === word ? s : { current: word, previous: s.current }); }, [word]);
+  return <span className="ls-roll">
+    {shown.previous && <span key={`out-${shown.previous}-${shown.current}`} className="ls-roll-out" aria-hidden="true">{shown.previous}</span>}
+    <span key={`in-${shown.current}`} className={shown.previous ? "ls-roll-in" : undefined}>{shown.current}</span>
+  </span>;
+}
+
 export const Route = createFileRoute("/")({
   validateSearch: (search: Record<string, unknown>): { v?: "founder" } => (search["v"] === "founder" ? { v: "founder" } : {}),
   head: () => ({ meta: [
@@ -40,6 +52,22 @@ function LivePage() {
   const [status, setStatus] = useState<"idle" | "saving" | "ready">("idle");
   const [error, setError] = useState("");
   const [open, setOpen] = useState(false);
+  const [wordIndex, setWordIndex] = useState(0);
+  // Pick a random starting audience word; start cycling once the "Nothing!" frame is reached.
+  useEffect(() => { setWordIndex(Math.floor(Math.random() * AUDIENCE.length)); }, []);
+  useEffect(() => {
+    const target = pageRef.current?.querySelector('[data-chapter="nothing"]');
+    if (!target) return undefined;
+    let timer: number | undefined;
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e => e.isIntersecting) || timer !== undefined) return;
+      observer.disconnect();
+      const step = () => { setWordIndex(i => (i + 1) % AUDIENCE.length); timer = window.setTimeout(step, 2600); };
+      timer = window.setTimeout(step, 5000);
+    }, { threshold: 0.6 });
+    observer.observe(target);
+    return () => { observer.disconnect(); if (timer !== undefined) window.clearTimeout(timer); };
+  }, []);
   const [portraitOpen, setPortraitOpen] = useState(false);
   const [methodOpen, setMethodOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
@@ -258,7 +286,7 @@ function LivePage() {
     <section className="ls-sheet ls-paper ls-question ls-fade-under" data-chapter="question" aria-labelledby="ls-q">
       <header className="ls-header"><img className="ls-logo" src={logo} alt="The Mystic Method" width={1536} height={1024} /></header>
       <div className="ls-inner">
-        <h1 id="ls-q" className="ls-hero"><span className="ls-line">Did you hear</span> <span className="ls-line">what the yogi said</span> <em><span className="ls-line">about marketing?</span></em></h1>
+        <h1 id="ls-q" className="ls-hero"><span className="ls-line">Did you hear</span> <span className="ls-line">what the <RollingWord word={AUDIENCE[wordIndex]!.one} /> said</span> <em><span className="ls-line">about marketing?</span></em></h1>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -266,7 +294,7 @@ function LivePage() {
     <section className="ls-sheet ls-gallery ls-jobs-sheet" data-chapter="nothing" aria-labelledby="ls-nothing">
       <div className="ls-inner ls-nothing">
         <h2 id="ls-nothing" className="ls-nothing-word">Nothing!</h2>
-        <p className="ls-nothing-line">Yogis don’t talk about marketing.</p>
+        <p className="ls-nothing-line"><RollingWord word={AUDIENCE[wordIndex]!.many} /> don’t talk about marketing.</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -278,28 +306,15 @@ function LivePage() {
     </section>
     <div className="ls-hold" aria-hidden="true" />
 
-    <section className="ls-sheet ls-gallery" data-chapter="gifts" aria-label="Your valuable gifts">
-      <div className="ls-inner">
-        <h2 className="ls-title ls-gifts">Whether you’re a yogi, an artist, or a mystic, you have <em>valuable gifts</em> to share with the world.</h2>
-      </div>
-    </section>
-    <div className="ls-hold" aria-hidden="true" />
-
-    <section className="ls-sheet ls-ink" data-chapter="marketing" aria-label="The key to a bigger impact">
-      <div className="ls-inner">
-        <h2 className="ls-title ls-marketer">And the key to having a bigger impact is becoming a <em>better marketer.</em></h2>
-      </div>
-    </section>
-    <div className="ls-hold" aria-hidden="true" />
-
     <section className="ls-sheet ls-gallery" data-chapter="mystic" aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
         <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic.</em></h2>
+        <p className="ls-mystic-sub">And I want to teach you marketing.</p>
         <p className="ls-body">Over 25 years as a designer, I art directed global ad campaigns and designed product experiences enjoyed by millions.</p>
-        <p className="ls-body">I learned that the best marketing doesn’t feel like marketing, and I created my own approach. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body">Along the way, I created my own approach to marketing that’s memorable and authentic. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
     </section>
@@ -308,7 +323,7 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll teach you <button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button> for free. And you’ll also come away with:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our free call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>a new approach to marketing</button>,</span>{" "}and you’ll come away with:</p>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
           <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
@@ -316,7 +331,7 @@ function LivePage() {
         </ol>
       </div>
       <footer className="ls-ending-links">
-        <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { track("live_program_clicked"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · Next 5-week workshop begins Jan 11, 2027</p>
+        <p className="ls-body ls-app-invitation"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { track("live_program_clicked"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · First 5-week workshop begins 1/11/2027</p>
       </footer>
     </section>
 
