@@ -11,12 +11,13 @@ export function MysticMethodSheet({ open, onClose }: { open: boolean; onClose: (
   }, []);
   return <Dialog open={open} onOpenChange={value => { if (!value) onClose(); }}>
     <DialogContent className="ls-method-sheet" onOpenAutoFocus={event => event.preventDefault()}>
+      <p className="ls-method-eyebrow">Market like a Mystic</p>
       <DialogTitle className="ls-method-title">The Mystic Method</DialogTitle>
       <DialogDescription className="ls-method-intro">The Mystic Method is a simple 5-step process for doing your best work.</DialogDescription>
       <ol className="ls-method-steps">
         {MYSTIC_METHOD_STEPS.map((step, i) => <li key={step.title}>
-          <img src={step.image} alt="" width={1024} height={1024} decoding="async" />
-          <div><h3><span>{String(i + 1).padStart(2, "0")}</span> {step.title.split(" ")[0]}</h3><p>{step.title}</p></div>
+          <span className="ls-method-num">{i + 1}</span>
+          <div><h3>{step.title.split(" ")[0]}</h3><p>{step.title}</p></div>
         </li>)}
       </ol>
       <a className="ls-method-try" href="/app" target="_blank" rel="noopener noreferrer">Try it</a>

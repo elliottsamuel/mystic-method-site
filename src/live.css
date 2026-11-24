@@ -380,3 +380,20 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-method-sheet .ls-method-steps li:last-child { border-bottom: 0; }
 .ls-method-try { display: block; margin: 1.25rem auto 0; width: 100%; text-align: center; padding: .9rem 1rem; border-radius: 999px; background: var(--live-ink); color: var(--live-light); font: 600 1rem/1 var(--font-body, inherit); text-decoration: none; box-shadow: 0 8px 18px -8px color-mix(in oklab, var(--live-ink) 60%, transparent); }
 .ls-method-try:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 3px; }
+
+/* Serif + modal matched to marketlikeamystic.com */
+.ls-yogi, .ls-method-sheet { --font-display: Georgia, "Times New Roman", serif; --live-hot-pink: oklch(.58 .27 356); }
+.ls-yogi .ls-hero, .ls-yogi .ls-marketer, .ls-yogi .ls-nothing-line { font-size: clamp(3rem, 12vw, 6.5rem); line-height: 1.02; }
+.ls-yogi .ls-nothing-line { font-weight: 400; max-width: 14ch; }
+.ls-method-sheet.ls-method-sheet { border-radius: .75rem; padding: 2rem 1.6rem 1.6rem; box-shadow: 0 24px 60px -20px color-mix(in oklab, var(--live-ink) 50%, transparent); font-family: "DM Sans", sans-serif; }
+.ls-method-eyebrow { margin: 0 0 .9rem; font: 400 .8rem/1 "DM Sans", sans-serif; letter-spacing: .02em; text-transform: uppercase; color: var(--live-muted); }
+.ls-method-sheet .ls-method-title { font: 400 2.4rem/1.05 var(--font-display); }
+.ls-method-sheet .ls-method-intro { font: 400 1.05rem/1.55 "DM Sans", sans-serif; color: var(--live-ink); margin: .9rem 0 0; }
+.ls-method-sheet .ls-method-steps { margin-top: 1.5rem; padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.ls-method-sheet .ls-method-steps li { grid-template-columns: 2.4rem 1fr; gap: 0; align-items: baseline; padding: 1rem 0; border-top: 1px solid color-mix(in oklab, var(--live-ink) 15%, transparent); }
+.ls-method-sheet .ls-method-steps li:first-child { border-top: 1px solid color-mix(in oklab, var(--live-ink) 15%, transparent); }
+.ls-method-sheet .ls-method-steps li:last-child { border-bottom: 0; }
+.ls-method-num { font: 400 1.05rem/1 "DM Sans", sans-serif; color: var(--live-hot-pink); }
+.ls-method-sheet .ls-method-steps h3 { font: 400 1.55rem/1.15 var(--font-display); margin: 0; }
+.ls-method-sheet .ls-method-steps li p { font: 400 .95rem/1.4 "DM Sans", sans-serif; color: var(--live-muted); margin: .25rem 0 0; }
+.ls-method-sheet .ls-method-try { border-radius: .45rem; background: var(--live-hot-pink); color: var(--live-light); padding: 1rem; margin-top: 1.5rem; font: 500 1.05rem/1 "DM Sans", sans-serif; box-shadow: none; }

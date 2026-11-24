@@ -310,7 +310,7 @@ function LivePage() {
 
     <section className="ls-sheet ls-ink" data-chapter="too-long" aria-label="For too long">
       <div className="ls-inner">
-        <h2 className="ls-title ls-gifts">For too long, too many <em>talented people</em>—like you—have failed to reach a larger audience, for a simple reason…</h2>
+        <h2 className="ls-title ls-gifts">For too long, too many talented people—<em>like you</em>—have failed to reach a larger audience, for a simple reason…</h2>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
