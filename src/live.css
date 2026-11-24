@@ -402,3 +402,6 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-yogi .ls-change { font-size: clamp(2.75rem, 11vw, 6rem); }
 .ls-yogi .ls-mystic .ls-title { font-size: clamp(2.35rem, 7.2vw, 4.05rem); }
 .ls-yogi .ls-mystic-sub { font-size: clamp(1.7rem, 6.9vw, 2.35rem); }
+
+/* Nov 24 bio pass: drop "many of" and open a little more air between the headlines and the body copy. */
+.ls-yogi .ls-mystic-sub { margin-bottom: 2.15rem; }

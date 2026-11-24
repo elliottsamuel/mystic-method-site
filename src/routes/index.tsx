@@ -336,7 +336,7 @@ function LivePage() {
         </button>
         <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic,</em></h2>
         <p className="ls-mystic-sub">and I want to teach you marketing.</p>
-        <p className="ls-body">I spent 25 years as a designer for many of the world’s biggest brands.</p>
+        <p className="ls-body">I spent 25 years as a designer for the world’s biggest brands.</p>
         <p className="ls-body">In that time, I developed my own approach to producing creative work that holds attention and fosters transformation. I’ve taught it at <em>Stanford University.</em></p>
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
       </div>
