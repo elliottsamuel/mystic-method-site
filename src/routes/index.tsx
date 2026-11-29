@@ -268,19 +268,18 @@ function LivePage() {
     <section className="ls-sheet ls-paper ls-listen" aria-label="Your meditation and live call">
       <div className="ls-inner">
         <AudioLines size={30} strokeWidth={1.3} aria-hidden="true" />
-        <h2 ref={successHeading} tabIndex={-1} className="ls-title">Take five.<br /><em>You’re in.</em></h2>
+        <h2 ref={successHeading} tabIndex={-1} className="ls-title">Take 5.<br /><em>You’re in.</em></h2>
         <p className="ls-body">Nothing to figure out right now. Just get comfortable and listen.</p>
         <audio className="live-audio" controls preload="metadata" src={meditation.url} aria-label="Five-minute guided relaxation meditation"
           onPlay={() => { track("live_meditation_started", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_play" }); }} onPause={() => { track("live_meditation_paused"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_pause" }); }}
           onEnded={() => { track("live_meditation_completed", {}, true); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_complete" }); }}
           onTimeUpdate={event => { const audio = event.currentTarget; if (!Number.isFinite(audio.duration) || audio.duration <= 0) return; for (const percent of [25, 50, 75]) { if (audio.currentTime / audio.duration >= percent / 100 && !milestones.current.has(percent)) { milestones.current.add(percent); track("live_meditation_progress", { percent }); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_progress", percent }); } } }} />
-        <div className="live-call"><strong>Your next live call with Mystic</strong><span>{call.shortLabel}</span></div>
-        <p className="live-promise" role="status">{delivery === "sent" ? "The call details and your meditation link are on their way to your inbox." : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
+        <div className="live-call"><strong>Put this call in your calendar:</strong><span>{call.shortLabel}</span></div>
+        <p className="live-promise" role="status" hidden={delivery === "sent"}>{delivery === "sent" ? "" : delivery === "sending" ? "Your place is saved. Sending your call details…" : "Your place is saved, but the email couldn’t be delivered. You can still listen here and find the call details below."}</p>
         <div className="live-success-links">
           <Button asChild className="live-submit"><Link to="/callprep" data-track="live_call_preparation" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "callprep_click" }); }}>Prepare for the call <ArrowRight size={18} /></Link></Button>
           {delivery === "failed" && <Button variant="link" className="live-text-link" onClick={() => void deliver(email)}>Try sending the email again</Button>}
-          <Link className="live-text-link" to="/relax" data-track="live_meditation_page" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "meditation_page_click" }); }}>Open the meditation page</Link>
-          <p className="live-promise"><Link to="/daa" target="_blank" rel="noopener noreferrer" onClick={() => { if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "daa_click" }); }}>Design an App in 5 Weeks</Link> is my upcoming program. I’ll answer questions about it at the end of the call.</p>
+          <p className="live-promise"><a href="https://marketlikeamystic.com" target="_blank" rel="noopener noreferrer" onClick={() => { track("live_program_clicked"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "program_2027_click" }); }}>Market like a Mystic</a> · First 5-week workshop begins 1/11/2027</p>
         </div>
       </div>
     </section>
@@ -343,11 +342,11 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll give you 3 tools for attracting new customers over the holidays:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll give you 3 tools for attracting more customers over the holidays:</p>
         <ol className="ls-agenda">
           <li><span>01</span><div><h3>Story</h3><p>Learn how to connect with your audience through the power of story.</p></div></li>
           <li><span>02</span><div><h3>Value</h3><p>Discover new ways to convey the value of what you offer.</p></div></li>
-          <li><span>03</span><div><h3>Personality</h3><p>See how your authentic creative expression can help grow your business.</p></div></li>
+          <li><span>03</span><div><h3>Personality</h3><p>See how authentic creative expression can help grow your business.</p></div></li>
         </ol>
       </div>
       <footer className="ls-ending-links">
