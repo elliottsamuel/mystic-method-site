@@ -409,7 +409,7 @@ html.live-screen, html.live-screen body { background: var(--live-chrome-color, v
 .ls-bio { position: fixed; inset: 0; z-index: 65; overflow-y: auto; background: var(--live-light); color: var(--live-ink); padding: calc(3.5rem + env(safe-area-inset-top)) 1.5rem calc(2rem + env(safe-area-inset-bottom)); animation: ls-fade .3s ease-out both; }
 .ls-bio .ls-inner { max-width: 34rem; margin: 0 auto; }
 .ls-bio .ls-title { text-align: center; }
-.ls-bio-close { position: fixed; top: calc(.9rem + env(safe-area-inset-top)); right: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; color: var(--live-ink); background: color-mix(in oklab, var(--live-ink) 8%, transparent); }
+.ls-bio-close { position: fixed; z-index: 2; top: calc(.9rem + env(safe-area-inset-top)); right: 1rem; width: 2.75rem; height: 2.75rem; display: grid; place-items: center; border-radius: 50%; color: var(--live-ink); background: color-mix(in oklab, var(--live-ink) 8%, transparent); }
 .ls-bio-start { display: block; margin: 1.5rem auto 0; padding: .9rem 2.25rem; border-radius: 999px; background: var(--live-hot-pink); color: var(--live-light); font-weight: 600; font-size: 1.05rem; }
 .ls-bio-start:focus-visible, .ls-bio-close:focus-visible { outline: 2px solid var(--live-accent); outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) { .ls-bio { animation: none; } }

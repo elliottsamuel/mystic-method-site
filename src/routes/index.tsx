@@ -332,9 +332,8 @@ function LivePage() {
 
     <section className="ls-sheet ls-gallery" data-chapter="mystic" aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
-        <img className="ls-agency-logo" src={logo} alt="" width={1536} height={1024} loading="lazy" decoding="async" />
-        <h2 id="ls-hi" className="ls-title"><em>The Mystic Method</em></h2>
-        <p className="ls-mystic-sub">is a new type of marketing agency.</p>
+        <img className="ls-agency-logo" src={logo} alt="" width={1536} height={1024} decoding="async" />
+        <h2 id="ls-hi" className="ls-mystic-sub">A new type of marketing agency.</h2>
         <p className="ls-body">Instead of keeping an expensive staff and charging you industry rates to improve your marketing, we equip you with the tools to create great marketing yourself, based on an approach used by the world’s biggest brands.</p>
         <p className="ls-body">The Mystic Method was founded by a <button type="button" className="ls-method-link" onClick={() => { setBioOpen(true); track("live_bio_opened"); }}>25-year ad industry veteran turned mystic</button>.</p>
       </div>
@@ -384,7 +383,6 @@ function LivePage() {
     <MysticMethodSheet open={methodOpen} onClose={() => setMethodOpen(false)} />
 
     {bioOpen && <div className="ls-bio" role="dialog" aria-modal="true" aria-labelledby="ls-bio-title">
-      <button type="button" className="ls-bio-close" aria-label="Close" onClick={() => setBioOpen(false)}><X size={22} /></button>
       <div className="ls-inner ls-mystic">
         <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
           <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
@@ -396,6 +394,7 @@ function LivePage() {
         <p className="ls-body ls-strong">Now I want to teach it to you.</p>
         <button type="button" className="ls-bio-start" onClick={() => { setBioOpen(false); track("live_bio_get_started"); openFooter(); setTimeout(() => inputRef.current?.focus(), 450); }}>Get Started</button>
       </div>
+      <button type="button" className="ls-bio-close" aria-label="Close" onClick={() => setBioOpen(false)}><X size={22} /></button>
     </div>}
 
     {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => { setPortraitOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_close" }); }}>
