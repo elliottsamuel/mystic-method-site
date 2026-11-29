@@ -63,7 +63,7 @@ export const READING_CHAPTERS = [
   { id: "change", label: "That’s about to change" }, { id: "gifts", label: "Valuable gifts to share (earlier version)" }, { id: "marketing", label: "Becoming a better marketer (earlier version)" },
   { id: "jobs", label: "Fact #1: spiritual being (earlier version)" },
   { id: "reframe", label: "Fact #2: marketing (earlier version)" }, { id: "table-stakes", label: "Your gifts need to be seen (earlier version)" },
-  { id: "elements", label: "Market like one (earlier version)" }, { id: "mystic", label: "Meet Mystic" },
+  { id: "elements", label: "Market like one (earlier version)" }, { id: "mystic", label: "The Mystic Method agency (Meet Mystic before Nov 29)" },
   { id: "call", label: "Call invitation" },
 ] as const;
 const sourceNames: Record<string, string> = { "ig-bio": "Instagram bio / untagged live link", "ig-comment-mystic": 'Instagram “Mystic” comment', "ig-dm-follower": "Instagram follower DM", substack: "Substack" };

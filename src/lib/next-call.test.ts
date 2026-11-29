@@ -4,7 +4,7 @@ import { getNextCall } from "./call-schedule";
 describe("next live call labels", () => {
   it("keeps Friday's 10:30 a.m. PST call through exactly one hour after start", () => {
     expect(getNextCall(Date.parse("2026-11-20T19:30:00Z")).timeLabel).toBe("10:30 a.m. PST");
-    expect(getNextCall(Date.parse("2026-11-20T19:30:00.001Z")).pending).toBe(true);
+    expect(getNextCall(Date.parse("2026-11-20T19:30:00.001Z")).shortLabel).toBe("Friday, Dec 4, 10:30 a.m. PST");
   });
   it("announces Friday November 20 at 10:30 a.m. PST with no link after the November 13 call", () => {
     const call = getNextCall(Date.parse("2026-11-13T19:30:00.001Z"));
@@ -63,5 +63,12 @@ import { getNextCall as gnc } from "./call-schedule";
 describe("Nov 20 Zoom link timing", () => {
   it("hides the link before 10:20am PST", () => { expect(gnc(Date.parse("2026-11-20T18:19:59Z")).link).toBeNull(); });
   it("shows the link from 10:20am PST", () => { expect(gnc(Date.parse("2026-11-20T18:20:00Z")).link).toContain("88959335506"); });
-  it("is pending after 11:30am PST", () => { expect(gnc(Date.parse("2026-11-20T19:30:01Z")).pending).toBe(true); });
+  it("moves to Dec 4 after 11:30am PST", () => { expect(gnc(Date.parse("2026-11-20T19:30:01Z")).pending).toBeFalsy(); });
+});
+
+describe("Dec 4 holiday call", () => {
+  it("shows Friday Dec 4 at 10:30 a.m. PST", () => { expect(gnc(Date.parse("2026-11-29T18:00:00Z")).label).toBe("Friday, December 4, 2026 at 10:30 a.m. PST"); });
+  it("has no Zoom link yet", () => { expect(gnc(Date.parse("2026-12-04T18:25:00Z")).link).toBeNull(); });
+  it("stays through exactly one hour after start", () => { expect(gnc(Date.parse("2026-12-04T19:30:00Z")).pending).toBeFalsy(); });
+  it("is pending after 11:30am PST", () => { expect(gnc(Date.parse("2026-12-04T19:30:01Z")).pending).toBe(true); });
 });

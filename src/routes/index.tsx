@@ -79,6 +79,7 @@ function LivePage() {
   }, []);
   const [portraitOpen, setPortraitOpen] = useState(false);
   const [methodOpen, setMethodOpen] = useState(false);
+  const [bioOpen, setBioOpen] = useState(false);
   const [sceneReady, setSceneReady] = useState(false);
   const jobsRef = useRef<HTMLImageElement>(null);
   const [delivery, setDelivery] = useState<"sending" | "sent" | "failed">("sending");
@@ -156,10 +157,10 @@ function LivePage() {
     };
   }, [status]);
   useEffect(() => {
-    if (!open && !portraitOpen) return undefined;
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); setPortraitOpen(false); } };
+    if (!open && !portraitOpen && !bioOpen) return undefined;
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { if (portraitOpen) setPortraitOpen(false); else if (bioOpen) setBioOpen(false); else setOpen(false); } };
     addEventListener("keydown", onKey); return () => removeEventListener("keydown", onKey);
-  }, [open, portraitOpen]);
+  }, [open, portraitOpen, bioOpen]);
   useEffect(() => {
     const sheet = pageRef.current?.querySelector<HTMLElement>(".ls-call-sheet");
     if (!sheet) return undefined;
@@ -331,14 +332,11 @@ function LivePage() {
 
     <section className="ls-sheet ls-gallery" data-chapter="mystic" aria-labelledby="ls-hi">
       <div className="ls-inner ls-mystic">
-        <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
-          <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
-        </button>
-        <h2 id="ls-hi" className="ls-title">Hi, I’m <em>Mystic,</em></h2>
-        <p className="ls-mystic-sub">and I want to teach you marketing.</p>
-        <p className="ls-body">I spent 25 years as a designer for the world’s biggest brands.</p>
-        <p className="ls-body">In that time, I developed my own approach to producing creative work that holds attention and fosters transformation. I’ve taught it at <em>Stanford University.</em></p>
-        <p className="ls-body ls-strong">Now I want to teach it to you.</p>
+        <img className="ls-agency-logo" src={logo} alt="" width={1536} height={1024} loading="lazy" decoding="async" />
+        <h2 id="ls-hi" className="ls-title"><em>The Mystic Method</em></h2>
+        <p className="ls-mystic-sub">is a new type of marketing agency.</p>
+        <p className="ls-body">Instead of keeping an expensive staff and charging you industry rates to improve your marketing, we equip you with the tools to create great marketing yourself, based on an approach used by the world’s biggest brands.</p>
+        <p className="ls-body">The Mystic Method was founded by a <button type="button" className="ls-method-link" onClick={() => { setBioOpen(true); track("live_bio_opened"); }}>25-year ad industry veteran turned mystic</button>.</p>
       </div>
     </section>
     <div className="ls-hold" aria-hidden="true" />
@@ -346,11 +344,11 @@ function LivePage() {
     <section className="ls-sheet ls-ink ls-call-sheet" data-chapter="call" aria-label="The free live call">
       <div className="ls-inner">
         {call.pending ? <p className="ls-pending-intro">The next call will be announced soon.</p> : <p className="ls-kicker">Free call · {shortCallDay(call.shortLabel).replace(" a.m.", "am").replace(" p.m.", "pm")}</p>}
-        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll teach you <span className="ls-nowrap"><button type="button" className="ls-method-link" onClick={() => { setMethodOpen(true); track("live_method_opened"); }}>The Mystic Method</button></span>{" "}for free, and you’ll come away with:</p>
+        <p className="ls-body ls-call-intro ls-call-lead">On our call, I’ll give you 3 tools for attracting new customers over the holidays:</p>
         <ol className="ls-agenda">
-          <li><span>01</span><div><h3>Clarity</h3><p>What an authentic marketing approach could look like for you.</p></div></li>
-          <li><span>02</span><div><h3>Direction</h3><p>Inspiration for new ways to express and share your work.</p></div></li>
-          <li><span>03</span><div><h3>Transformation</h3><p>An understanding of how to produce marketing that fosters transformation.</p></div></li>
+          <li><span>01</span><div><h3>Story</h3><p>Learn how to connect with your audience through the power of story.</p></div></li>
+          <li><span>02</span><div><h3>Value</h3><p>Discover new ways to convey the value of what you offer.</p></div></li>
+          <li><span>03</span><div><h3>Personality</h3><p>See how your authentic creative expression can help grow your business.</p></div></li>
         </ol>
       </div>
       <footer className="ls-ending-links">
@@ -384,6 +382,21 @@ function LivePage() {
     </aside>
 
     <MysticMethodSheet open={methodOpen} onClose={() => setMethodOpen(false)} />
+
+    {bioOpen && <div className="ls-bio" role="dialog" aria-modal="true" aria-labelledby="ls-bio-title">
+      <button type="button" className="ls-bio-close" aria-label="Close" onClick={() => setBioOpen(false)}><X size={22} /></button>
+      <div className="ls-inner ls-mystic">
+        <button type="button" className="ls-portrait-button" aria-label="View Mystic’s portrait full screen" onClick={() => { setPortraitOpen(true); track("live_portrait_expanded"); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_open" }); }}>
+          <img className="ls-portrait" src={portrait.url} alt="Mystic, smiling outdoors" width={220} height={220} loading="lazy" decoding="async" />
+        </button>
+        <h2 id="ls-bio-title" className="ls-title">Hi, I’m <em>Mystic,</em></h2>
+        <p className="ls-mystic-sub">and I want to teach you marketing.</p>
+        <p className="ls-body">I spent 25 years as a designer for the world’s biggest brands.</p>
+        <p className="ls-body">In that time, I developed my own approach to producing creative work that holds attention and fosters transformation. I’ve taught it at <em>Stanford University.</em></p>
+        <p className="ls-body ls-strong">Now I want to teach it to you.</p>
+        <button type="button" className="ls-bio-start" onClick={() => { setBioOpen(false); track("live_bio_get_started"); openFooter(); setTimeout(() => inputRef.current?.focus(), 450); }}>Get Started</button>
+      </div>
+    </div>}
 
     {portraitOpen && <div className="ls-lightbox" role="dialog" aria-modal="true" aria-label="Mystic’s portrait" onClick={() => { setPortraitOpen(false); if (!isTrackingOptedOut()) window.__lovableEvents?.track?.("project.live_action", { action: "portrait_close" }); }}>
       <img src={portrait.url} alt="Mystic, smiling outdoors" />
