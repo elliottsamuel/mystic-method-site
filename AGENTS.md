@@ -16,7 +16,7 @@
 - Subdirectories may have their own AGENTS.md to read before changing files there; Social Content rules live in `src/routes/AGENTS.md`.
 - Isolate `/show` as a photographic 1980s game-show world; preserve the prairie.
 - Keep `/show` native audio in its fixed top bar; no autoplay.
-- Serve the current magical homepage at `/`, the prairie at `/5`, and frozen numbered archives at `/home_NNN` with isolated snapshot CSS and verbatim prompt records; avoid a duplicate `/home` route.
+- Serve the current Live page at `/`, the fire homepage at `/app`, the prairie at `/5`, and frozen numbered archives at `/home_NNN` with isolated snapshot CSS and verbatim prompt records; avoid a duplicate `/home` route.
 - Drive the current homepage's word, glass, and storm transitions from one pure scroll timeline so forward and backward scrolling remain deterministic; archive route CSS must use snapshot-specific selectors to preserve previous designs.
 - Keep `/show` breathwork synchronized to three selectable patterns: a 5-count four-sided box, a 5/5/10 triangle, and a 5/5 horizontal line, with the live phase count centered.
 - Present every unavailable homepage choice on the same photorealistic rounded rock that lands over a blurred prairie before its signup content appears.
@@ -54,6 +54,6 @@
 - Capture PMF time/zone/email privately insert-only, including follow-up email requests; never allow public updates. Trigger captures supplied emails; analytics excludes emails.
 - Rotate one photographic star catalog continuously over a cleaned night still until office coverage; quintic arcs extend/contract without detection or decode stalls.
 - Keep PMF loading tested and hydration-safe; share number/bar progress, retain decoded art, reserve 100% for readiness.
-- Keep current /app guest-first: hydrate browser-local items, merge them idempotently into RLS-owned tasks on sign-in, and clear guest storage only after a successful transfer; this preserves work without public database writes. Keep the archived circles page unchanged.
+- Keep current /tasks guest-first: hydrate browser-local items, merge them idempotently into RLS-owned tasks on sign-in, and clear guest storage only after a successful transfer; this preserves work without public database writes. Keep the archived circles page at /app/v1 unchanged.
 - Store current goal emotion arrays in versioned envelopes in existing starting-point/barrier fields, preserving legacy text inside each envelope and leaving prior dates/path steps intact; this keeps the simplified editor compatible with existing private task storage without a schema change.
 - Position app dialogs through scoped fixed insets and margins without transforms, with separate translate-only entrance animations; this avoids inherited utility offsets. Carry call-sheet intent through validated auth search and register signed-in call interest through the existing insert-only waitlist so email invitations use the established subscription flow.
