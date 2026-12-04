@@ -17,18 +17,19 @@ function guideSource() { return visitSource() ?? GUIDE_DEFAULT_SOURCE; }
 export const Route = createFileRoute("/guide")({
   head: () => ({ meta: [
     { title: "Free Holiday Marketing Guide | The Mystic Method" },
-    { name: "description", content: "Create holiday marketing you’re excited about with Mystic’s 5-step guide to authenticity and best practices from a 25-year career in marketing and product development." },
+    { name: "description", content: "Bring in new business and engage existing customers with Mystic’s free 5-step holiday marketing guide." },
     { property: "og:title", content: "Your Free Holiday Marketing Guide" },
-    { property: "og:description", content: "Create holiday marketing you’re excited about. Five simple steps to help you get more attention and more business over the holidays." },
+    { property: "og:description", content: "Bring in new business and engage existing customers. Follow a simple 5-step process and gain a new perspective on marketing." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
   component: GuidePage,
 });
 
-function GuideHeader() {
+function GuideHeader({ capture = false }: { capture?: boolean }) {
   return <header className="guide-header">
     <Link to="/" aria-label="The Mystic Method home"><img className="guide-logo" src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link>
+    {capture && <h1 id="guide-title" className="guide-header-title">Get the <em>5-step holiday marketing guide.</em></h1>}
   </header>;
 }
 
@@ -106,7 +107,7 @@ function GuidePage() {
             <p className="guide-call-time">You’re on the list, so you’ll be among the first to know.</p>
           </> : <>
             <h2 className="guide-call-title">How to get more business over the holidays.</h2>
-            <p className="guide-call-time">Join Mystic on {call.shortLabel}.<br />Details and the Zoom link will be sent to your email before the call.</p>
+            <p className="guide-call-time">{call.shortLabel}<br /><br />Details and the Zoom link will be sent to your email before the call.</p>
           </>}
         </aside>
       </section>
@@ -115,15 +116,14 @@ function GuidePage() {
 
   return <main className="guide-page">
     <div className="guide-shell">
-      <GuideHeader />
+      <GuideHeader capture />
       <div className="guide-main">
         <section className="guide-copy" aria-labelledby="guide-title">
-          <h1 id="guide-title" className="guide-title">Get the <em>5-step holiday marketing guide.</em></h1>
-          <p className="guide-lede">Create an authentic campaign that helps bring in business—on a minimal budget.</p>
+          <p className="guide-lede">Bring in new business and engage existing customers.</p>
           <ul className="guide-benefits">
-            <li><span><strong>Find your direction.</strong> Follow a simple, 5-step creative framework.</span></li>
-            <li><span><strong>Make more of what you have.</strong> Explore marketing ideas for a minimal budget.</span></li>
-            <li><span><strong>Make it your own.</strong> Find an approach that feels like you—not a script to copy.</span></li>
+            <li>Follow a simple 5-step process.</li>
+            <li>Gain a new perspective on marketing.</li>
+            <li>Learn how to attract your most valuable customers.</li>
           </ul>
           <p className="guide-author"><strong>By Mystic</strong> · 25-year ad industry veteran, Stanford lecturer, and founder of The Mystic Method.</p>
           <form className="guide-form" onSubmit={join} noValidate>
@@ -135,18 +135,9 @@ function GuidePage() {
               </Button>
             </div>
             {error && <p className="guide-error" id="guide-error" role="alert">{error}</p>}
-            <p className="guide-fineprint" id="guide-fineprint">Free instant access, plus a link in your inbox. You’ll also receive notes and call invitations from The Mystic Method. Unsubscribe anytime.</p>
+            <p className="guide-fineprint" id="guide-fineprint">Get the guide, plus occasional notes and call invitations. Unsubscribe anytime.</p>
           </form>
         </section>
-
-        <div className="guide-cover-wrap" aria-hidden="true">
-          <div className="guide-cover">
-            <p className="guide-cover-brand">A Mystic’s guide to holiday marketing</p>
-            <div className="guide-cover-five">5</div>
-            <p className="guide-cover-title">steps to a campaign only you could create</p>
-            <p className="guide-cover-foot">Minimal budget · Maximum you</p>
-          </div>
-        </div>
       </div>
     </div>
   </main>;

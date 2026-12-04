@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Remove rejected guide cover, align heading with logo, simplify benefits and consent, update call confirmation spacing; rendered 320px/402px/desktop pages verified with no overflow, real existing-owner signup and email success checked, four guide tests pass and build OK. Image render unavailable, so used the approved no-cover fallback.
 - [x] Strengthen /guide promise, own-approach benefits, lecturer credibility, visible phone cover and clear email signup; rendered 320px/402px/desktop copy and visible cover verified, invalid email checked, four existing guide tests pass and build OK. Preserve explicit list consent; reuse the existing styled cover because media generation approval is unavailable.
 - [x] Refine /guide opening and confirmation copy, remove secondary labels and links, add email-field breathing room and outline, and align the guide email; phone/desktop, real existing-owner signup, confirmation and rendered email verified; four regression tests pass and preview build OK.
 - [x] Add /guide holiday-guide email capture with the supplied Substack article, managed guide delivery, global next-call confirmation, private attribution and daily-report coverage. Phone/desktop and one-hour-expiry states verified; real send confirmed, 36 tests pass, and the test signup was removed.

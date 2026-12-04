@@ -3,8 +3,6 @@
   --guide-ink: var(--live-ink);
   --guide-muted: var(--live-muted);
   --guide-accent: var(--brand-pink);
-  --guide-yellow: var(--brand-yellow);
-  --guide-shadow: 0 24px 70px color-mix(in srgb, var(--guide-ink) 14%, transparent);
   min-height: 100svh;
   overflow-x: clip;
   background: var(--guide-paper);
@@ -53,6 +51,9 @@
   gap: 20px;
 }
 .guide-logo { width: 124px; height: auto; display: block; }
+.guide-header > a { flex: 0 0 auto; }
+.guide-header-title { margin: 0; max-width: 650px; font-size: 32px; font-weight: 500; line-height: 1.2; letter-spacing: 0; }
+.guide-header-title em { color: var(--guide-accent); font-weight: 400; }
 .guide-edition {
   margin: 0;
   color: var(--guide-muted);
@@ -63,12 +64,9 @@
 }
 
 .guide-main {
-  flex: 1;
-  display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(290px, .72fr);
-  align-items: center;
-  gap: clamp(48px, 8vw, 110px);
-  padding: 42px 0 24px;
+  width: min(100%, 660px);
+  margin: 0 auto;
+  padding: 64px 0 24px;
 }
 .guide-copy {
   max-width: 660px;
@@ -94,7 +92,7 @@
 .guide-title em { color: var(--guide-accent); font-weight: 400; }
 .guide-lede {
   max-width: 570px;
-  margin: 26px 0 0;
+  margin: 0;
   color: var(--guide-muted);
   font-size: 19px;
   line-height: 1.55;
@@ -176,68 +174,6 @@
 }
 .guide-error { margin: 10px 0 0; color: var(--guide-accent); font-size: 14px; }
 
-.guide-cover-wrap {
-  display: flex;
-  justify-content: center;
-  animation: guide-cover-arrive .8s .1s cubic-bezier(.2, .75, .25, 1) both;
-}
-.guide-cover {
-  position: relative;
-  width: min(100%, 380px);
-  aspect-ratio: .77;
-  padding: 35px 32px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  border: 1px solid color-mix(in srgb, var(--guide-ink) 12%, transparent);
-  border-radius: 4px;
-  background: var(--guide-yellow);
-  box-shadow: var(--guide-shadow);
-  transform: rotate(2deg);
-}
-.guide-cover::before {
-  content: "";
-  position: absolute;
-  width: 104px;
-  height: 26px;
-  top: 15px;
-  left: 50%;
-  background: color-mix(in srgb, var(--guide-paper) 62%, transparent);
-  transform: translateX(-50%) rotate(-3deg);
-}
-.guide-cover-brand {
-  margin: 22px 0 0;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  line-height: 1.5;
-  text-transform: uppercase;
-}
-.guide-cover-five {
-  margin: auto 0 -20px;
-  font-family: "Cormorant Infant", Georgia, serif;
-  font-size: clamp(180px, 20vw, 280px);
-  font-weight: 400;
-  letter-spacing: 0;
-  line-height: .8;
-}
-.guide-cover-title {
-  max-width: 280px;
-  margin: 0;
-  font-family: "Cormorant Infant", Georgia, serif;
-  font-size: 38px;
-  line-height: .98;
-}
-.guide-cover-foot {
-  margin: 24px 0 0;
-  padding-top: 15px;
-  border-top: 1px solid color-mix(in srgb, var(--guide-ink) 35%, transparent);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
 .guide-success {
   width: min(100%, 760px);
   margin: auto;
@@ -304,46 +240,27 @@
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-@keyframes guide-cover-arrive {
-  from { opacity: 0; transform: translateY(24px) rotate(2deg); }
-  to { opacity: 1; transform: translateY(0) rotate(0); }
-}
-
 @media (max-width: 800px) {
   .guide-shell { padding: 16px 22px 30px; }
-  .guide-logo { width: 105px; }
-  .guide-edition { font-size: 9px; }
-  .guide-main { flex: 0 0 auto; display: grid; grid-template-columns: minmax(0, 1fr) 100px; align-items: start; gap: 18px 16px; padding: 28px 0 10px; }
-  .guide-copy { display: contents; }
-  .guide-kicker { margin-bottom: 15px; font-size: 11px; }
-  .guide-title { font-size: 38px; line-height: .98; }
-  .guide-copy .guide-title { grid-column: 1; grid-row: 1; }
-  .guide-lede { grid-column: 1 / -1; margin: 0; font-size: 17px; }
-  .guide-benefits { grid-column: 1 / -1; margin: 0; gap: 10px; }
-  .guide-benefits li { font-size: 14px; }
-  .guide-author, .guide-form { grid-column: 1 / -1; margin: 0; }
-  .guide-cover-wrap { display: flex; grid-column: 2; grid-row: 1; align-self: center; }
-  .guide-cover { width: 100px; padding: 10px; }
-  .guide-cover::before { width: 36px; height: 9px; top: 4px; }
-  .guide-cover-brand { font-size: 5px; letter-spacing: 0; margin-top: 6px; }
-  .guide-cover-five { font-size: 72px; margin: 8px 0 0; }
-  .guide-cover-title { font-size: 11px; }
-  .guide-cover-foot { font-size: 4px; letter-spacing: 0; margin-top: 7px; padding-top: 5px; }
+  .guide-header { gap: 18px; align-items: center; }
+  .guide-logo { width: 90px; }
+  .guide-header-title { font-size: 24px; }
+  .guide-main { padding: 36px 0 10px; }
+  .guide-lede { font-size: 20px; }
+  .guide-benefits { margin: 24px 0; gap: 12px; }
+  .guide-benefits li { font-size: 15px; }
+  .guide-form { margin-top: 24px; }
   .guide-field { display: grid; grid-template-columns: 1fr; }
   .guide-submit { width: 100%; }
   .guide-success { padding-top: 40px; }
   .guide-success .guide-title { font-size: 54px; }
   .guide-call-card { margin-top: 30px; }
 }
-
 @media (max-width: 380px) {
   .guide-shell { padding-inline: 18px; }
-  .guide-main { padding-top: 28px; }
-  .guide-main { grid-template-columns: minmax(0, 1fr) 80px; gap: 16px 12px; }
-  .guide-title { font-size: 33px; }
-  .guide-cover { width: 80px; padding: 8px; }
-  .guide-cover-five { font-size: 58px; }
-  .guide-benefits { gap: 6px 11px; }
+  .guide-logo { width: 76px; }
+  .guide-header { gap: 14px; }
+  .guide-header-title { font-size: 21px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
