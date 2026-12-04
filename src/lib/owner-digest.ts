@@ -15,7 +15,7 @@ export function digestWindow(now: Date) {
   const end = new Date(now); end.setUTCMinutes(0, 0, 0);
   return { start: new Date(end.getTime() - 86_400_000).toISOString(), end: end.toISOString(), previousStart: new Date(end.getTime() - 172_800_000).toISOString(), key: `${part("year")}-${part("month")}-${part("day")}` };
 }
-const VIEW_EVENTS = new Set(["homepage_view", "live_invitation_viewed", "callprep_view", "membership_view", "pmf_page_view", "app_viewed", "daa_page_view", "replays_view"]);
+const VIEW_EVENTS = new Set(["homepage_view", "live_invitation_viewed", "callprep_view", "membership_view", "pmf_page_view", "app_viewed", "daa_page_view", "replays_view", "guide_page_view"]);
 export function summarizeEvents(events: ReportEvent[]) {
   const pages = new Map<string, { views: number; sessions: Set<string>; completions: number; newCompletions: number }>();
   const sources = new Map<string, { sessions: Set<string>; completions: number }>();
@@ -66,7 +66,7 @@ export const READING_CHAPTERS = [
   { id: "elements", label: "Market like one (earlier version)" }, { id: "mystic", label: "The Mystic Method agency (Meet Mystic before Nov 29)" },
   { id: "call", label: "Call invitation" },
 ] as const;
-const sourceNames: Record<string, string> = { "ig-bio": "Instagram bio / untagged live link", "ig-comment-mystic": 'Instagram “Mystic” comment', "ig-dm-follower": "Instagram follower DM", substack: "Substack" };
+const sourceNames: Record<string, string> = { "ig-bio": "Instagram bio / untagged live link", "ig-comment-mystic": 'Instagram “Mystic” comment', "ig-comment-guide": "Instagram holiday-guide comment", "ig-dm-follower": "Instagram follower DM", substack: "Substack" };
 export function sourceLabel(source: string) { return sourceNames[source] ?? source; }
 export function reportPercent(count: number, total: number) { return total ? `${(100 * count / total).toFixed(1)}%` : "—"; }
 export function ownerTraffic(events: ReportEvent[]) {

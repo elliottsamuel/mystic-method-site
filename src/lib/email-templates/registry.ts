@@ -1,6 +1,7 @@
 import { template as practiceWelcome } from './practice-welcome'
 import { template as callPrepReminder } from './call-prep-reminder'
 import { template as liveWelcome } from './live-welcome'
+import { template as holidayGuide } from './holiday-guide'
 import { template as daaEnrollmentDetails } from './daa-enrollment-details'
 import { template as ownerAlert } from './owner-alert'
 import { template as replayNoteCopy } from './replay-note-copy'
@@ -32,6 +33,7 @@ export const TEMPLATES: Record<string, TemplateEntry> = {
   'practice-welcome': practiceWelcome,
   'call-prep-reminder': callPrepReminder,
   'live-welcome': liveWelcome,
+  'holiday-guide': holidayGuide,
   'daa-enrollment-details': daaEnrollmentDetails,
   'owner-alert': ownerAlert,
   // Add templates here as they are created, e.g.:

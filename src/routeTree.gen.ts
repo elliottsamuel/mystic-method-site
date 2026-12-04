@@ -15,6 +15,7 @@ import { Route as AppRouteImport } from './routes/app'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CallprepRouteImport } from './routes/callprep'
 import { Route as DaaRouteImport } from './routes/daa'
+import { Route as GuideRouteImport } from './routes/guide'
 import { Route as Home_001RouteImport } from './routes/home_001'
 import { Route as Home_002RouteImport } from './routes/home_002'
 import { Route as Home_003RouteImport } from './routes/home_003'
@@ -70,6 +71,11 @@ const CallprepRoute = CallprepRouteImport.update({
 const DaaRoute = DaaRouteImport.update({
   id: '/daa',
   path: '/daa',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GuideRoute = GuideRouteImport.update({
+  id: '/guide',
+  path: '/guide',
   getParentRoute: () => rootRouteImport,
 } as any)
 const Home_001Route = Home_001RouteImport.update({
@@ -212,6 +218,7 @@ export interface FileRoutesByFullPath {
   '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
+  '/guide': typeof GuideRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -246,6 +253,7 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
+  '/guide': typeof GuideRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -281,6 +289,7 @@ export interface FileRoutesById {
   '/auth': typeof AuthRoute
   '/callprep': typeof CallprepRoute
   '/daa': typeof DaaRoute
+  '/guide': typeof GuideRoute
   '/home_001': typeof Home_001Route
   '/home_002': typeof Home_002Route
   '/home_003': typeof Home_003Route
@@ -317,6 +326,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/callprep'
     | '/daa'
+    | '/guide'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -351,6 +361,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/callprep'
     | '/daa'
+    | '/guide'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -385,6 +396,7 @@ export interface FileRouteTypes {
     | '/auth'
     | '/callprep'
     | '/daa'
+    | '/guide'
     | '/home_001'
     | '/home_002'
     | '/home_003'
@@ -420,6 +432,7 @@ export interface RootRouteChildren {
   AuthRoute: typeof AuthRoute
   CallprepRoute: typeof CallprepRoute
   DaaRoute: typeof DaaRoute
+  GuideRoute: typeof GuideRoute
   Home_001Route: typeof Home_001Route
   Home_002Route: typeof Home_002Route
   Home_003Route: typeof Home_003Route
@@ -490,6 +503,13 @@ declare module '@tanstack/react-router' {
       path: '/daa'
       fullPath: '/daa'
       preLoaderRoute: typeof DaaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/guide': {
+      id: '/guide'
+      path: '/guide'
+      fullPath: '/guide'
+      preLoaderRoute: typeof GuideRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/home_001': {
@@ -684,6 +704,7 @@ const rootRouteChildren: RootRouteChildren = {
   AuthRoute: AuthRoute,
   CallprepRoute: CallprepRoute,
   DaaRoute: DaaRoute,
+  GuideRoute: GuideRoute,
   Home_001Route: Home_001Route,
   Home_002Route: Home_002Route,
   Home_003Route: Home_003Route,
