@@ -125,7 +125,7 @@ function GuidePage() {
             <li>Gain a new perspective on marketing.</li>
             <li>Learn how to attract your most valuable customers.</li>
           </ul>
-          <p className="guide-author"><strong>By Mystic</strong> · 25-year ad industry veteran, Stanford lecturer, and founder of The Mystic Method.</p>
+          <p className="guide-author"><strong>By Mystic</strong> · 25 years in marketing and product development, named inventor on 100+ patents, and founder of The Mystic Method.</p>
           <form className="guide-form" onSubmit={join} noValidate>
             <div className="guide-field">
               <label htmlFor="guide-email" className="guide-sr-only">Your email address</label>
