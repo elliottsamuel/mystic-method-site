@@ -123,22 +123,22 @@
   background: var(--guide-accent);
 }
 
-.guide-form { max-width: 560px; }
-.guide-field { display: flex; gap: 10px; }
-.guide-input {
+.guide-form { max-width: 560px; margin-top: 30px; }
+.guide-field { display: flex; gap: 18px; }
+.guide-page .guide-input {
   min-width: 0;
   width: 100%;
   height: 58px;
   padding: 0 18px;
-  border: 1px solid color-mix(in srgb, var(--guide-ink) 24%, transparent);
+  border: 1px solid color-mix(in srgb, var(--guide-ink) 34%, transparent);
   border-radius: 7px;
   background: color-mix(in srgb, var(--guide-paper) 96%, var(--guide-ink));
   color: var(--guide-ink);
   font-size: 16px;
   transition: border-color .2s, background .2s;
 }
-.guide-input::placeholder { color: color-mix(in srgb, var(--guide-muted) 72%, transparent); }
-.guide-input:focus { border-color: var(--guide-accent); background: var(--guide-paper); }
+.guide-page .guide-input::placeholder { color: color-mix(in srgb, var(--guide-muted) 72%, transparent); }
+.guide-page .guide-input:focus { border-color: var(--guide-accent); background: var(--guide-paper); }
 .guide-submit,
 .guide-primary {
   min-height: 58px;
@@ -166,7 +166,7 @@
 .guide-submit:disabled { opacity: .65; cursor: wait; transform: none; }
 .guide-fineprint {
   max-width: 540px;
-  margin: 13px 0 0;
+  margin: 22px 0 0;
   color: var(--guide-muted);
   font-size: 12px;
   line-height: 1.5;
