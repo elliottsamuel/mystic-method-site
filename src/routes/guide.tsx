@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, LoaderCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { liveEmailSchema } from "@/lib/live";
 import { useNextCall } from "@/hooks/use-next-call";
@@ -117,18 +118,24 @@ function GuidePage() {
       <GuideHeader />
       <div className="guide-main">
         <section className="guide-copy" aria-labelledby="guide-title">
-          <h1 id="guide-title" className="guide-title">Create holiday marketing <em>you’re excited about.</em></h1>
-          <p className="guide-lede">My holiday marketing guide will help you learn how to approach marketing from a place of authenticity. It incorporates best practices from my 25-year career in marketing and product development.</p>
+          <h1 id="guide-title" className="guide-title">Get the <em>5-step holiday marketing guide.</em></h1>
+          <p className="guide-lede">Create an authentic campaign that helps bring in business—on a minimal budget.</p>
+          <ul className="guide-benefits">
+            <li><span><strong>Find your direction.</strong> Follow a simple, 5-step creative framework.</span></li>
+            <li><span><strong>Make more of what you have.</strong> Explore marketing ideas for a minimal budget.</span></li>
+            <li><span><strong>Make it your own.</strong> Find an approach that feels like you—not a script to copy.</span></li>
+          </ul>
+          <p className="guide-author"><strong>By Mystic</strong> · 25-year ad industry veteran, Stanford lecturer, and founder of The Mystic Method.</p>
           <form className="guide-form" onSubmit={join} noValidate>
             <div className="guide-field">
               <label htmlFor="guide-email" className="guide-sr-only">Your email address</label>
               <input className="guide-input" id="guide-email" name="email" type="email" autoComplete="email" inputMode="email" maxLength={255} placeholder="Your email address" value={email} onChange={event => { setEmail(event.target.value); setError(""); }} aria-invalid={Boolean(error)} aria-describedby={error ? "guide-error" : "guide-fineprint"} disabled={status === "saving"} required />
-              <button className="guide-submit" type="submit" disabled={status === "saving"} data-track="guide_signup">
-                {status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Sending…</> : <>Get the guide <ArrowRight size={18} /></>}
-              </button>
+              <Button className="guide-submit" type="submit" disabled={status === "saving"} data-track="guide_signup">
+                {status === "saving" ? <><LoaderCircle className="animate-spin" size={18} /> Sending…</> : <>Send me the free guide <ArrowRight size={18} /></>}
+              </Button>
             </div>
             {error && <p className="guide-error" id="guide-error" role="alert">{error}</p>}
-            <p className="guide-fineprint" id="guide-fineprint">I’ll email you the guide and add you to the Mystic Method list for future notes and calls. Unsubscribe anytime.</p>
+            <p className="guide-fineprint" id="guide-fineprint">Free instant access, plus a link in your inbox. You’ll also receive notes and call invitations from The Mystic Method. Unsubscribe anytime.</p>
           </form>
         </section>
 

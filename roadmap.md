@@ -5,6 +5,7 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Strengthen /guide promise, own-approach benefits, lecturer credibility, visible phone cover and clear email signup; rendered 320px/402px/desktop copy and visible cover verified, invalid email checked, four existing guide tests pass and build OK. Preserve explicit list consent; reuse the existing styled cover because media generation approval is unavailable.
 - [x] Refine /guide opening and confirmation copy, remove secondary labels and links, add email-field breathing room and outline, and align the guide email; phone/desktop, real existing-owner signup, confirmation and rendered email verified; four regression tests pass and preview build OK.
 - [x] Add /guide holiday-guide email capture with the supplied Substack article, managed guide delivery, global next-call confirmation, private attribution and daily-report coverage. Phone/desktop and one-hour-expiry states verified; real send confirmed, 36 tests pass, and the test signup was removed.
 - [x] Simplify /app goal editing to desired outcome, Kumara/Aramuk emotion pills and existing meditation; remove extra inputs, prevent horizontal scrolling and slightly enlarge logo. Nine tests pass; guest create/custom emotion/edit/reload, audio playback and zero horizontal overflow verified at 320px, 402px and desktop. Safari test browser crashes opening the sheet, including with audio blocked, so Safari remains unverified.
