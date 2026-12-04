@@ -68,7 +68,16 @@ describe("Nov 20 Zoom link timing", () => {
 
 describe("Dec 4 holiday call", () => {
   it("shows Friday Dec 4 at 10:30 a.m. PST", () => { expect(gnc(Date.parse("2026-11-29T18:00:00Z")).label).toBe("Friday, December 4, 2026 at 10:30 a.m. PST"); });
-  it("has no Zoom link yet", () => { expect(gnc(Date.parse("2026-12-04T18:25:00Z")).link).toBeNull(); });
+  it("hides the Zoom link before 10:15 a.m. PST", () => {
+    expect(gnc(Date.parse("2026-12-04T18:14:59.999Z")).link).toBeNull();
+  });
+  it("opens the supplied Zoom link at 10:15 a.m. PST", () => {
+    expect(gnc(Date.parse("2026-12-04T18:15:00Z")).link).toBe("https://us06web.zoom.us/j/89033595466?pwd=irfacbOEyuHFu6mTMZWrdtjqdsuvkc.1");
+  });
   it("stays through exactly one hour after start", () => { expect(gnc(Date.parse("2026-12-04T19:30:00Z")).pending).toBeFalsy(); });
-  it("is pending after 11:30am PST", () => { expect(gnc(Date.parse("2026-12-04T19:30:01Z")).pending).toBe(true); });
+  it("is pending with no Zoom link after 11:30 a.m. PST", () => {
+    const call = gnc(Date.parse("2026-12-04T19:30:00.001Z"));
+    expect(call.pending).toBe(true);
+    expect(call.link).toBeNull();
+  });
 });

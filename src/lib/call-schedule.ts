@@ -48,11 +48,11 @@ const december4Call: ScheduledCall = {
   shortLabel: "Friday, Dec 4, 10:30 a.m. PST",
   dayLabel: "Friday, December 4",
   timeLabel: "10:30 a.m. PST",
-  link: null,
+  link: "https://us06web.zoom.us/j/89033595466?pwd=irfacbOEyuHFu6mTMZWrdtjqdsuvkc.1",
 };
 const NOV20_EXPIRES_AT = Date.parse("2026-11-20T19:30:00Z");
-/** The Zoom link becomes available 10 minutes before the 10:30 a.m. PST start. */
-export const CURRENT_CALL_LINK_OPENS_AT = Date.parse("2026-12-04T18:20:00Z");
+/** The Zoom link becomes available 15 minutes before the 10:30 a.m. PST start. */
+export const CURRENT_CALL_LINK_OPENS_AT = Date.parse("2026-12-04T18:15:00Z");
 export type ScheduledCall = { label: string; shortLabel: string; dayLabel: string; timeLabel: string; link: string | null; pending?: boolean; expiresAt?: number };
 export const CALL_PENDING_MESSAGE = "The next call will be announced shortly. Subscribe to be notified as soon as it is.";
 export const CURRENT_CALL_EXPIRES_AT = Date.parse("2026-12-04T19:30:00Z");
