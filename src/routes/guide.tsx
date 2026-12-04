@@ -17,9 +17,9 @@ function guideSource() { return visitSource() ?? GUIDE_DEFAULT_SOURCE; }
 export const Route = createFileRoute("/guide")({
   head: () => ({ meta: [
     { title: "Free Holiday Marketing Guide | The Mystic Method" },
-    { name: "description", content: "Bring in new business and engage existing customers with Mystic’s free 5-step holiday marketing guide." },
+    { name: "description", content: "Do you have a holiday marketing strategy? Mystic’s free 5-step guide helps you create one." },
     { property: "og:title", content: "Your Free Holiday Marketing Guide" },
-    { property: "og:description", content: "Bring in new business and engage existing customers. Follow a simple 5-step process and gain a new perspective on marketing." },
+    { property: "og:description", content: "Do you have a holiday marketing strategy? Follow a simple 5-step process and gain a new perspective on marketing." },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
   ] }),
@@ -29,7 +29,7 @@ export const Route = createFileRoute("/guide")({
 function GuideHeader({ capture = false }: { capture?: boolean }) {
   return <header className="guide-header">
     <Link to="/" aria-label="The Mystic Method home"><img className="guide-logo" src={logo} alt="The Mystic Method" width={1536} height={1024} /></Link>
-    {capture && <h1 id="guide-title" className="guide-header-title">Get the <em>5-step holiday marketing guide.</em></h1>}
+    {capture && <h1 id="guide-title" className="guide-header-title">Get Mystic’s <em>5-step holiday marketing guide.</em></h1>}
   </header>;
 }
 
@@ -119,7 +119,7 @@ function GuidePage() {
       <GuideHeader capture />
       <div className="guide-main">
         <section className="guide-copy" aria-labelledby="guide-title">
-          <p className="guide-lede">Bring in new business and engage existing customers.</p>
+          <p className="guide-lede">Do you have a holiday marketing strategy? I’ll help you create one in 5 simple steps.</p>
           <ul className="guide-benefits">
             <li>Follow a simple 5-step process.</li>
             <li>Gain a new perspective on marketing.</li>
