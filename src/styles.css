@@ -66,15 +66,19 @@
 }
 
 :root {
-  --guide-stage: var(--daa-blue);
-  --guide-paper: oklch(.985 .002 110);
+  --brand-blue: oklch(.80419 .075006 190.399);
+  --brand-purple: oklch(.376355 .135113 301.168);
+  --brand-blush: oklch(.970293 .016665 343.612);
+  --guide-stage: var(--brand-blue);
+  --guide-paper: var(--brand-blush);
+  --guide-stage-ink: var(--brand-purple);
   --guide-ink: oklch(.19 .008 265);
   --guide-muted: oklch(.45 .01 265);
   --guide-acid: var(--brand-yellow);
   --guide-line: oklch(.19 .008 265 / .24);
   --guide-coral: var(--brand-pink);
   --guide-heading-primary: var(--brand-pink);
-  --guide-heading-secondary: var(--guide-stage);
+  --guide-heading-secondary: var(--brand-purple);
   --guide-shadow: 5px 5px 0 oklch(.19 .008 265);
   --item-paper: oklch(.985 .002 170);
   --item-surface: oklch(1 0 0);

@@ -3,12 +3,12 @@
 .guide-page button, .guide-page input { font:inherit; }
 .guide-page :is(a,button,input):focus-visible { outline:3px solid var(--guide-coral); outline-offset:5px; }
 .guide-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
-.guide-hero { position:relative; isolation:isolate; height:820px; background:var(--guide-stage); color:var(--guide-paper); overflow:hidden; }
+.guide-hero { position:relative; isolation:isolate; height:820px; background:var(--guide-stage); color:var(--guide-stage-ink); overflow:hidden; }
 .guide-header { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:25px 40px; font-size:12px; font-weight:600; text-transform:uppercase; }
 .guide-hero-copy { position:relative; z-index:2; text-align:center; pointer-events:none; }
 .guide-overline { margin:12px 0 10px; font-size:13px; }
 .guide-hero h1 { margin:0; font-family:var(--font-condensed); font-size:100px; font-weight:800; line-height:.82; text-transform:uppercase; }
-.guide-hero h1 em { font-family:var(--font-display); font-weight:600; text-transform:none; color:var(--guide-acid); }
+.guide-hero h1 em { font-family:var(--font-display); font-weight:600; text-transform:none; color:var(--guide-stage-ink); }
 .guide-book { position:absolute; margin:0; bottom:10px; left:0; right:0; display:flex; flex-direction:column; align-items:center; }
 .guide-book img { display:block; width: min(720px,100%); height:auto; aspect-ratio:4/3; object-fit:contain; mask-image:linear-gradient(to right,transparent,var(--guide-ink) 9%,var(--guide-ink) 91%,transparent),linear-gradient(to bottom,transparent,var(--guide-ink) 11%,var(--guide-ink) 83%,transparent); mask-composite:intersect; animation:guide-book-breathe 7s ease-in-out infinite; }
 .guide-book figcaption { position:relative; margin-top:4px; font-size:12px; }
@@ -38,7 +38,7 @@
 .guide-author strong { color:var(--guide-ink); }
 .guide-aside { margin:35px 0 0; font:italic 22px/1.2 var(--font-display); }
 .guide-shell { min-height:100svh; }
-.guide-shell .guide-header { background:var(--guide-stage); color:var(--guide-paper); }
+.guide-shell .guide-header { background:var(--guide-stage); color:var(--guide-stage-ink); }
 .guide-success { width:min(100%,780px); margin:auto; padding:65px 24px; text-align:center; }
 .guide-page .guide-title { font:700 86px/.9 var(--font-condensed); margin:0; }
 .guide-title em { font-family:var(--font-display); font-weight:500; }
