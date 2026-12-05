@@ -12,7 +12,7 @@ describe("holiday guide signup", () => {
   });
 
   it("delivers a secure Substack guide link", () => {
-    expect(HOLIDAY_GUIDE_URL).toBe("https://midlifemystic.substack.com/p/a-mystics-guide-to-holiday-marketing");
+    expect(HOLIDAY_GUIDE_URL).toBe("https://midlifemystic.substack.com/p/how-to-market-like-a-mystic-transmission");
   });
 
   it("pairs guide signups with page traffic and conversion in owner reporting", () => {
