@@ -9,7 +9,7 @@ import { useNextCall } from "@/hooks/use-next-call";
 import { GUIDE_DEFAULT_SOURCE, guideSignupRecord, HOLIDAY_GUIDE_URL } from "@/lib/guide";
 import { sendHolidayGuide } from "@/lib/guide-email.functions";
 import { optOutIfOwner, track, visitSource } from "@/lib/track";
-import book from "@/assets/guide/market-like-a-mystic-book.png.asset.json";
+import book from "@/assets/guide/market-like-a-mystic-brand-book.png.asset.json";
 import "@/guide.css";
 
 function guideSource() { return visitSource() ?? GUIDE_DEFAULT_SOURCE; }
@@ -118,7 +118,7 @@ function GuidePage() {
         <p className="guide-overline">A rather grand introduction to</p>
         <h1 id="guide-title">Market like<br />a <em>Mystic.</em></h1>
       </div>
-      <figure className="guide-book"><img src={book.url} alt="Market like a Mystic: a cobalt clothbound book with oversized yellow lettering, a chrome sculpture and a lime block." width={1472} height={1104} fetchPriority="high" /><figcaption>A small guide. A potentially enormous shift.</figcaption></figure>
+      <figure className="guide-book"><img src={book.url} alt="Market like a Mystic: a blue clothbound book with oversized yellow lettering, a chrome sculpture and a yellow block." width={1472} height={1104} fetchPriority="high" /><figcaption>A small guide. A potentially enormous shift.</figcaption></figure>
     </section>
     <div className="guide-strip"><p>The next big thing in marketing? <em>You, being yourself.</em></p></div>
     <div className="guide-main">

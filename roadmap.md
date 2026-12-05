@@ -5,6 +5,8 @@
 - [x] Drop the fire imagery from the practice membership card; it is now a plain paper card in the flow's own style.
 
 # Roadmap
+- [x] Blend all guide book image edges, recolor its blue/yellow while preserving texture, reuse brand yellow/pink, and contrast the two offer headlines; 320px/402px/desktop rendered checks, invalid email and four guide tests pass; build OK.
+- [ ] Confirm exact brand blue with the owner; existing course-page blue is used meanwhile.
 - [x] Reimagine /guide as Market like a Mystic for artists with rendered book art, playful copy, signup and matching confirmation/email; 320px/402px/desktop, real existing-owner signup, rendered email and four regression tests verified.
 - [ ] Replace the guide article destination when the owner supplies its new URL.
 - [x] Remove rejected guide cover, align heading with logo, simplify benefits and consent, update call confirmation spacing; rendered 320px/402px/desktop pages verified with no overflow, real existing-owner signup and email success checked, four guide tests pass and build OK. Image render unavailable, so used the approved no-cover fallback.

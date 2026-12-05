@@ -10,7 +10,7 @@
 .guide-hero h1 { margin:0; font-family:var(--font-condensed); font-size:100px; font-weight:800; line-height:.82; text-transform:uppercase; }
 .guide-hero h1 em { font-family:var(--font-display); font-weight:600; text-transform:none; color:var(--guide-acid); }
 .guide-book { position:absolute; margin:0; bottom:10px; left:0; right:0; display:flex; flex-direction:column; align-items:center; }
-.guide-book img { display:block; width: min(720px,100%); height:auto; aspect-ratio:4/3; object-fit:contain; mask-image:linear-gradient(to right,transparent, var(--guide-ink) 6%,var(--guide-ink) 94%,transparent); animation:guide-book-breathe 7s ease-in-out infinite; }
+.guide-book img { display:block; width: min(720px,100%); height:auto; aspect-ratio:4/3; object-fit:contain; mask-image:linear-gradient(to right,transparent,var(--guide-ink) 9%,var(--guide-ink) 91%,transparent),linear-gradient(to bottom,transparent,var(--guide-ink) 11%,var(--guide-ink) 83%,transparent); mask-composite:intersect; animation:guide-book-breathe 7s ease-in-out infinite; }
 .guide-book figcaption { position:relative; margin-top:4px; font-size:12px; }
 .guide-strip { background:var(--guide-acid); padding:22px 24px; text-align:center; }
 .guide-strip p { margin:0; font-size:20px; line-height:1.4; }
@@ -18,8 +18,8 @@
 .guide-main { padding:64px 24px 60px; }
 .guide-copy { width:min(100%,680px); margin:0 auto; text-align:center; }
 .guide-page .guide-kicker { margin:0 0 20px; font-family:var(--font-sans); font-size:12px; font-weight:700; text-transform:uppercase; transform:none; }
-.guide-copy h2 { font-family:var(--font-condensed); margin:0 0 22px; font-size:54px; font-weight:700; line-height:1; }
-.guide-copy h2 em { font-family:var(--font-display); font-weight:500; }
+.guide-copy h2 { color:var(--guide-heading-primary); font-family:var(--font-condensed); margin:0 0 22px; font-size:54px; font-weight:700; line-height:1; }
+.guide-copy h2 em { color:var(--guide-heading-secondary); font-family:var(--font-display); font-weight:500; }
 .guide-lede { width:min(100%,520px); margin:0 auto; font-size:18px; line-height:1.55; }
 .guide-benefits { display:flex; flex-direction:column; width:fit-content; max-width:100%; gap:12px; margin:27px auto; padding:0; list-style:none; text-align:left; }
 .guide-benefits li { display:flex; gap:12px; align-items:baseline; font-size:15px; line-height:1.5; }
