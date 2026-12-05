@@ -4,13 +4,13 @@ import type { TemplateEntry } from "./registry";
 import { HOLIDAY_GUIDE_URL } from "../guide";
 
 function HolidayGuide({ guideUrl = HOLIDAY_GUIDE_URL }: { guideUrl?: string }) {
-  return <Html lang="en"><Head /><Preview>Create holiday marketing you’re excited about. Your guide is ready.</Preview>
+  return <Html lang="en"><Head /><Preview>Market like a Mystic. Your free guide for artists is ready.</Preview>
     <Body style={main}><Container style={container}>
       <Text style={brand}>The Mystic Method</Text>
-      <Heading style={heading}>Create holiday marketing you’re excited about.</Heading>
-      <Text style={copy}>My holiday marketing guide will help you learn how to approach marketing from a place of authenticity. It incorporates best practices from my 25-year career in marketing and product development.</Text>
-      <Button href={guideUrl} style={button}>Read the free guide</Button>
-      <Text style={copy}>Follow the 5 simple steps outlined in this guide to help you get more attention and more business over the holidays.</Text>
+      <Heading style={heading}>Market like a Mystic.</Heading>
+      <Text style={copy}>Your free marketing guide for artists is ready. It’s about learning to market your work in ways that agree with your sensibilities—and finding your own approach, not copying someone else’s.</Text>
+      <Button href={guideUrl} style={button}>Read Market like a Mystic</Button>
+      <Text style={copy}>Make yourself known. Still feel like yourself.</Text>
       <Text style={signature}>—Mystic</Text>
     </Container></Body>
   </Html>;
@@ -26,7 +26,7 @@ const signature = { color: "#252b27", fontFamily: "Georgia, serif", fontSize: "2
 
 export const template = {
   component: HolidayGuide,
-  subject: "Your free holiday marketing guide",
-  displayName: "Holiday marketing guide",
+  subject: "Market like a Mystic: your free artist’s guide",
+  displayName: "Market like a Mystic guide",
   previewData: { guideUrl: HOLIDAY_GUIDE_URL },
 } satisfies TemplateEntry;

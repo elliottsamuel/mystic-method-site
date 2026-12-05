@@ -66,6 +66,14 @@
 }
 
 :root {
+  --guide-stage: oklch(.43 .23 263);
+  --guide-paper: oklch(.985 .002 110);
+  --guide-ink: oklch(.19 .008 265);
+  --guide-muted: oklch(.45 .01 265);
+  --guide-acid: oklch(.94 .22 115);
+  --guide-line: oklch(.19 .008 265 / .24);
+  --guide-coral: oklch(.73 .19 35);
+  --guide-shadow: 5px 5px 0 oklch(.19 .008 265);
   --item-paper: oklch(.985 .002 170);
   --item-surface: oklch(1 0 0);
   --item-ink: oklch(.25 .018 170);
