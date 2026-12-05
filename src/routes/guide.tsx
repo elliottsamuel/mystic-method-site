@@ -116,7 +116,7 @@ function GuidePage() {
       <GuideHeader />
       <div className="guide-hero-copy">
         <p className="guide-overline">A rather grand introduction to</p>
-        <h1 id="guide-title">Market like<br />a <em>Mystic.</em></h1>
+        <h1 id="guide-title">Market like<br /><em className="guide-hero-article">a</em> <em>Mystic.</em></h1>
       </div>
       <figure className="guide-book"><img src={book.url} alt="Market like a Mystic: a turquoise clothbound book with oversized yellow lettering, a chrome sculpture and a yellow block." width={1472} height={1104} fetchPriority="high" /><figcaption>A small guide. A potentially enormous shift.</figcaption></figure>
     </section>
@@ -143,7 +143,7 @@ function GuidePage() {
             <p className="guide-fineprint" id="guide-fineprint">Free access + occasional notes from Mystic. Unsubscribe anytime.</p>
           </form>
           <p className="guide-author"><strong>By Mystic</strong> · 25 years in marketing and product development, named inventor on 100+ patents, and founder of The Mystic Method.</p>
-          <p className="guide-aside">No corporate personality transplant required.</p>
+          <p className="guide-aside"><span className="guide-aside-line">No corporate personality</span> <span>transplant required.</span></p>
         </section>
     </div>
   </main>;
