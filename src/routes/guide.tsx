@@ -1,4 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
+import shareImage from "@/assets/guide/market-like-a-mystic-share.jpg.asset.json";
 import { useServerFn } from "@tanstack/react-start";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { ArrowRight, ArrowUpRight, LoaderCircle } from "lucide-react";
@@ -12,17 +13,26 @@ import { optOutIfOwner, track, visitSource } from "@/lib/track";
 import book from "@/assets/guide/market-like-a-mystic-turquoise-book.png.asset.json";
 import "@/guide.css";
 
+const SHARE_IMAGE = `https://mysticmethod.com${shareImage.url}`;
 function guideSource() { return visitSource() ?? GUIDE_DEFAULT_SOURCE; }
 
 export const Route = createFileRoute("/guide")({
   head: () => ({ meta: [
     { title: "Market like a Mystic | A Free Marketing Guide for Artists" },
     { name: "description", content: "A free guide to marketing your art in ways that agree with your sensibilities. Find your own approach with Mystic." },
-    { property: "og:title", content: "Market like a Mystic—a Guide for Artists" },
-    { property: "og:description", content: "The next big thing in marketing? You, being yourself. Get Mystic’s free marketing guide for artists." },
+    { property: "og:title", content: "Market like a Mystic—a Free Guide for Artists" },
+    { property: "og:description", content: "The next big thing in marketing? You, being yourself. Market your art without a corporate personality transplant." },
     { property: "og:type", content: "website" },
+    { property: "og:url", content: "https://mysticmethod.com/guide" },
+    { property: "og:image", content: SHARE_IMAGE },
+    { property: "og:image:width", content: "1200" },
+    { property: "og:image:height", content: "630" },
+    { property: "og:image:alt", content: "Market like a Mystic: a free marketing guide for artists, shown as a turquoise book." },
     { name: "twitter:card", content: "summary_large_image" },
-  ] }),
+    { name: "twitter:title", content: "Market like a Mystic—a Free Guide for Artists" },
+    { name: "twitter:description", content: "The next big thing in marketing? You, being yourself. Market your art without a corporate personality transplant." },
+    { name: "twitter:image", content: SHARE_IMAGE },
+  ], links: [{ rel: "canonical", href: "https://mysticmethod.com/guide" }] }),
   component: GuidePage,
 });
 
