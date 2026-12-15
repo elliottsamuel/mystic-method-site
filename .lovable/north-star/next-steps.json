@@ -1,0 +1,73 @@
+{
+  "version": 1,
+  "run_id": "01a27a9a-1f5a-7ad4-b01f-39b412de8e57",
+  "refreshed_at": "2026-12-15T16:49:38.8989405Z",
+  "nudged_at": "2026-12-15T16:23:07.21Z",
+  "period": "December 8 to December 15, 2026",
+  "window": {
+    "from": "2026-12-08",
+    "to": "2026-12-15",
+    "visits": 108
+  },
+  "reports": [],
+  "steps": [
+    {
+      "id": "schedule-next-live-call",
+      "lane": "required",
+      "title": "Set the date of the next free live call",
+      "status": "open",
+      "why": "29 home page visits and 70 guide page visits arrived while no call date was shown.",
+      "problem": "Visitors can't save a place on a dated free live call",
+      "cause": "Since the December 4 call ended, the home page reads \"To be announced shortly\" and offers \"Notify me\", so there is no call to sign up for.",
+      "kind": "change",
+      "target": {
+        "metric": "Weekly free live call sign-ups",
+        "baseline": 3,
+        "window_days": 14
+      },
+      "cta": "Set the next call date",
+      "change": "Add the next call's date, time and Zoom link, repeating weekly, so every visit sees a call to join.",
+      "message": "No free live call has been scheduled since the December 4 call ended, so the home page shows \"To be announced shortly\" and the guide's thank-you screen says the next call \"will be announced soon\". Please ask me for the date, time and Zoom link of the next free live Mystic Method call, and whether it should repeat each week, then show it on the home page, the guide's thank-you screen and the welcome email. This is step schedule-next-live-call in .lovable/north-star/next-steps.json.",
+      "journey_step": "Home page",
+      "context": "Visits Dec 8–15, 2026 (is_bot left out; 1 bot visit, no automated bursts found): 108 visits, 70 on /guide, 29 on /. On the home page 4 visits opened the sign-up panel and 3 completed a call sign-up (project.live_signup result success). The call schedule lives in the call schedule helper; getNextCall returns pending after the Dec 4 call expired (2026-12-04 19:30 UTC). The guide's thank-you card has a hard-coded holiday title (\"How to get more business over the holidays.\") that should follow the new call. The app is live for everyone on mysticmethod.com."
+    },
+    {
+      "id": "guide-thank-you-call-signup",
+      "lane": "drop-off",
+      "title": "Invite guide readers to save a place on the free call",
+      "status": "open",
+      "why": "30 of 70 guide page visits tapped \"Get the free guide\".",
+      "problem": "Guide readers can't save a place on the free live call",
+      "cause": "After asking for the guide, the thank-you screen only mentions the call, so guide readers have no button to save a place on it.",
+      "kind": "feature",
+      "target": {
+        "metric": "Weekly free live call sign-ups",
+        "baseline": 3,
+        "window_days": 14
+      },
+      "cta": "Add a call sign-up button",
+      "change": "Add a \"Save my place\" button for the call on the guide's thank-you screen, so readers join in one tap.",
+      "message": "Most visits land on the guide page (70 of 108 last week, mostly from Instagram) and 30 of them tapped \"Get the free guide\", but the thank-you screen only mentions the free live call and gives no way to save a place. Please add a \"Save my place\" button for the next free live call on the guide's thank-you screen, using the email they already gave, and send them the call details. This is step guide-thank-you-call-signup in .lovable/north-star/next-steps.json.",
+      "context": "Visits Dec 8–15, 2026 (is_bot left out; 30 visits tapped both the email field and the \"Get the free guide\" button. Guide sign-ups are saved as general interest, not as a call sign-up, and send no call sign-up count. No visit went from /guide to any other page. The call sign-up on the home page sends project.live_signup; reuse that for the new button. Depends on a scheduled call (step schedule-next-live-call)."
+    },
+    {
+      "id": "share-call-on-instagram",
+      "lane": "reach",
+      "title": "Share the new call date with your Instagram followers",
+      "status": "open",
+      "why": "Instagram sent 52 of 70 guide page visits and 8 of 29 home page visits.",
+      "problem": "Few of your Instagram followers reach the free call sign-up yet",
+      "cause": "Instagram links mostly lead to the guide page, which has no way to sign up for the call.",
+      "kind": "change",
+      "target": {
+        "metric": "Weekly free live call sign-ups",
+        "baseline": 3,
+        "window_days": 14
+      },
+      "cta": "Post the call on Instagram",
+      "change": "Post the next call date with a link to the home page, so followers can save their place directly.",
+      "message": "Instagram brings most of my visits (52 of 70 guide page visits, 8 of 29 home page visits last week), but those links mostly go to the guide page. Once the next free live call has a date, help me write an Instagram post and story inviting followers to it, with my home page as the link. This is step share-call-on-instagram in .lovable/north-star/next-steps.json.",
+      "context": "Visits Dec 8–15, 2026 (is_bot left out; The app already tags the visit source from links (e.g. ig-bio, ig-comment-mystic), so a tagged link lets the owner see which post worked. Do after schedule-next-live-call. No marketing plan is saved for this project; follow the marketing skill for the post."
+    }
+  ]
+}
