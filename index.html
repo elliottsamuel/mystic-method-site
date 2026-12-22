@@ -149,6 +149,14 @@ header{position:relative}
 .xp-in>*{opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
 .open .xp-in>*{opacity:1;transform:none;transition-delay:.12s}
 @media (prefers-reduced-motion:reduce){.xp,.xp-in>*,.xp-ar{transition:none}}
+
+/* headline cards: the arrow is a span too, so keep it clear of the body-text span rule */
+.path .xp-ar{margin-top:0;display:grid}
+.xp-ar svg{display:block}
+/* bottom bar: solid, and on iPhone Safari its button sits above the floating address bar, with solid colour behind it */
+.bar{background:#16111B}
+.bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:#16111B}
+.ios-safari .bar{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 </style>
 </head>
 <body>
@@ -282,6 +290,10 @@ header{position:relative}
   document.getElementById('acctX').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });   // tap outside to close
 })();
+</script>
+<script>
+/* iPhone Safari floats its address bar over the bottom of the page */
+(function () { var u = navigator.userAgent; if (/iPhone|iPod/.test(u) && /Safari/.test(u) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV/.test(u) && !navigator.standalone) document.documentElement.classList.add('ios-safari'); })();
 </script>
 <script>
 /* headline cards: tap to open and close the body copy; each tap is tracked */
