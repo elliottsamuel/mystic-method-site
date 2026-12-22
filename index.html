@@ -135,6 +135,20 @@ header{position:relative}
 .acct-dlg .btn{width:100%;box-sizing:border-box}
 .acct-dlg .x{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;border:0;background:transparent;color:var(--soft);font-size:1.4rem;line-height:1;cursor:pointer}
 .acct-dlg .x:hover{color:var(--ink)}
+
+/* cards open to show their body copy: headline first, tap to reveal */
+.path,.day{cursor:pointer;-webkit-tap-highlight-color:transparent;transition:border-color .3s,box-shadow .3s}
+.path:hover,.day:hover{border-color:color-mix(in srgb,var(--c) 45%,var(--rule))}
+.path:focus-visible,.day:focus-visible{outline:2px solid var(--pink);outline-offset:3px}
+.xp-h{display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px}
+.xp-ar{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 14%,transparent);border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:transform .45s cubic-bezier(.2,.8,.2,1),background .3s}
+.open .xp-ar{transform:rotate(180deg);background:color-mix(in srgb,var(--c) 24%,transparent)}
+.xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.open .xp{grid-template-rows:1fr}
+.xp-in{min-height:0;overflow:hidden}
+.xp-in>*{opacity:0;transform:translateY(-6px);transition:opacity .35s ease,transform .5s cubic-bezier(.2,.8,.2,1)}
+.open .xp-in>*{opacity:1;transform:none;transition-delay:.12s}
+@media (prefers-reduced-motion:reduce){.xp,.xp-in>*,.xp-ar{transition:none}}
 </style>
 </head>
 <body>
@@ -187,9 +201,9 @@ header{position:relative}
     <span class="kicker">Choose your path</span>
     <h2>Use it for what<br><em>matters most right now.</em></h2>
     <div class="paths">
-      <div class="path" style="--c:var(--sun)"><img class="path-art" src="img/path-marketing-ad.webp" alt="" loading="lazy"><div><strong>A piece of marketing</strong><span>A post, a campaign, a launch.<br>Find the message that makes the right people lean in.</span></div></div>
-      <div class="path" style="--c:var(--teal)"><img class="path-art" src="img/path-product-workshop.webp" alt="" loading="lazy"><div><strong>A product you’re creating</strong><span>An offer, a program, a business.<br>Shape it around what your people actually want.</span></div></div>
-      <div class="path" style="--c:var(--clay)"><img class="path-art" src="img/path-challenge.webp" alt="" loading="lazy"><div><strong>A personal challenge</strong><span>A decision, a crossroads, a crisis.<br>Find a way through you can trust.</span></div></div>
+      <div class="path" style="--c:var(--sun)"><img class="path-art" src="img/path-marketing-ad.webp" alt="" loading="lazy"><div><div class="xp-h"><strong>A piece of marketing</strong><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><span>A post, a campaign, a launch.<br>Find the message that makes the right people lean in.</span></div></div></div></div>
+      <div class="path" style="--c:var(--teal)"><img class="path-art" src="img/path-product-workshop.webp" alt="" loading="lazy"><div><div class="xp-h"><strong>A product you’re creating</strong><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><span>An offer, a program, a business.<br>Shape it around what your people actually want.</span></div></div></div></div>
+      <div class="path" style="--c:var(--clay)"><img class="path-art" src="img/path-challenge.webp" alt="" loading="lazy"><div><div class="xp-h"><strong>A personal challenge</strong><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><span>A decision, a crossroads, a crisis.<br>Find a way through you can trust.</span></div></div></div></div>
     </div>
   </section>
 
@@ -197,11 +211,11 @@ header{position:relative}
     <span class="kicker">5 days, 5 steps</span>
     <h2>A new step<br><em>unlocks each day.</em></h2>
     <ol class="days">
-      <li class="day" style="--c:var(--sun)"><img src="img/step-1-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 1 / Step 1</b><i aria-hidden="true">·</i>Clarify your destination</span><h3>Know exactly what you’re reaching for.</h3><p>Name what you’re building and what success really looks like, so every choice after this has a clear target.</p></div></li>
-      <li class="day" style="--c:var(--teal)"><img src="img/step-2-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 2 / Step 2</b><i aria-hidden="true">·</i>Visualize the path</span><h3>See the way from here to there.</h3><p>Get honest about where you stand and what’s in the way, then map a path you can actually walk.</p></div></li>
-      <li class="day" style="--c:var(--clay)"><img src="img/step-3-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 3 / Step 3</b><i aria-hidden="true">·</i>Feel the transformation</span><h3>Feel it working before it exists.</h3><p>Step into the finished version of your dream and find the conviction that carries you through the hard parts.</p></div></li>
-      <li class="day" style="--c:var(--orange)"><img src="img/step-4-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 4 / Step 4</b><i aria-hidden="true">·</i>Follow your strategy</span><h3>Turn the vision into your next move.</h3><p>Pick the simplest step that matters, decide when you’ll take it, and plan for doubt before it shows up.</p></div></li>
-      <li class="day" style="--c:var(--lav)"><img src="img/step-5-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 5 / Step 5</b><i aria-hidden="true">·</i>Be yourself</span><h3>Build it in a way only you could.</h3><p>Find where your dream lets you be fully yourself, and leave trusting your own instincts to lead.</p></div></li>
+      <li class="day" style="--c:var(--sun)"><img src="img/step-1-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 1 / Step 1</b><i aria-hidden="true">·</i>Clarify your destination</span><div class="xp-h"><h3>Know exactly what you’re reaching for.</h3><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><p>Name what you’re building and what success really looks like, so every choice after this has a clear target.</p></div></div></div></li>
+      <li class="day" style="--c:var(--teal)"><img src="img/step-2-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 2 / Step 2</b><i aria-hidden="true">·</i>Visualize the path</span><div class="xp-h"><h3>See the way from here to there.</h3><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><p>Get honest about where you stand and what’s in the way, then map a path you can actually walk.</p></div></div></div></li>
+      <li class="day" style="--c:var(--clay)"><img src="img/step-3-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 3 / Step 3</b><i aria-hidden="true">·</i>Feel the transformation</span><div class="xp-h"><h3>Feel it working before it exists.</h3><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><p>Step into the finished version of your dream and find the conviction that carries you through the hard parts.</p></div></div></div></li>
+      <li class="day" style="--c:var(--orange)"><img src="img/step-4-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 4 / Step 4</b><i aria-hidden="true">·</i>Follow your strategy</span><div class="xp-h"><h3>Turn the vision into your next move.</h3><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><p>Pick the simplest step that matters, decide when you’ll take it, and plan for doubt before it shows up.</p></div></div></div></li>
+      <li class="day" style="--c:var(--lav)"><img src="img/step-5-scene.webp" alt="" loading="lazy"><div><span class="n badge"><b>Day 5 / Step 5</b><i aria-hidden="true">·</i>Be yourself</span><div class="xp-h"><h3>Build it in a way only you could.</h3><span class="xp-ar" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></span></div><div class="xp"><div class="xp-in"><p>Find where your dream lets you be fully yourself, and leave trusting your own instincts to lead.</p></div></div></div></li>
     </ol>
   </section>
 
@@ -267,6 +281,21 @@ header{position:relative}
   document.getElementById('acctBtn').addEventListener('click', () => d.showModal());
   document.getElementById('acctX').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });   // tap outside to close
+})();
+</script>
+<script>
+/* headline cards: tap to open and close the body copy; each tap is tracked */
+(function () {
+  document.querySelectorAll('.path,.day').forEach(function (c, i) {
+    var sec = c.classList.contains('path') ? 'paths' : 'days', list = [].slice.call(c.parentNode.children), n = list.indexOf(c) + 1;
+    var title = (c.querySelector('.xp-h strong,.xp-h h3') || {}).textContent || '';
+    var step = c.querySelector('.n.badge') ? c.querySelector('.n.badge').textContent.split('·').pop().trim() : '';
+    c.setAttribute('role', 'button'); c.setAttribute('tabindex', '0'); c.setAttribute('aria-expanded', 'false');
+    function toggle() { var on = !c.classList.contains('open'); c.classList.toggle('open', on); c.setAttribute('aria-expanded', on);
+      if (window.mmTrack) mmTrack(on ? 'card_opened' : 'card_closed', { section: sec, card: n, title: step ? step + ': ' + title : title }); }
+    c.addEventListener('click', toggle);
+    c.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
+  });
 })();
 </script>
 </body>
