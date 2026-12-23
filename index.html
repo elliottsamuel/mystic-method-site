@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Mystic Method · 5-Day Mini Course · Midlife Mystic</title>
 <meta name="description" content="The Mystic Method: a 5-day online course with a simple process for clearer marketing and better products. One short lesson a day, applied to your own business.">
 <meta name="theme-color" content="#16111B">
@@ -156,7 +156,6 @@ header{position:relative}
 /* bottom bar: solid, and on iPhone Safari its button sits above the floating address bar, with solid colour behind it */
 .bar{background:#16111B}
 .bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:200px;background:#16111B}
-.ios-safari .bar{padding-bottom:calc(env(safe-area-inset-bottom) + 70px)}
 
 /* the pre-order buttons are pink: the thing not to miss */
 .btn.buy{background:linear-gradient(160deg,#FF7FB6,#FF4F9A 60%,#E8367F);border-color:transparent;color:#fff;box-shadow:0 10px 26px -12px rgba(255,79,154,.7)}
@@ -205,7 +204,7 @@ header{position:relative}
     <div class="proof">
       <div><b>$1B+</b><span>It helped grow an early-stage startup into a billion-dollar acquisition.</span></div>
       <div><b>25 years</b><span>Of marketing and product design, from small businesses to trillion-dollar tech giants.</span></div>
-      <div><b>Stanford</b><span>This approach has been taught at Stanford University.</span></div>
+      <div><b>Vetted</b><span>Taught in Stanford’s Design School</span></div>
     </div>
   </section>
 
@@ -294,10 +293,6 @@ header{position:relative}
   document.getElementById('acctX').addEventListener('click', () => d.close());
   d.addEventListener('click', e => { if (e.target === d) d.close(); });   // tap outside to close
 })();
-</script>
-<script>
-/* iPhone Safari floats its address bar over the bottom of the page */
-(function () { var u = navigator.userAgent; if (/iPhone|iPod/.test(u) && /Safari/.test(u) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA|Instagram|FBAN|FBAV/.test(u) && !navigator.standalone) document.documentElement.classList.add('ios-safari'); })();
 </script>
 <script>
 /* headline cards: tap to open and close the body copy; each tap is tracked */
